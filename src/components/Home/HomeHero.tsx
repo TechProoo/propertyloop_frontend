@@ -57,13 +57,17 @@ export default function HomeHero({ stock }: { stock: Listing[] }) {
       () => {
         const entrance = gsap.timeline({ defaults: { ease: "power3.out" } });
         entrance
-          .from(".landing-photo img", { scale: 1.055, duration: 1.35 })
+          .from(".landing-backdrop img", { scale: 1.055, duration: 1.35 })
           .from(
             ".landing-intro [data-enter]",
             { y: 16, opacity: 0, stagger: 0.09, duration: 0.68 },
             0,
           )
-          .from(".landing-finder", { y: 12, opacity: 0, duration: 0.55 }, 0.18);
+          .from(
+            ".landing-finder, .landing-photo",
+            { y: 18, opacity: 0, duration: 0.72, stagger: 0.1 },
+            0.18,
+          );
       },
       root,
     );
@@ -82,6 +86,23 @@ export default function HomeHero({ stock }: { stock: Listing[] }) {
       ref={root}
       aria-labelledby="landing-title"
     >
+      <div className="landing-backdrop" aria-hidden="true">
+        <img
+          key={featured?.coverImage ?? avenue}
+          src={featured ? sizedImage(featured.coverImage, IMG.hero) : avenue}
+          alt={featured ? "" : "Palm-lined avenue of contemporary townhouses"}
+          fetchPriority="high"
+          onError={
+            featured
+              ? () =>
+                  setFailedPhotos((current) => [
+                    ...current,
+                    featured.coverImage,
+                  ])
+              : undefined
+          }
+        />
+      </div>
       <div className="landing-spread">
         <div className="landing-intro">
           <p className="landing-kicker" data-enter>
@@ -155,21 +176,6 @@ export default function HomeHero({ stock }: { stock: Listing[] }) {
           className="landing-photo"
           to={featured ? "/property/" + featured.id : "/buy"}
         >
-          <img
-            key={featured?.coverImage ?? avenue}
-            src={featured ? sizedImage(featured.coverImage, IMG.hero) : avenue}
-            alt={featured ? "" : "Palm-lined avenue of contemporary townhouses"}
-            fetchPriority="high"
-            onError={
-              featured
-                ? () =>
-                    setFailedPhotos((current) => [
-                      ...current,
-                      featured.coverImage,
-                    ])
-                : undefined
-            }
-          />
           <div className="landing-caption">
             <div>
               <span>

@@ -444,7 +444,7 @@ const Rent = () => {
 
       {/* ── TOOLBAR ──────────────────────────────────────────── */}
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 relative z-[4] mt-3">
-        <div className="bg-white border border-line-2 rounded-[20px] p-4 flex items-center gap-3 flex-wrap shadow-[0_14px_40px_rgba(0,0,0,0.10)]">
+        <div className="search-glass-panel bg-white border border-line-2 rounded-[20px] p-4 flex items-center gap-3 flex-wrap shadow-[0_14px_40px_rgba(0,0,0,0.10)]">
           <ChipSelect
             value={priceRange}
             onChange={setPriceRange}
@@ -496,7 +496,7 @@ const Rent = () => {
 
         {/* All-filters drawer */}
         {showAllFilters && (
-          <div className="mt-2.5 bg-white border border-line-2 rounded-[20px] p-4 flex flex-wrap items-end gap-4 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+          <div className="mt-2.5 search-glass-panel bg-white border border-line-2 rounded-[20px] p-4 flex flex-wrap items-end gap-4 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
             <div className="flex-1 min-w-[160px]">
               <label className="block text-[11px] font-semibold text-ink-3 mb-1.5">
                 Bathrooms

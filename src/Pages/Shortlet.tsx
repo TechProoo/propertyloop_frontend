@@ -155,7 +155,7 @@ const Shortlet = () => {
               </div>
 
               {/* Search bar */}
-              <div className="mt-8 bg-white/10 backdrop-blur-md border border-white/15 rounded-[18px] p-3 flex flex-col sm:flex-row gap-3">
+              <div className="search-glass-panel search-glass-dark mt-8 border rounded-[18px] p-3 flex flex-col sm:flex-row gap-3">
                 <div className="flex-1 relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
                   <input

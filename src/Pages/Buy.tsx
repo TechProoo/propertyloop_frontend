@@ -423,7 +423,7 @@ const Buy = () => {
 
       {/* ── STICKY FILTER BAR ────────────────────────────────── */}
       <div className="sticky top-[calc(0.75rem+var(--dl-bar-h))] z-30 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-        <div className="bg-white border border-line-2 rounded-[20px] p-3.5 flex items-center gap-3 flex-wrap shadow-[0_12px_36px_rgba(0,0,0,0.08)]">
+        <div className="search-glass-panel bg-white border border-line-2 rounded-[20px] p-3.5 flex items-center gap-3 flex-wrap shadow-[0_12px_36px_rgba(0,0,0,0.08)]">
           <div className="flex-1 min-w-[200px] flex items-center gap-2.5 bg-surface-2 rounded-full px-4 py-2.5">
             <Search className="w-[18px] h-[18px] text-ink-3 shrink-0" />
             <input
@@ -466,7 +466,7 @@ const Buy = () => {
         </div>
 
         {showAllFilters && (
-          <div className="mt-2.5 bg-white border border-line-2 rounded-[20px] p-4 flex flex-wrap items-end gap-4 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
+          <div className="mt-2.5 search-glass-panel bg-white border border-line-2 rounded-[20px] p-4 flex flex-wrap items-end gap-4 shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
             <div className="flex-1 min-w-[160px]">
               <label className="block text-[11px] font-semibold text-ink-3 mb-1.5">
                 Bathrooms

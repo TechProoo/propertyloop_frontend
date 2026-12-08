@@ -1,21 +1,34 @@
-import { useEffect } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
+import gsap from "gsap";
 
-/**
- * Resets window scroll to (0, 0) on every pathname change so SPA navigation
- * behaves like a real page load. Without this, clicking a link at the bottom
- * of one page lands the user at the bottom of the next.
- *
- * Mount once inside <BrowserRouter>.
- */
-const ScrollToTop = () => {
+export default function ScrollToTop() {
   const { pathname } = useLocation();
+  const previous = useRef(pathname);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (previous.current === pathname) return;
+    previous.current = pathname;
+
+    const page =
+      document.querySelector("main") ?? document.getElementById("root");
+    if (!page) return;
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.fromTo(
+        page,
+        { opacity: 0.55 },
+        {
+          opacity: 1,
+          duration: 0.46,
+          ease: "power2.out",
+          clearProps: "opacity",
+        },
+      );
+    });
+    return () => motion.revert();
   }, [pathname]);
 
   return null;
-};
-
-export default ScrollToTop;
+}

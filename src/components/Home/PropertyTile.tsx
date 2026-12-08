@@ -105,7 +105,7 @@ export default function PropertyTile({
   );
 
   const shell =
-    "group flex h-full flex-col rounded-3xl bg-white shadow-[0_2px_14px_rgba(16,36,25,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(16,36,25,0.12)]";
+    "property-glass-card group flex h-full flex-col rounded-3xl bg-white shadow-[0_2px_14px_rgba(16,36,25,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(16,36,25,0.12)]";
 
   if (variant === "panel") {
     return (
