@@ -10,20 +10,16 @@ import {
   Copy,
   Loader2,
   Lock,
-  ShieldCheck,
-  Upload,
   UserRound,
   X,
 } from "lucide-react";
 import Seo from "../components/Seo";
-import Navbar from "../components/Home/Navbar";
-import Footer from "../components/Home/Footer";
 import { NIGERIAN_STATES } from "../data/nigeria";
 import partnersService from "../api/services/partners";
 import type { PartnerRegistrationResult } from "../api/services/partners";
 import paymentsService from "../api/services/payments";
 import uploadService from "../api/services/upload";
-import logo from "../assets/logo_2.jpg";
+import logo from "../assets/logo.png";
 
 /* ─── Validation ────────────────────────────────────────────────────────── */
 //
@@ -178,7 +174,7 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border border-border-light bg-white/80 p-5 shadow-sm backdrop-blur-sm sm:p-6">
+    <section className="border-t border-border-light pt-6">
       <header className="mb-5 flex items-start gap-3">
         <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
           <Icon className="h-4.5 w-4.5" strokeWidth={1.9} />
@@ -447,44 +443,32 @@ export default function RealtorPartners() {
   if (result) return <Registered result={result} />;
 
   return (
-    <div className="min-h-screen bg-bg">
+    <div className="min-h-screen bg-[#f3f6f2] px-3 py-4 sm:px-6 sm:py-12">
       <Seo
         title="Agent Partner Programme"
         description="Register as a PropertyLoop realtor or agent. Get a partner number and referral link. Agent platform access requires a ₦50,000 monthly subscription."
         path="/realtors/partners"
       />
-      <Navbar />
-
-      <Hero />
-
       <main
         ref={formTop}
-        className="mx-auto max-w-3xl scroll-mt-24 px-4 pb-20 sm:px-6"
+        id="main-content"
+        className="mx-auto max-w-2xl rounded-3xl border border-border-light bg-white px-5 py-7 shadow-sm sm:px-10 sm:py-10"
       >
-        <form onSubmit={submit} className="flex flex-col gap-5">
-          {/* ── Referral ── */}
-          <Card
-            icon={BadgeCheck}
-            title="Referral code"
-            subtitle="Only if another partner sent you this link."
-          >
-            <Input
-              value={referral}
-              onChange={(v) => setReferral(v.toUpperCase())}
-              placeholder="AGT-1234"
-              ariaLabel="Referral code"
-              maxLength={12}
-            />
-            {referralName && (
-              <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-primary">
-                <Check className="h-3.5 w-3.5" />
-                Referred by {referralName}
-              </p>
-            )}
-          </Card>
-
+        <img
+          src={logo}
+          alt="PropertyLoop"
+          className="mb-6 h-12 w-auto max-w-full object-contain"
+        />
+        <h1 className="font-display text-3xl leading-tight text-primary-ink sm:text-4xl">
+          Partner registration
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+          Join the PropertyLoop partner network. We’ll email you your partner
+          number and personal referral link.
+        </p>
+        <form onSubmit={submit} className="mt-7 flex flex-col gap-6">
           {/* ── You ── */}
-          <Card icon={UserRound} title="You">
+          <Card icon={UserRound} title="Your details">
             <div className="grid gap-4">
               <label className="block">
                 <Label hint="As it appears on your ID">Full name</Label>
@@ -599,6 +583,27 @@ export default function RealtorPartners() {
                 />
               </label>
             </div>
+          </Card>
+
+          {/* ── Referral ── */}
+          <Card
+            icon={BadgeCheck}
+            title="Referral code (optional)"
+            subtitle="Only if another partner sent you this link."
+          >
+            <Input
+              value={referral}
+              onChange={(v) => setReferral(v.toUpperCase())}
+              placeholder="AGT-1234"
+              ariaLabel="Referral code"
+              maxLength={12}
+            />
+            {referralName && (
+              <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-primary">
+                <Check className="h-3.5 w-3.5" />
+                Referred by {referralName}
+              </p>
+            )}
           </Card>
 
           {/* ── Getting you paid ── */}
@@ -839,7 +844,7 @@ export default function RealtorPartners() {
           </section>
 
           {/* ── Consent & submit ── */}
-          <div className="rounded-2xl border border-border-light bg-white/80 p-5 shadow-sm backdrop-blur-sm sm:p-6">
+          <div className="border-t border-border-light pt-6">
             <label className="flex cursor-pointer items-start gap-3">
               <input
                 type="checkbox"
@@ -901,59 +906,7 @@ export default function RealtorPartners() {
           </div>
         </form>
       </main>
-
-      <Footer />
     </div>
-  );
-}
-
-/* ─── Hero ──────────────────────────────────────────────────────────────── */
-
-function Hero() {
-  return (
-    <header className="relative overflow-hidden bg-gradient-to-br from-primary-ink via-primary to-primary-light">
-      <span className="pointer-events-none absolute -top-24 -right-20 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl" />
-      <span className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-emerald-300/20 blur-3xl" />
-
-      <div className="relative mx-auto max-w-3xl px-4 py-14 text-white sm:px-6 sm:py-20">
-        <div className="mb-6 flex items-center gap-3">
-          <img
-            src={logo}
-            alt=""
-            className="h-11 w-11 rounded-xl bg-white/95 object-contain p-1"
-          />
-          <span className="text-xs font-semibold tracking-[0.18em] text-amber-300 uppercase">
-            Agent Partner Programme
-          </span>
-        </div>
-
-        <h1 className="font-display text-3xl leading-tight sm:text-5xl">
-          Partner registration
-        </h1>
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80">
-          Register once. Your partner number and personal referral link arrive
-          by email. Agent platform access costs ₦50,000 per month.
-        </p>
-
-        <ul className="mt-8 grid gap-3 sm:grid-cols-3">
-          {[
-            { icon: BadgeCheck, text: "A profile in our agent directory" },
-            { icon: Upload, text: "List properties at no cost" },
-            { icon: ShieldCheck, text: "Commission paid through escrow" },
-          ].map(({ icon: Icon, text }) => (
-            <li
-              key={text}
-              className="flex items-start gap-2.5 rounded-xl bg-white/10 px-3.5 py-3 backdrop-blur-sm"
-            >
-              <Icon className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
-              <span className="text-xs leading-relaxed text-white/90">
-                {text}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </header>
   );
 }
 
@@ -973,16 +926,19 @@ function Registered({ result }: { result: PartnerRegistrationResult }) {
   }
 
   return (
-    <div className="min-h-screen bg-bg">
+    <div className="min-h-screen bg-[#f3f6f2] px-3 py-4 sm:px-6 sm:py-12">
       <Seo
         title="You are registered"
         description="Your PropertyLoop partner number and referral link."
         path="/realtors/partners"
       />
-      <Navbar />
-
-      <main className="mx-auto max-w-2xl px-4 py-16 sm:px-6 sm:py-24">
+      <main id="main-content" className="mx-auto max-w-2xl">
         <div className="rounded-3xl border border-border-light bg-white/80 p-6 text-center shadow-sm backdrop-blur-sm sm:p-10">
+          <img
+            src={logo}
+            alt="PropertyLoop"
+            className="mx-auto mb-6 h-12 w-auto"
+          />
           <span className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft text-primary">
             <Check className="h-7 w-7" strokeWidth={2.4} />
           </span>
@@ -1085,8 +1041,6 @@ function Registered({ result }: { result: PartnerRegistrationResult }) {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

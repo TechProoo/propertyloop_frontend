@@ -158,7 +158,9 @@ function PublicOnlyRoute({ children }: { children: React.ReactNode }) {
 }
 
 function AppContent() {
-  const isHome = useLocation().pathname === "/";
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+  const isPartnerRegistration = /^\/realtors\/partners\/?$/i.test(pathname);
   const { loading } = useAuth();
   const online = useOnlineStatus();
 
@@ -172,8 +174,8 @@ function AppContent() {
         {!isHome && loading && <SplashLoader key="splash-loader" />}
       </AnimatePresence>
       {isHome && <HomeIntro loading={loading} />}
-      {!loading && <AppDownloadBar />}
-      {!loading && <IndependenceSplash />}
+      {!isPartnerRegistration && !loading && <AppDownloadBar />}
+      {!isPartnerRegistration && !loading && <IndependenceSplash />}
       {!loading && (
         <Routes>
           <Route path="/" element={<Home />} />
