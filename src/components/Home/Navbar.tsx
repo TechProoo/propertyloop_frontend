@@ -1,21 +1,22 @@
-import { useState, useEffect, useRef } from "react";
-import { ARTISAN_CORNER, PRODUCT_MARKETPLACE } from "../../config/features";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Bookmark, ChevronDown, LogOut, Menu, Plus, Search, Settings, ShoppingBag, X } from "lucide-react";
+import {
+  Bookmark,
+  ChevronDown,
+  LogOut,
+  Plus,
+  Search,
+  Settings,
+  ShoppingBag,
+  X,
+} from "lucide-react";
+import avenue from "../../assets/hero_img_2.jpg";
+import Logo from "../../assets/logo_lockup.webp";
+import { ARTISAN_CORNER, PRODUCT_MARKETPLACE } from "../../config/features";
 import { useAuth } from "../../context/AuthContext";
 import { useStoreCart } from "../../context/StoreCartContext";
-import Logo from "../../assets/logo.png";
-import gsap from "gsap";
-
-const ease = [0.23, 1, 0.32, 1] as const;
-
-const panelMotion = {
-  initial: { opacity: 0, y: 8, scale: 0.98 },
-  animate: { opacity: 1, y: 0, scale: 1 },
-  exit: { opacity: 0, y: 8, scale: 0.98 },
-  transition: { duration: 0.18, ease },
-};
+import SocialLinks from "./SocialLinks";
+import "./site.css";
 
 const SEARCH_CATEGORIES = [
   { label: "All", path: "/buy" },
@@ -24,84 +25,50 @@ const SEARCH_CATEGORIES = [
   { label: "Shortlet", path: "/shortlet" },
 ] as const;
 
-const CATEGORY_LINKS = [
-  { label: "Buy", href: "/buy" },
-  { label: "Rent", href: "/rent" },
-  { label: "Sell", href: "/sell" },
-  { label: "Shortlet", href: "/shortlet" },
-  { label: "Feed", href: "/feed", badge: "New" },
-  // { label: "Services", href: "/services" },  // Artisan Corner is hidden (src/config/features.ts). Nothing is deleted.
+interface MenuLink {
+  label: string;
+  href: string;
+  about: string;
+}
+
+const MAIN_LINKS: MenuLink[] = [
+  { label: "Buy", href: "/buy", about: "Houses, apartments and land for sale across Nigeria." },
+  { label: "Rent", href: "/rent", about: "Homes to rent, with the agent one message away." },
+  { label: "Shortlets", href: "/shortlet", about: "Places to stay, priced by the night." },
+  { label: "Sell", href: "/sell", about: "Put your property in front of people who are looking." },
   ...(PRODUCT_MARKETPLACE
-    ? [{ label: "Marketplace", href: "/marketplace", badge: "New" } as const]
+    ? [{ label: "Marketplace", href: "/marketplace", about: "Furniture, lighting and building materials for the home." }]
     : []),
-  { label: "Find Agent", href: "/find-agent" },
-  { label: "Facility Management", href: "/facility-management" },
-  { label: "About", href: "/about" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Find an agent", href: "/find-agent", about: "Look up an agent and see what they have listed." },
+  { label: "Feed", href: "/feed", about: "Posts and new homes from people on PropertyLoop." },
 ];
 
+const MORE_LINKS = [
+  { label: "Facility management", href: "/facility-management" },
+  { label: "How it works", href: "/how-it-works" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Advertise", href: "/advertise" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Saved searches", href: "/saved-searches" },
+];
+
+const BAR_LINKS = MAIN_LINKS.filter((link) =>
+  ["/buy", "/rent", "/shortlet", "/marketplace", "/find-agent"].includes(link.href),
+);
+
 const Navbar = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchCategory, setSearchCategory] = useState("All");
-  const closeMobileMenu = () => setMobileMenuOpen(false);
-  const location = useLocation();
+  const [pointedAt, setPointedAt] = useState<MenuLink>();
+  const { pathname: path } = useLocation();
   const navigate = useNavigate();
-  const path = location.pathname;
   const { user, isLoggedIn, logoutWithRedirect, loggingOut } = useAuth();
   const { count: cartCount } = useStoreCart();
-  const navRef = useRef<HTMLElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const nav = navRef.current;
-    if (!nav || path === "/" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const logo = nav.querySelector("[data-nav-logo]");
-    const searchBar = nav.querySelector("[data-nav-search]");
-    const actions = nav.querySelectorAll("[data-nav-action]");
-
-    const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
-
-    tl.fromTo(
-      logo,
-      { y: -40, opacity: 0, scale: 0.7 },
-      { y: 0, opacity: 1, scale: 1, duration: 0.9 },
-    );
-
-    tl.fromTo(
-      searchBar,
-      { y: -20, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6 },
-      "-=0.5",
-    );
-
-    tl.fromTo(
-      actions,
-      { y: -20, opacity: 0, scale: 0.85 },
-      {
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        duration: 0.6,
-        stagger: 0.06,
-        ease: "back.out(1.4)",
-      },
-      "-=0.4",
-    );
-
-    return () => {
-      tl.revert();
-    };
-  }, [path]);
-
-  useEffect(() => {
-    if (!mobileMenuOpen) return;
-    const handleScroll = () => setMobileMenuOpen(false);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [mobileMenuOpen]);
+  const menu = useRef<HTMLDialogElement>(null);
+  const isHome = path === "/";
 
   useEffect(() => {
     if (!accountOpen) return;
@@ -122,10 +89,17 @@ const Navbar = () => {
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();
     const q = searchQuery.trim();
-    const cat = SEARCH_CATEGORIES.find((c) => c.label === searchCategory);
-    const basePath = cat?.path ?? "/buy";
+    const category = SEARCH_CATEGORIES.find((c) => c.label === searchCategory);
+    const basePath = category?.path ?? "/buy";
     navigate(q ? `${basePath}?q=${encodeURIComponent(q)}` : basePath);
   }
+
+  const openMenu = () => {
+    setPointedAt(undefined);
+    menu.current?.showModal();
+  };
+  const closeMenu = () => menu.current?.close();
+  const current = (href: string) => (path === href ? "page" : undefined);
 
   const dashboardHref =
     user?.role === "AGENT"
@@ -133,11 +107,6 @@ const Navbar = () => {
       : user?.role === "VENDOR" && ARTISAN_CORNER
         ? "/vendor-dashboard"
         : "/dashboard";
-
-  const onDashboard =
-    path === "/dashboard" ||
-    path === "/agent-dashboard" ||
-    path === "/vendor-dashboard";
 
   const initials = (user?.name ?? "")
     .split(" ")
@@ -147,403 +116,214 @@ const Navbar = () => {
     .join("")
     .toUpperCase();
 
+  const cart = PRODUCT_MARKETPLACE && (
+    <Link
+      to="/marketplace/cart"
+      className="site-icon"
+      aria-label={
+        cartCount > 0 ? `Marketplace cart, ${cartCount} items` : "Marketplace cart"
+      }
+      onClick={closeMenu}
+    >
+      <ShoppingBag size={20} aria-hidden="true" />
+      {cartCount > 0 && <span>{cartCount > 99 ? "99+" : cartCount}</span>}
+    </Link>
+  );
+
   return (
-    <>
-      {/* ── Primary nav bar ─────────────────────────────────────────── */}
-      <nav ref={navRef} aria-label="Main navigation" className="relative z-50 bg-[#0f2e1b]">
-        <div className="mx-auto flex max-w-360 items-center gap-3 px-4 py-2.5 sm:gap-4 sm:px-6 lg:px-8">
-          {/* Logo */}
-          <Link to="/" data-nav-logo className="shrink-0">
-            <img
-              className="h-9 w-auto rounded bg-white/95 object-contain p-1 sm:h-10"
-              src={Logo}
-              alt="PropertyLoop"
-            />
-          </Link>
+    <header className={isHome ? "site-header is-home" : "site-header"}>
+      <nav className="site-bar" aria-label="Main navigation">
+        <Link to="/" className="site-logo">
+          <img src={Logo} alt="PropertyLoop" width={480} height={159} />
+        </Link>
 
-          {/* Search bar – desktop */}
-          {path === "/" ? (
-            <div className="landing-nav-links">
-              <Link to="/buy">Buy</Link>
-              <Link to="/rent">Rent</Link>
-              <Link to="/shortlet">Shortlets</Link>
-              {PRODUCT_MARKETPLACE && <Link to="/marketplace">Marketplace</Link>}
-              <Link to="/find-agent">Find an agent</Link>
-              <details
-                className="landing-more"
-                onBlur={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget)) {
-                    event.currentTarget.open = false;
-                  }
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Escape") {
-                    event.currentTarget.open = false;
-                    event.currentTarget.querySelector("summary")?.focus();
-                  }
-                }}
-              >
-                <summary>More <ChevronDown size={14} /></summary>
-                <div>
-                  {CATEGORY_LINKS.filter(link =>
-                    !["/buy", "/rent", "/shortlet", "/marketplace", "/find-agent"].includes(link.href)
-                  ).map(link => (
-                    <Link key={link.href} to={link.href}>{link.label}</Link>
-                  ))}
-                </div>
-              </details>
-            </div>
-          ) : (
-            <form
-              onSubmit={handleSearch}
-              data-nav-search
-              className="hidden flex-1 lg:flex"
-            >
-              <div className="flex w-full overflow-hidden rounded-md">
-                <select
-                  value={searchCategory}
-                  onChange={(e) => setSearchCategory(e.target.value)}
-                  className="border-none bg-primary-soft px-3 py-2 text-[13px] font-medium text-[#0f2e1b] outline-none"
-                  aria-label="Search category"
-                >
-                  {SEARCH_CATEGORIES.map((c) => (
-                    <option key={c.label} value={c.label}>
-                      {c.label}
-                    </option>
-                  ))}
-                </select>
-                <input
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search by area, city or landmark — Lekki, Epe, Ikeja GRA"
-                  aria-label="Search properties"
-                  className="min-w-0 flex-1 border-none bg-white px-4 py-2.5 text-sm text-[#0f1111] outline-none placeholder:text-gray-400"
-                />
-                <button
-                  type="submit"
-                  className="bg-accent px-4 transition-colors hover:bg-[#a3741f]"
-                  aria-label="Search"
-                >
-                  <Search className="h-5 w-5 text-white" />
-                </button>
-              </div>
-            </form>
-          )}
-
-          {/* Right actions – desktop */}
-          <div className="hidden items-center gap-3 lg:flex">
-            {PRODUCT_MARKETPLACE && (
-              <Link
-                data-nav-action
-                to="/marketplace/cart"
-                aria-label="Marketplace cart"
-                className="relative inline-flex h-9 w-9 items-center justify-center rounded-sm text-white/80 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <ShoppingBag className="h-4 w-4" />
-                {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] font-extrabold text-white">
-                    {cartCount > 99 ? "99+" : cartCount}
-                  </span>
-                )}
-              </Link>
-            )}
-            {isLoggedIn ? (
-              <>
-                {user?.role === "AGENT" && (
-                  <Link
-                    data-nav-action
-                    to="/add-property"
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap text-[13px] font-medium text-white/80 transition-colors hover:text-white"
-                  >
-                    <Plus className="h-4 w-4" />
-                    Add Property
-                  </Link>
-                )}
-
-                <Link
-                  data-nav-action
-                  to={dashboardHref}
-                  className={`whitespace-nowrap rounded-sm px-3.5 py-1.5 text-[13px] font-semibold transition-colors ${
-                    onDashboard
-                      ? "bg-white/20 text-white"
-                      : "text-white/80 hover:bg-white/10 hover:text-white"
-                  }`}
-                >
-                  Dashboard
-                </Link>
-
-                {/* Account dropdown */}
-                <div data-nav-action ref={accountRef} className="relative">
-                  <button
-                    type="button"
-                    onClick={() => setAccountOpen((v) => !v)}
-                    aria-expanded={accountOpen}
-                    aria-haspopup="true"
-                    aria-label="Account menu"
-                    className="flex items-center gap-1 rounded-sm p-0.5 pr-1.5 transition-colors hover:bg-white/10"
-                  >
-                    {user?.avatarUrl ? (
-                      <img
-                        src={user.avatarUrl}
-                        alt=""
-                        className="h-8 w-8 rounded-full border border-white/30 object-cover"
-                      />
-                    ) : (
-                      <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-xs font-bold text-white">
-                        {initials || "PL"}
-                      </span>
-                    )}
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 text-white/60 transition-transform duration-200 ${accountOpen ? "rotate-180" : ""}`}
-                    />
-                  </button>
-
-                  <AnimatePresence>
-                    {accountOpen && (
-                      <motion.div
-                        {...panelMotion}
-                        className="absolute right-0 top-full z-50 w-64 pt-3"
-                      >
-                        <div className="rounded-xl border border-border-light bg-white p-2 shadow-[0_16px_48px_rgba(0,0,0,0.12)]">
-                          <div className="mb-1 border-b border-border-light px-3 py-2.5">
-                            <p className="truncate text-sm font-semibold text-[#0f1111]">
-                              {user?.name}
-                            </p>
-                            <p className="truncate text-xs text-gray-500">
-                              {user?.email}
-                            </p>
-                          </div>
-                          <Link to="/saved-searches" onClick={() => setAccountOpen(false)} className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#0f1111] transition-colors hover:bg-gray-50">
-                            <Bookmark className="h-4 w-4 text-gray-400" />Saved searches
-                          </Link>
-                          <Link
-                            to="/settings"
-                            onClick={() => setAccountOpen(false)}
-                            className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-[#0f1111] transition-colors hover:bg-gray-50"
-                          >
-                            <Settings className="h-4 w-4 text-gray-400" />
-                            Settings
-                          </Link>
-                          <button
-                            onClick={logoutWithRedirect}
-                            disabled={loggingOut}
-                            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-red-700 transition-colors hover:bg-red-50 disabled:opacity-60"
-                          >
-                            <LogOut className="h-4 w-4" />
-                            {loggingOut ? "Logging out…" : "Logout"}
-                          </button>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </>
-            ) : (
-              <>
-                <Link
-                  data-nav-action
-                  to="/login"
-                  className="whitespace-nowrap text-[13px] font-medium text-white/80 transition-colors hover:text-white"
-                >
-                  Sign in
-                </Link>
-                <Link
-                  data-nav-action
-                  to="/onboarding"
-                  className="whitespace-nowrap rounded-sm bg-accent px-4 py-1.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#a3741f]"
-                >
-                  Join free
-                </Link>
-              </>
-            )}
-          </div>
-
-          {/* Mobile: hamburger */}
-          <button
-            className="ml-auto lg:hidden"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu" aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? (
-              <X className="h-6 w-6 text-white" />
-            ) : (
-              <Menu className="h-6 w-6 text-white" />
-            )}
-          </button>
+        <div className="site-links">
+          {BAR_LINKS.map((link) => (
+            <Link key={link.href} to={link.href} aria-current={current(link.href)}>
+              {link.label}
+            </Link>
+          ))}
         </div>
 
-        {/* Search bar – mobile */}
-        <form
-          onSubmit={handleSearch}
-          className={path === "/" ? "hidden" : "px-4 pb-2.5 lg:hidden"}
-        >
-          <div className="flex overflow-hidden rounded-md">
+        {!isHome && (
+          <form className="site-search" role="search" onSubmit={handleSearch}>
+            <select
+              value={searchCategory}
+              onChange={(e) => setSearchCategory(e.target.value)}
+              aria-label="Search category"
+            >
+              {SEARCH_CATEGORIES.map((c) => (
+                <option key={c.label}>{c.label}</option>
+              ))}
+            </select>
             <input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search properties..."
+              placeholder="Area, city or landmark"
               aria-label="Search properties"
-              className="min-w-0 flex-1 border-none bg-white px-3 py-2 text-sm text-[#0f1111] outline-none placeholder:text-gray-400"
             />
-            <button
-              type="submit"
-              className="bg-accent px-3"
-              aria-label="Search"
-            >
-              <Search className="h-4 w-4 text-white" />
+            <button type="submit" aria-label="Search">
+              <Search size={18} aria-hidden="true" />
             </button>
-          </div>
-        </form>
+          </form>
+        )}
+
+        <div className="site-actions">
+          {cart}
+          {isLoggedIn ? (
+            <>
+              {user?.role === "AGENT" && (
+                <Link to="/add-property" className="site-wide">
+                  <Plus size={18} aria-hidden="true" /> Add property
+                </Link>
+              )}
+              <Link
+                to={dashboardHref}
+                className="site-wide"
+                aria-current={current(dashboardHref)}
+              >
+                Dashboard
+              </Link>
+              <div ref={accountRef} className="site-account">
+                <button
+                  type="button"
+                  onClick={() => setAccountOpen((open) => !open)}
+                  aria-expanded={accountOpen}
+                  aria-label="Account menu"
+                >
+                  {user?.avatarUrl ? (
+                    <img src={user.avatarUrl} alt="" />
+                  ) : (
+                    <span>{initials || "PL"}</span>
+                  )}
+                  <ChevronDown size={16} aria-hidden="true" />
+                </button>
+                {accountOpen && (
+                  <div className="site-account-menu">
+                    <p>
+                      <b>{user?.name}</b>
+                      {user?.email}
+                    </p>
+                    <Link to="/saved-searches" onClick={() => setAccountOpen(false)}>
+                      <Bookmark size={18} aria-hidden="true" /> Saved searches
+                    </Link>
+                    <Link to="/settings" onClick={() => setAccountOpen(false)}>
+                      <Settings size={18} aria-hidden="true" /> Settings
+                    </Link>
+                    <button onClick={logoutWithRedirect} disabled={loggingOut}>
+                      <LogOut size={18} aria-hidden="true" />
+                      {loggingOut ? "Logging out…" : "Log out"}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="site-wide">
+                Sign in
+              </Link>
+              <Link to="/onboarding" className="site-wide site-join">
+                Join free
+              </Link>
+            </>
+          )}
+          <button
+            type="button"
+            className="site-menu-button"
+            onClick={openMenu}
+            aria-haspopup="dialog"
+          >
+            Menu
+            <i aria-hidden="true" />
+          </button>
+        </div>
       </nav>
 
-      {/* ── Secondary category bar ──────────────────────────────────── */}
-      <div className={path === "/" ? "hidden" : "z-40 border-t border-white/10 bg-primary-dark"}>
-        <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-8">
-          <div className="hide-scrollbar flex items-center gap-1 overflow-x-auto py-1.5 text-[13px]">
-            {CATEGORY_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={`inline-flex shrink-0 items-center gap-1.5 rounded-sm px-3 py-1 font-medium transition-colors ${
-                  path === link.href
-                    ? "bg-white/15 text-white"
-                    : "text-white/85 hover:bg-white/10 hover:text-white"
-                }`}
-              >
-                {link.label}
-                {"badge" in link && link.badge && (
-                  <span className="rounded-full bg-accent px-1.5 py-px text-[9px] font-extrabold text-white">
-                    {link.badge}
-                  </span>
-                )}
-              </Link>
+      <dialog ref={menu} className="site-menu" aria-label="Menu">
+        <div className="site-menu-side" aria-hidden="true">
+          <img src={avenue} alt="" loading="lazy" />
+          <p key={pointedAt?.href}>
+            {pointedAt?.about ??
+              "Buy it, rent it, stay the night, then furnish it."}
+          </p>
+        </div>
+        <div className="site-menu-main">
+          <div className="site-menu-top">
+            {cart}
+            <button type="button" onClick={closeMenu}>
+              Close <X size={20} aria-hidden="true" />
+            </button>
+          </div>
+          <ul className="site-menu-links">
+            {MAIN_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  to={link.href}
+                  onClick={closeMenu}
+                  onPointerEnter={() => setPointedAt(link)}
+                  onFocus={() => setPointedAt(link)}
+                  aria-current={current(link.href)}
+                >
+                  {link.label}
+                </Link>
+              </li>
             ))}
+          </ul>
+          <ul className="site-menu-more">
+            {MORE_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link
+                  to={link.href}
+                  onClick={closeMenu}
+                  aria-current={current(link.href)}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="site-menu-end">
+            <div className="site-menu-account">
+              {isLoggedIn ? (
+                <>
+                  <Link to={dashboardHref} onClick={closeMenu}>
+                    Dashboard
+                  </Link>
+                  {user?.role === "AGENT" && (
+                    <Link to="/add-property" onClick={closeMenu}>
+                      Add property
+                    </Link>
+                  )}
+                  <Link to="/settings" onClick={closeMenu}>
+                    Settings
+                  </Link>
+                  <button
+                    onClick={() => {
+                      closeMenu();
+                      logoutWithRedirect();
+                    }}
+                    disabled={loggingOut}
+                  >
+                    {loggingOut ? "Logging out…" : "Log out"}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <Link to="/onboarding" onClick={closeMenu}>
+                    Join free
+                  </Link>
+                  <Link to="/login" onClick={closeMenu}>
+                    Sign in
+                  </Link>
+                </>
+              )}
+            </div>
+            <SocialLinks />
           </div>
         </div>
-      </div>
-
-      {/* ── Mobile slide-out menu ───────────────────────────────────── */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            style={path === "/" ? { top: "calc(3.8rem + var(--dl-bar-h,0px))" } : undefined} className="fixed inset-x-0 top-[calc(7rem+var(--dl-bar-h,0px))] bottom-0 z-40 overflow-y-auto bg-white py-4 px-5 shadow-lg lg:hidden"
-          >
-            <p className="px-1 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400">
-              Browse
-            </p>
-            {CATEGORY_LINKS.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                onClick={closeMobileMenu}
-                className={`flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                  path === link.href
-                    ? "bg-primary-soft text-[#0f2e1b]"
-                    : "text-[#0f1111] hover:bg-gray-50"
-                }`}
-              >
-                {link.label}
-                {"badge" in link && link.badge && (
-                  <span className="rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-extrabold text-white">
-                    {link.badge}
-                  </span>
-                )}
-              </Link>
-            ))}
-
-            <Link to="/saved-searches" onClick={closeMobileMenu} className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-[#0f1111] hover:bg-gray-50"><Bookmark className="h-4 w-4" />Saved searches</Link>
-            <hr className="my-3 border-gray-200" />
-
-            <p className="px-1 pb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-gray-400">
-              More
-            </p>
-            <Link
-              to="/how-it-works"
-              onClick={closeMobileMenu}
-              className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                path === "/how-it-works"
-                  ? "bg-primary-soft text-[#0f2e1b]"
-                  : "text-[#0f1111] hover:bg-gray-50"
-              }`}
-            >
-              How It Works
-            </Link>
-            <Link
-              to="/advertise"
-              onClick={closeMobileMenu}
-              className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                path === "/advertise"
-                  ? "bg-primary-soft text-[#0f2e1b]"
-                  : "text-[#0f1111] hover:bg-gray-50"
-              }`}
-            >
-              Advertise
-            </Link>
-
-            <hr className="my-3 border-gray-200" />
-
-            {isLoggedIn ? (
-              <>
-                {user?.role === "AGENT" && (
-                  <Link
-                    to="/add-property"
-                    onClick={closeMobileMenu}
-                    className="block rounded-lg px-3 py-2.5 text-sm font-medium text-[#0f1111] hover:bg-gray-50"
-                  >
-                    Add Property
-                  </Link>
-                )}
-                <Link
-                  to="/settings"
-                  onClick={closeMobileMenu}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-[#0f1111] hover:bg-gray-50"
-                >
-                  Settings
-                </Link>
-                <Link
-                  to={dashboardHref}
-                  onClick={closeMobileMenu}
-                  className={`mt-2 block rounded-lg px-3 py-2.5 text-center text-sm font-semibold transition-colors ${
-                    onDashboard
-                      ? "bg-[#0f2e1b] text-white"
-                      : "bg-primary-soft text-[#0f2e1b] hover:bg-[#d1e3d6]"
-                  }`}
-                >
-                  Dashboard
-                </Link>
-                <button
-                  onClick={logoutWithRedirect}
-                  disabled={loggingOut}
-                  className="mt-1 w-full rounded-lg bg-red-50 px-3 py-2.5 text-sm font-medium text-red-700 transition-colors hover:bg-red-100 disabled:opacity-60"
-                >
-                  {loggingOut ? "Logging out…" : "Logout"}
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  onClick={closeMobileMenu}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-[#0f1111] hover:bg-gray-50"
-                >
-                  Sign in
-                </Link>
-                <Link
-                  to="/onboarding"
-                  onClick={closeMobileMenu}
-                  className="mt-2 block rounded-lg bg-[#0f2e1b] px-3 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
-                >
-                  Join free
-                </Link>
-              </>
-            )}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+      </dialog>
+    </header>
   );
 };
 

@@ -107,7 +107,7 @@ export default function HomeIntro({ loading }: { loading: boolean }) {
             <div className="intro-title" aria-label="PropertyLoop">
               <span className="intro-mask" aria-hidden="true">
                 <span className="intro-word">
-                  Property<i>Loop</i>
+                  PropertyLoop
                 </span>
               </span>
               <span className="intro-rule" aria-hidden="true" />

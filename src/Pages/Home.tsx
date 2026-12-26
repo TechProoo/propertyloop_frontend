@@ -1,23 +1,25 @@
+import { useRef } from "react";
 import Seo from "../components/Seo";
 import Navbar from "../components/Home/Navbar";
-import StockHero from "../components/Home/StockHero";
-import AgentListings from "../components/Home/AgentListings";
-import FeaturedRail from "../components/Home/FeaturedRail";
-import FeaturedHomes from "../components/Home/FeaturedHomes";
-import VideoListings from "../components/Home/VideoListings";
-import MarketplaceShowcase from "../components/Home/MarketplaceShowcase";
-import PropertyLogbook from "../components/Home/PropertyLogbook";
-import AgentSpotlight from "../components/Home/AgentSpotlight";
-import ShortletSpotlight from "../components/Home/ShortletSpotlight";
-import CtaBanner from "../components/Home/CtaBanner";
 import Footer from "../components/Home/Footer";
-import Partners from "@/components/Home/Partners";
 import AdSlot from "../components/ui/AdSlot";
-import AdvertiseSpotlight from "../components/Home/AdvertiseSpotlight";
+import Hero from "../components/landing/Hero";
+import Steps from "../components/landing/Steps";
+import Slides from "../components/landing/Slides";
+import { Featured, NewlyListed } from "../components/landing/Listings";
+import { Market, Shortlets } from "../components/landing/Living";
+import Tours from "../components/landing/Tours";
+import { Agents, Logbook, Partners } from "../components/landing/People";
+import AppDownload from "../components/landing/AppDownload";
+import { useHeadingLines } from "../components/landing/useHeadingLines";
+import "../components/landing/home.css";
 
 const Home = () => {
+  const main = useRef<HTMLElement>(null);
+  useHeadingLines(main);
+
   return (
-    <div className="landing-page min-h-screen">
+    <div className="home">
       <Seo
         title="PropertyLoop - Find a Home, Make It Yours"
         titleSuffix=""
@@ -27,22 +29,22 @@ const Home = () => {
       />
       <Navbar />
 
-      <main>
-        <StockHero />
-        <FeaturedRail />
-        <AgentListings />
-        <MarketplaceShowcase />
-        <div className="mx-auto max-w-360 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-          <AdSlot placement="HOME_BANNER" />
+      <main ref={main}>
+        <Hero />
+        <Steps />
+        <Slides />
+        <Featured />
+        <NewlyListed />
+        <div className="wrap home-ad">
+          <AdSlot placement="HOME_BANNER" className="rounded-none!" />
         </div>
-        <AdvertiseSpotlight />
-        <FeaturedHomes />
-        <ShortletSpotlight />
-        <VideoListings />
-        <AgentSpotlight />
-        <PropertyLogbook />
+        <Shortlets />
+        <Market />
+        <Tours />
+        <Agents />
+        <Logbook />
         <Partners />
-        <CtaBanner />
+        <AppDownload />
       </main>
       <Footer />
     </div>
