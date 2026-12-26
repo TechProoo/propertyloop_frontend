@@ -1,73 +1,10 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import featuredPropertiesService from "../../api/services/featuredProperties";
+import { ArrowUpRight } from "lucide-react";
 import listingsService from "../../api/services/listings";
-import type { FeaturedProperty } from "../../api/services/featuredProperties";
-import { featuredToTile, listingToTile } from "../Home/tileData";
+import { listingToTile } from "../Home/tileData";
 import { useLoad } from "./homeData";
 import ListingCard, { CardPlaceholders } from "./ListingCard";
-
-const loadPlacements = () => featuredPropertiesService.listActive();
-
-/**
- * Many placements were saved with only the terms ("outright", "/Year") in the
- * price label and the amount in priceNaira. Show both.
- */
-function placementTile(item: FeaturedProperty) {
-  const tile = featuredToTile(item);
-  if (tile.priceLabel.includes("₦") || !(item.priceNaira > 0)) return tile;
-  const amount = `₦${item.priceNaira.toLocaleString("en-NG")}`;
-  return {
-    ...tile,
-    priceLabel: `${amount} ${tile.priceLabel.trim().toLowerCase()}`,
-  };
-}
-
-/** Paid placements. Every active one is shown. */
-export function Featured() {
-  const { loading, data: placements = [] } = useLoad(loadPlacements);
-  const track = useRef<HTMLDivElement>(null);
-  if (!loading && placements.length === 0) return null;
-
-  function move(direction: 1 | -1) {
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    track.current?.scrollBy({
-      left: direction * track.current.clientWidth * 0.8,
-      behavior: still ? "auto" : "smooth",
-    });
-  }
-
-  return (
-    <section className="featured" aria-labelledby="featured-title">
-      <div className="wrap head">
-        <h2 id="featured-title" className="display" data-lines>
-          Featured properties
-        </h2>
-        <div className="featured-tools">
-          <Link className="go" to="/featured">
-            View all <ArrowUpRight size={18} aria-hidden="true" />
-          </Link>
-          <button aria-label="Previous properties" onClick={() => move(-1)}>
-            <ArrowLeft size={20} />
-          </button>
-          <button aria-label="Next properties" onClick={() => move(1)}>
-            <ArrowRight size={20} />
-          </button>
-        </div>
-      </div>
-      <div className="featured-track hide-scrollbar" ref={track}>
-        {loading ? (
-          <CardPlaceholders count={4} />
-        ) : (
-          placements.map((item) => (
-            <ListingCard key={item.id} data={placementTile(item)} />
-          ))
-        )}
-      </div>
-    </section>
-  );
-}
 
 const newest = (ownership: "HOUSE" | "AGENT_OWN") => () =>
   listingsService

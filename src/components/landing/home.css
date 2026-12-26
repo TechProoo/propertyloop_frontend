@@ -301,22 +301,35 @@
 .grid-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1rem; }
 @media (min-width: 64rem) { .grid-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4rem 1.5rem; } }
 
-.featured { padding-block: var(--gap); background: var(--sand); }
-.featured-tools { display: flex; align-items: center; gap: 0.5rem; }
-.featured-tools .go { margin-right: 1rem; }
+/* Featured: --travel is how far the row moves sideways, set in Featured.tsx.
+   The section is that much taller than the screen, and its content sticks. */
+.featured { background: var(--sand); }
+.featured-in { padding-block: var(--gap); }
+.featured-tools { display: flex; gap: 0.5rem; }
 .featured-tools button { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--ink); transition: background 0.2s, color 0.2s; }
 .featured-tools button:hover { background: var(--deep); color: #fff; }
-.featured-track {
+.featured-view { overflow-x: auto; }
+.featured-row {
+  --card: clamp(15rem, 23vw, 24rem);
   --inset: max(var(--gutter), calc((100vw - 105rem) / 2 + var(--gutter)));
   display: grid;
-  grid: auto / auto-flow clamp(15rem, 23vw, 24rem);
+  grid: auto / auto-flow var(--card);
   gap: 1.5rem;
-  overflow-x: auto;
+  width: max-content;
   padding-inline: var(--inset);
-  scroll-padding-inline: var(--inset);
-  scroll-snap-type: x proximity;
 }
-.featured-track .card { scroll-snap-align: start; }
+.featured-more { display: flex; flex-direction: column; justify-content: end; aspect-ratio: 4 / 5; padding: 1.5rem; background: var(--green); color: #fff; transition: background 0.25s; }
+.featured-more:hover { background: var(--deep); }
+.featured-more span { font-size: clamp(2.25rem, 3.4vw, 3.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.045em; }
+.featured-more small { margin-block: 0.75rem 1.5rem; font-size: 1rem; }
+.featured-more svg { width: 2.5rem; height: 2.5rem; color: var(--gold-light); transition: transform 0.25s; }
+.featured-more:hover svg { transform: translateX(0.5rem); }
+.featured.is-pinned { height: calc(100svh - var(--dl-bar-h, 0px) + var(--travel, 0px)); }
+.is-pinned .featured-in { position: sticky; top: var(--dl-bar-h, 0px); display: flex; flex-direction: column; justify-content: center; height: calc(100svh - var(--dl-bar-h, 0px)); padding-block: 1.5rem; }
+.is-pinned .head { margin-bottom: clamp(1.5rem, 3vh, 3rem); }
+.is-pinned .featured-view { overflow: clip; touch-action: pan-y; }
+/* The whole card, words included, has to fit under the heading. */
+.is-pinned .featured-row { --card: clamp(11rem, min(76vw, (100svh - 24rem) * 0.8), 25rem); will-change: transform; }
 
 .newest { padding-block: var(--gap); }
 .newest-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2.5rem; }
