@@ -221,6 +221,18 @@
   .steps-head { position: sticky; top: calc(var(--dl-bar-h, 0px) + 4rem); align-self: start; }
 }
 
+/* ── Villa Nova: its own page is /villa-nova ─────────────────────────── */
+.estate > a { display: block; overflow: hidden; background: linear-gradient(#17639f, #4d9fdd 45%); color: #fff; }
+.estate > a:focus-visible { outline-offset: -6px; }
+.estate-words { display: grid; gap: 1.5rem 3rem; padding-top: clamp(3rem, 6vw, 5.5rem); }
+.estate-words .display { font-size: clamp(3rem, 8.4vw, 9rem); }
+.estate-words p { max-width: 28rem; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); }
+.estate img { display: block; width: 100%; min-height: 15rem; max-height: 70svh; object-fit: cover; object-position: 78% 100%; mask-image: linear-gradient(transparent, #000 24%); }
+.estate ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.5rem; font-size: clamp(1.0625rem, 1.6vw, 1.5rem); }
+.estate-list { background: var(--deep); }
+.estate b { margin-left: 0.4rem; font-weight: 600; color: var(--gold-light); }
+@media (min-width: 64rem) { .estate-words { grid-template-columns: 1fr auto; align-items: end; } }
+
 /* ── Slides ─────────────────────────────────────────────────────────── */
 .slides { background: var(--deep); color: #fff; }
 .slides-head { padding-block: var(--gap) clamp(2.5rem, 5vw, 4.5rem); }

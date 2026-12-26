@@ -37,6 +37,7 @@ const STATIC_ROUTES = [
   ["/services", "weekly", "0.8"],
   ["/facility-management", "monthly", "0.7"],
   ["/new-developments", "weekly", "0.7"],
+  ["/villa-nova", "weekly", "0.8"],
   ["/find-agent", "weekly", "0.7"],
   // Agent Partner Programme — the recruitment page realtors are sent to.
   ["/realtors/partners", "monthly", "0.8"],

@@ -5,6 +5,7 @@ import Footer from "../components/Home/Footer";
 import AdSlot from "../components/ui/AdSlot";
 import Hero from "../components/landing/Hero";
 import Steps from "../components/landing/Steps";
+import VillaNovaBand from "../components/landing/VillaNovaBand";
 import Slides from "../components/landing/Slides";
 import Featured from "../components/landing/Featured";
 import { NewlyListed } from "../components/landing/Listings";
@@ -33,6 +34,7 @@ const Home = () => {
       <main ref={main}>
         <Hero />
         <Steps />
+        <VillaNovaBand />
         <Slides />
         <Featured />
         <NewlyListed />

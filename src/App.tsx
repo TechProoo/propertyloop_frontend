@@ -41,6 +41,7 @@ import AgentLogbook from "./Pages/agent/Logbook";
 import AgentSubscription from "./Pages/agent/Subscription";
 import SubscriptionCallback from "./Pages/agent/SubscriptionCallback";
 import Pricing from "./Pages/Pricing";
+import VillaNova from "./Pages/VillaNova";
 import RealtorPartners from "./Pages/RealtorPartners";
 import AgentSettings from "./Pages/agent/Settings";
 import AgentPartnerStock from "./Pages/agent/PartnerStock";
@@ -223,6 +224,7 @@ function AppContent() {
           <Route path="/about" element={<About />} />
           <Route path="/advertise" element={<Advertise />} />
           <Route path="/pricing" element={<Pricing />} />
+          <Route path="/villa-nova" element={<VillaNova />} />
           {ARTISAN_CORNER && (
             <Route path="/services" element={<Services />} />
           )}
