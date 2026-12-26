@@ -3,36 +3,22 @@ import { Link } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import featuredPropertiesService, {
-  type FeaturedProperty,
-} from "../../api/services/featuredProperties";
-import { featuredToTile } from "../Home/tileData";
+import featuredPropertiesService from "../../api/services/featuredProperties";
 import { useLoad } from "./homeData";
-import ListingCard, { CardPlaceholders } from "./ListingCard";
+import FeaturedHouse from "./FeaturedHouse";
 
 gsap.registerPlugin(ScrollTrigger);
 
 /** How many pass by before "View more". The rest are on /featured. */
 const SHOWN = 8;
 
+/** Scrolling needed per pixel of sideways movement; under 1 keeps it brisk. */
+const PACE = 0.6;
+
 /** Pinned scrolling needs motion to be welcome and room for a whole card. */
 const PINNED = "(prefers-reduced-motion: no-preference) and (min-height: 35rem)";
 
 const loadPlacements = () => featuredPropertiesService.listActive();
-
-/**
- * Many placements were saved with only the terms ("outright", "/Year") in the
- * price label and the amount in priceNaira. Show both.
- */
-function placementTile(item: FeaturedProperty) {
-  const tile = featuredToTile(item);
-  if (tile.priceLabel.includes("₦") || !(item.priceNaira > 0)) return tile;
-  const amount = `₦${item.priceNaira.toLocaleString("en-NG")}`;
-  return {
-    ...tile,
-    priceLabel: `${amount} ${tile.priceLabel.trim().toLowerCase()}`,
-  };
-}
 
 /**
  * Paid placements. The section holds still while scrolling down moves the row
@@ -64,10 +50,12 @@ export default function Featured() {
 
     const travel = () => Math.max(0, track.scrollWidth - frame.clientWidth);
     const measure = () =>
-      outer.style.setProperty("--travel", `${travel()}px`);
+      outer.style.setProperty("--travel", `${travel() * PACE}px`);
     measure();
+    // The row widens as flyers load, since each keeps its own proportions.
     const watcher = new ResizeObserver(measure);
     watcher.observe(frame);
+    watcher.observe(track);
 
     const tween = gsap.to(track, {
       x: () => -travel(),
@@ -75,7 +63,7 @@ export default function Featured() {
       scrollTrigger: {
         trigger: outer,
         start: () => `top top+=${barHeight()}`,
-        end: () => `+=${travel()}`,
+        end: () => `+=${travel() * PACE}`,
         scrub: true,
         invalidateOnRefresh: true,
       },
@@ -109,7 +97,7 @@ export default function Featured() {
 
   function move(direction: 1 | -1) {
     const distance = direction * (view.current?.clientWidth ?? 0) * 0.7;
-    if (pinned) window.scrollBy({ top: distance, behavior: "smooth" });
+    if (pinned) window.scrollBy({ top: distance * PACE, behavior: "smooth" });
     else view.current?.scrollBy({ left: distance });
   }
 
@@ -124,7 +112,7 @@ export default function Featured() {
     if (box.left >= 0 && box.right <= frame.clientWidth) return;
     const start =
       outer.getBoundingClientRect().top + window.scrollY - barHeight();
-    window.scrollTo({ top: start + Math.max(0, card.offsetLeft - 24) });
+    window.scrollTo({ top: start + Math.max(0, card.offsetLeft - 24) * PACE });
   }
 
   return (
@@ -158,7 +146,7 @@ export default function Featured() {
           }}
           onPointerMove={(event) => {
             if (drag.current === undefined) return;
-            window.scrollBy(0, drag.current - event.clientX);
+            window.scrollBy(0, (drag.current - event.clientX) * PACE);
             drag.current = event.clientX;
           }}
           onPointerUp={() => (drag.current = undefined)}
@@ -166,18 +154,29 @@ export default function Featured() {
         >
           <div className="featured-row" ref={row}>
             {loading ? (
-              <CardPlaceholders count={5} />
+              Array.from({ length: 3 }, (_, index) => (
+                <div className="house is-waiting" key={index} aria-hidden="true">
+                  <div className="house-flyer" />
+                  <div className="house-roof" />
+                  <div className="house-front" />
+                </div>
+              ))
             ) : (
               <>
                 {placements.slice(0, SHOWN).map((item) => (
-                  <div key={item.id} data-stop>
-                    <ListingCard data={placementTile(item)} eager={near} />
-                  </div>
+                  <FeaturedHouse key={item.id} item={item} eager={near} />
                 ))}
                 <Link className="featured-more" to="/featured" data-stop>
-                  <span>View more</span>
-                  <small>See all {placements.length} featured properties</small>
-                  <ArrowRight aria-hidden="true" />
+                  <span className="house-roof" aria-hidden="true" />
+                  <span className="house-front">
+                    <b>View more</b>
+                    <span>See all {placements.length} featured properties</span>
+                    <span className="house-door" aria-hidden="true">
+                      <i>
+                        <ArrowRight size={28} />
+                      </i>
+                    </span>
+                  </span>
                 </Link>
               </>
             )}

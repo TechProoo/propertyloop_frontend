@@ -5,14 +5,7 @@ import { IMG, sizedImage } from "../../lib/imageSize";
 import type { TileData } from "../Home/tileData";
 import { calmTitle, periodLabel } from "./homeData";
 
-export default function ListingCard({
-  data,
-  eager = false,
-}: {
-  data: TileData;
-  /** Fetch the photo now, not when the card comes on screen. */
-  eager?: boolean;
-}) {
+export default function ListingCard({ data }: { data: TileData }) {
   const [broken, setBroken] = useState(false);
   const facts = [
     data.beds > 0 && `${data.beds} bed`,
@@ -27,7 +20,7 @@ export default function ListingCard({
           <img
             src={sizedImage(data.coverImage, IMG.card)}
             alt=""
-            loading={eager ? "eager" : "lazy"}
+            loading="lazy"
             onError={() => setBroken(true)}
           />
         ) : (

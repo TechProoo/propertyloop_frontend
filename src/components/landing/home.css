@@ -301,7 +301,7 @@
 .grid-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1rem; }
 @media (min-width: 64rem) { .grid-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4rem 1.5rem; } }
 
-/* Featured: --travel is how far the row moves sideways, set in Featured.tsx.
+/* Featured: --travel is the extra scrolling that moves the row, set in Featured.tsx.
    The section is that much taller than the screen, and its content sticks. */
 .featured { background: var(--sand); }
 .featured-in { padding-block: var(--gap); }
@@ -309,27 +309,69 @@
 .featured-tools button { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--ink); transition: background 0.2s, color 0.2s; }
 .featured-tools button:hover { background: var(--deep); color: #fff; }
 .featured-view { overflow-x: auto; }
+/* A street: every house stands on the same line. */
 .featured-row {
-  --card: clamp(15rem, 23vw, 24rem);
   --inset: max(var(--gutter), calc((100vw - 105rem) / 2 + var(--gutter)));
-  display: grid;
-  grid: auto / auto-flow var(--card);
-  gap: 1.5rem;
+  --tall: clamp(19rem, 100svh - 13.5rem, 33rem);
+  display: flex;
+  align-items: end;
+  gap: clamp(2rem, 4vw, 4rem);
   width: max-content;
   padding-inline: var(--inset);
+  border-bottom: 4px solid var(--deep);
 }
-.featured-more { display: flex; flex-direction: column; justify-content: end; aspect-ratio: 4 / 5; padding: 1.5rem; background: var(--green); color: #fff; transition: background 0.25s; }
-.featured-more:hover { background: var(--deep); }
-.featured-more span { font-size: clamp(2.25rem, 3.4vw, 3.5rem); font-weight: 500; line-height: 1; letter-spacing: -0.045em; }
-.featured-more small { margin-block: 0.75rem 1.5rem; font-size: 1rem; }
-.featured-more svg { width: 2.5rem; height: 2.5rem; color: var(--gold-light); transition: transform 0.25s; }
-.featured-more:hover svg { transform: translateX(0.5rem); }
+.house, .featured-more { --wall: var(--green); --on: #fff; --door: var(--deep); --roof: linear-gradient(100deg, #e3bd84, #b9842c); flex: none; color: var(--on); }
+.house:nth-child(3n + 2) { --wall: #c8943a; --on: var(--deep); --roof: var(--deep); }
+.house:nth-child(3n) { --wall: var(--deep); --door: var(--green); }
+.house { display: grid; grid-template: auto 1fr / auto calc(var(--tall) * 0.72); height: var(--tall); }
+.house-flyer { grid-row: 1 / 3; display: grid; place-items: center; height: var(--tall); min-width: calc(var(--tall) * 0.6); background: #ddd6ca; color: var(--ink); }
+.house-flyer img { width: auto; max-width: calc(var(--tall) * 1.4); height: var(--tall); object-fit: cover; }
+.house-roof { display: block; position: relative; height: calc(var(--tall) * 0.17); margin-inline: 0 -0.75rem; overflow: hidden; }
+.house-roof::before, .house-roof::after { content: ""; position: absolute; inset: 0; clip-path: polygon(0 100%, 50% 0, 100% 100%); background: var(--roof); }
+.house-roof::after { translate: 0 0.8rem; background: var(--wall); }
+.house-front { display: flex; flex-direction: column; min-height: 0; padding: clamp(0.6rem, 2svh, 1.25rem) 1.25rem 0; background: var(--wall); }
+.house h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: clamp(1.25rem, calc(var(--tall) * 0.062), 2rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; padding-bottom: 0.08em; }
+.house-place { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 0.4rem; font-size: 0.9375rem; line-height: 1.35; }
+.house-price { margin-top: auto; padding-block: 0.6rem; font-size: clamp(1.25rem, calc(var(--tall) * 0.058), 1.875rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
+.house-price small { display: block; margin-top: 0.25rem; font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; line-height: 1.3; }
+.house-foot { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding-top: 0.75rem; border-top: 1px solid currentColor; }
+.house-foot p { align-self: start; font-size: 0.9375rem; line-height: 1.35; }
+/* The doorway is lit; the door itself swings back on hover. */
+.house-door { flex: none; display: block; width: 3.25rem; height: clamp(4rem, calc(var(--tall) * 0.17), 5.5rem); background: #ffe7b3; perspective: 22rem; }
+.house-door i { display: grid; place-items: center; width: 100%; height: 100%; background: var(--door); color: var(--gold-light); transform-origin: left; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+:is(.house, .featured-more):is(:hover, :focus-visible) .house-door i { transform: rotateY(-58deg); }
+.house.is-waiting { --wall: #ddd6ca; }
+.house.is-waiting .house-roof::before { background: #cfc6b6; }
+.featured-more { display: flex; flex-direction: column; width: calc(var(--tall) * 0.85); height: var(--tall); }
+.featured-more .house-roof { height: calc(var(--tall) * 0.24); margin-inline: -0.75rem; }
+.featured-more .house-front { flex: 1; }
+.featured-more b { font-size: clamp(2.25rem, calc(var(--tall) * 0.12), 3.75rem); font-weight: 500; line-height: 1; letter-spacing: -0.05em; }
+.featured-more b + span { margin-top: 0.75rem; }
+.featured-more .house-door { width: 5rem; height: calc(var(--tall) * 0.3); margin: auto auto 0; }
+/* Phones: the flyer hangs under the roof, with the words beneath it. */
+@media (max-width: 47.99rem) {
+  .featured-row { --wide: clamp(12rem, min(76vw, (100svh - 25rem) * 0.8), 21rem); gap: 2.25rem; }
+  .house { grid-template: auto auto auto / var(--wide); height: auto; }
+  .house-roof { grid-row: 1; height: 3.25rem; margin-inline: -0.6rem; }
+  .house-flyer { grid-row: 2; width: 100%; height: auto; min-width: 0; aspect-ratio: 4 / 5; background: var(--wall); }
+  .house-flyer img { width: 100%; max-width: none; height: 100%; min-height: 0; object-fit: contain; }
+  .is-pinned .featured-tools { display: none; }
+  .is-pinned .display { font-size: min(2.5rem, 9.6vw); }
+  .house-front { grid-row: 3; height: 13rem; padding: 0.75rem 1rem 0; }
+  .house-front > * { flex: none; }
+  .house h3 { -webkit-line-clamp: 1; font-size: 1.375rem; line-height: 1.2; }
+  .house-place { -webkit-line-clamp: 1; margin-top: 0.15rem; }
+  .house-price { font-size: 1.25rem; }
+  .house-price small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+  .house-door { height: 3.75rem; }
+  .featured-more { --tall: 24rem; width: var(--wide); }
+  .featured-more .house-roof { height: 5rem; margin-inline: -0.6rem; }
+}
 .featured.is-pinned { height: calc(100svh - var(--dl-bar-h, 0px) + var(--travel, 0px)); }
 .is-pinned .featured-in { position: sticky; top: var(--dl-bar-h, 0px); display: flex; flex-direction: column; justify-content: center; height: calc(100svh - var(--dl-bar-h, 0px)); padding-block: 1.5rem; }
 .is-pinned .head { margin-bottom: clamp(1.5rem, 3vh, 3rem); }
 .is-pinned .featured-view { overflow: clip; touch-action: pan-y; }
-/* The whole card, words included, has to fit under the heading. */
-.is-pinned .featured-row { --card: clamp(11rem, min(76vw, (100svh - 24rem) * 0.8), 25rem); will-change: transform; }
+.is-pinned .featured-row { will-change: transform; }
 
 .newest { padding-block: var(--gap); }
 .newest-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 2.5rem; }
