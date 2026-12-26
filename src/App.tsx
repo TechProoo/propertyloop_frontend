@@ -42,6 +42,7 @@ import AgentSubscription from "./Pages/agent/Subscription";
 import SubscriptionCallback from "./Pages/agent/SubscriptionCallback";
 import Pricing from "./Pages/Pricing";
 import VillaNova from "./Pages/VillaNova";
+import VillaNovaInvite from "./components/villa/VillaNovaInvite";
 import RealtorPartners from "./Pages/RealtorPartners";
 import AgentSettings from "./Pages/agent/Settings";
 import AgentPartnerStock from "./Pages/agent/PartnerStock";
@@ -177,6 +178,7 @@ function AppContent() {
       {isHome && <HomeIntro loading={loading} />}
       {!isPartnerRegistration && !loading && <AppDownloadBar />}
       {!isPartnerRegistration && !loading && <IndependenceSplash />}
+      {!loading && <VillaNovaInvite />}
       {!loading && (
         <Routes>
           <Route path="/" element={<Home />} />
