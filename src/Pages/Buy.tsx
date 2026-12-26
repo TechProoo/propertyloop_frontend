@@ -422,7 +422,7 @@ const Buy = () => {
       </section>
 
       {/* ── STICKY FILTER BAR ────────────────────────────────── */}
-      <div className="sticky top-[calc(0.75rem+var(--dl-bar-h))] z-30 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
+      <div className="relative sm:sticky sm:top-[calc(0.75rem+var(--dl-bar-h))] z-30 max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
         <div className="search-glass-panel bg-white border border-line-2 rounded-[20px] p-3.5 flex items-center gap-3 flex-wrap shadow-[0_12px_36px_rgba(0,0,0,0.08)]">
           <div className="flex-1 min-w-[200px] flex items-center gap-2.5 bg-surface-2 rounded-full px-4 py-2.5">
             <Search className="w-[18px] h-[18px] text-ink-3 shrink-0" />
@@ -513,7 +513,7 @@ const Buy = () => {
         ref={resultsRef}
         className="max-w-7xl mx-auto px-6 md:px-12 lg:px-20 pt-8 pb-16 scroll-mt-24"
       >
-        <div className="grid lg:grid-cols-[1fr_0.92fr] gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.92fr)] gap-8 items-start">
           {/* LEFT - results list */}
           <div>
             <div className="flex items-end justify-between gap-5">
@@ -574,11 +574,11 @@ const Buy = () => {
 
             {/* list */}
             {listingsLoading && allListings.length === 0 ? (
-              <div className="flex flex-col gap-5 mt-6">
+              <div className="@container flex flex-col gap-5 mt-6">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <div
                     key={i}
-                    className="grid sm:grid-cols-[300px_1fr] bg-white border border-line-2 rounded-[24px] overflow-hidden animate-pulse"
+                    className="grid grid-cols-1 @lg:grid-cols-[240px_minmax(0,1fr)] @2xl:grid-cols-[300px_minmax(0,1fr)] bg-white border border-line-2 rounded-[24px] overflow-hidden animate-pulse"
                   >
                     <div className="h-[200px] sm:h-[230px] bg-surface-2" />
                     <div className="p-6 space-y-3">
@@ -605,7 +605,7 @@ const Buy = () => {
                 />
               </div>
             ) : (
-              <div className="flex flex-col gap-5 mt-6">
+              <div className="@container flex flex-col gap-5 mt-6">
                 {/* Sponsored brand card - interleaved after the third listing */}
                 {allListings.length > 3 && (
                   <AdSlot placement="HOME_FEED" className="order-4" />
@@ -621,7 +621,7 @@ const Buy = () => {
                       onClick={() => goToListing(l.id)}
                       onMouseEnter={() => setActivePin(i)}
                       onMouseLeave={() => setActivePin(null)}
-                      className={`group grid sm:grid-cols-[300px_1fr] bg-white border rounded-[24px] overflow-hidden cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(0,0,0,0.10)] hover:border-transparent ${
+                      className={`group grid grid-cols-1 @lg:grid-cols-[240px_minmax(0,1fr)] @2xl:grid-cols-[300px_minmax(0,1fr)] bg-white border rounded-[24px] overflow-hidden cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_18px_44px_rgba(0,0,0,0.10)] hover:border-transparent ${
                         isHot
                           ? "border-transparent ring-2 ring-primary"
                           : "border-line-2"

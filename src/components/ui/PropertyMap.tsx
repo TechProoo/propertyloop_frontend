@@ -7,7 +7,7 @@ import "leaflet/dist/leaflet.css";
 const priceIcon = (price: string) =>
   L.divIcon({
     className: "",
-    html: `<div style="background:#1f6f43;color:#fff;font-weight:700;font-size:11px;font-family:'Libre Franklin',sans-serif;padding:4px 10px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 8px rgba(31,111,67,0.35);border:2px solid #fff;cursor:pointer">${price}</div>`,
+    html: `<div style="width:max-content;background:#1f6f43;color:#fff;font-weight:700;font-size:11px;font-family:'Libre Franklin',sans-serif;padding:4px 10px;border-radius:20px;white-space:nowrap;box-shadow:0 2px 8px rgba(31,111,67,0.35);border:2px solid #fff;cursor:pointer">${price}</div>`,
     iconSize: [0, 0],
     iconAnchor: [0, 0],
   });
@@ -15,7 +15,7 @@ const priceIcon = (price: string) =>
 const activePriceIcon = (price: string) =>
   L.divIcon({
     className: "",
-    html: `<div style="background:#fff;color:#1f6f43;font-weight:700;font-size:11px;font-family:'Libre Franklin',sans-serif;padding:4px 10px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,0.2);border:2px solid #1f6f43;cursor:pointer">${price}</div>`,
+    html: `<div style="width:max-content;background:#fff;color:#1f6f43;font-weight:700;font-size:11px;font-family:'Libre Franklin',sans-serif;padding:4px 10px;border-radius:20px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,0.2);border:2px solid #1f6f43;cursor:pointer">${price}</div>`,
     iconSize: [0, 0],
     iconAnchor: [0, 0],
   });
