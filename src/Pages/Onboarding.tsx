@@ -13,7 +13,6 @@ import { useAuth } from "../context/AuthContext";
 import uploadService from "../api/services/upload";
 import usersService from "../api/services/users";
 import waitlistService from "../api/services/waitlist";
-import agentsService from "../api/services/agents";
 import vendorServicesService from "../api/services/vendorServices";
 import {
   holdOnboardingRoute,
@@ -31,17 +30,6 @@ export interface OnboardingData {
   password: string;
   profilePhoto?: string;
   profilePhotoFile?: File;
-  // Buyer-specific
-  lookingFor?: string;
-  preferredLocation?: string;
-  budgetRange?: string;
-  // Agent-specific
-  agencyName?: string;
-  licenseNumber?: string;
-  businessAddress?: string;
-  // yearsExperience (shared with vendor below) doubles as the agent's years of
-  // experience; specialty is a free-text "Sales, Rentals…" captured for agents.
-  specialty?: string;
   // Vendor-specific
   serviceCategory?: string;
   yearsExperience?: string;
@@ -53,12 +41,15 @@ type Step = "role" | "signup" | "setup" | "service" | "welcome";
 /**
  * Artisan Corner vendors posted a first bookable service during onboarding.
  * Marketplace vendors skip that — they set up their storefront and products in
- * their dashboard after signing in — so everyone goes straight to welcome.
+ * their dashboard after signing in — so they go straight to welcome.
  */
 const stepsForRole = (role: UserRole | null): Step[] =>
   role === "vendor" && !PRODUCT_MARKETPLACE
     ? ["role", "signup", "setup", "service", "welcome"]
-    : ["role", "signup", "setup", "welcome"];
+    : role === "vendor"
+      ? ["role", "signup", "setup", "welcome"]
+      : // The rest of a buyer's or agent's profile is asked for once they are in.
+        ["role", "signup", "welcome"];
 
 const roleMap = { buyer: "BUYER", agent: "AGENT", vendor: "VENDOR" } as const;
 
@@ -108,6 +99,11 @@ const Onboarding = () => {
     });
   }, []);
 
+  // Each step starts at its top, however far down the last button was.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [currentStep]);
+
   // Release the route hold as soon as the wizard is left, so a logged-in user
   // returning to /onboarding is redirected normally.
   useEffect(() => releaseOnboardingRoute, []);
@@ -138,16 +134,6 @@ const Onboarding = () => {
         phone: data.phone || undefined,
         role: apiRole,
         referralCode,
-        ...(data.role === "buyer" && {
-          buyer: { preferredLocations: data.preferredLocation },
-        }),
-        ...(data.role === "agent" && {
-          agent: {
-            agencyName: data.agencyName!,
-            licenseNumber: data.licenseNumber?.trim() || undefined,
-            businessAddress: data.businessAddress!,
-          },
-        }),
         ...(data.role === "vendor" && {
           vendor: {
             serviceCategory: data.serviceCategory!,
@@ -171,29 +157,6 @@ const Onboarding = () => {
         }
       }
 
-      // Persist the agent-only extras the design collects (years of experience,
-      // specialty) - these aren't part of the signup DTO, so they go through the
-      // agent-profile update once we're authenticated. Best-effort: a failure
-      // here shouldn't block onboarding; the agent can edit them later.
-      if (data.role === "agent") {
-        const years = parseInt((data.yearsExperience ?? "").replace(/\D/g, ""), 10);
-        const specialty = (data.specialty ?? "")
-          .split(",")
-          .map((s) => s.trim())
-          .filter(Boolean);
-        const agentUpdates: { yearsExperience?: number; specialty?: string[] } = {};
-        if (!Number.isNaN(years)) agentUpdates.yearsExperience = years;
-        if (specialty.length) agentUpdates.specialty = specialty;
-        if (Object.keys(agentUpdates).length) {
-          try {
-            await agentsService.updateMe(agentUpdates);
-            await refreshUser();
-          } catch (agentErr) {
-            console.error("Agent profile detail update failed:", agentErr);
-          }
-        }
-      }
-
       if (wlId) {
         try {
           await waitlistService.activate(wlId);
@@ -213,8 +176,10 @@ const Onboarding = () => {
         data.role === "vendor" && !PRODUCT_MARKETPLACE ? "service" : "welcome",
       );
     } catch (err: any) {
+      const message = err?.response?.data?.message;
       setSignupError(
-        err?.response?.data?.message || "Signup failed. Please try again.",
+        (Array.isArray(message) ? message.join(", ") : message) ||
+          "Signup failed. Please try again.",
       );
     } finally {
       setIsSigningUp(false);
@@ -304,7 +269,7 @@ const Onboarding = () => {
                 </div>
                 {i < progressSteps.length - 1 && (
                   <div
-                    className={`w-12 h-0.5 rounded-full transition-all ${
+                    className={`w-5 sm:w-12 h-0.5 rounded-full transition-all ${
                       i < stepIndex ? "bg-primary" : "bg-border-light"
                     }`}
                   />
@@ -343,8 +308,12 @@ const Onboarding = () => {
                 data={data}
                 updateData={updateData}
                 onBack={() => goTo("role")}
-                onContinue={() => goTo("setup")}
+                onContinue={() =>
+                  data.role === "vendor" ? goTo("setup") : handleSignup()
+                }
                 fromWaitlist={fromWaitlist}
+                error={signupError}
+                isLoading={isSigningUp}
               />
             )}
             {currentStep === "setup" && (

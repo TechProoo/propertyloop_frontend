@@ -4,16 +4,14 @@ import type { OnboardingData } from "../../Pages/Onboarding";
 import {
   ArrowRight,
   ArrowLeft,
-  Building2,
-  FileText,
   MapPin,
   Hammer,
   Clock,
   Upload,
   Camera,
-  Award,
 } from "lucide-react";
 
+/** The vendor sign-up's second step. Buyers and agents have none. */
 interface Props {
   data: OnboardingData;
   updateData: (updates: Partial<OnboardingData>) => void;
@@ -81,14 +79,6 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
   const validate = () => {
     const newErrors: Record<string, string> = {};
 
-    if (data.role === "agent") {
-      if (!data.agencyName?.trim())
-        newErrors.agencyName = "Agency name is required";
-      // Company registration (RC) number is optional - no validation.
-      if (!data.businessAddress?.trim())
-        newErrors.businessAddress = "Business address is required";
-    }
-
     if (data.role === "vendor") {
       if (!data.serviceCategory)
         newErrors.serviceCategory = "Select a service category";
@@ -102,18 +92,9 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
     return Object.keys(newErrors).length === 0;
   };
 
-  // Agents must upload a profile photo - buyers and vendors can skip and
-  // add one later from settings.
-  const photoRequired = data.role === "agent";
-  const photoMissing = photoRequired && !data.profilePhotoFile && !data.profilePhoto;
-
   const handleContinue = () => {
-    if (photoMissing) {
-      setPhotoError("A profile picture is required for agent accounts.");
-      return;
-    }
     setPhotoError("");
-    if (data.role === "buyer" || validate()) onContinue();
+    if (validate()) onContinue();
   };
 
   const wrapperClass = (field: string) =>
@@ -131,17 +112,10 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
       {/* Header */}
       <div className="text-center mb-8">
         <h1 className="font-heading text-[1.8rem] sm:text-[2.2rem] font-bold text-primary-dark leading-tight">
-          {data.role === "buyer" && "Personalise your experience"}
-          {data.role === "agent" && "Set up your agent profile"}
-          {data.role === "vendor" && "Set up your vendor profile"}
+          Set up your vendor profile
         </h1>
         <p className="text-text-secondary font-body text-sm mt-2">
-          {data.role === "buyer" &&
-            "Tell us what you're looking for so we can tailor your feed."}
-          {data.role === "agent" &&
-            "Complete your business details to get verified."}
-          {data.role === "vendor" &&
-            "Tell us about your services to start receiving jobs."}
+          Tell us about your services to start receiving jobs.
         </p>
       </div>
 
@@ -162,9 +136,7 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
               className={`w-20 h-20 rounded-full bg-bg-accent border-2 border-dashed flex items-center justify-center cursor-pointer overflow-hidden transition-colors ${
                 photoError
                   ? "border-red-400 bg-red-50/40"
-                  : photoRequired && !data.profilePhoto
-                    ? "border-primary/50"
-                    : "border-border"
+                  : "border-border"
               }`}
             >
               {data.profilePhoto ? (
@@ -185,219 +157,13 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
             </button>
           </div>
           <p className="text-[11px] text-text-subtle mt-2">
-            {photoRequired ? (
-              <>
-                Profile picture <span className="text-red-500">*</span>{" "}
-                <span className="text-text-subtle/80">- required for agents</span>
-              </>
-            ) : (
-              <>Profile picture (optional)</>
-            )}
+            Profile picture (optional)
           </p>
         </div>
         {photoError && (
           <p className="text-xs text-red-600 text-center mb-4 -mt-2">
             {photoError}
           </p>
-        )}
-
-        {/* BUYER FIELDS */}
-        {data.role === "buyer" && (
-          <div className="flex flex-col gap-4">
-            {/* Looking for */}
-            <div>
-              <label className="text-xs font-heading font-semibold text-primary-dark mb-2 block">
-                What are you looking for?
-              </label>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  "Buy a home",
-                  "Rent a home",
-                  "Shortlet stay",
-                  "Just browsing",
-                ].map((option) => (
-                  <button
-                    key={option}
-                    onClick={() => updateData({ lookingFor: option })}
-                    className={`px-4 py-2 text-xs font-medium rounded-full border transition-all ${
-                      data.lookingFor === option
-                        ? "bg-primary text-white border-primary"
-                        : "border-border-light bg-white/50 backdrop-blur-sm text-text-secondary hover:bg-primary hover:text-white hover:border-primary"
-                    }`}
-                  >
-                    {option}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Preferred Location */}
-            <div>
-              <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-                Preferred Location
-              </label>
-              <div className={wrapperClass("")}>
-                <MapPin className="absolute left-3.5 w-4 h-4 text-text-subtle" />
-                <input
-                  type="text"
-                  placeholder="e.g. Lekki, Ikoyi, Victoria Island"
-                  value={data.preferredLocation || ""}
-                  onChange={(e) =>
-                    updateData({ preferredLocation: e.target.value })
-                  }
-                  className={inputClass}
-                />
-              </div>
-            </div>
-
-            {/* Budget Range */}
-            <div>
-              <label className="text-xs font-heading font-semibold text-primary-dark mb-2 block">
-                Budget Range
-              </label>
-              <div className="flex flex-wrap gap-2">
-                {["Under ₦50M", "₦50M – ₦100M", "₦100M – ₦300M", "₦300M+"].map(
-                  (range) => (
-                    <button
-                      key={range}
-                      onClick={() => updateData({ budgetRange: range })}
-                      className={`px-4 py-2 text-xs font-medium rounded-full border transition-all ${
-                        data.budgetRange === range
-                          ? "bg-primary text-white border-primary"
-                          : "border-border-light bg-white/50 backdrop-blur-sm text-text-secondary hover:bg-primary hover:text-white hover:border-primary"
-                      }`}
-                    >
-                      {range}
-                    </button>
-                  ),
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* AGENT FIELDS */}
-        {data.role === "agent" && (
-          <div className="flex flex-col gap-4">
-            {/* Agency Name */}
-            <div>
-              <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-                Agency / Business Name
-              </label>
-              <div className={wrapperClass("agencyName")}>
-                <Building2 className="absolute left-3.5 w-4 h-4 text-text-subtle" />
-                <input
-                  type="text"
-                  placeholder="Your agency or business name"
-                  value={data.agencyName || ""}
-                  onChange={(e) => {
-                    updateData({ agencyName: e.target.value });
-                    if (errors.agencyName)
-                      setErrors((p) => ({ ...p, agencyName: "" }));
-                  }}
-                  className={inputClass}
-                />
-              </div>
-              {errors.agencyName && (
-                <p className="text-red-500 text-xs mt-1 ml-1">
-                  {errors.agencyName}
-                </p>
-              )}
-            </div>
-
-            {/* Company Registration Number - optional */}
-            <div>
-              <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-                Company Registration Number{" "}
-                <span className="text-text-subtle font-normal">(optional)</span>
-              </label>
-              <div className={wrapperClass("licenseNumber")}>
-                <FileText className="absolute left-3.5 w-4 h-4 text-text-subtle" />
-                <input
-                  type="text"
-                  placeholder="e.g. RC1234567 or NIESV/2024/001234"
-                  value={data.licenseNumber || ""}
-                  onChange={(e) => {
-                    updateData({ licenseNumber: e.target.value });
-                    if (errors.licenseNumber)
-                      setErrors((p) => ({ ...p, licenseNumber: "" }));
-                  }}
-                  className={inputClass}
-                />
-              </div>
-              <p className="text-text-subtle text-[11px] mt-1 ml-1">
-                Your CAC RC number, or an equivalent professional registration
-                (e.g. NIESV, REDAN). You can add this later from your profile.
-              </p>
-              {errors.licenseNumber && (
-                <p className="text-red-500 text-xs mt-1 ml-1">
-                  {errors.licenseNumber}
-                </p>
-              )}
-            </div>
-
-            {/* Business Address */}
-            <div>
-              <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-                Business Address
-              </label>
-              <div className={wrapperClass("businessAddress")}>
-                <MapPin className="absolute left-3.5 w-4 h-4 text-text-subtle" />
-                <input
-                  type="text"
-                  placeholder="Office address"
-                  value={data.businessAddress || ""}
-                  onChange={(e) => {
-                    updateData({ businessAddress: e.target.value });
-                    if (errors.businessAddress)
-                      setErrors((p) => ({ ...p, businessAddress: "" }));
-                  }}
-                  className={inputClass}
-                />
-              </div>
-              {errors.businessAddress && (
-                <p className="text-red-500 text-xs mt-1 ml-1">
-                  {errors.businessAddress}
-                </p>
-              )}
-            </div>
-
-            {/* Years experience + Specialty */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-                  Years experience <span className="text-text-subtle font-normal">· optional</span>
-                </label>
-                <div className={wrapperClass("")}>
-                  <Clock className="absolute left-3.5 w-4 h-4 text-text-subtle" />
-                  <input
-                    type="text"
-                    inputMode="numeric"
-                    placeholder="e.g. 8"
-                    value={data.yearsExperience || ""}
-                    onChange={(e) => updateData({ yearsExperience: e.target.value })}
-                    className={inputClass}
-                  />
-                </div>
-              </div>
-              <div>
-                <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-                  Specialty <span className="text-text-subtle font-normal">· optional</span>
-                </label>
-                <div className={wrapperClass("")}>
-                  <Award className="absolute left-3.5 w-4 h-4 text-text-subtle" />
-                  <input
-                    type="text"
-                    placeholder="Sales, Rentals…"
-                    value={data.specialty || ""}
-                    onChange={(e) => updateData({ specialty: e.target.value })}
-                    className={inputClass}
-                  />
-                </div>
-              </div>
-            </div>
-
-          </div>
         )}
 
         {/* VENDOR FIELDS */}
@@ -549,7 +315,7 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
               </>
             ) : (
               <>
-                {data.role === "buyer" ? "Finish" : "Submit for Verification"}
+                Submit for Verification
                 <ArrowRight className="w-4 h-4" />
               </>
             )}

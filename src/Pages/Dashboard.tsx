@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import FinishProfile from "../components/FinishProfile";
 import { ARTISAN_CORNER } from "../config/features";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -863,6 +864,8 @@ const Dashboard = () => {
                       </span>
                     </motion.a>
                   )}
+
+                  <FinishProfile />
 
                   <div className="flex flex-col xl:flex-row gap-6">
                     {/* Left */}

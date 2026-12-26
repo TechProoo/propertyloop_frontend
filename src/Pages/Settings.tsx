@@ -47,6 +47,40 @@ type Tab =
   | "privacy"
   | "preferences";
 
+// Same bands as the app.
+const BUDGETS: Record<string, string[]> = {
+  "Rent a home": ["Under ₦1M / yr", "₦1M – ₦3M / yr", "₦3M – ₦10M / yr", "₦10M+ / yr"],
+  "Buy a home": ["Under ₦50M", "₦50M – ₦100M", "₦100M – ₦200M", "₦200M+"],
+};
+
+function Choices({
+  options,
+  value,
+  onChange,
+}: {
+  options: string[];
+  value: string;
+  onChange: (v: string) => void;
+}) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {options.map((o) => (
+        <button
+          key={o}
+          type="button"
+          aria-pressed={value === o}
+          onClick={() => onChange(value === o ? "" : o)}
+          className={`h-10 px-4 rounded-full text-sm font-heading font-semibold transition-colors ${
+            value === o ? "bg-primary text-white" : "bg-[#f1f4ee] text-primary-dark hover:bg-[#e3efe7]"
+          }`}
+        >
+          {o}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 const Settings = () => {
   const { user, isLoggedIn, loading, logout } = useAuth();
   const navigate = useNavigate();
@@ -56,10 +90,15 @@ const Settings = () => {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("+234 ");
-  const [location, setLocation] = useState("Lagos, Nigeria");
+  const [phone, setPhone] = useState("");
+  const [location, setLocation] = useState("");
   const [bio, setBio] = useState("");
   const [avatar, setAvatar] = useState(FallbackImg);
+
+  // Buyers only. Asked for here rather than at signup.
+  const [lookingFor, setLookingFor] = useState("");
+  const [areas, setAreas] = useState("");
+  const [budget, setBudget] = useState("");
 
   const [notifEmail, setNotifEmail] = useState(true);
   const [notifSms, setNotifSms] = useState(true);
@@ -146,18 +185,13 @@ const Settings = () => {
     if (user) {
       setName(user.name);
       setEmail(user.email);
-      const stored = localStorage.getItem("pl_settings");
-      if (stored) {
-        try {
-          const s = JSON.parse(stored);
-          if (s.phone) setPhone(s.phone);
-          if (s.location) setLocation(s.location);
-          if (s.bio) setBio(s.bio);
-          if (s.avatar) setAvatar(s.avatar);
-        } catch {
-          /* ignore */
-        }
-      }
+      setPhone(user.phone ?? "");
+      setLocation(user.location ?? "");
+      setBio(user.bio ?? "");
+      if (user.avatarUrl) setAvatar(user.avatarUrl);
+      setLookingFor(user.buyerProfile?.lookingFor ?? "");
+      setAreas(user.buyerProfile?.preferredLocations ?? "");
+      setBudget(user.buyerProfile?.budgetRange ?? "");
     }
   }, [user, isLoggedIn, loading, navigate]);
 
@@ -178,11 +212,17 @@ const Settings = () => {
     try {
       await api.patch("/users/me", {
         name,
-        phone,
+        phone: phone.trim() || undefined,
         location,
         bio,
-        avatarUrl: avatar,
       });
+      if (user?.role === "BUYER") {
+        await usersService.updateBuyerPreferences({
+          lookingFor,
+          preferredLocations: areas.trim(),
+          budgetRange: budget,
+        });
+      }
       await api.patch("/users/me/settings", {
         notifEmail,
         notifSms,
@@ -472,6 +512,41 @@ const Settings = () => {
                           />
                         </div>
                       </div>
+
+                      {user?.role === "BUYER" && (
+                        <div id="looking-for" className="mt-6 pt-6 border-t border-border-light">
+                          <h3 className="font-heading font-bold text-primary-dark text-base mb-4">
+                            What you’re looking for
+                          </h3>
+                          <Choices
+                            options={["Buy a home", "Rent a home", "Shortlet stay", "Just browsing"]}
+                            value={lookingFor}
+                            onChange={(v) => {
+                              setLookingFor(v);
+                              setBudget("");
+                            }}
+                          />
+                          <label className="block mt-4 text-xs font-heading font-semibold text-primary-dark">
+                            Areas you like
+                            <input
+                              type="text"
+                              value={areas}
+                              maxLength={300}
+                              onChange={(e) => setAreas(e.target.value)}
+                              placeholder="e.g. Lekki, Ikoyi, Victoria Island"
+                              className="mt-1.5 w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-sm font-normal focus:outline-none focus:border-primary"
+                            />
+                          </label>
+                          {BUDGETS[lookingFor] && (
+                            <>
+                              <p className="mt-4 mb-2 text-xs font-heading font-semibold text-primary-dark">
+                                {lookingFor === "Rent a home" ? "Yearly budget" : "Budget"}
+                              </p>
+                              <Choices options={BUDGETS[lookingFor]} value={budget} onChange={setBudget} />
+                            </>
+                          )}
+                        </div>
+                      )}
 
                       <div className="flex justify-end mt-6 pt-6 border-t border-border-light">
                         <button

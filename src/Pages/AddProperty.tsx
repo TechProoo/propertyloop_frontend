@@ -1,6 +1,9 @@
 import { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import DOMPurify from "dompurify";
+import agentsService from "../api/services/agents";
+import { useAuth } from "../context/AuthContext";
+import { INDEPENDENT_AGENT } from "../lib/signupRules";
 import listingsService from "../api/services/listings";
 import type { ListingType } from "../api/types";
 import { motion, AnimatePresence } from "framer-motion";
@@ -162,6 +165,12 @@ const AddProperty = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const [agreedTerms, setAgreedTerms] = useState(false);
+  // Signup does not ask for these, so the first listing does.
+  const { user, refreshUser } = useAuth();
+  const askPhone = !user?.phone;
+  const askAgency = !!user?.agentProfile && !user.agentProfile.agencyName;
+  const [phone, setPhone] = useState("");
+  const [agency, setAgency] = useState("");
   const [photoPreviews, setPhotoPreviews] = useState<string[]>([]);
   const [pendingPhotoFiles, setPendingPhotoFiles] = useState<File[]>([]);
   const [uploadingPhotoIndex, setUploadingPhotoIndex] = useState<number | null>(
@@ -221,6 +230,10 @@ const AddProperty = () => {
 
   const validateStep3 = () => {
     const newErrors: Record<string, string> = {};
+    if (askPhone && phone.replace(/\D/g, "").length < 10)
+      newErrors.phone = "Enter your phone number";
+    if (askAgency && !agency.trim())
+      newErrors.agency = "Enter your agency name, or tick that you work independently";
     if (!agreedTerms) newErrors.terms = "You must agree to the terms";
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -329,6 +342,14 @@ const AddProperty = () => {
         if (pendingPhotoFiles.length === 0) {
           setSubmitError("Please add at least one property photo");
           return;
+        }
+
+        if (askPhone || askAgency) {
+          await agentsService.updateMe({
+            ...(askPhone && { phone: phone.trim() }),
+            ...(askAgency && { agencyName: agency.trim() }),
+          });
+          await refreshUser();
         }
 
         const uploadedUrls = await uploadPendingPhotos();
@@ -1990,6 +2011,62 @@ const AddProperty = () => {
                           business hours.
                         </div>
                       </div>
+
+                      {(askPhone || askAgency) && (
+                        <div className="bg-white border border-[#e1dcd3] rounded-[20px] p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                          <h3 className="font-heading font-bold text-primary-dark text-base">
+                            Before your first listing
+                          </h3>
+                          <p className="text-text-secondary text-sm mt-1 mb-4">
+                            Buyers see these on your listings. You only add them once.
+                          </p>
+                          <div className="grid sm:grid-cols-2 gap-4 items-start">
+                            {askPhone && (
+                              <label className="block text-sm font-heading font-semibold text-primary-dark">
+                                Phone number
+                                <input
+                                  type="tel"
+                                  autoComplete="tel"
+                                  value={phone}
+                                  onChange={(e) => setPhone(e.target.value)}
+                                  placeholder="+234 800 000 0000"
+                                  className="mt-1.5 w-full h-12 px-4 rounded-2xl bg-[#f1f4ee] font-medium outline-none focus:ring-2 focus:ring-primary"
+                                />
+                                {errors.phone && phone.replace(/\D/g, "").length < 10 && (
+                                  <span className="block mt-1 text-xs font-medium text-red-600">{errors.phone}</span>
+                                )}
+                              </label>
+                            )}
+                            {askAgency && (
+                              <div>
+                                <label className="block text-sm font-heading font-semibold text-primary-dark">
+                                  Agency name
+                                  <input
+                                    type="text"
+                                    value={agency}
+                                    disabled={agency === INDEPENDENT_AGENT}
+                                    onChange={(e) => setAgency(e.target.value)}
+                                    placeholder="e.g. Lekki Premier Realty"
+                                    className="mt-1.5 w-full h-12 px-4 rounded-2xl bg-[#f1f4ee] font-medium outline-none focus:ring-2 focus:ring-primary disabled:opacity-60"
+                                  />
+                                </label>
+                                <label className="mt-2 flex items-center gap-2 text-sm text-primary-dark cursor-pointer">
+                                  <input
+                                    type="checkbox"
+                                    checked={agency === INDEPENDENT_AGENT}
+                                    onChange={(e) => setAgency(e.target.checked ? INDEPENDENT_AGENT : "")}
+                                    className="w-4 h-4 accent-primary"
+                                  />
+                                  I work independently
+                                </label>
+                                {errors.agency && !agency.trim() && (
+                                  <span className="block mt-1 text-xs font-medium text-red-600">{errors.agency}</span>
+                                )}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
 
                       {/* Agent notice + Terms */}
                       <div className="bg-[#e3efe7] rounded-2xl border border-[#cfe5d8] p-5">

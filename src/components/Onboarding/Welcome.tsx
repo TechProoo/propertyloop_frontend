@@ -37,9 +37,9 @@ const roleConfig = {
     ],
   },
   agent: {
-    heading: "Application submitted!",
+    heading: "You're in!",
     subheading:
-      "We'll verify your details and activate your agent profile within 24–48 hours.",
+      "Confirm your email to open your dashboard. We'll ask for your phone and agency name when you add your first listing.",
     cta: "Verify Email",
     ctaHref: "/verify-email-required",
     features: [

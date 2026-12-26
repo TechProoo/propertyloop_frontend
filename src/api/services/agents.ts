@@ -24,6 +24,7 @@ export interface UpdateAgentProfilePayload {
   avatarUrl?: string;
   agencyName?: string;
   businessAddress?: string;
+  licenseNumber?: string;
   yearsExperience?: number;
   specialty?: string[];
   website?: string;

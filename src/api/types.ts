@@ -119,7 +119,9 @@ export interface User {
 export interface BuyerProfile {
   id: string;
   userId: string;
+  lookingFor?: string | null;
   preferredLocations?: string | null;
+  budgetRange?: string | null;
   budgetMin?: number | null;
   budgetMax?: number | null;
 }

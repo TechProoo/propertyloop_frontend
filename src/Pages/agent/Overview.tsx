@@ -97,7 +97,9 @@ export default function AgentOverview() {
 
   const checklist = [
     { label: "Verify your identity (KYC)", done: !!user?.agentProfile?.verified },
-    { label: "Add agency details", done: !!user?.agentProfile?.agencyName },
+    { label: "Add your phone number", done: !!user?.phone },
+    { label: "Add your agency name", done: !!user?.agentProfile?.agencyName },
+    { label: "Add your business address", done: !!user?.agentProfile?.businessAddress },
     { label: "Add a profile photo", done: !!user?.avatarUrl },
     { label: "Publish your first listing", done: (stats?.listings.total ?? 0) > 0 },
   ];
@@ -479,10 +481,10 @@ export default function AgentOverview() {
           <Card>
             <h3 className="m-0 text-base font-extrabold" style={{ color: C.ink }}>Finish your profile</h3>
             <p className="mt-1 mb-0 text-[13px]" style={{ color: C.ink3 }}>
-              {doneCount} of 4 done - verified agents rank higher.
+              {doneCount} of {checklist.length} done - verified agents rank higher.
             </p>
             <div className="h-[7px] rounded-full overflow-hidden mt-3" style={{ background: C.surface2 }}>
-              <i className="block h-full rounded-full" style={{ width: `${(doneCount / 4) * 100}%`, background: C.primary }} />
+              <i className="block h-full rounded-full" style={{ width: `${(doneCount / checklist.length) * 100}%`, background: C.primary }} />
             </div>
             <div className="mt-1.5">
               {checklist.map((c) => (

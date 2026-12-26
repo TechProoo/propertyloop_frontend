@@ -5,6 +5,7 @@ import agentsService from "../../api/services/agents";
 import uploadService from "../../api/services/upload";
 import usersService, { type ReferralInfo } from "../../api/services/users";
 import ProfilePictureUpload from "../../components/Settings/ProfilePictureUpload";
+import { INDEPENDENT_AGENT } from "../../lib/signupRules";
 import { toast } from "../../lib/toast";
 import { C, Card, PageHeader, PrimaryButton, StatusPill } from "../../components/agent/ui";
 
@@ -39,6 +40,8 @@ export default function AgentSettings() {
   const [name, setName] = useState(user?.name ?? "");
   const [phone, setPhone] = useState(user?.phone ?? "");
   const [agency, setAgency] = useState(ap?.agencyName ?? "");
+  const [address, setAddress] = useState(ap?.businessAddress ?? "");
+  const [regNumber, setRegNumber] = useState(ap?.licenseNumber ?? "");
   const [location, setLocation] = useState(user?.location ?? "");
   const [website, setWebsite] = useState(ap?.website ?? "");
   const [years, setYears] = useState(ap?.yearsExperience ?? 0);
@@ -90,6 +93,8 @@ export default function AgentSettings() {
       if (location.trim()) payload.location = location.trim();
       if (bio.trim()) payload.bio = bio.trim();
       if (agency.trim()) payload.agencyName = agency.trim();
+      payload.businessAddress = address.trim();
+      payload.licenseNumber = regNumber.trim();
       if (Number.isFinite(years) && years >= 0) payload.yearsExperience = Number(years);
       if (website.trim()) {
         let site = website.trim();
@@ -130,12 +135,26 @@ export default function AgentSettings() {
             </Field>
             <Field label="Agency">
               <input className={inputCls} style={{ background: C.surface, border: `1px solid ${C.line}`, color: C.ink }} value={agency} onChange={(e) => setAgency(e.target.value)} />
+              {agency.trim() !== INDEPENDENT_AGENT && (
+                <button type="button" onClick={() => setAgency(INDEPENDENT_AGENT)} className="mt-1.5 text-xs font-bold hover:underline" style={{ color: C.primary }}>
+                  I work independently
+                </button>
+              )}
             </Field>
             <Field label="Location">
               <input className={inputCls} style={{ background: C.surface, border: `1px solid ${C.line}`, color: C.ink }} value={location} onChange={(e) => setLocation(e.target.value)} />
             </Field>
             <Field label="Years of experience">
               <input type="number" min={0} className={inputCls} style={{ background: C.surface, border: `1px solid ${C.line}`, color: C.ink }} value={years} onChange={(e) => setYears(Number(e.target.value))} />
+            </Field>
+          </div>
+          <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <Field label="Business address">
+              <input className={inputCls} style={{ background: C.surface, border: "1px solid " + C.line, color: C.ink }} value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Office address" />
+            </Field>
+            <Field label="Registration number (optional)">
+              <input className={inputCls} style={{ background: C.surface, border: "1px solid " + C.line, color: C.ink }} value={regNumber} onChange={(e) => setRegNumber(e.target.value)} placeholder="NIESV or CAC number" />
+              <span className="block text-xs mt-1.5" style={{ color: C.ink3 }}>Add this when you want to be verified.</span>
             </Field>
           </div>
           <div className="mt-3.5">

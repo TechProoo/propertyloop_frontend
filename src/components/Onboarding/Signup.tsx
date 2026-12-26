@@ -1,17 +1,10 @@
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import type { OnboardingData } from "../../Pages/Onboarding";
 import partialSignupsService from "../../api/services/partialSignups";
-import {
-  ArrowRight,
-  ArrowLeft,
-  Eye,
-  EyeOff,
-  User,
-  Mail,
-  Phone,
-  Lock,
-} from "lucide-react";
+import { passwordOk } from "../../lib/signupRules";
+import { HouseLights, LiveField, PasswordRules, Shake, SubmitButton } from "./live";
+import { ArrowLeft, Check, Lock, Mail, Phone, User } from "lucide-react";
 
 interface Props {
   data: OnboardingData;
@@ -19,6 +12,8 @@ interface Props {
   onBack: () => void;
   onContinue: () => void;
   fromWaitlist?: boolean;
+  error?: string;
+  isLoading?: boolean;
 }
 
 const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -29,29 +24,48 @@ const roleLabels = {
   vendor: "Service Vendor",
 };
 
-const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false }: Props) => {
-  const [showPassword, setShowPassword] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+/** Short enough to sit in the title, or null. */
+const firstName = (name: string) => {
+  const first = name.trim().split(/\s+/)[0];
+  return first && first.length <= 11 ? first : null;
+};
 
-  const validate = () => {
-    const newErrors: Record<string, string> = {};
-    if (!data.fullName.trim()) newErrors.fullName = "Full name is required";
-    if (!data.email.trim()) newErrors.email = "Email is required";
-    else if (!EMAIL_RULE.test(data.email))
-      newErrors.email = "Enter a valid email";
-    if (!data.phone.trim()) newErrors.phone = "Phone number is required";
-    else if (!/^(\+?234|0)[789]\d{9}$/.test(data.phone.replace(/\s/g, "")))
-      newErrors.phone = "Enter a valid Nigerian phone number";
-    if (!data.password) newErrors.password = "Password is required";
-    else if (data.password.length < 8)
-      newErrors.password = "Password must be at least 8 characters";
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, error, isLoading = false }: Props) => {
+  // Vendors go on to a second step; for everyone else this creates the account.
+  const isVendor = data.role === "vendor";
+  const [agreed, setAgreed] = useState(false);
+  const [passwordFocused, setPasswordFocused] = useState(false);
+  // How many times the button was pressed with something missing. Each press
+  // shakes whatever is still missing.
+  const [tries, setTries] = useState(0);
+  const [greeting, setGreeting] = useState(() => firstName(data.fullName));
+
+  const parts = {
+    name: !!data.fullName.trim(),
+    email: EMAIL_RULE.test(data.email.trim()),
+    password: passwordOk(data.password),
+    terms: agreed,
   };
+  const phoneOk = !isVendor || /^(\+?234|0)[789]\d{9}$/.test(data.phone.replace(/\s/g, ""));
+  const ready = Object.values(parts).every(Boolean) && phoneOk;
+  const nudge = (ok: boolean) => (ok ? 0 : tries);
+
+  const missing = !parts.name
+    ? "Please enter your full name."
+    : !parts.email
+      ? "Please enter a valid email address."
+      : !phoneOk
+        ? "Please enter a valid Nigerian phone number."
+        : !parts.password
+          ? "Your password still needs a few things."
+          : !parts.terms
+            ? "Please agree to the Terms of Service to continue."
+            : null;
+  const problem = (tries > 0 ? missing : null) ?? error;
 
   // ─── Abandoned-signup capture ─────────────────────────────────────────────
   //
-  // The account isn't created until Continue is pressed, so anyone who leaves
+  // The account isn't created until the button is pressed, so anyone who leaves
   // this step takes their email with them. Send it as soon as it's usable
   // instead, on field blur — an unload handler is the obvious trigger but the
   // wrong one: browsers routinely kill in-flight requests while tearing the
@@ -70,7 +84,7 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false }: 
     const payload = {
       email,
       name: data.fullName.trim() || undefined,
-      phone: data.phone.trim() || undefined,
+      phone: (isVendor && data.phone.trim()) || undefined,
       role: data.role
         ? (data.role.toUpperCase() as "BUYER" | "AGENT" | "VENDOR")
         : undefined,
@@ -93,207 +107,221 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false }: 
     return () => document.removeEventListener("visibilitychange", onHidden);
   });
 
-  const handleContinue = () => {
-    if (validate()) onContinue();
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    if (isLoading) return;
+    if (ready) onContinue();
+    else setTries((n) => n + 1);
   };
 
-  const inputClass = (field: string) =>
-    `w-full bg-transparent text-sm text-primary-dark placeholder-text-subtle outline-none py-3 pl-10 pr-4 ${
-      errors[field] ? "" : ""
-    }`;
-
-  const wrapperClass = (field: string) =>
-    `relative flex items-center backdrop-blur-sm border rounded-2xl transition-all ${
-      errors[field]
-        ? "bg-red-50/50 border-red-300"
-        : "bg-white/50 border-border-light focus-within:border-primary focus-within:bg-white/70 focus-within:shadow-[0_4px_20px_rgba(31,111,67,0.08)]"
-    }`;
-
   return (
-    <div className="max-w-md mx-auto pt-8 lg:pt-12">
-      {/* Header */}
-      <div className="text-center mb-8">
-        <div className="inline-block px-4 py-1 rounded-full bg-bg-accent border border-border-light text-xs font-medium text-primary mb-4">
-          {roleLabels[data.role!]}
-        </div>
-        <h1 className="font-heading text-[1.8rem] sm:text-[2.2rem] font-bold text-primary-dark leading-tight">
-          Create your account
-        </h1>
-        <p className="text-text-secondary font-body text-sm mt-2">
-          {data.role === "agent"
-            ? "Agent access costs ₦5,000 per month. Subscribe after verifying your email."
-            : "Enter your details to get started on PropertyLoop"}
-        </p>
-      </div>
+    <MotionConfig reducedMotion="user">
+      <div className="max-w-[460px] mx-auto pt-4 lg:pt-8">
+        <motion.div
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ type: "spring", stiffness: 170, damping: 22 }}
+          className="rounded-[32px] bg-white shadow-[0_24px_70px_rgba(11,29,19,0.14)] overflow-hidden"
+        >
+          {/* Dark top: greeting and the house that lights up */}
+          <div className="bg-[#0b1d13] rounded-b-[28px] px-6 sm:px-8 pt-6 pb-7">
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex items-center gap-2 h-9 pl-3 pr-4 rounded-full bg-white/10 text-white text-[13px] font-heading font-semibold hover:bg-white/15 transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              {roleLabels[data.role!]}
+              <span className="text-[#a3e635]">Change</span>
+            </button>
+            <div className="flex items-center justify-between gap-4 mt-5 min-h-[96px]">
+              <div className="min-w-0">
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.h1
+                    key={greeting ?? "start"}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.25 }}
+                    className="font-display text-[2rem] sm:text-[2.3rem] leading-[1.12] text-white"
+                  >
+                    {greeting ? "Welcome, " : "Let’s get you "}
+                    <em className="text-[#a3e635]">{greeting ?? "started"}</em>
+                  </motion.h1>
+                </AnimatePresence>
+              </div>
+              <HouseLights lit={Object.values(parts)} />
+            </div>
+          </div>
 
-      {fromWaitlist && (
-        <div className="mb-5 rounded-2xl border border-primary/20 bg-primary/5 px-4 py-3 text-center">
-          <p className="text-xs font-heading font-semibold text-primary mb-0.5">
-            Welcome from the waitlist
-          </p>
-          <p className="text-[11px] text-text-secondary">
-            We've pre-filled your details. Set a password to finish setting up your account.
-          </p>
-        </div>
-      )}
-
-      {/* Form Card */}
-      <div className="backdrop-blur-md bg-white/60 rounded-[28px] border border-border-light shadow-[0_8px_32px_rgba(0,0,0,0.06)] p-6 sm:p-8">
-        <div className="flex flex-col gap-4">
-          {/* Full Name */}
-          <div>
-            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-              Full Name
-            </label>
-            <div className={wrapperClass("fullName")}>
-              <User className="absolute left-3.5 w-4 h-4 text-text-subtle" />
-              <input
-                type="text"
-                placeholder="Enter your full name"
+          <motion.form
+            noValidate
+            onSubmit={submit}
+            initial="hide"
+            animate="show"
+            variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.18 } } }}
+            className="px-5 sm:px-8 pt-6 pb-8 flex flex-col gap-3"
+          >
+            {(fromWaitlist || data.role === "agent") && (
+              <motion.p variants={RISE} className="font-heading text-sm text-[#4d524f] leading-relaxed mb-1">
+                {fromWaitlist
+                  ? "Welcome from the waitlist. Your details are filled in, so just set a password."
+                  : "Agent access costs ₦5,000 per month. Subscribe after verifying your email."}
+              </motion.p>
+            )}
+            <motion.div variants={RISE}>
+              <LiveField
+                label="Full name"
+                icon={User}
                 value={data.fullName}
-                onChange={(e) => {
-                  updateData({ fullName: e.target.value });
-                  if (errors.fullName) setErrors((p) => ({ ...p, fullName: "" }));
+                valid={parts.name}
+                nudge={nudge(parts.name)}
+                placeholder="Ada Obi"
+                autoComplete="name"
+                onChange={(e) => updateData({ fullName: e.target.value })}
+                onBlur={() => {
+                  setGreeting(firstName(data.fullName));
+                  captureProgress();
                 }}
-                onBlur={captureProgress}
-                className={inputClass("fullName")}
               />
-            </div>
-            {errors.fullName && (
-              <p className="text-red-500 text-xs mt-1 ml-1">{errors.fullName}</p>
-            )}
-          </div>
-
-          {/* Email */}
-          <div>
-            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-              Email Address
-            </label>
-            <div className={`${wrapperClass("email")} ${fromWaitlist ? "opacity-70" : ""}`}>
-              <Mail className="absolute left-3.5 w-4 h-4 text-text-subtle" />
-              <input
+            </motion.div>
+            <motion.div variants={RISE}>
+              <LiveField
+                label="Email"
+                icon={Mail}
                 type="email"
-                placeholder="you@example.com"
                 value={data.email}
+                valid={parts.email}
+                nudge={nudge(parts.email)}
+                placeholder="you@example.com"
+                autoComplete="email"
                 readOnly={fromWaitlist}
-                onChange={(e) => {
-                  if (fromWaitlist) return;
-                  updateData({ email: e.target.value });
-                  if (errors.email) setErrors((p) => ({ ...p, email: "" }));
-                }}
+                onChange={(e) => updateData({ email: e.target.value })}
                 onBlur={captureProgress}
-                className={`${inputClass("email")} ${fromWaitlist ? "cursor-not-allowed" : ""}`}
               />
-            </div>
-            {fromWaitlist && (
-              <p className="text-[11px] text-text-subtle mt-1 ml-1">
-                This is the email you used to join the waitlist.
-              </p>
+            </motion.div>
+            {isVendor && (
+              <motion.div variants={RISE}>
+                <LiveField
+                  label="Phone number"
+                  icon={Phone}
+                  type="tel"
+                  value={data.phone}
+                  valid={phoneOk}
+                  nudge={nudge(phoneOk)}
+                  placeholder="+234 800 000 0000"
+                  autoComplete="tel"
+                  onChange={(e) => updateData({ phone: e.target.value })}
+                  onBlur={captureProgress}
+                />
+              </motion.div>
             )}
-            {errors.email && (
-              <p className="text-red-500 text-xs mt-1 ml-1">{errors.email}</p>
-            )}
-          </div>
-
-          {/* Phone */}
-          <div>
-            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-              Phone Number
-            </label>
-            <div className={wrapperClass("phone")}>
-              <Phone className="absolute left-3.5 w-4 h-4 text-text-subtle" />
-              <input
-                type="tel"
-                placeholder="+234 800 000 0000"
-                value={data.phone}
-                onChange={(e) => {
-                  updateData({ phone: e.target.value });
-                  if (errors.phone) setErrors((p) => ({ ...p, phone: "" }));
-                }}
-                onBlur={captureProgress}
-                className={inputClass("phone")}
-              />
-            </div>
-            {errors.phone && (
-              <p className="text-red-500 text-xs mt-1 ml-1">{errors.phone}</p>
-            )}
-          </div>
-
-          {/* Password */}
-          <div>
-            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-              Password
-            </label>
-            <div className={wrapperClass("password")}>
-              <Lock className="absolute left-3.5 w-4 h-4 text-text-subtle" />
-              <input
-                type={showPassword ? "text" : "password"}
-                placeholder="Min. 8 characters"
+            <motion.div variants={RISE}>
+              <LiveField
+                label="Password"
+                icon={Lock}
+                secure
                 value={data.password}
-                onChange={(e) => {
-                  updateData({ password: e.target.value });
-                  if (errors.password) setErrors((p) => ({ ...p, password: "" }));
-                }}
-                className={inputClass("password")}
+                valid={parts.password}
+                nudge={nudge(parts.password)}
+                autoComplete="new-password"
+                onChange={(e) => updateData({ password: e.target.value })}
+                onFocus={() => setPasswordFocused(true)}
+                onBlur={() => setPasswordFocused(false)}
               />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3.5 text-text-subtle hover:text-primary transition-colors"
-              >
-                {showPassword ? (
-                  <EyeOff className="w-4 h-4" />
-                ) : (
-                  <Eye className="w-4 h-4" />
-                )}
-              </button>
+              <Fold open={!parts.password && (passwordFocused || !!data.password)}>
+                <PasswordRules password={data.password} />
+              </Fold>
+            </motion.div>
+
+            <motion.div variants={RISE}>
+              <Shake nudge={nudge(parts.terms)}>
+                <label
+                  className={`flex gap-3 rounded-[22px] p-3.5 cursor-pointer transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary ${
+                    agreed ? "bg-[#dcf5c4]" : "bg-[#f1f4ee] hover:bg-[#eaf0e6]"
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={agreed}
+                    onChange={(e) => setAgreed(e.target.checked)}
+                    className="sr-only"
+                  />
+                  <motion.span
+                    aria-hidden
+                    initial={false}
+                    animate={{ scale: agreed ? [1, 1.25, 1] : 1 }}
+                    className={`w-7 h-7 shrink-0 rounded-full grid place-items-center transition-colors ${agreed ? "bg-primary" : "bg-white"}`}
+                  >
+                    <motion.span initial={false} animate={{ scale: agreed ? 1 : 0 }}>
+                      <Check className="w-4 h-4 text-white" strokeWidth={3.5} />
+                    </motion.span>
+                  </motion.span>
+                  <span className="font-heading text-[13px] leading-[1.45] text-[#4d524f]">
+                    I agree to the{" "}
+                    <a href="/legal/terms" target="_blank" rel="noopener" className="text-primary font-semibold hover:underline">
+                      Terms of Service
+                    </a>
+                    , including the zero-tolerance policy for abusive or objectionable content, and the{" "}
+                    <a href="/legal/privacy" target="_blank" rel="noopener" className="text-primary font-semibold hover:underline">
+                      Privacy Policy
+                    </a>
+                    .
+                  </span>
+                </label>
+              </Shake>
+            </motion.div>
+
+            <div role="alert">
+              <Fold open={!!problem}>
+                <p className="rounded-2xl bg-[#fdecec] text-[#8f2626] font-heading font-medium text-[13px] px-4 py-3">
+                  {problem}
+                </p>
+              </Fold>
             </div>
-            {errors.password && (
-              <p className="text-red-500 text-xs mt-1 ml-1">{errors.password}</p>
-            )}
-          </div>
-        </div>
 
-        {/* Terms */}
-        <p className="text-text-subtle text-[11px] mt-5 leading-relaxed text-center">
-          By creating an account, you agree to PropertyLoop's{" "}
-          <a href="/legal/terms" className="text-primary underline">Terms of Service</a> and{" "}
-          <a href="/legal/privacy" className="text-primary underline">Privacy Policy</a>.
-        </p>
-
-        {/* Buttons */}
-        <div className="flex items-center justify-between mt-6">
-          <motion.button
-            onClick={onBack}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
-            className="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-primary transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back
-          </motion.button>
-
-          <motion.button
-            onClick={handleContinue}
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
-            className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-primary-dark transition-colors"
-          >
-            Continue
-            <ArrowRight className="w-4 h-4" />
-          </motion.button>
-        </div>
+            <motion.div variants={RISE} className="mt-2">
+              <SubmitButton
+                label={isVendor ? "Continue" : "Create account"}
+                ready={ready}
+                busy={isLoading}
+              />
+            </motion.div>
+            <p className="text-center font-heading text-sm text-[#4d524f] mt-3">
+              Already have an account?{" "}
+              <a href="/login" className="text-primary font-semibold hover:underline">
+                Sign in
+              </a>
+            </p>
+          </motion.form>
+        </motion.div>
       </div>
-
-      {/* Sign in link */}
-      <p className="text-center text-text-secondary text-sm mt-6">
-        Already have an account?{" "}
-        <a href="/login" className="text-primary font-semibold hover:underline">
-          Sign in
-        </a>
-      </p>
-    </div>
+    </MotionConfig>
   );
 };
+
+const RISE = {
+  hide: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 210, damping: 22 } },
+} as const;
+
+/** Opens and closes smoothly instead of jumping the page. */
+function Fold({ open, children }: { open: boolean; children: ReactNode }) {
+  return (
+    <AnimatePresence initial={false}>
+      {open && (
+        <motion.div
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: "auto", opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ duration: 0.25 }}
+          className="overflow-hidden"
+        >
+          {children}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
 
 export default Signup;

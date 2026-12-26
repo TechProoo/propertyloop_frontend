@@ -143,12 +143,22 @@ function ProtectedRoute({
  * See src/lib/onboardingFlag.ts.
  */
 function OnboardingRoute({ children }: { children: React.ReactNode }) {
-  if (isOnboardingRouteHeld()) return <>{children}</>;
-  return <PublicOnlyRoute>{children}</PublicOnlyRoute>;
+  // Always the same wrapper: swapping it as the hold begins would remount the
+  // wizard and send a new account back to its first step.
+  return (
+    <PublicOnlyRoute held={isOnboardingRouteHeld()}>{children}</PublicOnlyRoute>
+  );
 }
 
-function PublicOnlyRoute({ children }: { children: React.ReactNode }) {
+function PublicOnlyRoute({
+  children,
+  held = false,
+}: {
+  children: React.ReactNode;
+  held?: boolean;
+}) {
   const { user, isLoggedIn, loading } = useAuth();
+  if (held) return <>{children}</>;
   if (loading) return null;
   if (isLoggedIn && user) {
     if (!user.emailVerifiedAt) {

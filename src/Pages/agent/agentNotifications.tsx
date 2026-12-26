@@ -58,7 +58,7 @@ export function buildAgentNotifications(
       id: "finish-profile",
       icon: <UserCircle2 className="w-[18px] h-[18px]" />,
       title: "Finish your profile",
-      desc: "Add your photo, agency and bio so buyers can trust you.",
+      desc: "Add your photo, phone, agency and bio so buyers can trust you.",
       to: "/agent-dashboard/settings",
       tone: "action",
     });

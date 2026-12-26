@@ -166,7 +166,7 @@ export default function AgentLayout() {
               {user?.name ?? "Agent"}
             </div>
             <div className="text-[11px] truncate" style={{ color: "#8aa395" }}>
-              {user?.agentProfile?.agencyName ?? "Loop Realty"}
+              {user?.agentProfile?.agencyName || "Agent"}
             </div>
           </div>
         )}

@@ -51,6 +51,15 @@ const usersService = {
     return data;
   },
 
+  async updateBuyerPreferences(payload: {
+    lookingFor?: string;
+    preferredLocations?: string;
+    budgetRange?: string;
+  }): Promise<User> {
+    const { data } = await api.patch<User>("/users/me/buyer", payload);
+    return data;
+  },
+
   async getSettings(): Promise<UserSettings> {
     const { data } = await api.get<UserSettings>("/users/me/settings");
     return data;
