@@ -62,8 +62,9 @@ export default function Pricing() {
                 className="font-heading font-extrabold text-[#1a2120]"
                 style={{ fontSize: 40, letterSpacing: "-0.02em" }}
               >
-                ₦50,000
+                ₦5,000
               </span>
+              <s className="text-base text-[#4d524f]">₦50,000</s>
               <span className="text-sm text-[#4d524f]">/ month</span>
             </div>
             <p className="mt-1.5 text-[13px] text-[#4d524f]">

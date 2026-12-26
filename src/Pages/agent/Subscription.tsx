@@ -110,7 +110,7 @@ export default function AgentSubscription() {
       />
       <Card className="mt-5 p-6">
         <h2 className="m-0 text-2xl font-bold">
-          {naira((subscription?.amountKobo ?? 5_000_000) / 100)}{" "}
+          {naira((subscription?.amountKobo ?? 500_000) / 100)}{" "}
           <span className="text-base font-medium">/ month</span>
         </h2>
         <p className="my-3 text-sm">

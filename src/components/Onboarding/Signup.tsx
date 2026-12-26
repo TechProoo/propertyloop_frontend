@@ -121,7 +121,7 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false }: 
         </h1>
         <p className="text-text-secondary font-body text-sm mt-2">
           {data.role === "agent"
-            ? "Agent access costs ₦50,000 per month. Subscribe after verifying your email."
+            ? "Agent access costs ₦5,000 per month. Subscribe after verifying your email."
             : "Enter your details to get started on PropertyLoop"}
         </p>
       </div>

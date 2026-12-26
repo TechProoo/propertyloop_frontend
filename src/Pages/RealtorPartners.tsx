@@ -446,7 +446,7 @@ export default function RealtorPartners() {
     <div className="min-h-screen bg-[#f3f6f2] px-3 py-4 sm:px-6 sm:py-12">
       <Seo
         title="Agent Partner Programme"
-        description="Register as a PropertyLoop realtor or agent. Get a partner number and referral link. Agent platform access requires a ₦50,000 monthly subscription."
+        description="Register as a PropertyLoop realtor or agent. Get a partner number and referral link. Agent platform access requires a ₦5,000 monthly subscription."
         path="/realtors/partners"
       />
       <main
