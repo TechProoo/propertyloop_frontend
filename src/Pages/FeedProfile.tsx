@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Seo from "../components/Seo";
+import { ARTISAN_CORNER } from "../config/features";
 import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
 import feedService, {
@@ -238,7 +239,7 @@ const FeedProfile = () => {
                   navigate(
                     profile.role === "AGENT"
                       ? `/agent/${profile.id}`
-                      : profile.role === "VENDOR"
+                      : ARTISAN_CORNER && profile.role === "VENDOR"
                         ? `/vendor/${profile.id}`
                         : "/messages",
                   );

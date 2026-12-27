@@ -1,3 +1,4 @@
+import StoreLogo from "../components/StoreLogo";
 import { useMemo, useState, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import {
@@ -239,7 +240,7 @@ const VendorStorefront = () => {
       >
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${store.banner})` }}
+          style={{ backgroundImage: store.banner ? `url(${store.banner})` : undefined }}
         />
         <div
           className="absolute inset-0"
@@ -274,11 +275,7 @@ const VendorStorefront = () => {
           <div className="flex flex-col lg:flex-row lg:items-end gap-8">
             <div className="flex items-end gap-5">
               <div className="h-24 w-24 lg:h-28 lg:w-28 rounded-3xl overflow-hidden border-4 border-white/30 shadow-2xl shrink-0 bg-white/10">
-                <img
-                  src={store.logo}
-                  alt={store.name}
-                  className="h-full w-full object-cover"
-                />
+                <StoreLogo logo={store.logo} name={store.name} />
               </div>
               <div className="pb-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-2 mb-2">
@@ -344,7 +341,9 @@ const VendorStorefront = () => {
                 s: Package,
               },
               { v: store.responseTime, l: "Avg. response", s: Clock },
-              { v: `Est. ${store.established}`, l: "On PropertyLoop", s: Store },
+              ...(store.established
+                ? [{ v: `Est. ${store.established}`, l: "On PropertyLoop", s: Store }]
+                : []),
             ].map(({ v, l, s: Icon }) => (
               <div
                 key={l}
@@ -648,17 +647,19 @@ const VendorStorefront = () => {
                   </p>
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <Truck className="h-4 w-4 text-primary mt-0.5" />
-                <div>
-                  <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
-                    Delivers to
-                  </p>
-                  <p className="text-primary-dark text-sm font-medium">
-                    {store.deliveryAreas.join(" · ")}
-                  </p>
+              {store.deliveryAreas.length > 0 && (
+                <div className="flex items-start gap-3">
+                  <Truck className="h-4 w-4 text-primary mt-0.5" />
+                  <div>
+                    <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
+                      Delivers to
+                    </p>
+                    <p className="text-primary-dark text-sm font-medium">
+                      {store.deliveryAreas.join(" · ")}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              )}
               <div className="flex items-start gap-3">
                 <Phone className="h-4 w-4 text-primary mt-0.5" />
                 <div>

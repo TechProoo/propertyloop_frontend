@@ -1,3 +1,4 @@
+import StoreLogo from "../components/StoreLogo";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -251,7 +252,7 @@ const MarketplaceHub = () => {
                 Featured storefronts
               </h2>
               <p className="text-text-secondary text-sm mt-1">
-                Branded, verified, ready to ship.
+                Shops selling on PropertyLoop.
               </p>
             </div>
             <span className="hidden sm:inline-flex items-center gap-1.5 text-text-secondary text-xs">
@@ -279,9 +280,12 @@ const MarketplaceHub = () => {
                   key={s.slug}
                   className="group relative overflow-hidden rounded-3xl bg-white border border-border-light shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_14px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col"
                 >
-                  <div className="relative h-36 overflow-hidden">
+                  <div
+                    className="relative h-36 overflow-hidden"
+                    style={{ backgroundColor: s.accent }}
+                  >
                     <img
-                      src={s.banner}
+                      src={s.banner || undefined}
                       alt=""
                       className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
@@ -301,11 +305,7 @@ const MarketplaceHub = () => {
                   <div className="relative px-5 pb-5 -mt-10 flex-1 flex flex-col">
                     <div className="flex items-end justify-between mb-3">
                       <div className="h-16 w-16 rounded-2xl overflow-hidden border-4 border-white shadow-md bg-white">
-                        <img
-                          src={s.logo}
-                          alt={s.name}
-                          className="h-full w-full object-cover"
-                        />
+                        <StoreLogo logo={s.logo} name={s.name} />
                       </div>
                       {s.verified && (
                         <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-semibold">

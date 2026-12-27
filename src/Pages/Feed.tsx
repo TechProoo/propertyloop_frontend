@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Seo from "../components/Seo";
+import { ARTISAN_CORNER } from "../config/features";
 import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
 import feedService, {
@@ -148,7 +149,7 @@ const Feed = () => {
     <div className="min-h-screen bg-[#f5f0eb] font-heading">
       <Seo
         title="Community Feed"
-        description="Updates, market insights, completed projects and property tips from verified agents, vendors, buyers and developers across Nigeria."
+        description="Updates, market insights, completed projects and property tips from verified agents, buyers and developers across Nigeria."
         path="/feed"
         keywords="property community Nigeria, real estate feed, market insights Lagos, PropertyLoop feed"
       />
@@ -213,7 +214,7 @@ const Feed = () => {
             </h4>
             {[
               { dot: "bg-primary", label: "Agents", count: roleCount("AGENT") },
-              { dot: "bg-[#d98a2b]", label: "Vendors", count: roleCount("VENDOR") },
+              { dot: "bg-[#d98a2b]", label: ARTISAN_CORNER ? "Vendors" : "Sellers", count: roleCount("VENDOR") },
               { dot: "bg-[#3b82c4]", label: "Buyers & Renters", count: roleCount("BUYER") },
             ].map((r) => (
               <div
@@ -327,7 +328,7 @@ const Feed = () => {
                 {hashtag
                   ? `No posts tagged #${hashtag} yet - be the first.`
                   : filter === "following"
-                    ? "Follow agents, vendors and developers to fill this feed."
+                    ? "Follow agents and developers to fill this feed."
                     : filter === "saved"
                       ? "Posts you save will appear here."
                       : "Be the first to share an update with the community."}
@@ -402,7 +403,7 @@ const Feed = () => {
               ))
             ) : (
               <p className="text-[13px] text-ink-3 py-2">
-                Suggestions appear as agents and vendors join.
+                Suggestions appear as agents join.
               </p>
             )}
           </div>

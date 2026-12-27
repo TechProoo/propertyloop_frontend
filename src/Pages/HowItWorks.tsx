@@ -13,100 +13,228 @@ import {
 } from "lucide-react";
 import Navbar from "../components/Home/Navbar";
 import Footer from "@/components/Home/Footer";
+import { ARTISAN_CORNER } from "../config/features";
 
-const steps = [
-  {
-    icon: <Search className="w-5 h-5" />,
-    title: "Find a Service",
-    description:
-      "Browse verified vendors by category - plumbing, electrical, building, cleaning, and more. Filter by location, rating, and price.",
-    image:
-      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&h=400&fit=crop",
+/** Buying and renting homes: what the page explains today. */
+const homes = {
+  label: "How it works",
+  title: "Find it, see it,",
+  accent: "make it yours",
+  intro:
+    "Buy, rent or book a home by the night. You talk to the agent directly, and everything from the first message to the offer stays in one place.",
+  badges: ["Verified agents", "Message directly", "A logbook for every home"],
+  flowNote: "From search to moving in",
+  flow: [
+    {
+      icon: <Search className="w-6 h-6" />,
+      label: "Search",
+      sub: "By place, price and size",
+    },
+    {
+      icon: <CalendarCheck className="w-6 h-6" />,
+      label: "Visit",
+      sub: "Pick a time with the agent",
+    },
+    {
+      icon: <Handshake className="w-6 h-6" />,
+      label: "Offer",
+      sub: "Send it from the listing",
+    },
+    {
+      icon: <BookOpen className="w-6 h-6" />,
+      label: "Move in",
+      sub: "The logbook stays with the home",
+    },
+  ],
+  stepsNote: "What happens at each stage",
+  steps: [
+    {
+      icon: <Search className="w-5 h-5" />,
+      title: "Search for a home",
+      description:
+        "Filter homes to buy, rent or book for a short stay by location, price and bedrooms. Save the ones you like.",
+      image:
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop",
+    },
+    {
+      icon: <Shield className="w-5 h-5" />,
+      title: "Check the details",
+      description:
+        "Go through the photos, and the video tour where there is one. See who the agent is and whether they are verified.",
+      image:
+        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop",
+    },
+    {
+      icon: <UserCheck className="w-5 h-5" />,
+      title: "Message the agent",
+      description:
+        "Ask your questions from the listing. Your conversation with the agent is kept in your messages.",
+      image:
+        "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=400&fit=crop",
+    },
+    {
+      icon: <CalendarCheck className="w-5 h-5" />,
+      title: "Book a viewing",
+      description:
+        "Choose a day and time that suits you. The agent confirms it, and you can both see it in your account.",
+      image:
+        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&h=400&fit=crop",
+    },
+    {
+      icon: <Handshake className="w-5 h-5" />,
+      title: "Make an offer",
+      description:
+        "Send your price from the listing. The agent can accept it, decline it or come back with another figure.",
+      image:
+        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+    },
+    {
+      icon: <BookOpen className="w-5 h-5" />,
+      title: "Keep the record",
+      description:
+        "Each home has a logbook. Repairs and upgrades added to it stay with the home after it changes hands.",
+      image:
+        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&h=400&fit=crop",
+    },
+  ],
+  faqNote: "About finding a home on PropertyLoop",
+  faqs: [
+    {
+      q: "Do I need an account?",
+      a: "Not to look around. Create one when you want to save homes, message agents or make an offer.",
+    },
+    {
+      q: "What does a verified agent mean?",
+      a: "The agent sent us their identity documents and our team approved them. Look for the badge beside their name.",
+    },
+    {
+      q: "Does PropertyLoop add to the price?",
+      a: "No. You pay the price the agent lists. We add no mark-up.",
+    },
+    {
+      q: "What if something looks wrong with a listing?",
+      a: "Don't send any money. Tell us through the contact page with a link to the listing and we will look into it.",
+    },
+  ],
+  cta: {
+    title: "Ready to start looking?",
+    text: "See the homes for sale now, or switch to rentals and short stays.",
+    button: "Browse homes",
+    href: "/buy",
   },
-  {
-    icon: <UserCheck className="w-5 h-5" />,
-    title: "Choose a Verified Vendor",
-    description:
-      "Every vendor on PropertyLoop is KYC-verified before they can accept jobs. Check their rating, job history, and reviews.",
-    image:
-      "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&h=400&fit=crop",
-  },
-  {
-    icon: <CalendarCheck className="w-5 h-5" />,
-    title: "Message & Schedule",
-    description:
-      "Reach out directly through PropertyLoop messaging, share what you need, and agree on timing - all without leaving the platform.",
-    image:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
-  },
-  {
-    icon: <Shield className="w-5 h-5" />,
-    title: "Verified, Trusted Vendors",
-    description:
-      "Every vendor passes KYC and shows a public rating, job history, and reviews so you know who's coming into your home.",
-    image:
-      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop",
-  },
-  {
-    icon: <CheckCircle className="w-5 h-5" />,
-    title: "Confirm & Review",
-    description:
-      "Once the job is complete, leave a review for the vendor. Your feedback shapes the network and rewards reliable professionals.",
-    image:
-      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=400&fit=crop",
-  },
-  {
-    icon: <BookOpen className="w-5 h-5" />,
-    title: "Logged to Property Logbook",
-    description:
-      "Every completed service is automatically recorded against your property's permanent logbook - building verifiable history.",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop",
-  },
-];
+};
 
-const trustFlow = [
-  {
-    icon: <UserCheck className="w-6 h-6" />,
-    label: "Vendor Verified",
-    sub: "KYC + ID checks complete",
+/** Artisan Corner: hiring a service provider (src/config/features.ts). */
+const artisans = {
+  label: "Artisan Corner",
+  title: "Trust,",
+  accent: "Verified",
+  intro:
+    "Every vendor on PropertyLoop is identity-verified before their profile goes live. Browse ratings, message directly, and book with confidence.",
+  badges: ["KYC-verified vendors", "Public ratings & reviews", "Auto-logged history"],
+  flowNote: "A trusted network, end to end",
+  flow: [
+    {
+      icon: <UserCheck className="w-6 h-6" />,
+      label: "Vendor Verified",
+      sub: "KYC + ID checks complete",
+    },
+    {
+      icon: <Lock className="w-6 h-6" />,
+      label: "Profile Live",
+      sub: "Ratings + reviews public",
+    },
+    {
+      icon: <CheckCircle className="w-6 h-6" />,
+      label: "You Book",
+      sub: "Message + schedule directly",
+    },
+    {
+      icon: <Handshake className="w-6 h-6" />,
+      label: "Job Done",
+      sub: "Leave a review for the vendor",
+    },
+  ],
+  stepsNote: "From finding a vendor to logging the completed job",
+  steps: [
+    {
+      icon: <Search className="w-5 h-5" />,
+      title: "Find a Service",
+      description:
+        "Browse verified vendors by category - plumbing, electrical, building, cleaning, and more. Filter by location, rating, and price.",
+      image:
+        "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&h=400&fit=crop",
+    },
+    {
+      icon: <UserCheck className="w-5 h-5" />,
+      title: "Choose a Verified Vendor",
+      description:
+        "Every vendor on PropertyLoop is KYC-verified before they can accept jobs. Check their rating, job history, and reviews.",
+      image:
+        "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=600&h=400&fit=crop",
+    },
+    {
+      icon: <CalendarCheck className="w-5 h-5" />,
+      title: "Message & Schedule",
+      description:
+        "Reach out directly through PropertyLoop messaging, share what you need, and agree on timing - all without leaving the platform.",
+      image:
+        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+    },
+    {
+      icon: <Shield className="w-5 h-5" />,
+      title: "Verified, Trusted Vendors",
+      description:
+        "Every vendor passes KYC and shows a public rating, job history, and reviews so you know who's coming into your home.",
+      image:
+        "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop",
+    },
+    {
+      icon: <CheckCircle className="w-5 h-5" />,
+      title: "Confirm & Review",
+      description:
+        "Once the job is complete, leave a review for the vendor. Your feedback shapes the network and rewards reliable professionals.",
+      image:
+        "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&h=400&fit=crop",
+    },
+    {
+      icon: <BookOpen className="w-5 h-5" />,
+      title: "Logged to Property Logbook",
+      description:
+        "Every completed service is automatically recorded against your property's permanent logbook - building verifiable history.",
+      image:
+        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop",
+    },
+  ],
+  faqNote: "Everything you need to know about our service vendors",
+  faqs: [
+    {
+      q: "How are vendors verified?",
+      a: "Every vendor goes through KYC verification via Smile Identity or Dojah before their profile goes live on the platform.",
+    },
+    {
+      q: "What if I'm not happy with the work?",
+      a: "Reach out to the vendor directly first. If you can't resolve it, leave an honest review and contact our support team - your feedback shapes the network.",
+    },
+    {
+      q: "How do I find the right vendor?",
+      a: "Browse our vendor directory by category and location. Filter by rating, see job history, and message vendors directly to discuss your needs.",
+    },
+    {
+      q: "Can I see a vendor's past work?",
+      a: "Yes. Every vendor profile shows their rating, number of completed jobs, and reviews from real customers.",
+    },
+  ],
+  cta: {
+    title: "Ready to hire a verified vendor?",
+    text: "Browse our network of KYC-verified plumbers, electricians, builders, and more - all rated and reviewed by real customers.",
+    button: "Browse vendors",
+    href: "/services",
   },
-  {
-    icon: <Lock className="w-6 h-6" />,
-    label: "Profile Live",
-    sub: "Ratings + reviews public",
-  },
-  {
-    icon: <CheckCircle className="w-6 h-6" />,
-    label: "You Book",
-    sub: "Message + schedule directly",
-  },
-  {
-    icon: <Handshake className="w-6 h-6" />,
-    label: "Job Done",
-    sub: "Leave a review for the vendor",
-  },
-];
+};
 
-const faqs = [
-  {
-    q: "How are vendors verified?",
-    a: "Every vendor goes through KYC verification via Smile Identity or Dojah before their profile goes live on the platform.",
-  },
-  {
-    q: "What if I'm not happy with the work?",
-    a: "Reach out to the vendor directly first. If you can't resolve it, leave an honest review and contact our support team - your feedback shapes the network.",
-  },
-  {
-    q: "How do I find the right vendor?",
-    a: "Browse our vendor directory by category and location. Filter by rating, see job history, and message vendors directly to discuss your needs.",
-  },
-  {
-    q: "Can I see a vendor's past work?",
-    a: "Yes. Every vendor profile shows their rating, number of completed jobs, and reviews from real customers.",
-  },
-];
-
+const page = ARTISAN_CORNER ? artisans : homes;
+const badgeIcons = [UserCheck, Shield, BookOpen];
 const HowItWorks = () => {
   return (
     <div className="min-h-screen bg-[#f5f0eb]">
@@ -131,41 +259,30 @@ const HowItWorks = () => {
 
             <div className="relative z-10 max-w-2xl">
               <p className="text-primary text-sm font-medium tracking-wide uppercase mb-3">
-                Artisan Corner
+                {page.label}
               </p>
               <h1 className="font-heading text-[2rem] sm:text-[2.5rem] lg:text-[3.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
-                Trust, <span className="text-primary">Verified</span>
+                {page.title}{" "}
+                <span className="text-primary">{page.accent}</span>
               </h1>
               <p className="text-text-secondary text-base leading-relaxed mt-5 max-w-xl">
-                Every vendor on PropertyLoop is identity-verified before
-                their profile goes live. Browse ratings, message directly,
-                and book with confidence.
+                {page.intro}
               </p>
               <div className="flex flex-wrap gap-3 mt-8">
-                {[
-                  {
-                    icon: <UserCheck className="w-4 h-4 text-primary" />,
-                    text: "KYC-verified vendors",
-                  },
-                  {
-                    icon: <Shield className="w-4 h-4 text-primary" />,
-                    text: "Public ratings & reviews",
-                  },
-                  {
-                    icon: <BookOpen className="w-4 h-4 text-primary" />,
-                    text: "Auto-logged history",
-                  },
-                ].map((badge, i) => (
+                {page.badges.map((text, i) => {
+                  const Icon = badgeIcons[i];
+                  return (
                   <div
                     key={i}
                     className="flex items-center gap-2 text-sm text-text-secondary bg-white/50 backdrop-blur-sm border border-white/40 rounded-full px-4 py-2"
                   >
                     <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center">
-                      {badge.icon}
+                      <Icon className="w-4 h-4 text-primary" />
                     </div>
-                    {badge.text}
+                    {text}
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -174,15 +291,15 @@ const HowItWorks = () => {
           <div className="mb-20">
             <div className="text-center mb-10 bg-white/50 backdrop-blur-sm border border-white/40 rounded-[20px] py-6 px-8 mx-auto max-w-md shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
               <h2 className="font-heading font-bold text-primary-dark text-2xl sm:text-3xl">
-                How It Works
+                {ARTISAN_CORNER ? "How It Works" : "In short"}
               </h2>
               <p className="text-text-secondary text-sm mt-2">
-                A trusted network, end to end
+                {page.flowNote}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {trustFlow.map((item, i) => (
+              {page.flow.map((item, i) => (
                 <div
                   key={i}
                   className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
@@ -219,12 +336,12 @@ const HowItWorks = () => {
                 Step by Step
               </h2>
               <p className="text-text-secondary text-sm mt-2">
-                From finding a vendor to logging the completed job
+                {page.stepsNote}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-              {steps.map((step, i) => (
+              {page.steps.map((step, i) => (
                 <div
                   key={i}
                   className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300"
@@ -268,12 +385,12 @@ const HowItWorks = () => {
                 Common Questions
               </h2>
               <p className="text-text-secondary text-sm mt-2">
-                Everything you need to know about our service vendors
+                {page.faqNote}
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {faqs.map((faq, i) => (
+              {page.faqs.map((faq, i) => (
                 <div
                   key={i}
                   className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
@@ -307,19 +424,17 @@ const HowItWorks = () => {
               </div>
               <div className="flex-1 text-center sm:text-left">
                 <h3 className="font-heading font-bold text-primary-dark text-xl sm:text-2xl">
-                  Ready to hire a verified vendor?
+                  {page.cta.title}
                 </h3>
                 <p className="text-text-secondary text-sm mt-2 max-w-lg">
-                  Browse our network of KYC-verified plumbers, electricians,
-                  builders, and more - all rated and reviewed by real
-                  customers.
+                  {page.cta.text}
                 </p>
               </div>
               <Link
-                to="/"
+                to={page.cta.href}
                 className="shrink-0 h-12 px-8 rounded-full bg-primary text-white font-medium hover:bg-primary-dark transition-colors duration-300 inline-flex items-center gap-2"
               >
-                Browse vendors
+                {page.cta.button}
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

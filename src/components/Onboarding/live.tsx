@@ -71,7 +71,7 @@ export const LiveField = forwardRef<HTMLInputElement, LiveFieldProps>(function L
             initial={false}
             animate={{ y: lifted ? -11 : 0, scale: lifted ? 0.8 : 1 }}
             transition={SPRING}
-            className={`absolute inset-y-0 left-0 flex items-center origin-left pointer-events-none font-heading font-semibold text-[15px] transition-colors ${
+            className={`absolute inset-y-0 left-0 flex items-center whitespace-nowrap origin-left pointer-events-none font-heading font-semibold text-[15px] transition-colors ${
               focused ? "text-primary" : "text-[#6b726c]"
             }`}
           >
@@ -190,16 +190,18 @@ export function SubmitButton({
   label,
   ready,
   busy = false,
+  busyLabel = "Creating your account",
 }: {
   label: string;
   ready: boolean;
   busy?: boolean;
+  busyLabel?: string;
 }) {
   return (
     <motion.button
       type="submit"
       disabled={busy}
-      aria-label={busy ? "Creating your account" : label}
+      aria-label={busy ? busyLabel : label}
       whileTap={{ scale: 0.97 }}
       className={`relative w-full h-[60px] rounded-full font-heading font-bold text-white transition-all duration-500 ${
         ready

@@ -190,3 +190,24 @@ html[data-dl-bar] {
     background: linear-gradient(130deg, #d4f1df24, #203b329c);
   }
 }
+
+/* Inside a form tile that already has its own outline. */
+.pl-rte-plain .ql-toolbar.ql-snow,
+.pl-rte-plain .ql-container.ql-snow {
+  border: 0;
+  border-radius: 0;
+}
+.pl-rte-plain .ql-toolbar.ql-snow {
+  background: #f1f4ee;
+  padding: 10px 12px;
+}
+.pl-rte-plain .ql-container {
+  background: transparent;
+  font-size: 1rem;
+}
+.pl-rte-plain .ql-editor {
+  color: #1a2120;
+}
+.pl-rte-plain .ql-editor.ql-blank::before {
+  color: #767d76;
+}

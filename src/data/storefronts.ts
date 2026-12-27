@@ -12,6 +12,7 @@ export type StoreProduct = {
   name: string;
   priceNaira: number;
   compareAtNaira?: number;
+  stockQty?: number;
   image: string;
   gallery?: string[];
   category: string;

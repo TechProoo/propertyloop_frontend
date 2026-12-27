@@ -1,3 +1,4 @@
+import StoreLogo from "../components/StoreLogo";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
@@ -493,11 +494,7 @@ const MarketplaceProducts = () => {
                     className="group flex items-center gap-4 rounded-2xl border border-border-light bg-white p-4 hover:border-primary transition-colors"
                   >
                     <div className="h-14 w-14 rounded-2xl overflow-hidden shrink-0 border border-border-light">
-                      <img
-                        src={s.logo}
-                        alt=""
-                        className="h-full w-full object-cover"
-                      />
+                      <StoreLogo logo={s.logo} name={s.name} />
                     </div>
                     <div className="min-w-0 flex-1">
                       <p className="font-heading font-bold text-primary-dark text-sm truncate">

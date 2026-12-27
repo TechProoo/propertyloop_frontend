@@ -317,10 +317,11 @@ const Dashboard = () => {
         .list({ limit: 50 })
         .then((r) => setListings(r.items))
         .catch(() => {}),
-      vendorsService
-        .list({ limit: 50 })
-        .then((r) => setVendors(r.items))
-        .catch(() => {}),
+      ARTISAN_CORNER &&
+        vendorsService
+          .list({ limit: 50 })
+          .then((r) => setVendors(r.items))
+          .catch(() => {}),
       productsService
         .list({ limit: 50 })
         .then((r) => setProducts(r.items))
@@ -1820,8 +1821,8 @@ const Dashboard = () => {
                             No messages yet
                           </h3>
                           <p className="text-text-secondary text-sm leading-relaxed mb-6">
-                            When you message an agent about a property or book a
-                            service vendor, the conversation will appear here.
+                            When you message an agent about a property, the
+                            conversation will appear here.
                           </p>
                           <div className="flex flex-wrap gap-3 justify-center">
                             <Link
@@ -1863,7 +1864,11 @@ const Dashboard = () => {
                             {/* Filter Tabs */}
                             <div className="px-4 pt-4 pb-3 border-b border-white/30">
                               <div className="flex gap-2">
-                                {(["all", "agents", "vendors"] as const).map(
+                                {([
+                                  "all",
+                                  "agents",
+                                  ...(ARTISAN_CORNER ? ["vendors" as const] : []),
+                                ] as const).map(
                                   (f) => (
                                     <button
                                       key={f}

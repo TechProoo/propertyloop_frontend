@@ -250,16 +250,17 @@ export interface UpsertProductPayload {
   name: string;
   description: string;
   priceNaira: number;
-  compareAtNaira?: number;
+  /** On an update, null clears the value. */
+  compareAtNaira?: number | null;
   category: string;
   coverImage: string;
   gallery?: string[];
   specs?: unknown;
   options?: unknown;
-  tag?: string;
+  tag?: string | null;
   bulkEligible?: boolean;
   inStock?: boolean;
-  stockQty?: number;
+  stockQty?: number | null;
   active?: boolean;
 }
 

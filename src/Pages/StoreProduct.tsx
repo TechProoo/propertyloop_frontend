@@ -1,3 +1,4 @@
+import StoreLogo from "../components/StoreLogo";
 import { useEffect, useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import {
@@ -381,7 +382,7 @@ const StoreProductPage = () => {
                 className="group flex items-center gap-3 rounded-2xl bg-white border border-border-light p-3 hover:border-primary transition-colors"
               >
                 <div className="h-12 w-12 rounded-xl overflow-hidden shrink-0 border border-border-light">
-                  <img src={store.logo} alt="" className="h-full w-full object-cover" />
+                  <StoreLogo logo={store.logo} name={store.name} />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="font-heading font-bold text-primary-dark text-sm flex items-center gap-1 truncate">

@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
+import { ARTISAN_CORNER } from "../config/features";
 
 /* ─── Data ─── */
 
@@ -55,17 +56,24 @@ const problems = [
     solution: "Full agent CRM with pipeline and per-listing analytics",
     icon: <BarChart3 className="w-5 h-5" />,
   },
-  {
-    problem: "No Post-Move Support",
-    reality: "Users leave platform to find plumbers and electricians",
-    solution: "KYC-verified Service Vendors you can message and book",
-    icon: <Wrench className="w-5 h-5" />,
-  },
+  ARTISAN_CORNER
+    ? {
+        problem: "No Post-Move Support",
+        reality: "Users leave platform to find plumbers and electricians",
+        solution: "KYC-verified Service Vendors you can message and book",
+        icon: <Wrench className="w-5 h-5" />,
+      }
+    : {
+        problem: "No Repair History",
+        reality: "Buyers take the seller's word for past work",
+        solution: "A logbook that stays with each home",
+        icon: <Wrench className="w-5 h-5" />,
+      },
 ];
 
-const differentiators = [
+const artisanCards = [
   {
-    title: "Artisan Corner (coming back soon)",
+    title: "Artisan Corner",
     description:
       "Verified home service vendors - plumbers, electricians, builders - bookable and contactable inside the platform. No more hunting for tradespeople after you move in.",
     icon: <Wrench className="w-6 h-6" />,
@@ -80,6 +88,29 @@ const differentiators = [
     image:
       "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
   },
+];
+
+const homeCards = [
+  {
+    title: "Straight to the Agent",
+    description:
+      "Message the listing agent, book a viewing and send your offer from the listing itself. The whole conversation stays in one place.",
+    icon: <Users className="w-6 h-6" />,
+    image:
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=400&fit=crop",
+  },
+  {
+    title: "A Marketplace for the Home",
+    description:
+      "Furniture, materials and lighting from sellers with their own storefronts, in one cart with one checkout.",
+    icon: <Home className="w-6 h-6" />,
+    image:
+      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&h=400&fit=crop",
+  },
+];
+
+const differentiators = [
+  ...(ARTISAN_CORNER ? artisanCards : homeCards),
   {
     title: "Property Logbook",
     description:
@@ -100,7 +131,7 @@ const values = [
   {
     title: "Trust",
     description:
-      "Every agent and vendor is KYC-verified through Smile Identity before they can operate on the platform.",
+      "Agents send us their identity documents, and our team checks them before the verified badge appears.",
     icon: <ShieldCheck className="w-5 h-5" />,
   },
   {
@@ -112,7 +143,7 @@ const values = [
   {
     title: "Community",
     description:
-      "Agents, vendors, and homeowners are all stakeholders. The platform grows when everyone succeeds.",
+      "Agents, buyers, and homeowners are all stakeholders. The platform grows when everyone succeeds.",
     icon: <Heart className="w-5 h-5" />,
   },
 ];
@@ -128,13 +159,13 @@ const timeline = [
     phase: "Phase 2",
     period: "Trust & Data",
     description:
-      "Price history tracking, C of O verification, agent KYC, neighbourhood scorecards, saved searches with alerts, and verified vendor onboarding.",
+      "Price history tracking, C of O verification, agent KYC, neighbourhood scorecards, and saved searches with alerts.",
   },
   {
     phase: "Phase 3",
     period: "Transactions & Tools",
     description:
-      "Shortlet browsing, agent CRM dashboard, and the Artisan Corner launch - connecting buyers, agents, and vendors in one place.",
+      "Shortlet browsing, agent CRM dashboard, and the marketplace - connecting buyers, agents, and sellers in one place.",
   },
   {
     phase: "Phase 4",
@@ -158,7 +189,7 @@ const About = () => {
     <div className="min-h-screen bg-[#f5f0eb]">
       <Seo
         title="About PropertyLoop"
-        description="PropertyLoop is Nigeria's modern real estate platform - built for buyers, agents, and service vendors. Verified listings, secure escrow, and a property logbook on every home."
+        description="PropertyLoop is Nigeria's modern real estate platform - built for buyers, renters and agents. Homes to buy, rent and book, direct messaging, and a property logbook on every home."
         path="/about"
         keywords="about PropertyLoop, real estate platform Nigeria, proptech Nigeria"
       />
@@ -457,7 +488,7 @@ const About = () => {
                 Ready to join PropertyLoop?
               </h2>
               <p className="text-text-secondary text-sm mt-2 max-w-md mx-auto">
-                Whether you're buying, renting, selling, or offering services -
+                Whether you're buying, renting, or selling -
                 PropertyLoop is built for you.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">

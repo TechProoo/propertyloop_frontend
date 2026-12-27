@@ -115,7 +115,7 @@ const LogbookInfo = () => {
                 step: "2",
                 title: "Service Recorded",
                 description:
-                  "Any maintenance, repair, or service is recorded with photos, dates, vendor details, and costs.",
+                  "Any maintenance, repair, or service is recorded with photos, dates, and costs.",
               },
               {
                 step: "3",
