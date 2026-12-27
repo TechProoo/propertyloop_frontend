@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- A standalone page, not a React route: WhatsApp reads these tags without
+         running any JavaScript, so the link shows its own picture and title. -->
+    <title>Countdown to January 1st | PropertyLoop</title>
+    <meta name="description" content="The PropertyLoop New Year promo opens on January 1st. Tap to see the live countdown." />
+    <meta name="theme-color" content="#10291c" />
+    <link rel="canonical" href="https://propertyloop.ng/countdown" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PropertyLoop" />
+    <meta property="og:title" content="Countdown to January 1st" />
+    <meta property="og:description" content="The PropertyLoop New Year promo opens on January 1st. Tap to see the live countdown." />
+    <meta property="og:url" content="https://propertyloop.ng/countdown" />
+    <meta property="og:image" content="https://propertyloop.ng/new-year/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A street of houses with their lights on, and the words January 1st" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400..700&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        background: #10291c;
+        color: #f5f0eb;
+        font: 400 1.125rem/1.5 "Libre Franklin", system-ui, sans-serif;
+        overflow-x: hidden;
+      }
+      header, main { padding-inline: clamp(1.25rem, 3.4vw, 3.5rem); }
+      header { padding-block: 1.25rem; }
+      header a { display: inline-block; }
+      header img { display: block; height: 3.5rem; width: auto; }
+      main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(1.5rem, 4vh, 3rem); padding-block: 1rem 2rem; }
+      h1 { font-size: clamp(1.75rem, 3.4vw, 3.25rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.035em; max-width: 20ch; text-wrap: balance; }
+      .clock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem clamp(1rem, 3vw, 3rem); }
+      .clock b { display: block; font-size: clamp(4rem, 15.5vw, 15rem); font-weight: 500; line-height: 0.86; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+      .clock span { display: block; margin-top: 0.6em; color: #e9bf74; }
+      .clock[hidden], .open[hidden] { display: none; }
+      .open a { display: inline-block; margin-top: 1.25rem; padding: 0.8rem 1.5rem; background: #e9bf74; color: #10291c; font-weight: 600; text-decoration: none; }
+      .open a:hover { background: #f5f0eb; }
+      a:focus-visible { outline: 3px solid #e9bf74; outline-offset: 3px; }
+      .street { display: grid; grid-template-columns: repeat(6, 1fr); align-items: end; border-bottom: 4px solid #c9a26a; }
+      .street svg { display: block; width: 100%; max-height: 36svh; }
+      .pane, .door { fill: #0b1e14; transition: fill 0.5s; }
+      .pane.lit { fill: #ffd98a; }
+      .door.lit { fill: #e9bf74; }
+      @media (min-width: 641px) { .street svg { height: 34svh; } }
+      @media (max-width: 640px) {
+        .clock { grid-template-columns: repeat(3, 1fr); row-gap: 1.5rem; }
+        .clock div:first-child { grid-column: 1 / -1; }
+        .clock div:first-child b { font-size: 42vw; }
+        .clock b { font-size: 23vw; }
+      }
+      @media (prefers-reduced-motion: reduce) { .pane, .door { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/"><img src="/new-year/logo.webp" alt="PropertyLoop home" /></a>
+    </header>
+    <main>
+      <h1 id="title">Our New Year promo opens on January 1st</h1>
+      <div class="clock" id="clock" role="timer" aria-labelledby="title">
+        <div><b data-unit="d">-</b><span>days</span></div>
+        <div><b data-unit="h">-</b><span>hours</span></div>
+        <div><b data-unit="m">-</b><span>minutes</span></div>
+        <div><b data-unit="s">-</b><span>seconds</span></div>
+      </div>
+      <div class="open" id="open" hidden>
+        <p>Happy New Year from all of us at PropertyLoop.</p>
+        <a href="/pricing">See the promo</a>
+      </div>
+    </main>
+    <div class="street" id="street"></div>
+    <script src="/new-year/street.js"></script>
+    <script>
+      // Midnight in Lagos, wherever the visitor is.
+      var END = Date.parse("2027-01-01T00:00:00+01:00");
+      var light = buildStreet(document.getElementById("street"));
+      var units = document.querySelectorAll("[data-unit]");
+
+      function tick() {
+        var left = Math.ceil((END - Date.now()) / 1000);
+        if (left <= 0) {
+          document.getElementById("title").textContent = "Our New Year promo is open";
+          document.getElementById("clock").hidden = true;
+          document.getElementById("open").hidden = false;
+          light(60);
+          return;
+        }
+        var now = {
+          d: Math.floor(left / 86400),
+          h: Math.floor(left / 3600) % 24,
+          m: Math.floor(left / 60) % 60,
+          s: left % 60,
+        };
+        units.forEach(function (el) {
+          var n = now[el.dataset.unit];
+          var text = el.dataset.unit === "d" ? String(n) : String(n).padStart(2, "0");
+          if (el.textContent === text) return;
+          el.textContent = text;
+          var label = el.nextElementSibling;
+          label.textContent = label.textContent.replace(/s$/, "") + (n === 1 ? "" : "s");
+        });
+        light(60 - now.s);
+        // Wake just after the next whole second, so the clock never drifts.
+        setTimeout(tick, ((END - Date.now()) % 1000) + 5);
+      }
+      tick();
+    </script>
+  </body>
+</html>
