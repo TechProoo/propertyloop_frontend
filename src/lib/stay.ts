@@ -6,8 +6,6 @@ import type { ShortletBookingStatus } from "../api/types";
 
 export const MAX_NIGHTS = 90;
 export const MAX_GUESTS = 10;
-/** Matches the server, which works out the final price. */
-const SERVICE_FEE = 0.1;
 const DAY = 86_400_000;
 
 export type TakenStay = { checkIn: string; checkOut: string };
@@ -61,15 +59,10 @@ export function dayLabel(key: string): string {
 export const stayLabel = (s: TakenStay) =>
   `${dayLabel(s.checkIn)} to ${dayLabel(s.checkOut)}`;
 
-export const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
+export const count = (n: number, one: string) =>
+  `${n} ${one}${n === 1 ? "" : "s"}`;
 
 export const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`;
-
-export function stayPrice(nightly: number, nights: number) {
-  const subtotal = nightly * nights;
-  const serviceFee = Math.round(subtotal * SERVICE_FEE);
-  return { subtotal, serviceFee, total: subtotal + serviceFee };
-}
 
 export const STAY_STATUS: Record<ShortletBookingStatus, string> = {
   PENDING: "Waiting for the host",
@@ -81,7 +74,17 @@ export const STAY_STATUS: Record<ShortletBookingStatus, string> = {
 
 /** The server's own words when it has some. */
 export function serverMessage(err: unknown, fallback: string): string {
-  const message = (err as { response?: { data?: { message?: string | string[] } } })
-    ?.response?.data?.message;
+  const message = (
+    err as { response?: { data?: { message?: string | string[] } } }
+  )?.response?.data?.message;
   return (Array.isArray(message) ? message.join(". ") : message) || fallback;
 }
+
+/** "29 December 2026" */
+export const fullDay = (key: string) =>
+  new Date(utc(key)).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });

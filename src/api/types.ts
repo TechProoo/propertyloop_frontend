@@ -754,6 +754,7 @@ export interface AgentStats {
     upcoming: number;
   };
   stays?: { waiting: number };
+  rentalApplications?: { waiting: number };
 }
 
 export interface VendorStats {

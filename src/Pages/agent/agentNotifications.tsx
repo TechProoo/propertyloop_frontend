@@ -102,6 +102,18 @@ export function buildAgentNotifications(
     });
   }
 
+  if ((stats?.rentalApplications?.waiting ?? 0) > 0) {
+    const n = stats!.rentalApplications!.waiting;
+    list.push({
+      id: `rental-applications-${n}`,
+      icon: <ClipboardCheck className="w-[18px] h-[18px]" />,
+      title: `${plural(n, "rental application", "rental applications")} waiting`,
+      desc: "Accept or decline so the applicant knows where they stand.",
+      to: "/agent-dashboard/viewings",
+      tone: "action",
+    });
+  }
+
   // 4. Upcoming viewings.
   if ((stats?.viewings.upcoming ?? 0) > 0) {
     const n = stats!.viewings.upcoming;

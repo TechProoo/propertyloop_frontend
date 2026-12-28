@@ -1,24 +1,22 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, CheckCircle, Minus, Plus } from "lucide-react";
 import {
-  ArrowRight,
-  ArrowLeft,
-  CheckCircle,
-  MapPin,
-  Bed,
-  Bath,
-  Minus,
-  Plus,
-  Star,
-  Loader2,
-} from "lucide-react";
-import Navbar from "../components/Home/Navbar";
-import Footer from "../components/Home/Footer";
+  Actions,
+  BookingShell,
+  CARD,
+  FIELD,
+  Heading,
+  HomeSummary,
+  LABEL,
+  Problem,
+  Round,
+  SentTick,
+} from "../components/booking/ui";
 import listingsService from "../api/services/listings";
 import shortletBookingsService from "../api/services/shortletBookings";
 import { useAuth } from "../context/AuthContext";
-import { handleBannerError } from "../lib/bannerFallback";
 import {
   addDays,
   clashWith,
@@ -31,7 +29,6 @@ import {
   nightsBetween,
   serverMessage,
   stayLabel,
-  stayPrice,
   type TakenStay,
 } from "../lib/stay";
 import type { Listing } from "../api/types";
@@ -46,13 +43,6 @@ const stepLabels: Record<(typeof steps)[number], string> = {
   details: "Your details",
   review: "Review",
 };
-
-const CARD =
-  "bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)]";
-const FIELD =
-  "w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors";
-const LABEL =
-  "text-xs font-heading font-semibold text-primary-dark mb-1.5 block";
 
 const PAYMENT_NOTE =
   "You won't be charged here. Once the host accepts, you arrange payment and arrival with them directly.";
@@ -126,8 +116,13 @@ const ShortletBooking = () => {
 
   if (!listing || listing.type !== "SHORTLET" || listing.status !== "ACTIVE") {
     return (
-      <Shell>
-        <div className={`${CARD} max-w-lg mx-auto mb-20 p-8 sm:p-10 text-center`}>
+      <BookingShell
+        back={{ to: "/shortlet", label: "Shortlet" }}
+        here="Request to book"
+      >
+        <div
+          className={`${CARD} max-w-lg mx-auto mb-20 p-8 sm:p-10 text-center`}
+        >
           <h1 className="font-heading font-bold text-primary-dark text-xl">
             {listing ? "Not taking bookings" : "Pick a shortlet first"}
           </h1>
@@ -143,7 +138,7 @@ const ShortletBooking = () => {
             Browse shortlets <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-      </Shell>
+      </BookingShell>
     );
   }
 
@@ -153,7 +148,7 @@ const ShortletBooking = () => {
   };
 
   const nights = nightsBetween(checkIn, checkOut);
-  const { subtotal, serviceFee, total } = stayPrice(listing.priceNaira, nights);
+  const total = listing.priceNaira * nights;
   const clash = clashWith(checkIn, checkOut, taken);
   const dateProblem = !nights
     ? "Pick a check-out day after your check-in day."
@@ -210,7 +205,10 @@ const ShortletBooking = () => {
   };
 
   return (
-    <Shell>
+    <BookingShell
+      back={{ to: "/shortlet", label: "Shortlet" }}
+      here="Request to book"
+    >
       {step !== "sent" && (
         <div className="flex items-center justify-center gap-2 mb-8">
           {steps.map((s, i) => (
@@ -422,12 +420,9 @@ const ShortletBooking = () => {
                     ))}
                   </dl>
                   <div className="mt-4 bg-bg-accent rounded-2xl p-4">
-                    <PriceLine
-                      label={`${naira(listing.priceNaira)} × ${count(nights, "night")}`}
-                      value={naira(subtotal)}
-                    />
-                    <PriceLine label="Service fee" value={naira(serviceFee)} />
-                    <div className="h-px bg-border-light my-2.5" />
+                    <p className="text-sm text-text-secondary mb-1">
+                      {naira(listing.priceNaira)} × {count(nights, "night")}
+                    </p>
                     <div className="flex justify-between items-baseline">
                       <span className="font-heading font-bold text-primary-dark">
                         Total
@@ -461,14 +456,7 @@ const ShortletBooking = () => {
 
               {step === "sent" && (
                 <div className="text-center py-3">
-                  <motion.div
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="w-16 h-16 rounded-full bg-primary flex items-center justify-center mx-auto mb-5 shadow-lg shadow-glow/40"
-                  >
-                    <CheckCircle className="w-8 h-8 text-white" />
-                  </motion.div>
+                  <SentTick />
                   <h2 className="font-heading font-bold text-primary-dark text-xl">
                     Request sent
                   </h2>
@@ -499,176 +487,10 @@ const ShortletBooking = () => {
           </AnimatePresence>
         </div>
 
-        {/* The home being booked */}
-        <div className="lg:w-85 shrink-0">
-          <div
-            className={`${CARD} overflow-hidden sticky top-[calc(2rem+var(--dl-bar-h))]`}
-          >
-            <img
-              src={listing.coverImage}
-              alt={listing.title}
-              onError={handleBannerError}
-              className="w-full h-44 object-cover"
-            />
-            <div className="p-5">
-              <p className="font-heading font-bold text-primary-dark text-xl">
-                {naira(listing.priceNaira)}{" "}
-                <span className="text-text-secondary text-sm font-normal">
-                  a night
-                </span>
-              </p>
-              <h3 className="font-medium text-primary-dark text-sm mt-1.5">
-                {listing.title}
-              </h3>
-              <p className="text-text-secondary text-xs flex items-center gap-1 mt-1">
-                <MapPin className="w-3 h-3 shrink-0" />{" "}
-                {listing.address || listing.location}
-              </p>
-              <div className="flex items-center gap-3 text-text-secondary text-xs mt-3">
-                {listing.rating > 0 && (
-                  <span className="flex items-center gap-1">
-                    <Star className="w-3 h-3 text-[#F5A623] fill-[#F5A623]" />{" "}
-                    {listing.rating}
-                  </span>
-                )}
-                {listing.beds > 0 && (
-                  <span className="flex items-center gap-1">
-                    <Bed className="w-3 h-3" /> {count(listing.beds, "bed")}
-                  </span>
-                )}
-                {listing.baths > 0 && (
-                  <span className="flex items-center gap-1">
-                    <Bath className="w-3 h-3" />{" "}
-                    {count(listing.baths, "bath")}
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
+        <HomeSummary listing={listing} per="a night" />
       </div>
-    </Shell>
+    </BookingShell>
   );
 };
-
-function Shell({ children }: { children: ReactNode }) {
-  return (
-    <div className="min-h-screen bg-[#f5f0eb]">
-      <Navbar />
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
-            <Link to="/" className="hover:text-primary transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link
-              to="/shortlet"
-              className="hover:text-primary transition-colors"
-            >
-              Shortlet
-            </Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">
-              Request to book
-            </span>
-          </div>
-          {children}
-        </div>
-      </main>
-      <Footer />
-    </div>
-  );
-}
-
-const Heading = ({ children }: { children: ReactNode }) => (
-  <h2 className="font-heading font-bold text-primary-dark text-lg mb-5">
-    {children}
-  </h2>
-);
-
-const Problem = ({ children }: { children: ReactNode }) => (
-  <p
-    role="alert"
-    className="mt-5 rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700"
-  >
-    {children}
-  </p>
-);
-
-const PriceLine = ({ label, value }: { label: string; value: string }) => (
-  <div className="flex justify-between text-sm py-0.5">
-    <span className="text-text-secondary">{label}</span>
-    <span className="text-primary-dark font-medium">{value}</span>
-  </div>
-);
-
-function Round({
-  label,
-  disabled,
-  onClick,
-  children,
-}: {
-  label: string;
-  disabled: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      disabled={disabled}
-      onClick={onClick}
-      className="w-10 h-10 rounded-full bg-bg-accent flex items-center justify-center text-primary-dark hover:bg-primary hover:text-white transition-all disabled:opacity-40 disabled:pointer-events-none"
-    >
-      {children}
-    </button>
-  );
-}
-
-function Actions({
-  label,
-  onNext,
-  onBack,
-  disabled,
-  busy,
-}: {
-  label: string;
-  onNext: () => void;
-  onBack?: () => void;
-  disabled?: boolean;
-  busy?: boolean;
-}) {
-  return (
-    <div className="flex items-center justify-between mt-6">
-      {onBack ? (
-        <button
-          type="button"
-          onClick={onBack}
-          disabled={busy}
-          className="h-11 flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-primary transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" /> Back
-        </button>
-      ) : (
-        <span />
-      )}
-      <button
-        type="button"
-        onClick={onNext}
-        disabled={disabled || busy}
-        className="h-11 flex items-center gap-2 px-8 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:pointer-events-none"
-      >
-        {label}
-        {busy ? (
-          <Loader2 className="w-4 h-4 animate-spin" />
-        ) : (
-          <ArrowRight className="w-4 h-4" />
-        )}
-      </button>
-    </div>
-  );
-}
 
 export default ShortletBooking;

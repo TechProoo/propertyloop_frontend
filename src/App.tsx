@@ -49,7 +49,7 @@ import AgentPartnerStock from "./Pages/agent/PartnerStock";
 import AgentPartnership from "./Pages/agent/Partnership";
 import ServiceEscrow from "./Pages/ServiceEscrow";
 import ShortletBooking from "./Pages/ShortletBooking";
-import RentalEscrow from "./Pages/RentalEscrow";
+import RentalApplication from "./Pages/RentalApplication";
 import Contact from "./Pages/Contact";
 import Legal from "./Pages/Legal";
 import Careers from "./Pages/Careers";
@@ -301,7 +301,7 @@ function AppContent() {
           )}
           <Route path="/payment-callback" element={<PaymentCallback />} />
           <Route path="/shortlet-booking" element={<ShortletBooking />} />
-          <Route path="/rental-escrow" element={<RentalEscrow />} />
+          <Route path="/apply-to-rent" element={<RentalApplication />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/blog" element={<Blog />} />

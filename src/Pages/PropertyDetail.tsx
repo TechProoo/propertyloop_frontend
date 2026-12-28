@@ -1029,6 +1029,16 @@ const PropertyDetail = () => {
                     </Link>
                   )}
 
+                  {listing.type === "RENT" && listing.status === "ACTIVE" && (
+                    <Link
+                      to={`/apply-to-rent?listingId=${listing.id}`}
+                      className="mb-2.5 h-11 w-full rounded-full bg-primary-dark text-white text-sm font-bold hover:bg-primary transition-colors inline-flex items-center justify-center gap-2"
+                    >
+                      <FileText className="w-4 h-4" />
+                      Apply to rent
+                    </Link>
+                  )}
+
                   {/* Contact buttons */}
                   <div className="flex flex-col gap-2.5">
                     <button

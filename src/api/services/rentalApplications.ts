@@ -6,44 +6,49 @@ export interface CreateRentalApplicationPayload {
   applicantName: string;
   applicantPhone: string;
   applicantEmail?: string;
-  deposit: number;
-  agencyFee: number;
-  legalFee: number;
   leaseDuration: string;
+  /** Calendar day, "2026-12-29". */
   startDate: string;
-  paymentMethod?: string;
 }
 
+type Page = { page?: number; limit?: number };
+
+const at = (id: string, action: string) =>
+  api
+    .post<RentalApplication>(`/rental-applications/${id}/${action}`)
+    .then((r) => r.data);
+
 const rentalApplicationsService = {
-  async create(payload: CreateRentalApplicationPayload): Promise<RentalApplication> {
-    const { data } = await api.post<RentalApplication>("/rental-applications", payload);
+  async create(
+    payload: CreateRentalApplicationPayload,
+  ): Promise<RentalApplication> {
+    const { data } = await api.post<RentalApplication>(
+      "/rental-applications",
+      payload,
+    );
     return data;
   },
 
-  async list(params?: { page?: number; limit?: number }): Promise<Paginated<RentalApplication>> {
-    const { data } = await api.get<Paginated<RentalApplication>>("/rental-applications", { params });
+  async list(params?: Page): Promise<Paginated<RentalApplication>> {
+    const { data } = await api.get<Paginated<RentalApplication>>(
+      "/rental-applications",
+      { params },
+    );
     return data;
   },
 
-  async getById(id: string): Promise<RentalApplication> {
-    const { data } = await api.get<RentalApplication>(`/rental-applications/${id}`);
+  /** Applications for this agent's own listings. */
+  async listReceived(params?: Page): Promise<Paginated<RentalApplication>> {
+    const { data } = await api.get<Paginated<RentalApplication>>(
+      "/rental-applications/received",
+      { params },
+    );
     return data;
   },
 
-  async markDepositPaid(id: string): Promise<RentalApplication> {
-    const { data } = await api.post<RentalApplication>(`/rental-applications/${id}/deposit-paid`);
-    return data;
-  },
-
-  async sign(id: string): Promise<RentalApplication> {
-    const { data } = await api.post<RentalApplication>(`/rental-applications/${id}/sign`);
-    return data;
-  },
-
-  async cancel(id: string): Promise<RentalApplication> {
-    const { data } = await api.post<RentalApplication>(`/rental-applications/${id}/cancel`);
-    return data;
-  },
+  accept: (id: string) => at(id, "accept"),
+  decline: (id: string) => at(id, "decline"),
+  cancel: (id: string) => at(id, "cancel"),
 };
 
 export default rentalApplicationsService;

@@ -137,7 +137,7 @@ const legalContent: Record<string, { title: string; icon: React.ReactNode; updat
   "agent-agreement": {
     title: "Agent Agreement",
     icon: <Handshake className="w-6 h-6" />,
-    updated: "March 1, 2026",
+    updated: "December 28, 2026",
     sections: [
       { id: "eligibility", title: "1. Eligibility & KYC", content: [
         "To list properties on PropertyLoop, you must be a registered real estate agent or work for a registered agency. All agents must complete KYC verification through Smile Identity, providing a valid government-issued ID, proof of address, and agency registration documents.",
@@ -148,7 +148,7 @@ const legalContent: Record<string, { title: string; icon: React.ReactNode; updat
         "Agents must not inflate prices, misrepresent property conditions, or list properties they are not authorised to sell or rent. Violations result in listing removal and potential account suspension.",
       ]},
       { id: "commission", title: "3. Commission & Fees", content: [
-        "PropertyLoop does not charge agents to list properties. We earn through service fees on completed transactions (5% on sales, 5% on rental deposits). Agents set their own agency fees separately.",
+        "PropertyLoop does not charge agents to list properties and takes no commission or service fee on their sales or rentals. Agents set their own agency fees separately.",
       ]},
       { id: "crm", title: "4. Agent CRM & Tools", content: [
         "An active ₦5,000 monthly subscription is required for agent access on the website and app. The subscription renews monthly through Paystack until you turn off automatic renewal. You retain access until the end of the period you have paid for.",
