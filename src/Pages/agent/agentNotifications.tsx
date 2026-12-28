@@ -89,6 +89,19 @@ export function buildAgentNotifications(
     });
   }
 
+  // Guests waiting to hear about a shortlet.
+  if ((stats?.stays?.waiting ?? 0) > 0) {
+    const n = stats!.stays!.waiting;
+    list.push({
+      id: `stay-requests-${n}`,
+      icon: <CalendarDays className="w-[18px] h-[18px]" />,
+      title: `${plural(n, "booking request", "booking requests")} waiting`,
+      desc: "Accept or decline before the guest books elsewhere.",
+      to: "/agent-dashboard/viewings",
+      tone: "action",
+    });
+  }
+
   // 4. Upcoming viewings.
   if ((stats?.viewings.upcoming ?? 0) > 0) {
     const n = stats!.viewings.upcoming;

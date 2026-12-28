@@ -753,6 +753,7 @@ export interface AgentStats {
     total: number;
     upcoming: number;
   };
+  stays?: { waiting: number };
 }
 
 export interface VendorStats {

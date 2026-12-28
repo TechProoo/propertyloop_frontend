@@ -94,6 +94,7 @@ const Shortlet = () => {
     sqft: l.sqft,
     rating: l.rating,
     agent: l.agent?.name || l.agent?.agency || "Agent",
+    tel: formatTel(l.agent?.phone),
     amenities: [] as string[],
   }));
 
@@ -666,7 +667,7 @@ const Shortlet = () => {
                               </p>
                             </motion.div>
 
-                            <div className="flex gap-4">
+                            {listing.tel && (
                               <motion.a
                                 initial={{ opacity: 0, scale: 0.5, y: 20 }}
                                 animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -675,7 +676,7 @@ const Shortlet = () => {
                                   duration: 0.4,
                                   ease: [0.23, 1, 0.32, 1],
                                 }}
-                                href={formatTel("+2341234567890")}
+                                href={listing.tel}
                                 className="flex flex-col items-center gap-2"
                               >
                                 <div className="w-14 h-14 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-primary-dark transition-all duration-300">
@@ -685,7 +686,7 @@ const Shortlet = () => {
                                   Call
                                 </span>
                               </motion.a>
-                            </div>
+                            )}
 
                             <motion.button
                               initial={{ opacity: 0, y: 15 }}
@@ -695,11 +696,18 @@ const Shortlet = () => {
                                 duration: 0.35,
                                 ease: [0.23, 1, 0.32, 1],
                               }}
-                              onClick={() => navigate("/shortlet-booking")}
+                              onClick={() => {
+                                const stay = new URLSearchParams({
+                                  listingId: listing.id,
+                                });
+                                if (checkIn) stay.set("checkIn", checkIn);
+                                if (checkOut) stay.set("checkOut", checkOut);
+                                navigate(`/shortlet-booking?${stay}`);
+                              }}
                               className="mt-1 h-10 px-6 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-sm font-medium hover:bg-white hover:text-primary-dark transition-all duration-300 inline-flex items-center gap-2"
                             >
                               <Calendar className="w-4 h-4" />
-                              Book Now
+                              Request to book
                             </motion.button>
 
                             <motion.p

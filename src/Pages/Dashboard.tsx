@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import FinishProfile from "../components/FinishProfile";
+import MyStays from "../components/Dashboard/MyStays";
 import { ARTISAN_CORNER } from "../config/features";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -2388,6 +2389,8 @@ const Dashboard = () => {
                       </div>
                     </div>
                   </div>
+
+                  <MyStays />
 
                   {viewingsLoading ? (
                     <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-14 px-6 text-center">

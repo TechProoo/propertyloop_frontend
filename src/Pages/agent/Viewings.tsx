@@ -3,6 +3,7 @@ import { CalendarDays } from "lucide-react";
 import viewingsService from "../../api/services/viewings";
 import type { Viewing, ViewingStatus } from "../../api/types";
 import { toast } from "../../lib/toast";
+import StayRequests from "../../components/agent/StayRequests";
 import { C, Card, PageHeader, StatusPill, EmptyState, BouncyLoader } from "../../components/agent/ui";
 
 const WEEKDAY = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -138,6 +139,7 @@ export default function AgentViewings() {
 
       <div className="mt-[18px] grid gap-4 items-start grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="flex flex-col gap-4 min-w-0">
+          <StayRequests />
           {loading ? (
             <Card><BouncyLoader className="py-6" /></Card>
           ) : grouped.length === 0 ? (

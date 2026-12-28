@@ -9,7 +9,6 @@ export interface CreateShortletBookingPayload {
   guests: number;
   checkIn: string;
   checkOut: string;
-  paymentMethod?: string;
 }
 
 const shortletBookingsService = {
@@ -30,6 +29,39 @@ const shortletBookingsService = {
     const { data } = await api.get<Paginated<ShortletBooking>>(
       "/shortlet-bookings",
       { params },
+    );
+    return data;
+  },
+
+  /** Nights already promised to other guests. */
+  async taken(
+    listingId: string,
+  ): Promise<{ checkIn: string; checkOut: string }[]> {
+    const { data } = await api.get(`/shortlet-bookings/taken/${listingId}`);
+    return data;
+  },
+
+  async listForHost(params?: {
+    page?: number;
+    limit?: number;
+  }): Promise<Paginated<ShortletBooking>> {
+    const { data } = await api.get<Paginated<ShortletBooking>>(
+      "/shortlet-bookings/host",
+      { params },
+    );
+    return data;
+  },
+
+  async accept(id: string): Promise<ShortletBooking> {
+    const { data } = await api.post<ShortletBooking>(
+      `/shortlet-bookings/${id}/accept`,
+    );
+    return data;
+  },
+
+  async decline(id: string): Promise<ShortletBooking> {
+    const { data } = await api.post<ShortletBooking>(
+      `/shortlet-bookings/${id}/decline`,
     );
     return data;
   },
