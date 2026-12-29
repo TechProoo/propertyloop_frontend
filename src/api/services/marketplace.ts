@@ -117,6 +117,8 @@ export interface MarketplaceOrder {
   yourShareNaira?: number;
   yourDeliveryNaira?: number;
   delivered?: boolean;
+  /** Money already returned to the buyer. Less than the total on a part refund. */
+  refundedNaira?: number;
   paidAt?: string;
   placedAt: string;
   items: {

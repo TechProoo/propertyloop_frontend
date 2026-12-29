@@ -33,6 +33,21 @@ import marketplaceService, {
 } from "../api/services/marketplace";
 import type { Storefront } from "../data/storefronts";
 
+const ORDER_LABEL = {
+  delivered: { text: "Delivered", tone: "bg-green-50 text-green-700" },
+  waiting: { text: "Paid, to deliver", tone: "bg-amber-50 text-amber-700" },
+  DISPUTED: { text: "Buyer reported a problem", tone: "bg-red-50 text-red-700" },
+  REFUNDED: { text: "Refunded", tone: "bg-red-50 text-red-700" },
+  partRefund: { text: "Partly refunded", tone: "bg-amber-50 text-amber-700" },
+};
+
+const orderLabel = (o: MarketplaceOrder) => {
+  if (o.status === "DISPUTED") return ORDER_LABEL.DISPUTED;
+  if (o.status === "REFUNDED")
+    return (o.refundedNaira ?? o.total) < o.total ? ORDER_LABEL.partRefund : ORDER_LABEL.REFUNDED;
+  return ORDER_LABEL[o.delivered ? "delivered" : "waiting"];
+};
+
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
 type Tab = "storefront" | "products" | "orders" | "earnings";
@@ -69,6 +84,10 @@ const MarketplaceVendorDashboard = () => {
       .then((a) => setNeedsBank(!a))
       .catch(() => {});
   }, []);
+
+  /** Keeps the "Your store is empty" note right without a reload. */
+  const countProducts = (change: number) =>
+    setStore((s) => s && { ...s, productsCount: Math.max(0, (s.productsCount ?? 0) + change) });
 
   const loadProducts = () => {
     marketplaceService
@@ -296,6 +315,7 @@ const MarketplaceVendorDashboard = () => {
                                   setProducts((prev) =>
                                     prev.filter((x) => x.id !== p.id),
                                   );
+                                  countProducts(-1);
                                   toast.success("Product removed.");
                                 } catch {
                                   toast.error("Couldn't remove.");
@@ -353,11 +373,11 @@ const MarketplaceVendorDashboard = () => {
                       </div>
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                          o.delivered ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700"
+                          orderLabel(o).tone
                         }`}
                       >
-                        {o.delivered && <Check className="h-3 w-3" />}
-                        {o.delivered ? "Delivered" : "Paid, to deliver"}
+                        {orderLabel(o) === ORDER_LABEL.delivered && <Check className="h-3 w-3" />}
+                        {orderLabel(o).text}
                       </span>
                     </div>
                     <ul className="mt-3 space-y-1.5">
@@ -394,14 +414,26 @@ const MarketplaceVendorDashboard = () => {
                       · {o.buyerPhone}
                       {o.notes && <span className="block mt-1">Buyer's note: {o.notes}</span>}
                     </p>
-                    {o.yourShareNaira !== undefined && (
+                    {orderLabel(o) === ORDER_LABEL.partRefund && (
+                      <p className="mt-1 text-sm text-amber-700">
+                        {naira(o.refundedNaira ?? 0)} of this order went back to the buyer.
+                      </p>
+                    )}
+                    {!o.delivered && [ORDER_LABEL.DISPUTED, ORDER_LABEL.REFUNDED].includes(orderLabel(o)) && (
+                      <p className="mt-1 text-sm text-red-700">
+                        {o.status === "DISPUTED"
+                          ? "Our team is looking into it. Hold on to this order until you hear from us."
+                          : "The buyer was refunded. Do not send this order."}
+                      </p>
+                    )}
+                    {o.yourShareNaira !== undefined && o.status !== "REFUNDED" && (
                       <p className="mt-1 text-xs text-text-secondary">
                         You get{" "}
                         <span className="text-primary-dark font-semibold">{naira(o.yourShareNaira)}</span>
                         {!!o.yourDeliveryNaira && `, with ${naira(o.yourDeliveryNaira)} for delivery`}
                       </p>
                     )}
-                    {o.delivered === false && (
+                    {o.delivered === false && orderLabel(o) === ORDER_LABEL.waiting && (
                       <DeliveredButton
                         orderId={o.id}
                         onDone={() =>
@@ -491,6 +523,7 @@ const MarketplaceVendorDashboard = () => {
             setEditing(null);
           }}
           onSaved={(saved) => {
+            if (!editing) countProducts(1);
             setProducts((prev) =>
               prev.some((p) => p.id === saved.id)
                 ? prev.map((p) => (p.id === saved.id ? saved : p))

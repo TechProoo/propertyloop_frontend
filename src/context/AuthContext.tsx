@@ -106,6 +106,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const refreshUser = useCallback(async () => {
+    // Signed out, a failed /auth/me would send the whole page to /login.
+    if (!tokens.getUser()) return;
     try {
       const fresh = await authService.me();
       setUser(fresh);

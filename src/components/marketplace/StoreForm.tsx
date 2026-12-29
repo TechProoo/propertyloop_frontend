@@ -93,7 +93,7 @@ export default function StoreForm({ store, onSaved }: { store: Storefront | null
       banner: form.banner,
       accent: form.accent,
       category: form.category,
-      location: form.location.trim() || "Lagos",
+      location: form.location.trim() || "Nigeria",
       phone: form.phone.trim(),
       email: form.email.trim(),
       established: form.established,
