@@ -395,7 +395,9 @@ const MarketplaceVendorDashboard = () => {
                       label: "Net earnings",
                       value: naira(earnings.netNaira),
                       icon: <Wallet className="h-5 w-5" />,
-                      hint: "After commission",
+                      hint: earnings.deliveryNaira
+                        ? `Includes ${naira(earnings.deliveryNaira)} for delivery`
+                        : "After commission",
                     },
                     {
                       label: "Gross sales",

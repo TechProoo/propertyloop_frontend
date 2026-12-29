@@ -6,6 +6,9 @@ import {
   LayoutDashboard,
   Briefcase,
   ArrowRight,
+  Store,
+  Package,
+  Wallet,
 } from "lucide-react";
 
 interface Props {
@@ -61,26 +64,26 @@ const roleConfig = {
     ],
   },
   vendor: {
-    heading: "Application submitted!",
+    heading: "Your account is ready!",
     subheading:
-      "We'll verify your profile and onboard you within 24–48 hours.",
+      "Confirm your email, then open your store and add your first product.",
     cta: "Verify Email",
     ctaHref: "/verify-email-required",
     features: [
       {
-        icon: <Briefcase className="w-5 h-5" />,
-        title: "Receive Job Requests",
-        desc: "Get notified when homeowners in your area need your services.",
+        icon: <Store className="w-5 h-5" />,
+        title: "Open Your Store",
+        desc: "Add your logo, banner and colours. Your store gets its own link to share.",
       },
       {
-        icon: <LayoutDashboard className="w-5 h-5" />,
-        title: "Manage Your Schedule",
-        desc: "Accept or decline jobs and manage your calendar in one place.",
+        icon: <Package className="w-5 h-5" />,
+        title: "Add Your Products",
+        desc: "Put up photos, prices and stock. Buyers can order as soon as they are listed.",
       },
       {
-        icon: <Search className="w-5 h-5" />,
-        title: "Build Your Reputation",
-        desc: "Earn reviews and ratings that help you win more jobs over time.",
+        icon: <Wallet className="w-5 h-5" />,
+        title: "Get Paid to Your Bank",
+        desc: "Add your bank details, and your share of each sale goes to your account.",
       },
     ],
   },

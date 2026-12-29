@@ -9,18 +9,8 @@ import { toast } from "../../lib/toast";
 import { Chip, Group, LiveArea, Note } from "../form/kit";
 import { HouseLights, LiveField, Shake, SubmitButton } from "../Onboarding/live";
 import ImageDrop from "./ImageDrop";
+import { STORE_CATEGORIES } from "../../lib/storeCategories";
 
-const CATEGORIES = [
-  "Furniture & Interiors",
-  "Building Materials",
-  "Lighting & Decor",
-  "Smart Home",
-  "Tools & Hardware",
-  "Landscaping",
-  "Kitchen & Bath",
-  "Appliances",
-  "Other",
-];
 const ORDER = ["banner", "logo", "name", "category", "tagline", "phone", "email", "accent", "promo"];
 
 export default function StoreForm({ store, onSaved }: { store: Storefront | null; onSaved: (s: Storefront) => void }) {
@@ -68,7 +58,7 @@ export default function StoreForm({ store, onSaved }: { store: Storefront | null
     !missing.phone && !missing.email,
   ];
   // Keep a category that is not in the list, so saving does not change it.
-  const categories = form.category && !CATEGORIES.includes(form.category) ? [form.category, ...CATEGORIES] : CATEGORIES;
+  const categories = form.category && !STORE_CATEGORIES.includes(form.category) ? [form.category, ...STORE_CATEGORIES] : STORE_CATEGORIES;
 
   const save = async (e: FormEvent) => {
     e.preventDefault();

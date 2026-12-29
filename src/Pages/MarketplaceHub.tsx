@@ -31,6 +31,7 @@ import marketplaceService, {
   type ProductWithStore,
 } from "../api/services/marketplace";
 import { useStoreCart } from "../context/StoreCartContext";
+import { matchesSearch, sameCategory } from "../lib/storeCategories";
 
 /* ─── Hub ────────────────────────────────────────────────────────────────────
  *
@@ -52,6 +53,38 @@ const CATEGORIES = [
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
+const ProductCard = ({ p }: { p: ProductWithStore }) => (
+  <Link
+    to={`/store/${p.storeSlug}/product/${p.id}`}
+    className="group relative overflow-hidden rounded-3xl bg-white border border-border-light shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
+  >
+    <div className="aspect-square overflow-hidden">
+      <img
+        src={p.image}
+        alt={p.name}
+        className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+      />
+    </div>
+    <div className="p-4">
+      <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
+        {p.storeName}
+      </p>
+      <h3 className="font-heading font-bold text-primary-dark text-sm mt-0.5 line-clamp-2">
+        {p.name}
+      </h3>
+      <div className="mt-3 flex items-center justify-between">
+        <p className="font-heading font-bold text-primary-dark text-base">
+          {naira(p.priceNaira)}
+        </p>
+        <span className="inline-flex items-center gap-1 text-xs text-text-secondary">
+          <Star className="h-3 w-3 text-[#F5A623] fill-[#F5A623]" />
+          {p.rating.toFixed(1)}
+        </span>
+      </div>
+    </div>
+  </Link>
+);
+
 /* ─── Page ───────────────────────────────────────────────────────────────── */
 
 const MarketplaceHub = () => {
@@ -65,6 +98,7 @@ const MarketplaceHub = () => {
 
   const [liveStores, setLiveStores] = useState<StoreTeaser[]>([]);
   const [trending, setTrending] = useState<ProductWithStore[]>([]);
+  const [found, setFound] = useState<{ q: string; items: ProductWithStore[]; total: number }>();
 
   useEffect(() => {
     let cancelled = false;
@@ -85,6 +119,35 @@ const MarketplaceHub = () => {
     };
   }, []);
 
+  // Products for whatever is typed, once the typing pauses.
+  const search = query.trim();
+  useEffect(() => {
+    if (!search) return;
+    let cancelled = false;
+    const wait = setTimeout(() => {
+      marketplaceService
+        .listProducts({ search, limit: 8 })
+        .then((res) => {
+          if (!cancelled) setFound({ q: search, items: res.items, total: res.total });
+        })
+        .catch(() => {
+          if (!cancelled) setFound({ q: search, items: [], total: 0 });
+        });
+    }, 300);
+    return () => {
+      cancelled = true;
+      clearTimeout(wait);
+    };
+  }, [search]);
+  const searching = !!search && found?.q !== search;
+  const foundProducts = search && !searching ? found!.items : [];
+  const allProductsLink = search
+    ? `/marketplace/products?q=${encodeURIComponent(search)}`
+    : "/marketplace/products";
+
+  const showResults = () =>
+    document.getElementById("results")?.scrollIntoView({ behavior: "smooth" });
+
   const featuredStores = useMemo<StoreTeaser[]>(
     () => [...liveStores, ...TEASER_STORES],
     [liveStores],
@@ -92,11 +155,9 @@ const MarketplaceHub = () => {
 
   const visibleStores = featuredStores.filter((s) => {
     const matchesCategory =
-      activeCategory === "All" || s.category === activeCategory;
+      activeCategory === "All" || sameCategory(s.category, activeCategory);
     const matchesQuery =
-      !query ||
-      s.name.toLowerCase().includes(query.toLowerCase()) ||
-      s.tagline.toLowerCase().includes(query.toLowerCase());
+      !search || matchesSearch(search, s.name, s.tagline, s.category);
     return matchesCategory && matchesQuery;
   });
 
@@ -137,24 +198,41 @@ const MarketplaceHub = () => {
               Shop vendors for furniture, building materials, lighting, smart home and more. Each one runs its own branded storefront, checkout is secured by PropertyLoop.
             </p>
 
-            <div className="mt-8 bg-white/10 backdrop-blur-md border border-white/15 rounded-full p-2 flex items-center gap-2">
+            <form
+              role="search"
+              onSubmit={(e) => {
+                e.preventDefault();
+                showResults();
+              }}
+              className="mt-8 bg-white/10 backdrop-blur-md border border-white/15 rounded-full p-2 flex items-center gap-2"
+            >
               <div className="flex-1 relative">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search stores, categories or products"
+                  aria-label="Search stores, categories or products"
+                  enterKeyHint="search"
                   className="w-full h-11 pl-11 pr-4 bg-transparent text-white placeholder:text-white/50 text-sm focus:outline-none"
                 />
               </div>
-              <Link
-                to="/marketplace/products"
-                className="shrink-0 h-11 px-6 rounded-full bg-white text-primary-dark text-sm font-bold hover:bg-white/90 transition-colors inline-flex items-center gap-2"
-              >
-                <Search className="h-4 w-4" />
-                Browse all
-              </Link>
-            </div>
+              {search ? (
+                <button
+                  type="submit"
+                  className="shrink-0 h-11 px-6 rounded-full bg-white text-primary-dark text-sm font-bold hover:bg-white/90 transition-colors"
+                >
+                  Search
+                </button>
+              ) : (
+                <Link
+                  to="/marketplace/products"
+                  className="shrink-0 h-11 px-6 rounded-full bg-white text-primary-dark text-sm font-bold hover:bg-white/90 transition-colors inline-flex items-center"
+                >
+                  Browse all
+                </Link>
+              )}
+            </form>
 
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
@@ -243,12 +321,40 @@ const MarketplaceHub = () => {
           )}
         </section>
 
+        <div id="results" className="scroll-mt-24" />
+        {/* ─── Products matching the search ───────────────────────────── */}
+        {foundProducts.length > 0 && (
+          <section className="mt-16">
+            <div className="flex items-end justify-between gap-4 mb-5">
+              <h2 className="font-heading font-bold text-primary-dark text-2xl min-w-0 break-words">
+                Products matching “{search}”
+              </h2>
+              {found!.total > foundProducts.length && (
+                <Link
+                  to={allProductsLink}
+                  className="shrink-0 inline-flex items-center gap-1.5 text-primary text-sm font-semibold hover:underline"
+                >
+                  See all {found!.total}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
+            </div>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+              {foundProducts.map((p) => (
+                <ProductCard key={p.id} p={p} />
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* ─── Featured stores ────────────────────────────────────────── */}
+        {/* With products found and no store matching, the products are the answer. */}
+        {!(visibleStores.length === 0 && foundProducts.length > 0) && (
         <section className="mt-16">
           <div className="flex items-end justify-between mb-5">
             <div>
               <h2 className="font-heading font-bold text-primary-dark text-2xl">
-                Featured storefronts
+                {search ? "Stores" : "Featured storefronts"}
               </h2>
               <p className="text-text-secondary text-sm mt-1">
                 Shops selling on PropertyLoop.
@@ -266,11 +372,17 @@ const MarketplaceHub = () => {
                 <Store className="w-6 h-6 text-text-subtle" />
               </div>
               <h3 className="font-heading font-bold text-primary-dark text-lg">
-                No stores match
+                {searching
+                  ? "Searching…"
+                  : search
+                    ? `Nothing found for “${search}”`
+                    : `No ${activeCategory.toLowerCase()} stores yet`}
               </h3>
-              <p className="text-text-secondary text-sm mt-1">
-                Try a different category or search.
-              </p>
+              {!searching && (
+                <p className="text-text-secondary text-sm mt-1">
+                  Try a different category or search.
+                </p>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -358,6 +470,7 @@ const MarketplaceHub = () => {
             </div>
           )}
         </section>
+        )}
 
         {/* ─── Trending products ──────────────────────────────────────── */}
         <section className="mt-16">
@@ -380,36 +493,7 @@ const MarketplaceHub = () => {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
             {trending.map((p) => (
-              <Link
-                key={`${p.storeSlug}-${p.id}`}
-                to={`/store/${p.storeSlug}/product/${p.id}`}
-                className="group relative overflow-hidden rounded-3xl bg-white border border-border-light shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
-              >
-                <div className="aspect-square overflow-hidden">
-                  <img
-                    src={p.image}
-                    alt={p.name}
-                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                </div>
-                <div className="p-4">
-                  <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
-                    {p.storeName}
-                  </p>
-                  <h3 className="font-heading font-bold text-primary-dark text-sm mt-0.5 line-clamp-2">
-                    {p.name}
-                  </h3>
-                  <div className="mt-3 flex items-center justify-between">
-                    <p className="font-heading font-bold text-primary-dark text-base">
-                      {naira(p.priceNaira)}
-                    </p>
-                    <span className="inline-flex items-center gap-1 text-xs text-text-secondary">
-                      <Star className="h-3 w-3 text-[#F5A623] fill-[#F5A623]" />
-                      {p.rating.toFixed(1)}
-                    </span>
-                  </div>
-                </div>
-              </Link>
+              <ProductCard key={p.id} p={p} />
             ))}
           </div>
         </section>
@@ -470,7 +554,7 @@ const MarketplaceHub = () => {
                 {
                   icon: Truck,
                   title: "You run delivery",
-                  body: "Say which areas you cover. Paid orders show you the buyer's address and phone number.",
+                  body: "Paid orders show you the buyer's address and phone number, and the delivery fee they pay is yours.",
                 },
               ].map(({ icon: Icon, title, body }) => (
                 <div

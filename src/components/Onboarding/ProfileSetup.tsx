@@ -1,11 +1,12 @@
 import { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import type { OnboardingData } from "../../Pages/Onboarding";
+import { STORE_CATEGORIES as vendorCategories } from "../../lib/storeCategories";
 import {
   ArrowRight,
   ArrowLeft,
   MapPin,
-  Hammer,
+  Store,
   Clock,
   Upload,
   Camera,
@@ -20,19 +21,6 @@ interface Props {
   error?: string;
   isLoading?: boolean;
 }
-
-const vendorCategories = [
-  "Plumber",
-  "Electrician",
-  "Builder",
-  "Cleaner",
-  "Painter",
-  "Carpenter",
-  "Interior Designer",
-  "HVAC Technician",
-  "Landscaper",
-  "Other",
-];
 
 const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }: Props) => {
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -81,11 +69,11 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
 
     if (data.role === "vendor") {
       if (!data.serviceCategory)
-        newErrors.serviceCategory = "Select a service category";
+        newErrors.serviceCategory = "Choose what you sell";
       if (!data.yearsExperience?.trim())
-        newErrors.yearsExperience = "Years of experience is required";
+        newErrors.yearsExperience = "Tell us how long you've been selling";
       if (!data.serviceArea?.trim())
-        newErrors.serviceArea = "Service area is required";
+        newErrors.serviceArea = "Tell us where you deliver";
     }
 
     setErrors(newErrors);
@@ -112,10 +100,10 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
       {/* Header */}
       <div className="text-center mb-8">
         <h1 className="font-heading text-[1.8rem] sm:text-[2.2rem] font-bold text-primary-dark leading-tight">
-          Set up your vendor profile
+          Tell us about your business
         </h1>
         <p className="text-text-secondary font-body text-sm mt-2">
-          Tell us about your services to start receiving jobs.
+          You'll open your store and add products right after this.
         </p>
       </div>
 
@@ -169,14 +157,15 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
         {/* VENDOR FIELDS */}
         {data.role === "vendor" && (
           <div className="flex flex-col gap-4">
-            {/* Service Category */}
+            {/* What they sell */}
             <div>
               <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-                Service Category
+                What do you sell?
               </label>
               <div className={wrapperClass("serviceCategory")}>
-                <Hammer className="absolute left-3.5 w-4 h-4 text-text-subtle" />
+                <Store className="absolute left-3.5 w-4 h-4 text-text-subtle" />
                 <select
+                  aria-label="What do you sell?"
                   value={
                     usingOther
                       ? "Other"
@@ -202,7 +191,7 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
                   className="w-full bg-transparent text-sm text-primary-dark outline-none py-3 pl-10 pr-4 appearance-none"
                 >
                   <option value="" disabled>
-                    Select your trade
+                    Choose a category
                   </option>
                   {vendorCategories.map((cat) => (
                     <option key={cat} value={cat}>
@@ -222,7 +211,7 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
                     if (errors.serviceCategory)
                       setErrors((p) => ({ ...p, serviceCategory: "" }));
                   }}
-                  placeholder="Type your trade (e.g. Welder, Tiler, Locksmith)"
+                  placeholder="Type what you sell (e.g. Curtains, Art, Mattresses)"
                   maxLength={60}
                   className="w-full mt-2 h-11 px-4 rounded-xl bg-white/60 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                 />
@@ -234,16 +223,17 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
               )}
             </div>
 
-            {/* Years Experience */}
+            {/* Time in business */}
             <div>
               <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-                Years of Experience
+                How long have you been selling?
               </label>
               <div className={wrapperClass("yearsExperience")}>
                 <Clock className="absolute left-3.5 w-4 h-4 text-text-subtle" />
                 <input
                   type="text"
-                  placeholder="e.g. 5 years"
+                  aria-label="How long have you been selling?"
+                  placeholder="e.g. 5 years, or just starting"
                   value={data.yearsExperience || ""}
                   onChange={(e) => {
                     updateData({ yearsExperience: e.target.value });
@@ -260,16 +250,17 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
               )}
             </div>
 
-            {/* Service Area */}
+            {/* Delivery area */}
             <div>
               <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
-                Primary Service Area
+                Where do you deliver?
               </label>
               <div className={wrapperClass("serviceArea")}>
                 <MapPin className="absolute left-3.5 w-4 h-4 text-text-subtle" />
                 <input
                   type="text"
-                  placeholder="e.g. Lekki, Ajah, Victoria Island"
+                  aria-label="Where do you deliver?"
+                  placeholder="e.g. Lekki, Ajah, or nationwide"
                   value={data.serviceArea || ""}
                   onChange={(e) => {
                     updateData({ serviceArea: e.target.value });
@@ -315,7 +306,7 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
               </>
             ) : (
               <>
-                Submit for Verification
+                Create account
                 <ArrowRight className="w-4 h-4" />
               </>
             )}

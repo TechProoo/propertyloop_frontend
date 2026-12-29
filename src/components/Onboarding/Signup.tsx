@@ -21,7 +21,7 @@ const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const roleLabels = {
   buyer: "Buyer / Renter",
   agent: "Real Estate Agent",
-  vendor: "Service Vendor",
+  vendor: "Marketplace Vendor",
 };
 
 /** Short enough to sit in the title, or null. */

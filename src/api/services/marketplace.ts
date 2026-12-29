@@ -290,6 +290,8 @@ export interface VendorEarningsSummary {
   lineItems: number;
   grossNaira: number;
   commissionNaira: number;
+  /** Delivery fees passed on to the vendor, already in netNaira. */
+  deliveryNaira?: number;
   netNaira: number;
 }
 

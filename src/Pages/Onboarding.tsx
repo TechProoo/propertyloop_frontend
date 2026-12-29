@@ -64,7 +64,11 @@ const Onboarding = () => {
   const [wlId, setWlId] = useState<string | null>(null);
   const [fromWaitlist, setFromWaitlist] = useState(false);
   const [data, setData] = useState<OnboardingData>({
-    role: null,
+    // "Start selling" links arrive with ?role=vendor, so that card is already picked.
+    role:
+      PRODUCT_MARKETPLACE && searchParams.get("role") === "vendor"
+        ? "vendor"
+        : null,
     fullName: "",
     email: "",
     phone: "",

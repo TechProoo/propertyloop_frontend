@@ -22,6 +22,7 @@ import Seo from "../components/Seo";
 import type { ProductWithStore, StoreTeaser } from "../data/storefronts";
 import marketplaceService from "../api/services/marketplace";
 import { useStoreCart } from "../context/StoreCartContext";
+import { matchesSearch, sameCategory } from "../lib/storeCategories";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -105,16 +106,13 @@ const MarketplaceProducts = () => {
 
   const products = useMemo(() => {
     let list: ProductWithStore[] = allProducts.slice();
-    if (query) {
-      const q = query.toLowerCase();
-      list = list.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q) ||
-          p.storeName.toLowerCase().includes(q),
+    if (query.trim()) {
+      list = list.filter((p) =>
+        matchesSearch(query, p.name, p.category, p.storeName),
       );
     }
-    if (category !== "All") list = list.filter((p) => p.category === category);
+    if (category !== "All")
+      list = list.filter((p) => sameCategory(p.category, category));
     if (storeSlug !== "All") list = list.filter((p) => p.storeSlug === storeSlug);
     if (priceIdx !== null) {
       const b = PRICE_BUCKETS[priceIdx];
