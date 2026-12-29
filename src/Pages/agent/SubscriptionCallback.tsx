@@ -49,7 +49,7 @@ export default function SubscriptionCallback() {
             </h1>
             <p className="mb-5 text-sm">
               {result === "active"
-                ? "You now have agent access on both the website and the app."
+                ? "You now have agent access on both the website and the app. In the app, tap “Check again” to open your dashboard."
                 : "If you completed checkout, open Billing and refresh your subscription status before paying again."}
             </p>
             <Link

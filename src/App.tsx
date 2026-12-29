@@ -88,6 +88,7 @@ import LogbookList from "./Pages/LogbookList";
 import FeaturedPropertyDetail from "./Pages/FeaturedPropertyDetail";
 import FeaturedProperties from "./Pages/FeaturedProperties";
 import Advertise from "./Pages/Advertise";
+import AgentAccess from "./Pages/AgentAccess";
 import NotFound from "./Pages/NotFound";
 import NetworkError from "./Pages/NetworkError";
 import ScrollToTop from "./components/ScrollToTop";
@@ -236,6 +237,7 @@ function AppContent() {
           <Route path="/about" element={<About />} />
           <Route path="/advertise" element={<Advertise />} />
           <Route path="/pricing" element={<Pricing />} />
+          <Route path="/agent-access" element={<AgentAccess />} />
           <Route path="/villa-nova" element={<VillaNova />} />
           {ARTISAN_CORNER && (
             <Route path="/services" element={<Services />} />
