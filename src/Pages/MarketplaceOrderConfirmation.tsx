@@ -380,8 +380,8 @@ const MarketplaceOrderConfirmation = () => {
                     <div className="mt-4 flex items-center gap-2 rounded-xl bg-primary/5 border border-primary/15 p-3">
                       <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
                       <p className="text-[11px] text-text-secondary leading-relaxed">
-                        Held safely until delivery. Reply to your receipt email
-                        if anything is wrong.
+                        Keep your order number. If something goes wrong, you can
+                        report it on this page.
                       </p>
                     </div>
                   </div>

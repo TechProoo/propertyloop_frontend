@@ -39,12 +39,10 @@ const paymentsService = {
   },
 
   async getBankAccount(): Promise<VendorBankAccount | null> {
-    try {
-      const { data } = await api.get<VendorBankAccount>("/payments/bank-account");
-      return data;
-    } catch (error) {
-      return null;
-    }
+    // No account yet comes back as an empty body. A failed request throws, so a
+    // seller is never told they have no bank saved when we simply could not ask.
+    const { data } = await api.get<VendorBankAccount | "" | null>("/payments/bank-account");
+    return data || null;
   },
 
   async listBanks(): Promise<Bank[]> {

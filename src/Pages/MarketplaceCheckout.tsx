@@ -26,6 +26,7 @@ import Seo from "../components/Seo";
 import { useStoreCart } from "../context/StoreCartContext";
 import { useAuth } from "../context/AuthContext";
 import marketplaceService from "../api/services/marketplace";
+import { referralFor } from "../lib/storeReferral";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -176,6 +177,7 @@ const MarketplaceCheckout = () => {
           productId: i.productId,
           quantity: i.quantity,
           options: i.options,
+          referralCode: referralFor(i.storeSlug),
         })),
       });
 

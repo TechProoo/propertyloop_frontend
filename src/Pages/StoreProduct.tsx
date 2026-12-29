@@ -32,6 +32,7 @@ import { useStoreCart } from "../context/StoreCartContext";
 import { useAuth } from "../context/AuthContext";
 import messagesService from "../api/services/messages";
 import { sharePage } from "../lib/share";
+import { rememberReferral, shareUrl } from "../lib/storeReferral";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -67,7 +68,7 @@ function ProductNotFound() {
 /* ─── Page ───────────────────────────────────────────────────────────────── */
 
 const StoreProductPage = () => {
-  const { productId = "" } = useParams<{
+  const { slug = "", productId = "" } = useParams<{
     slug: string;
     productId: string;
   }>();
@@ -94,6 +95,8 @@ const StoreProductPage = () => {
     setToast(msg);
     setTimeout(() => setToast(null), 2500);
   };
+
+  useEffect(() => rememberReferral(slug), [slug]);
 
   useEffect(() => {
     let cancelled = false;
@@ -190,7 +193,7 @@ const StoreProductPage = () => {
     const result = await sharePage({
       title: `${product.name} - ${store.name} on PropertyLoop`,
       text: `Check out ${product.name} for ${naira(product.priceNaira)} on PropertyLoop`,
-      url: `${window.location.origin}/store/${store.slug}/product/${product.id}`,
+      url: shareUrl(`/store/${store.slug}/product/${product.id}`, user),
     });
     if (result === "copied") showToast("Product link copied to clipboard");
     else if (result === "failed") showToast("Could not share. Copy the URL from your address bar.");

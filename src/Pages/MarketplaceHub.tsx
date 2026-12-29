@@ -104,7 +104,7 @@ const MarketplaceHub = () => {
     <div className="min-h-screen bg-[#f5f0eb]">
       <Seo
         title="PropertyLoop Marketplace"
-        description="Shop verified vendor storefronts for furniture, building materials, smart home and more. Each store runs on PropertyLoop."
+        description="Shop vendor storefronts for furniture, building materials, smart home and more. Each store runs on PropertyLoop."
         path="/marketplace"
       />
       <Navbar />
@@ -134,7 +134,7 @@ const MarketplaceHub = () => {
               <span className="text-white/70">for your next home.</span>
             </h1>
             <p className="mt-5 text-white/80 text-base sm:text-lg max-w-xl">
-              Shop verified vendors for furniture, building materials, lighting, smart home and more. Each one runs its own branded storefront, checkout is secured by PropertyLoop.
+              Shop vendors for furniture, building materials, lighting, smart home and more. Each one runs its own branded storefront, checkout is secured by PropertyLoop.
             </p>
 
             <div className="mt-8 bg-white/10 backdrop-blur-md border border-white/15 rounded-full p-2 flex items-center gap-2">
@@ -178,7 +178,6 @@ const MarketplaceHub = () => {
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
               {[
-                "Verified vendors",
                 "Secure Paystack checkout",
                 "Buyer protection",
               ].map((l) => (
@@ -466,12 +465,12 @@ const MarketplaceHub = () => {
                 {
                   icon: Users,
                   title: "Realtor referrals",
-                  body: "Agents recommend you with trackable codes.",
+                  body: "Agents share your store with their own link, and you see which orders they sent.",
                 },
                 {
                   icon: Truck,
-                  title: "Delivery handled",
-                  body: "Opt in to shared logistics or keep your own.",
+                  title: "You run delivery",
+                  body: "Say which areas you cover. Paid orders show you the buyer's address and phone number.",
                 },
               ].map(({ icon: Icon, title, body }) => (
                 <div
@@ -494,17 +493,12 @@ const MarketplaceHub = () => {
         </section>
 
         {/* ─── Buyer trust strip ───────────────────────────────────────── */}
-        <section className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <section className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             {
               icon: ShieldCheck,
               title: "Buyer protection",
               body: "Checkout and refunds secured by PropertyLoop.",
-            },
-            {
-              icon: BadgeCheck,
-              title: "Verified vendors",
-              body: "KYC and address checks before a store goes live.",
             },
             {
               icon: Star,

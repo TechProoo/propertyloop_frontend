@@ -167,7 +167,9 @@ export interface VendorBankAccount {
   accountNumber: string;
   bankCode: string;
   bankName: string;
-  paystackRecipientCode: string;
+  paystackRecipientCode: string | null;
+  /** Set when Paystack pays this seller by itself. */
+  paystackSubaccountCode?: string | null;
   createdAt: string;
   updatedAt: string;
 }

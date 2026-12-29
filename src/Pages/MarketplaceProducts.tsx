@@ -160,7 +160,7 @@ const MarketplaceProducts = () => {
     <div className="min-h-screen bg-[#f5f0eb]">
       <Seo
         title="All products · PropertyLoop Marketplace"
-        description="Browse every product listed by verified vendors on PropertyLoop. Furniture, materials, lighting, smart home — all in one place."
+        description="Browse every product listed by vendors on PropertyLoop. Furniture, materials, lighting, smart home — all in one place."
         path="/marketplace/products"
       />
       <Navbar />
@@ -193,7 +193,7 @@ const MarketplaceProducts = () => {
               All products
             </h1>
             <p className="mt-2 text-text-secondary text-sm sm:text-base max-w-xl">
-              Browse every item from every verified storefront in one place.
+              Browse every item from every storefront in one place.
             </p>
           </div>
           <div className="flex gap-2">

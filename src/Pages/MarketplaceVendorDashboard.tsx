@@ -23,6 +23,8 @@ import { useAuth } from "../context/AuthContext";
 import { toast } from "../lib/toast";
 import ProductForm from "../components/marketplace/ProductForm";
 import StoreForm from "../components/marketplace/StoreForm";
+import PayoutBank from "../components/marketplace/PayoutBank";
+import paymentsService from "../api/services/payments";
 import { SPRING } from "../lib/formKit";
 import marketplaceService, {
   type ProductWithStore,
@@ -52,6 +54,8 @@ const MarketplaceVendorDashboard = () => {
   const [orders, setOrders] = useState<MarketplaceOrder[]>([]);
   const [ordersLoaded, setOrdersLoaded] = useState(false);
 
+  /** Only true once we have asked and found none, so nobody is nagged by mistake. */
+  const [needsBank, setNeedsBank] = useState(false);
   const [earnings, setEarnings] = useState<VendorEarningsSummary | null>(null);
 
   useEffect(() => {
@@ -60,6 +64,10 @@ const MarketplaceVendorDashboard = () => {
       .then((s) => setStore(s))
       .catch(() => setStore(null))
       .finally(() => setLoading(false));
+    paymentsService
+      .getBankAccount()
+      .then((a) => setNeedsBank(!a))
+      .catch(() => {});
   }, []);
 
   const loadProducts = () => {
@@ -147,6 +155,20 @@ const MarketplaceVendorDashboard = () => {
             </p>
           </div>
         </header>
+
+        {store && needsBank && tab !== "earnings" && (
+          <div className="mb-6 rounded-[24px] bg-[#0b1d13] text-white p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+            <p className="flex-1 text-[15px]">
+              <b className="font-heading">Add your bank details.</b> We need them to pay you when you sell.
+            </p>
+            <button
+              onClick={() => setTab("earnings")}
+              className="h-11 px-6 rounded-full bg-[#a3e635] text-[#12301c] text-[15px] font-heading font-bold hover:brightness-110 transition"
+            >
+              Add bank details
+            </button>
+          </div>
+        )}
 
         {/* Tabs */}
         <div className="flex gap-1 overflow-x-auto mb-6 border-b border-border-light">
@@ -339,6 +361,11 @@ const MarketplaceVendorDashboard = () => {
                       ))}
                     </ul>
                     <p className="mt-3 text-xs text-text-secondary">
+                      {[...new Set(o.items.map((it) => it.recommendedBy).filter(Boolean))].map((agent) => (
+                        <span key={agent} className="block mb-1">
+                          Sent by agent <span className="text-primary-dark font-medium">{agent}</span>
+                        </span>
+                      ))}
                       Deliver to:{" "}
                       <span className="text-primary-dark font-medium">
                         {o.address}, {o.city}
@@ -354,7 +381,8 @@ const MarketplaceVendorDashboard = () => {
 
         {/* ─── Earnings ─────────────────────────────────────────────── */}
         {tab === "earnings" && (
-          <div>
+          <div className="space-y-6">
+            <PayoutBank onSaved={() => setNeedsBank(false)} />
             {!earnings ? (
               <div className="flex justify-center py-16">
                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
@@ -407,10 +435,6 @@ const MarketplaceVendorDashboard = () => {
                       </p>
                     </div>
                   ))}
-                </div>
-                <div className="mt-6 rounded-2xl bg-primary/5 border border-primary/15 p-4 text-sm text-text-secondary">
-                  Payouts are settled by the PropertyLoop team to your registered
-                  bank account. Keep your bank details current in Settings.
                 </div>
               </>
             )}

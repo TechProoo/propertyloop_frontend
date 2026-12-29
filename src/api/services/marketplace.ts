@@ -51,7 +51,13 @@ export interface CreateOrderPayload {
   state: string;
   notes?: string;
   returnUrl?: string;
-  items: { productId: string; quantity: number; options?: Record<string, string> }[];
+  items: {
+    productId: string;
+    quantity: number;
+    options?: Record<string, string>;
+    /** From the agent link that led to this store. */
+    referralCode?: string;
+  }[];
 }
 
 export interface InitOrderResult {
@@ -95,7 +101,17 @@ export interface MarketplaceOrder {
     quantity: number;
     options?: Record<string, string>;
     lineTotal: number;
+    /** On the seller's own order list: the agent who sent this buyer. */
+    recommendedBy?: string;
   }[];
+}
+
+/** Paid sales an agent's links have brought to one store. */
+export interface ReferredStore {
+  storeSlug: string;
+  storeName: string;
+  orders: number;
+  salesNaira: number;
 }
 
 const marketplaceService = {
@@ -147,6 +163,11 @@ const marketplaceService = {
     const { data } = await api.get<Paginated<MarketplaceOrder>>(
       "/marketplace/orders/mine",
     );
+    return data;
+  },
+
+  async referredSales(): Promise<ReferredStore[]> {
+    const { data } = await api.get<ReferredStore[]>("/marketplace/orders/referred");
     return data;
   },
 

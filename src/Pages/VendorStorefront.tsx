@@ -34,6 +34,8 @@ import messagesService from "../api/services/messages";
 import { useStoreCart } from "../context/StoreCartContext";
 import { useAuth } from "../context/AuthContext";
 import { sharePage } from "../lib/share";
+import { rememberReferral, shareUrl } from "../lib/storeReferral";
+import AgentStoreLink from "../components/marketplace/AgentStoreLink";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -137,11 +139,13 @@ const VendorStorefront = () => {
     const result = await sharePage({
       title: `${store.name} on PropertyLoop`,
       text: store.tagline,
-      url: `${window.location.origin}/store/${store.slug}`,
+      url: shareUrl(`/store/${store.slug}`, user),
     });
     if (result === "copied") showToast("Store link copied to clipboard");
     else if (result === "failed") showToast("Could not share. Copy the URL from your address bar.");
   };
+
+  useEffect(() => rememberReferral(slug), [slug]);
 
   useEffect(() => {
     let cancelled = false;
@@ -365,6 +369,8 @@ const VendorStorefront = () => {
       </header>
 
       <main className="mx-auto max-w-7xl px-6 lg:px-10 py-10 lg:py-14">
+        {user?.role === "AGENT" && <AgentStoreLink slug={store.slug} name={store.name} />}
+
         {/* ─── Promo banner ────────────────────────────────────────────── */}
         {store.promo && (
           <section
@@ -738,7 +744,7 @@ const VendorStorefront = () => {
                 Checkout is secured by PropertyLoop
               </p>
               <p className="text-text-secondary text-xs leading-relaxed">
-                Payments, delivery tracking and buyer protection run on the PropertyLoop platform. Vendors run their own storefronts — we handle the plumbing.
+                You pay through PropertyLoop with Paystack. The store prepares and delivers your order.
               </p>
             </div>
           </div>

@@ -261,7 +261,7 @@ const MarketplaceCart = () => {
                   <li className="flex items-start gap-2">
                     <ShieldCheck className="h-3.5 w-3.5 text-primary mt-0.5 shrink-0" />
                     <span>
-                      Payment is secured and held until items are delivered.
+                      You pay securely with Paystack. If something goes wrong, report it from your order page.
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
