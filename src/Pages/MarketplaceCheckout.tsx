@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Home,
@@ -17,7 +17,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Package,
-  Tag,
   Store as StoreIcon,
 } from "lucide-react";
 import Navbar from "../components/Home/Navbar";
@@ -27,6 +26,8 @@ import { useStoreCart } from "../context/StoreCartContext";
 import { useAuth } from "../context/AuthContext";
 import marketplaceService from "../api/services/marketplace";
 import { referralFor } from "../lib/storeReferral";
+import { useCartQuote } from "../lib/useCartQuote";
+import DeliveryLines from "../components/marketplace/DeliveryLines";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -104,13 +105,17 @@ const MarketplaceCheckout = () => {
     }
   }, [contact, delivery]);
 
-  const totals = useMemo(() => {
-    const platformFee = Math.round(subtotal * 0.015);
-    const freeShip = subtotal >= 250000 || subtotal === 0;
-    const deliveryFee = freeShip ? 0 : 5000;
-    const total = subtotal + platformFee + deliveryFee;
-    return { platformFee, deliveryFee, total, freeShip };
-  }, [subtotal]);
+  const [codeInput, setCodeInput] = useState("");
+  const [code, setCode] = useState("");
+  const { quote, error: quoteError, retry } = useCartQuote(code);
+  const codeWorks = !!code && !!quote?.discountNaira;
+  const codeFails = !!code && !!quote && !quote.discountNaira;
+  const amount = (n?: number) =>
+    n === undefined ? (
+      quoteError ? "–" : <span className="inline-block h-4 w-16 rounded-full bg-black/10 animate-pulse" aria-label="Working it out" />
+    ) : (
+      naira(n)
+    );
 
   const canContinueContact =
     contact.name.trim().length >= 2 &&
@@ -159,6 +164,7 @@ const MarketplaceCheckout = () => {
       setPayError("Please complete every delivery and contact field.");
       return;
     }
+    if (!quote) return;
 
     setPaying(true);
     try {
@@ -173,6 +179,8 @@ const MarketplaceCheckout = () => {
         city: delivery.city,
         state: delivery.state,
         notes: delivery.notes.trim() || undefined,
+        discountCode: codeWorks ? code : undefined,
+        expectedTotal: quote.total,
         items: items.map((i) => ({
           productId: i.productId,
           quantity: i.quantity,
@@ -202,6 +210,8 @@ const MarketplaceCheckout = () => {
           : (message ??
               "We could not start the payment. Please try again."),
       );
+      // A price or delivery fee may have changed, so show the new total.
+      retry();
       setPaying(false);
     }
   };
@@ -526,7 +536,7 @@ const MarketplaceCheckout = () => {
                     <p className="font-heading font-bold text-primary-dark text-sm">
                       Pay{" "}
                       <span className="text-primary">
-                        {naira(totals.total)}
+                        {amount(quote?.total)}
                       </span>{" "}
                       with Paystack
                     </p>
@@ -554,7 +564,7 @@ const MarketplaceCheckout = () => {
                     Back
                   </button>
                   <button
-                    disabled={paying}
+                    disabled={paying || !quote}
                     onClick={payWithPaystack}
                     className="h-12 px-7 rounded-full bg-primary-dark text-white text-sm font-bold inline-flex items-center gap-2 hover:bg-black transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   >
@@ -565,7 +575,7 @@ const MarketplaceCheckout = () => {
                       </>
                     ) : (
                       <>
-                        Pay {naira(totals.total)}
+                        {quote ? `Pay ${naira(quote.total)}` : "Working out your total…"}
                         <Lock className="h-4 w-4" />
                       </>
                     )}
@@ -652,19 +662,22 @@ const MarketplaceCheckout = () => {
                 <div className="flex justify-between text-text-secondary">
                   <span>Subtotal</span>
                   <span className="font-semibold text-primary-dark">
-                    {naira(subtotal)}
+                    {naira(quote?.subtotal ?? subtotal)}
                   </span>
                 </div>
-                <div className="flex justify-between text-text-secondary">
-                  <span>Delivery</span>
-                  <span className="font-semibold text-primary-dark">
-                    {totals.deliveryFee === 0 ? "Free" : naira(totals.deliveryFee)}
-                  </span>
-                </div>
+                {codeWorks && (
+                  <div className="flex justify-between text-primary">
+                    <span>Discount ({code})</span>
+                    <span className="font-semibold">−{naira(quote!.discountNaira)}</span>
+                  </div>
+                )}
+                <dl className="space-y-2">
+                  <DeliveryLines quote={quote} waiting={amount()} />
+                </dl>
                 <div className="flex justify-between text-text-secondary">
                   <span>Platform fee</span>
                   <span className="font-semibold text-primary-dark">
-                    {naira(totals.platformFee)}
+                    {amount(quote?.platformFee)}
                   </span>
                 </div>
                 <div className="h-px bg-border-light" />
@@ -673,15 +686,63 @@ const MarketplaceCheckout = () => {
                     Total
                   </span>
                   <span className="font-heading font-bold text-primary-dark text-xl">
-                    {naira(totals.total)}
+                    {amount(quote?.total)}
                   </span>
                 </div>
-                {totals.freeShip && subtotal > 0 && (
-                  <p className="inline-flex items-center gap-1 text-xs text-primary font-semibold">
-                    <Tag className="h-3 w-3" />
-                    Free Lagos delivery unlocked
+                {quoteError && (
+                  <p role="alert" className="text-sm text-red-600">
+                    {quoteError}{" "}
+                    <button type="button" onClick={retry} className="font-semibold underline">
+                      Try again
+                    </button>
                   </p>
                 )}
+                <form
+                  className="pt-3"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    setCode(codeInput.trim().toUpperCase());
+                  }}
+                >
+                  <label htmlFor="discount-code" className="text-xs font-semibold text-primary-dark">
+                    Discount code
+                  </label>
+                  <div className="mt-1.5 flex gap-2">
+                    <input
+                      id="discount-code"
+                      value={codeInput}
+                      onChange={(e) => setCodeInput(e.target.value.toUpperCase())}
+                      maxLength={40}
+                      autoComplete="off"
+                      placeholder="From the store's page"
+                      className="min-w-0 flex-1 h-11 px-4 rounded-full border border-border-light bg-white text-sm text-primary-dark focus:outline-none focus:border-primary"
+                    />
+                    {code && codeInput.trim() === code ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCode("");
+                          setCodeInput("");
+                        }}
+                        className="h-11 px-5 rounded-full border border-border-light text-primary-dark text-sm font-semibold"
+                      >
+                        Remove
+                      </button>
+                    ) : (
+                      <button
+                        type="submit"
+                        disabled={!codeInput.trim()}
+                        className="h-11 px-5 rounded-full bg-primary-dark text-white text-sm font-bold disabled:opacity-40"
+                      >
+                        Apply
+                      </button>
+                    )}
+                  </div>
+                  <p role="status" className={`mt-1.5 text-xs ${codeFails ? "text-red-600" : "text-primary font-semibold"}`}>
+                    {codeFails && "That code does not work for anything in your cart."}
+                    {codeWorks && `You save ${naira(quote!.discountNaira)}.`}
+                  </p>
+                </form>
               </div>
             </div>
           </aside>

@@ -15,6 +15,8 @@ import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
 import Seo from "../components/Seo";
 import { useStoreCart } from "../context/StoreCartContext";
+import { useCartQuote } from "../lib/useCartQuote";
+import DeliveryLines from "../components/marketplace/DeliveryLines";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -23,9 +25,13 @@ const MarketplaceCart = () => {
   const { itemsByStore, subtotal, count, setQuantity, removeItem, clear } =
     useStoreCart();
 
-  const platformFee = Math.round(subtotal * 0.015);
-  const delivery = subtotal >= 250000 || subtotal === 0 ? 0 : 5000;
-  const total = subtotal + platformFee + delivery;
+  const { quote, error, retry } = useCartQuote();
+  const amount = (n?: number) =>
+    n === undefined ? (
+      error ? "–" : <span className="inline-block h-4 w-16 rounded-full bg-black/10 animate-pulse" aria-label="Working it out" />
+    ) : (
+      naira(n)
+    );
 
   return (
     <div className="min-h-screen bg-[#f5f0eb]">
@@ -220,19 +226,14 @@ const MarketplaceCart = () => {
                   <div className="flex items-center justify-between text-text-secondary">
                     <dt>Subtotal</dt>
                     <dd className="font-semibold text-primary-dark">
-                      {naira(subtotal)}
+                      {naira(quote?.subtotal ?? subtotal)}
                     </dd>
                   </div>
-                  <div className="flex items-center justify-between text-text-secondary">
-                    <dt>Delivery</dt>
-                    <dd className="font-semibold text-primary-dark">
-                      {delivery === 0 ? "Free" : naira(delivery)}
-                    </dd>
-                  </div>
+                  <DeliveryLines quote={quote} waiting={amount()} />
                   <div className="flex items-center justify-between text-text-secondary">
                     <dt>Platform fee</dt>
                     <dd className="font-semibold text-primary-dark">
-                      {naira(platformFee)}
+                      {amount(quote?.platformFee)}
                     </dd>
                   </div>
                   <div className="h-px bg-border-light my-2" />
@@ -241,10 +242,19 @@ const MarketplaceCart = () => {
                       Total
                     </dt>
                     <dd className="font-heading font-bold text-primary-dark text-xl">
-                      {naira(total)}
+                      {amount(quote?.total)}
                     </dd>
                   </div>
                 </dl>
+
+                {error && (
+                  <p role="alert" className="mt-4 text-sm text-red-600">
+                    {error}{" "}
+                    <button onClick={retry} className="font-semibold underline">
+                      Try again
+                    </button>
+                  </p>
+                )}
 
                 <button
                   onClick={() => navigate("/marketplace/checkout")}
@@ -267,7 +277,7 @@ const MarketplaceCart = () => {
                   <li className="flex items-start gap-2">
                     <Truck className="h-3.5 w-3.5 text-primary mt-0.5 shrink-0" />
                     <span>
-                      Free Lagos delivery on orders over ₦250,000; otherwise ₦5,000 flat.
+                      Each store sets its own delivery price and delivers your order. Have a discount code? Add it at checkout.
                     </span>
                   </li>
                 </ul>

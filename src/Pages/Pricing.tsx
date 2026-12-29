@@ -1,8 +1,10 @@
-import { Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Check } from "lucide-react";
 import Navbar from "../components/Home/Navbar";
 import Footer from "@/components/Home/Footer";
 import { useAuth } from "../context/AuthContext";
+import { COMMISSION_RATES } from "../lib/storeCategories";
 
 const GREEN = "#1f6f43";
 
@@ -16,6 +18,11 @@ const AGENT_FEATURES = [
 
 export default function Pricing() {
   const { user } = useAuth();
+  const { hash } = useLocation();
+  // The marketplace links straight to the commission rates.
+  useEffect(() => {
+    if (hash === "#marketplace") document.getElementById("marketplace")?.scrollIntoView();
+  }, [hash]);
   const ctaHref = user?.role === "AGENT" ? "/agent-dashboard/subscription" : "/onboarding";
 
   return (
@@ -89,6 +96,51 @@ export default function Pricing() {
             </ul>
           </div>
         </div>
+
+        <section id="marketplace" className="mt-24 scroll-mt-28" aria-labelledby="marketplace-title">
+          <div className="text-center max-w-2xl mx-auto">
+            <h2
+              id="marketplace-title"
+              className="font-heading font-extrabold tracking-tight text-[#1a2120]"
+              style={{ fontSize: 34, letterSpacing: "-0.03em", lineHeight: 1.1 }}
+            >
+              Selling in the marketplace
+            </h2>
+            <p className="mt-3 text-[15px] text-[#4d524f]">
+              Opening a store and listing products is free. We take a commission only when you sell, based on what your store sells.
+            </p>
+          </div>
+          <div className="mt-10 grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+            {COMMISSION_RATES.map(({ percent, categories }) => (
+              <div key={percent} className="rounded-[22px] p-7 bg-white border border-[#dfe5dc]">
+                <p className="font-heading font-extrabold text-[#1a2120]" style={{ fontSize: 40, letterSpacing: "-0.02em" }}>
+                  {percent}%
+                </p>
+                <p className="text-sm text-[#4d524f]">of each sale</p>
+                <ul className="mt-5 flex flex-col gap-2.5 list-none pl-0">
+                  {categories.map((c) => (
+                    <li key={c} className="flex items-start gap-2 text-[13px] text-[#4d524f]">
+                      <Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color: GREEN }} />
+                      {c === "Other" ? "Everything else" : c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-[13px] text-[#4d524f] max-w-xl mx-auto">
+            You set your own delivery price and keep all of it. On a ₦100,000 sofa, you get ₦93,000 plus your delivery fee.
+          </p>
+          <div className="mt-6 text-center">
+            <Link
+              to={user?.role === "VENDOR" ? "/marketplace/vendor" : "/onboarding?role=vendor"}
+              className="inline-flex items-center justify-center h-11 px-7 rounded-xl text-sm font-bold"
+              style={{ background: GREEN, color: "#fff" }}
+            >
+              {user?.role === "VENDOR" ? "Open my store" : "Start selling"}
+            </Link>
+          </div>
+        </section>
       </main>
 
       <Footer />

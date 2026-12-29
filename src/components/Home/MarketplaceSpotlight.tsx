@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import marketplaceService from "../../api/services/marketplace";
 import type { StoreTeaser } from "../../data/storefronts";
+import { ratingText } from "../../lib/rating";
 
 /* ─── Home spotlight for the vendor marketplace ──────────────────────────── */
 
@@ -142,7 +143,7 @@ const MarketplaceSpotlight = () => {
                       <span className="inline-flex items-center gap-1">
                         <Star className="h-3 w-3 text-amber-300 fill-amber-300" />
                         <span className="font-semibold text-white">
-                          {s.rating.toFixed(1)}
+                          {ratingText(s.rating)}
                         </span>
                       </span>
                       <span className="inline-flex items-center gap-1">

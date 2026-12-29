@@ -11,6 +11,13 @@ export const STORE_CATEGORIES = [
   "Other",
 ];
 
+/** What PropertyLoop takes from a sale. The server's rates are in marketplace.constants.ts. */
+const LOWER_RATE = ["Building Materials", "Smart Home", "Appliances"];
+export const COMMISSION_RATES = [
+  { percent: 5, categories: LOWER_RATE },
+  { percent: 7, categories: STORE_CATEGORIES.filter((c) => !LOWER_RATE.includes(c)) },
+];
+
 const tidy = (s: string) => {
   const c = s.trim().toLowerCase();
   // Buttons and older links say "Furniture"; stores save "Furniture & Interiors".

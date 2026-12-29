@@ -38,6 +38,8 @@ export interface ProductDetail extends ProductWithStore {
     ordersFulfilled: number;
     policies: Storefront["policies"];
     promo?: Storefront["promo"];
+    deliveryFeeNaira?: number;
+    freeDeliveryFrom?: number | null;
   };
   related: ProductWithStore[];
 }
@@ -50,6 +52,9 @@ export interface CreateOrderPayload {
   city: string;
   state: string;
   notes?: string;
+  discountCode?: string;
+  /** The total on screen. The server refuses to charge anything else. */
+  expectedTotal?: number;
   returnUrl?: string;
   items: {
     productId: string;
@@ -57,6 +62,23 @@ export interface CreateOrderPayload {
     options?: Record<string, string>;
     /** From the agent link that led to this store. */
     referralCode?: string;
+  }[];
+}
+
+/** What a cart costs, worked out by the server. */
+export interface CartQuote {
+  subtotal: number;
+  discountNaira: number;
+  deliveryFee: number;
+  platformFee: number;
+  total: number;
+  stores: {
+    storeSlug: string;
+    storeName: string;
+    subtotal: number;
+    discountNaira: number;
+    deliveryFee: number;
+    freeDeliveryFrom: number | null;
   }[];
 }
 
@@ -86,9 +108,15 @@ export interface MarketplaceOrder {
   state: string;
   notes?: string;
   subtotal: number;
+  discountNaira?: number;
+  discountCode?: string;
   deliveryFee: number;
   platformFee: number;
   total: number;
+  /** On the seller's own list: their money, delivery, and whether it is done. */
+  yourShareNaira?: number;
+  yourDeliveryNaira?: number;
+  delivered?: boolean;
   paidAt?: string;
   placedAt: string;
   items: {
@@ -101,6 +129,9 @@ export interface MarketplaceOrder {
     quantity: number;
     options?: Record<string, string>;
     lineTotal: number;
+    deliveredAt?: string;
+    /** The stars this buyer already gave it. */
+    yourRating?: number;
     /** On the seller's own order list: the agent who sent this buyer. */
     recommendedBy?: string;
   }[];
@@ -150,6 +181,24 @@ const marketplaceService = {
       payload,
     );
     return data;
+  },
+
+  async quote(
+    items: { productId: string; quantity: number }[],
+    discountCode?: string,
+  ): Promise<CartQuote> {
+    const { data } = await api.post<CartQuote>("/marketplace/orders/quote", {
+      items,
+      discountCode,
+    });
+    return data;
+  },
+
+  async review(
+    orderNumber: string,
+    payload: { productId: string; rating: number; comment?: string },
+  ): Promise<void> {
+    await api.post(`/marketplace/orders/${orderNumber}/reviews`, payload);
   },
 
   async verifyOrder(reference: string): Promise<MarketplaceOrder> {
@@ -240,6 +289,10 @@ const marketplaceService = {
     return data;
   },
 
+  async markDelivered(orderId: string): Promise<void> {
+    await api.post(`/marketplace/vendor/orders/${orderId}/delivered`);
+  },
+
   async vendorEarnings(): Promise<VendorEarningsSummary> {
     const { data } = await api.get<VendorEarningsSummary>(
       "/marketplace/vendor/earnings",
@@ -262,8 +315,11 @@ export interface UpsertStorePayload {
   established?: string;
   responseTime?: string;
   deliveryAreas?: string[];
+  deliveryFeeNaira?: number;
+  freeDeliveryFrom?: number | null;
   policies?: unknown;
-  promo?: unknown;
+  /** null removes the promotion. */
+  promo?: Storefront["promo"] | null;
   collections?: unknown;
 }
 

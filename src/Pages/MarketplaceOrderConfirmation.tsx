@@ -27,6 +27,7 @@ import marketplaceService, {
   type MarketplaceOrder,
 } from "../api/services/marketplace";
 import { useStoreCart } from "../context/StoreCartContext";
+import RateItem from "../components/marketplace/RateItem";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -56,7 +57,7 @@ const MarketplaceOrderConfirmation = () => {
           const res = await marketplaceService.verifyOrder(reference);
           if (cancelled) return;
           setOrder(res);
-          if (res.status === "PAID" || res.status === "FULFILLED") {
+          if (res.status !== "PENDING" && res.status !== "CANCELLED") {
             setPhase("paid");
             if (!clearedRef.current) {
               clearedRef.current = true;
@@ -108,12 +109,13 @@ const MarketplaceOrderConfirmation = () => {
     }
     return [...map.values()];
   }, [order]);
+  const allDelivered = !!order && order.items.every((it) => it.deliveredAt);
 
   return (
     <div className="min-h-screen bg-[#f5f0eb]">
       <Seo
         title="Order confirmed · PropertyLoop Marketplace"
-        description="Thanks for your order. We'll send tracking details by email."
+        description="Your PropertyLoop Marketplace order."
         path={`/marketplace/order/${reference}`}
       />
       <Navbar />
@@ -217,13 +219,18 @@ const MarketplaceOrderConfirmation = () => {
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
                   <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
-                    Payment received
+                    {allDelivered ? "Order delivered" : "Payment received"}
                   </h1>
                   <p className="mt-3 text-white/80 text-sm sm:text-base max-w-xl">
-                    Thanks, {order.buyerName.split(" ")[0]}. We've emailed your
-                    receipt and alerted{" "}
-                    {groups.length > 1 ? "the vendors" : "the vendor"} — they'll
-                    begin preparing your items right away.
+                    {allDelivered ? (
+                      "Rate what you bought below. If something is wrong or missing, report a problem at the bottom of this page."
+                    ) : (
+                      <>
+                        Thanks, {order.buyerName.split(" ")[0]}. We've told{" "}
+                        {groups.length > 1 ? "the stores" : "the store"} to get
+                        your items ready. Keep this page to follow your order.
+                      </>
+                    )}
                   </p>
                   <div className="mt-6 inline-flex items-center gap-3 rounded-full bg-white/10 border border-white/20 pl-5 pr-2 py-2 backdrop-blur-sm">
                     <div>
@@ -249,8 +256,8 @@ const MarketplaceOrderConfirmation = () => {
                 </div>
               </div>
 
-              <div className="p-6 lg:p-10 grid lg:grid-cols-3 gap-8">
-                <div className="lg:col-span-2 space-y-6">
+              <div className="p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="lg:col-span-2 min-w-0 space-y-6">
                   <section>
                     <h2 className="font-heading font-bold text-primary-dark text-lg inline-flex items-center gap-2">
                       <Package className="h-4 w-4" />
@@ -266,6 +273,12 @@ const MarketplaceOrderConfirmation = () => {
                             <span className="inline-flex items-center gap-2 font-heading font-bold text-primary-dark text-sm">
                               <StoreIcon className="h-3.5 w-3.5" />
                               {group.storeName}
+                              {group.items.every((it) => it.deliveredAt) && (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 text-primary px-2.5 py-0.5 text-[11px] font-semibold">
+                                  <Check className="h-3 w-3" />
+                                  Delivered
+                                </span>
+                              )}
                             </span>
                             <p className="text-text-secondary text-xs">
                               {group.items.length}{" "}
@@ -295,6 +308,14 @@ const MarketplaceOrderConfirmation = () => {
                                   <p className="text-text-subtle text-[11px]">
                                     Qty {it.quantity} · {naira(it.unitPrice)} each
                                   </p>
+                                  {it.deliveredAt && (
+                                    <RateItem
+                                      orderNumber={order.orderNumber}
+                                      productId={it.productId}
+                                      name={it.name}
+                                      given={it.yourRating}
+                                    />
+                                  )}
                                 </div>
                                 <p className="shrink-0 font-heading font-bold text-primary-dark text-sm">
                                   {naira(it.lineTotal)}
@@ -313,19 +334,19 @@ const MarketplaceOrderConfirmation = () => {
                       Delivery
                     </h2>
                     <div className="mt-4 rounded-2xl border border-border-light p-5 text-sm space-y-2 text-text-secondary">
-                      <p className="inline-flex items-center gap-2">
+                      <p className="flex items-center gap-2 break-words">
                         <MapPin className="h-3.5 w-3.5 text-primary" />
                         <span className="text-primary-dark font-medium">
                           {order.address}, {order.city}, {order.state}
                         </span>
                       </p>
-                      <p className="inline-flex items-center gap-2">
+                      <p className="flex items-center gap-2 break-words">
                         <Phone className="h-3.5 w-3.5 text-primary" />
                         <span className="text-primary-dark font-medium">
                           {order.buyerPhone}
                         </span>
                       </p>
-                      <p className="inline-flex items-center gap-2">
+                      <p className="flex items-center gap-2 break-words">
                         <Mail className="h-3.5 w-3.5 text-primary" />
                         <span className="text-primary-dark font-medium">
                           {order.buyerEmail}
@@ -353,6 +374,12 @@ const MarketplaceOrderConfirmation = () => {
                           {naira(order.subtotal)}
                         </dd>
                       </div>
+                      {!!order.discountNaira && (
+                        <div className="flex items-center justify-between text-primary">
+                          <dt>Discount ({order.discountCode})</dt>
+                          <dd className="font-semibold">−{naira(order.discountNaira)}</dd>
+                        </div>
+                      )}
                       <div className="flex items-center justify-between text-text-secondary">
                         <dt>Delivery</dt>
                         <dd className="font-semibold text-primary-dark">
@@ -399,7 +426,7 @@ const MarketplaceOrderConfirmation = () => {
               </Link>
               <Link
                 to="/marketplace/products"
-                className="h-11 px-6 rounded-full border border-border-light bg-white text-primary-dark text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
+                className="inline-flex items-center h-11 px-6 rounded-full border border-border-light bg-white text-primary-dark text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
               >
                 All products
               </Link>

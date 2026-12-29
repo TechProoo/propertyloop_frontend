@@ -32,6 +32,7 @@ import marketplaceService, {
 } from "../api/services/marketplace";
 import { useStoreCart } from "../context/StoreCartContext";
 import { matchesSearch, sameCategory } from "../lib/storeCategories";
+import { ratingText } from "../lib/rating";
 
 /* ─── Hub ────────────────────────────────────────────────────────────────────
  *
@@ -78,7 +79,7 @@ const ProductCard = ({ p }: { p: ProductWithStore }) => (
         </p>
         <span className="inline-flex items-center gap-1 text-xs text-text-secondary">
           <Star className="h-3 w-3 text-[#F5A623] fill-[#F5A623]" />
-          {p.rating.toFixed(1)}
+          {ratingText(p.rating)}
         </span>
       </div>
     </div>
@@ -440,7 +441,7 @@ const MarketplaceHub = () => {
                       <span className="inline-flex items-center gap-1">
                         <Star className="h-3 w-3 text-[#F5A623] fill-[#F5A623]" />
                         <span className="font-semibold text-primary-dark">
-                          {s.rating.toFixed(1)}
+                          {ratingText(s.rating)}
                         </span>
                       </span>
                       <span className="inline-flex items-center gap-1">
@@ -525,10 +526,10 @@ const MarketplaceHub = () => {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  to="/pricing"
+                  to="/pricing#marketplace"
                   className="h-11 px-6 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold hover:bg-white/20 transition-colors backdrop-blur-sm inline-flex items-center gap-2"
                 >
-                  See commission tiers
+                  See commission rates
                   <ChevronRight className="h-4 w-4" />
                 </Link>
               </div>
@@ -544,7 +545,7 @@ const MarketplaceHub = () => {
                 {
                   icon: Percent,
                   title: "Keep more sales",
-                  body: "Tiered commission starting at 5%. No listing fees.",
+                  body: "Commission is 5% or 7% of a sale. No listing fees.",
                 },
                 {
                   icon: Users,
@@ -554,7 +555,7 @@ const MarketplaceHub = () => {
                 {
                   icon: Truck,
                   title: "You run delivery",
-                  body: "Paid orders show you the buyer's address and phone number, and the delivery fee they pay is yours.",
+                  body: "Paid orders show you the buyer's address and phone number, and you set the delivery price and keep it.",
                 },
               ].map(({ icon: Icon, title, body }) => (
                 <div

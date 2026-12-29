@@ -1,20 +1,20 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { AlignLeft, CalendarDays, ExternalLink, Mail, MapPin, Megaphone, Palette, Phone, Quote, Store as StoreIcon, Ticket, Truck } from "lucide-react";
+import { AlignLeft, CalendarDays, ExternalLink, Mail, MapPin, Megaphone, Palette, Percent, Phone, Quote, Store as StoreIcon, Ticket, Truck } from "lucide-react";
 import marketplaceService, { type UpsertStorePayload } from "../../api/services/marketplace";
 import type { Storefront } from "../../data/storefronts";
-import { SPRING, scrollToField } from "../../lib/formKit";
+import { SPRING, scrollToField, toNumber, withCommas } from "../../lib/formKit";
 import { toast } from "../../lib/toast";
 import { Chip, Group, LiveArea, Note } from "../form/kit";
 import { HouseLights, LiveField, Shake, SubmitButton } from "../Onboarding/live";
 import ImageDrop from "./ImageDrop";
 import { STORE_CATEGORIES } from "../../lib/storeCategories";
 
-const ORDER = ["banner", "logo", "name", "category", "tagline", "phone", "email", "accent", "promo"];
+const ORDER = ["banner", "logo", "name", "category", "tagline", "phone", "email", "fee", "freeFrom", "accent", "promo"];
 
 export default function StoreForm({ store, onSaved }: { store: Storefront | null; onSaved: (s: Storefront) => void }) {
-  const old = store?.promo as { title?: string; subtitle?: string; code?: string } | undefined;
+  const old = store?.promo as Storefront["promo"] | null | undefined;
   const [form, setForm] = useState({
     name: store?.name ?? "",
     tagline: store?.tagline ?? "",
@@ -28,6 +28,10 @@ export default function StoreForm({ store, onSaved }: { store: Storefront | null
     email: store?.email ?? "",
     established: store?.established ?? "",
     areas: (store?.deliveryAreas ?? []).join(", "),
+    // A new store has to say what it charges; saved ones start from their price.
+    fee: store ? withCommas(String(store.deliveryFeeNaira ?? 5000)) : "",
+    freeFrom: store?.freeDeliveryFrom ? withCommas(String(store.freeDeliveryFrom)) : "",
+    promoPercent: old?.percentOff ? String(old.percentOff) : "",
     promoTitle: old?.title ?? "",
     promoSubtitle: old?.subtitle ?? "",
     promoCode: old?.code ?? "",
@@ -48,7 +52,13 @@ export default function StoreForm({ store, onSaved }: { store: Storefront | null
   if (!form.phone.trim()) missing.phone = "Enter a phone number buyers can call";
   if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) missing.email = "Enter an email buyers can write to";
   if (!/^#([\da-f]{3}|[\da-f]{6})$/i.test(form.accent)) missing.accent = "Use a colour code like #2b4e3b";
-  if (!form.promoTitle.trim() !== !form.promoCode.trim()) missing.promo = "A promotion needs both a title and a code";
+  if (!form.fee) missing.fee = "Enter what you charge, or 0 if delivery is free";
+  const fee = toNumber(form.fee);
+  const freeFrom = toNumber(form.freeFrom);
+  const percent = Number(form.promoPercent) || 0;
+  const hasPromo = !!(form.promoTitle.trim() || form.promoCode.trim() || form.promoPercent || form.promoSubtitle.trim());
+  if (hasPromo && !(form.promoTitle.trim() && form.promoCode.trim() && percent >= 1 && percent <= 90))
+    missing.promo = "A promotion needs a title, a code, and a discount from 1% to 90%";
   const nudge = (field: string) => (missing[field] ? tries : 0);
   const wrong = (field: string) => (tries ? missing[field] : undefined);
   const lit = [
@@ -92,9 +102,16 @@ export default function StoreForm({ store, onSaved }: { store: Storefront | null
         .split(",")
         .map((a) => a.trim())
         .filter(Boolean),
-      promo: form.promoTitle.trim()
-        ? { title: form.promoTitle.trim(), subtitle: form.promoSubtitle.trim(), code: form.promoCode.trim().toUpperCase() }
-        : undefined,
+      deliveryFeeNaira: fee,
+      freeDeliveryFrom: fee && freeFrom ? freeFrom : null,
+      promo: hasPromo
+        ? {
+            title: form.promoTitle.trim(),
+            subtitle: form.promoSubtitle.trim(),
+            code: form.promoCode.trim().toUpperCase(),
+            percentOff: percent,
+          }
+        : null,
     };
     try {
       onSaved(await marketplaceService.upsertMyStore(payload));
@@ -175,13 +192,28 @@ export default function StoreForm({ store, onSaved }: { store: Storefront | null
             <LiveField label="Location (optional)" icon={MapPin} maxLength={120} value={form.location} valid={!!form.location.trim()} placeholder="Lekki Phase 1, Lagos" onChange={(e) => set({ location: e.target.value })} />
             <LiveField label="Year you started (optional)" icon={CalendarDays} inputMode="numeric" value={form.established} valid={form.established.length === 4} placeholder="2021" onChange={(e) => set({ established: e.target.value.replace(/\D/g, "").slice(0, 4) })} />
           </div>
+        </Group>
+
+        <Group title="Delivery" hint="You deliver, and all of the delivery money is yours." at={3}>
+          <div className="grid sm:grid-cols-2 gap-3 items-start">
+            <div data-field="fee">
+              <LiveField label="Delivery price per order (₦)" icon={Truck} inputMode="numeric" value={form.fee} valid={!missing.fee} nudge={nudge("fee")} placeholder="5,000" onChange={(e) => set({ fee: withCommas(e.target.value).slice(0, 9) })} />
+              <Note bad={!!missing.fee}>{wrong("fee") || (form.fee && !fee ? "Buyers see “Free delivery”" : "")}</Note>
+            </div>
+            {fee > 0 && (
+              <div data-field="freeFrom">
+                <LiveField label="Free from (₦, optional)" icon={Truck} inputMode="numeric" value={form.freeFrom} valid={!!freeFrom} placeholder="250,000" onChange={(e) => set({ freeFrom: withCommas(e.target.value).slice(0, 13) })} />
+                <Note>{freeFrom ? `You cover delivery on orders of ₦${freeFrom.toLocaleString("en-NG")} or more` : ""}</Note>
+              </div>
+            )}
+          </div>
           <div>
             <LiveField label="Where you deliver (optional)" icon={Truck} value={form.areas} valid={!!form.areas.trim()} placeholder="Lekki, Ikoyi, Nationwide" onChange={(e) => set({ areas: e.target.value })} />
             <Note>{form.areas.trim() && "Put a comma between places"}</Note>
           </div>
         </Group>
 
-        <Group title="Colour" hint="Used on your store page." at={3}>
+        <Group title="Colour" hint="Used on your store page." at={4}>
           <div data-field="accent">
             <div className="flex gap-2.5">
               <label className="relative w-[66px] h-[66px] shrink-0 rounded-[22px] overflow-hidden cursor-pointer transition-colors duration-300" style={{ background: missing.accent ? "#f1f4ee" : form.accent }}>
@@ -195,13 +227,14 @@ export default function StoreForm({ store, onSaved }: { store: Storefront | null
           </div>
         </Group>
 
-        <Group title="Promotion (optional)" at={4}>
+        <Group title="Promotion (optional)" hint="Buyers type the code at checkout. The discount comes out of your price." at={5}>
           <div data-field="promo">
             <div className="grid sm:grid-cols-2 gap-3">
               <LiveField label="Title" icon={Megaphone} value={form.promoTitle} valid={!!form.promoTitle.trim()} nudge={!form.promoTitle.trim() ? nudge("promo") : 0} placeholder="Move-in season" onChange={(e) => set({ promoTitle: e.target.value })} />
               <LiveField label="Code" icon={Ticket} value={form.promoCode} valid={!!form.promoCode.trim()} nudge={!form.promoCode.trim() ? nudge("promo") : 0} placeholder="MOVEIN25" onChange={(e) => set({ promoCode: e.target.value.toUpperCase() })} />
-              <div className="sm:col-span-2">
-                <LiveField label="Short note" icon={Quote} value={form.promoSubtitle} valid={!!form.promoSubtitle.trim()} placeholder="10% off your first order" onChange={(e) => set({ promoSubtitle: e.target.value })} />
+              <LiveField label="Discount (%)" icon={Percent} inputMode="numeric" value={form.promoPercent} valid={percent >= 1 && percent <= 90} nudge={percent < 1 || percent > 90 ? nudge("promo") : 0} placeholder="10" onChange={(e) => set({ promoPercent: e.target.value.replace(/\D/g, "").slice(0, 2) })} />
+              <div>
+                <LiveField label="Short note" icon={Quote} value={form.promoSubtitle} valid={!!form.promoSubtitle.trim()} placeholder="On everything this month" onChange={(e) => set({ promoSubtitle: e.target.value })} />
               </div>
             </div>
             <Note bad>{wrong("promo")}</Note>

@@ -36,6 +36,7 @@ import { useAuth } from "../context/AuthContext";
 import { sharePage } from "../lib/share";
 import { rememberReferral, shareUrl } from "../lib/storeReferral";
 import AgentStoreLink from "../components/marketplace/AgentStoreLink";
+import { ratingText } from "../lib/rating";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -338,7 +339,7 @@ const VendorStorefront = () => {
           {/* Trust strip */}
           <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { v: store.rating.toFixed(1), l: "Rating", s: Star },
+              { v: ratingText(store.rating), l: "Rating", s: Star },
               {
                 v: store.ordersFulfilled.toLocaleString(),
                 l: "Orders fulfilled",
@@ -393,6 +394,7 @@ const VendorStorefront = () => {
                 <p className="text-white/80 text-sm">{store.promo.subtitle}</p>
               </div>
             </div>
+            {!!store.promo.percentOff && (
             <button
               onClick={copyPromo}
               className="shrink-0 h-11 px-5 rounded-full bg-white text-primary-dark text-sm font-bold inline-flex items-center gap-2 hover:bg-white/90 transition-colors"
@@ -404,11 +406,12 @@ const VendorStorefront = () => {
                 </>
               ) : (
                 <>
-                  Use code · {store.promo.code}
+                  {store.promo.percentOff}% off · {store.promo.code}
                   <ChevronRight className="h-4 w-4" />
                 </>
               )}
             </button>
+            )}
           </section>
         )}
 
@@ -589,9 +592,9 @@ const VendorStorefront = () => {
                       <div className="mt-2 flex items-center gap-1.5 text-xs text-text-secondary">
                         <Star className="h-3 w-3 text-[#F5A623] fill-[#F5A623]" />
                         <span className="font-semibold text-primary-dark">
-                          {p.rating.toFixed(1)}
+                          {ratingText(p.rating)}
                         </span>
-                        <span>({p.reviews})</span>
+                        {p.reviews > 0 && <span>({p.reviews})</span>}
                       </div>
 
                       <div className="mt-auto pt-3 flex items-end justify-between gap-2">
@@ -653,6 +656,20 @@ const VendorStorefront = () => {
                   </p>
                 </div>
               </div>
+              {store.deliveryFeeNaira !== undefined && (
+                <div className="flex items-start gap-3">
+                  <Truck className="h-4 w-4 text-primary mt-0.5" />
+                  <div>
+                    <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
+                      Delivery price
+                    </p>
+                    <p className="text-primary-dark text-sm font-medium">
+                      {store.deliveryFeeNaira ? `${naira(store.deliveryFeeNaira)} per order` : "Free"}
+                      {!!store.deliveryFeeNaira && !!store.freeDeliveryFrom && `, free from ${naira(store.freeDeliveryFrom)}`}
+                    </p>
+                  </div>
+                </div>
+              )}
               {store.deliveryAreas.length > 0 && (
                 <div className="flex items-start gap-3">
                   <Truck className="h-4 w-4 text-primary mt-0.5" />
@@ -698,10 +715,12 @@ const VendorStorefront = () => {
             <div className="mt-3 flex items-center gap-2">
               <Star className="h-4 w-4 text-[#F5A623] fill-[#F5A623]" />
               <span className="font-heading font-bold text-primary-dark text-lg">
-                {store.rating.toFixed(1)}
+                {ratingText(store.rating)}
               </span>
               <span className="text-text-secondary text-sm">
-                · {store.reviews} reviews
+                {store.reviews > 0
+                  ? `· ${store.reviews} ${store.reviews === 1 ? "review" : "reviews"}`
+                  : "· Buyers can rate this store after delivery"}
               </span>
             </div>
             <ul className="mt-5 space-y-4">

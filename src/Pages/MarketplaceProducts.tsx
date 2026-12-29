@@ -23,6 +23,7 @@ import type { ProductWithStore, StoreTeaser } from "../data/storefronts";
 import marketplaceService from "../api/services/marketplace";
 import { useStoreCart } from "../context/StoreCartContext";
 import { matchesSearch, sameCategory } from "../lib/storeCategories";
+import { ratingText } from "../lib/rating";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -435,9 +436,9 @@ const MarketplaceProducts = () => {
                         <div className="mt-2 flex items-center gap-1.5 text-xs text-text-secondary">
                           <Star className="h-3 w-3 text-[#F5A623] fill-[#F5A623]" />
                           <span className="font-semibold text-primary-dark">
-                            {p.rating.toFixed(1)}
+                            {ratingText(p.rating)}
                           </span>
-                          <span>({p.reviews})</span>
+                          {p.reviews > 0 && <span>({p.reviews})</span>}
                         </div>
 
                         <div className="mt-auto pt-3 flex items-end justify-between gap-2">

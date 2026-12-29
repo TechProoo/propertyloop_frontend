@@ -16,6 +16,7 @@ export default function ImageDrop({
   shape,
   nudge = 0,
   error,
+  compact = false,
 }: {
   label: string;
   hint: string;
@@ -25,6 +26,8 @@ export default function ImageDrop({
   shape: string;
   nudge?: number;
   error?: string;
+  /** A small tile: just the icon, with the label read out. */
+  compact?: boolean;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [local, setLocal] = useState("");
@@ -71,6 +74,7 @@ export default function ImageDrop({
       <motion.button
         type="button"
         aria-busy={!!local}
+        aria-label={compact ? label : undefined}
         onClick={() => !local && input.current?.click()}
         onDragOver={(e) => {
           e.preventDefault();
@@ -102,16 +106,20 @@ export default function ImageDrop({
               className="absolute inset-0 w-full h-full object-cover"
             />
           ) : (
-            <motion.span key="ask" exit={{ opacity: 0, scale: 0.8 }} transition={SPRING} className="px-4 text-center">
+            <motion.span key="ask" exit={{ opacity: 0, scale: 0.8 }} transition={SPRING} className={compact ? "" : "px-4 text-center"}>
               <motion.span
-                animate={{ y: [0, -6, 0] }}
+                animate={compact ? undefined : { y: [0, -6, 0] }}
                 transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                className="mx-auto w-14 h-14 rounded-full bg-[#0b1d13] text-[#a3e635] grid place-items-center"
+                className={`mx-auto rounded-full bg-[#0b1d13] text-[#a3e635] grid place-items-center ${compact ? "w-10 h-10" : "w-14 h-14"}`}
               >
-                <ImagePlus className="w-6 h-6" />
+                <ImagePlus className={compact ? "w-5 h-5" : "w-6 h-6"} />
               </motion.span>
-              <span className="mt-3 block font-heading font-bold text-[15px] text-primary">{label}</span>
-              <span className="mt-0.5 block text-[13px] text-[#5d655e]">{hint}</span>
+              {!compact && (
+                <>
+                  <span className="mt-3 block font-heading font-bold text-[15px] text-primary">{label}</span>
+                  <span className="mt-0.5 block text-[13px] text-[#5d655e]">{hint}</span>
+                </>
+              )}
             </motion.span>
           )}
         </AnimatePresence>

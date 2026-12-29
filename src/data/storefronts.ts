@@ -52,7 +52,12 @@ export type Storefront = {
     label: string;
     detail: string;
   }[];
-  promo?: { title: string; subtitle: string; code: string };
+  promo?: { title: string; subtitle: string; code: string; percentOff?: number };
+  /** The seller's delivery price per order; 0 is free. */
+  deliveryFeeNaira?: number;
+  /** Orders of this much or more from the store are delivered free. */
+  freeDeliveryFrom?: number | null;
+  productsCount?: number;
   collections: {
     id: string;
     title: string;

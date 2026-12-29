@@ -170,6 +170,23 @@ const MarketplaceVendorDashboard = () => {
           </div>
         )}
 
+        {store && store.productsCount === 0 && tab !== "products" && (
+          <div className="mb-6 rounded-[24px] bg-white border border-border-light p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+            <p className="flex-1 text-[15px] text-text-secondary">
+              <b className="font-heading text-primary-dark">Your store is empty.</b> Buyers see “Opening soon” until you add a product.
+            </p>
+            <button
+              onClick={() => {
+                setTab("products");
+                setAdding(true);
+              }}
+              className="h-11 px-6 rounded-full bg-primary text-white text-[15px] font-heading font-bold hover:bg-primary-dark transition"
+            >
+              Add a product
+            </button>
+          </div>
+        )}
+
         {/* Tabs */}
         <div className="flex gap-1 overflow-x-auto mb-6 border-b border-border-light">
           {tabs.map((t) => (
@@ -334,9 +351,13 @@ const MarketplaceVendorDashboard = () => {
                           {new Date(o.placedAt).toLocaleDateString()}
                         </p>
                       </div>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-green-50 text-green-600 px-2.5 py-0.5 text-[11px] font-semibold">
-                        <Check className="h-3 w-3" />
-                        {o.status}
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                          o.delivered ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700"
+                        }`}
+                      >
+                        {o.delivered && <Check className="h-3 w-3" />}
+                        {o.delivered ? "Delivered" : "Paid, to deliver"}
                       </span>
                     </div>
                     <ul className="mt-3 space-y-1.5">
@@ -371,7 +392,23 @@ const MarketplaceVendorDashboard = () => {
                         {o.address}, {o.city}
                       </span>{" "}
                       · {o.buyerPhone}
+                      {o.notes && <span className="block mt-1">Buyer's note: {o.notes}</span>}
                     </p>
+                    {o.yourShareNaira !== undefined && (
+                      <p className="mt-1 text-xs text-text-secondary">
+                        You get{" "}
+                        <span className="text-primary-dark font-semibold">{naira(o.yourShareNaira)}</span>
+                        {!!o.yourDeliveryNaira && `, with ${naira(o.yourDeliveryNaira)} for delivery`}
+                      </p>
+                    )}
+                    {o.delivered === false && (
+                      <DeliveredButton
+                        orderId={o.id}
+                        onDone={() =>
+                          setOrders((all) => all.map((x) => (x.id === o.id ? { ...x, delivered: true } : x)))
+                        }
+                      />
+                    )}
                   </div>
                 ))}
               </div>
@@ -486,6 +523,47 @@ function EmptyNeedsStore({ onGo }: { onGo: () => void }) {
         className="mt-4 h-10 px-5 rounded-full bg-primary-dark text-white text-xs font-bold hover:bg-black transition-colors"
       >
         Go to storefront setup
+      </button>
+    </div>
+  );
+}
+
+/** Asks once more before telling the buyer, because it can't be undone. */
+function DeliveredButton({ orderId, onDone }: { orderId: string; onDone: () => void }) {
+  const [sure, setSure] = useState(false);
+  const [busy, setBusy] = useState(false);
+
+  const send = async () => {
+    setBusy(true);
+    try {
+      await marketplaceService.markDelivered(orderId);
+      toast.success("Marked as delivered. We've told the buyer.");
+      onDone();
+    } catch (err) {
+      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
+      toast.error(msg ?? "That did not save. Please try again.");
+      setBusy(false);
+    }
+  };
+
+  if (!sure) {
+    return (
+      <button
+        onClick={() => setSure(true)}
+        className="mt-3 h-11 px-5 rounded-full bg-primary text-white text-sm font-heading font-bold hover:bg-primary-dark transition-colors"
+      >
+        Mark as delivered
+      </button>
+    );
+  }
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+      <p className="w-full text-sm text-primary-dark">Has the buyer received it? We will tell them it was delivered.</p>
+      <button onClick={send} disabled={busy} className="h-11 px-5 rounded-full bg-primary text-white text-sm font-heading font-bold disabled:opacity-60">
+        {busy ? "Saving…" : "Yes, delivered"}
+      </button>
+      <button onClick={() => setSure(false)} disabled={busy} className="h-11 px-5 rounded-full border border-border-light text-primary-dark text-sm font-semibold">
+        Not yet
       </button>
     </div>
   );

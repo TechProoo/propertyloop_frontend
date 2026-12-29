@@ -33,6 +33,7 @@ import { useAuth } from "../context/AuthContext";
 import messagesService from "../api/services/messages";
 import { sharePage } from "../lib/share";
 import { rememberReferral, shareUrl } from "../lib/storeReferral";
+import { ratingText } from "../lib/rating";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -137,7 +138,7 @@ const StoreProductPage = () => {
   const product = data;
   const store = data.store;
   const related = data.related ?? [];
-  const gallery = product.gallery?.length ? product.gallery : [product.image];
+  const gallery = [...new Set([product.image, ...(product.gallery ?? [])])];
   const discount = product.compareAtNaira
     ? Math.round(
         ((product.compareAtNaira - product.priceNaira) /
@@ -331,10 +332,10 @@ const StoreProductPage = () => {
                 <div className="flex items-center gap-2">
                   <Star className="h-4 w-4 text-[#F5A623] fill-[#F5A623]" />
                   <span className="font-heading font-bold text-primary-dark text-lg">
-                    {product.rating.toFixed(1)}
+                    {ratingText(product.rating)}
                   </span>
                   <span className="text-text-secondary text-sm">
-                    · {product.reviews} reviews
+                    {product.reviews > 0 && `· ${product.reviews} ${product.reviews === 1 ? "review" : "reviews"}`}
                   </span>
                 </div>
               </div>
@@ -370,7 +371,7 @@ const StoreProductPage = () => {
                 </ul>
               ) : (
                 <p className="mt-4 text-text-secondary text-sm">
-                  No written reviews yet — be the first after your order lands.
+                  No reviews yet. Buyers can rate this once their order is delivered.
                 </p>
               )}
             </section>
@@ -414,9 +415,11 @@ const StoreProductPage = () => {
                 <div className="mt-3 flex items-center gap-2 text-xs text-text-secondary">
                   <Star className="h-3.5 w-3.5 text-[#F5A623] fill-[#F5A623]" />
                   <span className="font-semibold text-primary-dark">
-                    {product.rating.toFixed(1)}
+                    {ratingText(product.rating)}
                   </span>
-                  <span>({product.reviews} reviews)</span>
+                  {product.reviews > 0 && (
+                    <span>({product.reviews} {product.reviews === 1 ? "review" : "reviews"})</span>
+                  )}
                 </div>
 
                 {/* Price */}
@@ -433,7 +436,7 @@ const StoreProductPage = () => {
                 {product.inStock ? (
                   <p className="mt-2 flex items-center gap-1.5 text-xs text-primary font-semibold">
                     <CheckCircle2 className="h-3.5 w-3.5" />
-                    In stock · ships in 1-3 days
+                    In stock
                   </p>
                 ) : (
                   <p className="mt-2 text-xs text-red-600 font-semibold">
@@ -567,10 +570,12 @@ const StoreProductPage = () => {
                     <p className="font-heading font-bold text-sm mt-0.5">
                       {store.promo.subtitle}
                     </p>
-                    <p className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold">
-                      <Tag className="h-3 w-3" />
-                      Code · {store.promo.code}
-                    </p>
+                    {!!store.promo.percentOff && (
+                      <p className="mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold">
+                        <Tag className="h-3 w-3" />
+                        {store.promo.percentOff}% off with code {store.promo.code}
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
@@ -581,6 +586,30 @@ const StoreProductPage = () => {
                   Delivery &amp; buyer protection
                 </h3>
                 <ul className="space-y-3">
+                  {store.deliveryFeeNaira !== undefined && (
+                    <li className="flex items-start gap-3 text-xs">
+                      <Truck className="h-4 w-4 shrink-0 text-primary mt-0.5" />
+                      <div>
+                        <p className="font-heading font-bold text-primary-dark">
+                          {store.deliveryFeeNaira ? `Delivery ${naira(store.deliveryFeeNaira)} per order` : "Free delivery"}
+                        </p>
+                        {!!store.deliveryFeeNaira && !!store.freeDeliveryFrom && (
+                          <p className="text-text-secondary leading-relaxed">
+                            Free when you spend {naira(store.freeDeliveryFrom)} or more at {store.name}
+                          </p>
+                        )}
+                      </div>
+                    </li>
+                  )}
+                  <li className="flex items-start gap-3 text-xs">
+                    <ShieldCheck className="h-4 w-4 shrink-0 text-primary mt-0.5" />
+                    <div>
+                      <p className="font-heading font-bold text-primary-dark">Pay with Paystack</p>
+                      <p className="text-text-secondary leading-relaxed">
+                        If something goes wrong, report it from your order page.
+                      </p>
+                    </div>
+                  </li>
                   {(store.policies ?? []).map((p) => {
                     const Icon = policyIcon[p.icon];
                     return (
@@ -673,7 +702,7 @@ const StoreProductPage = () => {
                       </p>
                       <span className="inline-flex items-center gap-1 text-xs text-text-secondary">
                         <Star className="h-3 w-3 text-[#F5A623] fill-[#F5A623]" />
-                        {p.rating.toFixed(1)}
+                        {ratingText(p.rating)}
                       </span>
                     </div>
                   </div>

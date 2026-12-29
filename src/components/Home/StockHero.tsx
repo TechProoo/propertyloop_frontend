@@ -18,6 +18,7 @@ import PropertyTile from "./PropertyTile";
 import { listingToTile } from "./tileData";
 import HomeHero from "./HomeHero";
 import { PRODUCT_MARKETPLACE } from "../../config/features";
+import { ratingText } from "../../lib/rating";
 
 /* ═══════════════════════════════════════════════════════════════════════════
    StockHero — unified hero that combines property search, PropertyLoop stock,
@@ -240,7 +241,7 @@ export default function StockHero() {
                             <span className="inline-flex items-center gap-1">
                               <Star className="h-3 w-3 fill-amber-300 text-amber-300" />
                               <span className="font-semibold text-white">
-                                {s.rating.toFixed(1)}
+                                {ratingText(s.rating)}
                               </span>
                             </span>
                             <span className="inline-flex items-center gap-1">

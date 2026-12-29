@@ -13,6 +13,7 @@ const BADGES = [
   { value: "bestseller", label: "Bestseller" },
   { value: "sale", label: "Sale" },
 ];
+const MAX_PHOTOS = 8;
 const ORDER = ["coverImage", "name", "category", "price", "compareAt", "description"];
 
 export default function ProductForm({
@@ -34,6 +35,7 @@ export default function ProductForm({
     compareAt: initial?.compareAtNaira ? withCommas(String(initial.compareAtNaira)) : "",
     category: initial?.category ?? "",
     coverImage: initial?.image ?? "",
+    more: (initial?.gallery ?? []).filter((url) => url !== initial?.image),
     tag: (initial?.tag ?? "") as string,
     stock: initial?.stockQty != null ? String(initial.stockQty) : "",
     inStock: initial?.inStock ?? true,
@@ -41,7 +43,9 @@ export default function ProductForm({
   };
   const [form, setForm] = useState(blank);
   const [tries, setTries] = useState(0);
-  const [uploading, setUploading] = useState(false);
+  const [uploads, setUploads] = useState(0);
+  const uploading = uploads > 0;
+  const setUploading = (busy: boolean) => setUploads((n) => n + (busy ? 1 : -1));
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState("");
   const [done, setDone] = useState(false);
@@ -94,7 +98,7 @@ export default function ProductForm({
       priceNaira: price,
       category: form.category.trim(),
       coverImage: form.coverImage,
-      gallery: initial?.gallery ?? [],
+      gallery: form.more.length ? [form.coverImage, ...form.more] : [],
       inStock: form.inStock,
       bulkEligible: form.bulkEligible,
       // On an edit, null clears what was there before.
@@ -241,6 +245,35 @@ export default function ProductForm({
                     nudge={nudge("coverImage")}
                     error={wrong("coverImage")}
                   />
+                  {form.coverImage && (
+                    <div className="mt-3 grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                      {form.more.map((url, i) => (
+                        <div key={url} className="relative h-24 rounded-[18px] overflow-hidden bg-[#e4ecdf]">
+                          <img src={url} alt={`Photo ${i + 2}`} className="w-full h-full object-cover" />
+                          <button
+                            type="button"
+                            aria-label={`Remove photo ${i + 2}`}
+                            onClick={() => set({ more: form.more.filter((u) => u !== url) })}
+                            className="absolute top-1 right-1 w-9 h-9 rounded-full bg-black/60 text-white grid place-items-center"
+                          >
+                            <X className="w-4 h-4" />
+                          </button>
+                        </div>
+                      ))}
+                      {form.more.length < MAX_PHOTOS - 1 && (
+                        <ImageDrop
+                          compact
+                          key={form.more.length}
+                          label="Add another photo"
+                          hint=""
+                          shape="h-24"
+                          value=""
+                          onChange={(url) => setForm((f) => ({ ...f, more: [...f.more, url] }))}
+                          onBusy={setUploading}
+                        />
+                      )}
+                    </div>
+                  )}
                 </div>
                 <div data-field="name">
                   <LiveField
@@ -332,8 +365,13 @@ export default function ProductForm({
                   value={form.stock}
                   valid={!!form.stock}
                   placeholder="12"
-                  onChange={(e) => set({ stock: e.target.value.replace(/\D/g, "").slice(0, 7) })}
+                  onChange={(e) => {
+                    const stock = e.target.value.replace(/\D/g, "").slice(0, 7);
+                    // Typing a count says whether there is any left.
+                    set(stock ? { stock, inStock: Number(stock) > 0 } : { stock });
+                  }}
                 />
+                <Note>{form.stock ? "This goes down by itself when you sell" : ""}</Note>
                 <div className="flex flex-wrap gap-2">
                   <Chip on={form.inStock} onClick={() => set({ inStock: !form.inStock })}>
                     In stock
