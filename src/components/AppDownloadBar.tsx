@@ -20,6 +20,7 @@ const HIDDEN_PREFIXES = [
   "/disputes",
   "/admin",
   "/partners",
+  "/2027",
 ];
 
 const AppleMark = ({ className = "" }: { className?: string }) => (

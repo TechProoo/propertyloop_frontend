@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
-import type { OnboardingData } from "../../Pages/Onboarding";
+import type { OnboardingData, UserRole } from "../../Pages/Onboarding";
 import partialSignupsService from "../../api/services/partialSignups";
 import { passwordOk } from "../../lib/signupRules";
 import { HouseLights, LiveField, PasswordRules, Shake, SubmitButton } from "./live";
+import { RoleTabs } from "./NewYear";
 import { ArrowLeft, Check, Lock, Mail, Phone, User } from "lucide-react";
 
 interface Props {
@@ -11,6 +12,8 @@ interface Props {
   updateData: (updates: Partial<OnboardingData>) => void;
   onBack: () => void;
   onContinue: () => void;
+  /** New Year page: the role is picked on the form, under its own header. */
+  onPickRole?: (role: UserRole) => void;
   fromWaitlist?: boolean;
   error?: string;
   isLoading?: boolean;
@@ -30,7 +33,7 @@ const firstName = (name: string) => {
   return first && first.length <= 11 ? first : null;
 };
 
-const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, error, isLoading = false }: Props) => {
+const Signup = ({ data, updateData, onBack, onContinue, onPickRole, fromWaitlist = false, error, isLoading = false }: Props) => {
   // Vendors go on to a second step; for everyone else this creates the account.
   const isVendor = data.role === "vendor";
   const [agreed, setAgreed] = useState(false);
@@ -123,7 +126,15 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, er
           transition={{ type: "spring", stiffness: 170, damping: 22 }}
           className="rounded-[32px] bg-white shadow-[0_24px_70px_rgba(11,29,19,0.14)] overflow-hidden"
         >
-          {/* Dark top: greeting and the house that lights up */}
+          {onPickRole ? (
+            <div className="px-5 sm:px-8 pt-6">
+              <h2 className="mb-5 font-display text-[1.75rem] leading-[1.15] text-ink">
+                {greeting ? `Happy New Year, ${greeting}` : "Create your account"}
+              </h2>
+              <RoleTabs role={data.role} onPick={onPickRole} />
+            </div>
+          ) : (
+          /* Dark top: greeting and the house that lights up */
           <div className="bg-stage rounded-b-[28px] px-6 sm:px-8 pt-6 pb-7">
             <button
               type="button"
@@ -153,6 +164,7 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, er
               <HouseLights lit={Object.values(parts)} />
             </div>
           </div>
+          )}
 
           <motion.form
             noValidate
@@ -166,7 +178,9 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, er
               <motion.p variants={RISE} className="font-heading text-sm text-ink-2 leading-relaxed mb-1">
                 {fromWaitlist
                   ? "Welcome from the waitlist. Your details are filled in, so just set a password."
-                  : "Agent access costs ₦5,000 per month. Subscribe after verifying your email."}
+                  : onPickRole
+                    ? "New Year promo: agent access is ₦5,000 a month instead of ₦50,000. You pay after verifying your email."
+                    : "Agent access costs ₦5,000 per month. Subscribe after verifying your email."}
               </motion.p>
             )}
             <motion.div variants={RISE}>

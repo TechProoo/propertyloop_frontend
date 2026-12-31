@@ -211,6 +211,16 @@ function AppContent() {
               </OnboardingRoute>
             }
           />
+          {/* New Year promo sign-up. Its WhatsApp picture and title come from
+              the copy of index.html made in vite.config.ts. */}
+          <Route
+            path="/2027"
+            element={
+              <OnboardingRoute>
+                <Onboarding newYear />
+              </OnboardingRoute>
+            }
+          />
           <Route path="/find-agent" element={<FindAgent />} />
           {/* Agent Partner Programme — free realtor registration. */}
           <Route path="/realtors/partners" element={<RealtorPartners />} />

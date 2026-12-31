@@ -8,6 +8,9 @@ import FirstService, {
   type FirstServiceDraft,
 } from "../components/Onboarding/FirstService";
 import Welcome from "../components/Onboarding/Welcome";
+import { NewYearHero } from "../components/Onboarding/NewYear";
+import { throwConfetti } from "../lib/confetti";
+import Seo from "../components/Seo";
 import Logo from "../assets/logo.png";
 import { useAuth } from "../context/AuthContext";
 import uploadService from "../api/services/upload";
@@ -53,10 +56,11 @@ const stepsForRole = (role: UserRole | null): Step[] =>
 
 const roleMap = { buyer: "BUYER", agent: "AGENT", vendor: "VENDOR" } as const;
 
-const Onboarding = () => {
+/** `newYear` is the promo page at /2027: the same sign-up, dressed up. */
+const Onboarding = ({ newYear = false }: { newYear?: boolean }) => {
   const { signup, refreshUser } = useAuth();
   const [searchParams] = useSearchParams();
-  const [currentStep, setCurrentStep] = useState<Step>("role");
+  const [currentStep, setCurrentStep] = useState<Step>(newYear ? "signup" : "role");
   const [signupError, setSignupError] = useState("");
   const [isSigningUp, setIsSigningUp] = useState(false);
   const [serviceError, setServiceError] = useState("");
@@ -68,7 +72,11 @@ const Onboarding = () => {
     role:
       PRODUCT_MARKETPLACE && searchParams.get("role") === "vendor"
         ? "vendor"
-        : null,
+        : newYear
+          ? searchParams.get("role") === "agent"
+            ? "agent"
+            : "buyer"
+          : null,
     fullName: "",
     email: "",
     phone: "",
@@ -107,6 +115,21 @@ const Onboarding = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [currentStep]);
+
+  // New Year page: confetti as the door opens, and more once they have joined.
+  const joined = currentStep === "welcome";
+  useEffect(() => {
+    if (!newYear) return;
+    let stop = () => {};
+    const wait = window.setTimeout(
+      () => (stop = throwConfetti(joined ? 2600 : 1300)),
+      joined ? 300 : 1100,
+    );
+    return () => {
+      clearTimeout(wait);
+      stop();
+    };
+  }, [newYear, joined]);
 
   // Release the route hold as soon as the wizard is left, so a logged-in user
   // returning to /onboarding is redirected normally.
@@ -218,9 +241,19 @@ const Onboarding = () => {
   const stepIndex = visibleSteps.indexOf(currentStep);
   // Dots for everything up to (but not including) the welcome screen.
   const progressSteps = visibleSteps.slice(0, -1);
+  const party = newYear && currentStep === "signup";
 
   return (
     <div className="min-h-screen bg-tile relative overflow-hidden">
+      {newYear && (
+        <Seo
+          title="Happy New Year 2027"
+          description="Join PropertyLoop to find a home, list homes or sell home items. Agents pay ₦5,000 a month instead of ₦50,000."
+          path="/2027"
+          image="https://propertyloop.ng/new-year/2027.jpg"
+        />
+      )}
+      {party && <NewYearHero />}
       {/* Decorative background shapes */}
       <div
         className="absolute top-0 right-0 w-150 h-150 rounded-full opacity-30 pointer-events-none"
@@ -238,7 +271,7 @@ const Onboarding = () => {
       />
 
       {/* Top bar */}
-      <div className="w-full gutter py-4 flex items-center justify-between relative z-10">
+      {!party && <div className="w-full gutter py-4 flex items-center justify-between relative z-10">
         <a href="/">
           <img className="w-30" src={Logo} alt="PropertyLoop" />
         </a>
@@ -288,10 +321,10 @@ const Onboarding = () => {
         >
           Back to Home
         </a>
-      </div>
+      </div>}
 
       {/* Step content */}
-      <div className="relative z-10 gutter pb-12">
+      <div className={`relative z-10 gutter pb-12 ${party ? "-mt-14 lg:-mt-60" : ""}`}>
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep}
@@ -312,6 +345,7 @@ const Onboarding = () => {
                 data={data}
                 updateData={updateData}
                 onBack={() => goTo("role")}
+                onPickRole={newYear ? (role) => updateData({ role }) : undefined}
                 onContinue={() =>
                   data.role === "vendor" ? goTo("setup") : handleSignup()
                 }
