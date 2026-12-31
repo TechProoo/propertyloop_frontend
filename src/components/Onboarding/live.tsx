@@ -40,16 +40,16 @@ export const LiveField = forwardRef<HTMLInputElement, LiveFieldProps>(function L
       <div
         className={`relative flex items-center h-[66px] rounded-[22px] pl-3 pr-4 ring-[1.5px] ring-inset transition-all duration-300 ${
           wrong
-            ? "bg-[#f1f4ee] ring-red-400"
+            ? "bg-tile ring-red-400"
             : focused
               ? "bg-white ring-primary shadow-[0_12px_28px_rgba(31,111,67,0.16)] -translate-y-0.5"
-              : "bg-[#f1f4ee] ring-transparent hover:bg-[#eaf0e6]"
+              : "bg-tile ring-transparent hover:bg-[#eaf0e6]"
         }`}
       >
         <span
           aria-hidden
           className={`relative w-10 h-10 shrink-0 rounded-full grid place-items-center overflow-hidden transition-colors duration-300 ${
-            valid ? "bg-primary text-white" : focused ? "bg-[#0b1d13]" : "bg-white text-primary"
+            valid ? "bg-primary text-white" : focused ? "bg-stage" : "bg-white text-primary"
           }`}
           style={!valid && focused ? { color: LIME } : undefined}
         >
@@ -93,7 +93,7 @@ export const LiveField = forwardRef<HTMLInputElement, LiveFieldProps>(function L
               setFocused(false);
               onBlur?.(e);
             }}
-            className="w-full h-full pt-5 bg-transparent outline-none font-heading font-medium text-base text-[#1a2120] placeholder:text-[#a3aaa3]"
+            className="w-full h-full pt-5 bg-transparent outline-none font-heading font-medium text-base text-ink placeholder:text-[#a3aaa3]"
           />
         </div>
         {secure && value && (
@@ -129,7 +129,7 @@ export function PasswordRules({ password }: { password: string }) {
           <li
             key={r.label}
             className={`h-8 pl-2 pr-3 rounded-full flex items-center gap-1.5 font-heading font-semibold text-xs transition-colors duration-300 ${
-              met ? "bg-[#dcf5c4] text-primary" : "bg-[#f1f4ee] text-[#7f857f]"
+              met ? "bg-[#dcf5c4] text-primary" : "bg-tile text-[#7f857f]"
             }`}
           >
             <motion.span
@@ -205,7 +205,7 @@ export function SubmitButton({
       whileTap={{ scale: 0.97 }}
       className={`relative w-full h-[60px] rounded-full font-heading font-bold text-white transition-all duration-500 ${
         ready
-          ? "bg-primary shadow-[0_14px_30px_rgba(31,111,67,0.32)] hover:bg-primary-dark"
+          ? "bg-primary shadow-[0_14px_30px_rgba(31,111,67,0.32)] hover:bg-stage"
           : "bg-[#8fb39f]"
       }`}
     >

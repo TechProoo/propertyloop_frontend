@@ -102,7 +102,7 @@ const IndependenceSplash = () => {
             <button
               onClick={dismiss}
               aria-label="Close"
-              className="absolute -top-2 -right-2 z-10 w-9 h-9 rounded-full bg-white/95 text-primary-dark flex items-center justify-center shadow-lg hover:bg-white transition-colors"
+              className="absolute -top-2 -right-2 z-10 w-9 h-9 rounded-full bg-white/95 text-ink flex items-center justify-center shadow-lg hover:bg-white transition-colors"
             >
               <X className="w-4.5 h-4.5" />
             </button>
@@ -120,7 +120,7 @@ const IndependenceSplash = () => {
 
             <button
               onClick={dismiss}
-              className="mt-4 h-11 px-7 rounded-full bg-white text-primary-dark text-sm font-bold hover:bg-white/90 transition-colors"
+              className="mt-4 h-11 px-7 rounded-full bg-white text-ink text-sm font-bold hover:bg-white/90 transition-colors"
             >
               Continue to PropertyLoop
             </button>

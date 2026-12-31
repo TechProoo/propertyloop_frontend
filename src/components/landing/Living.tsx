@@ -36,7 +36,7 @@ export function Shortlets() {
       </div>
       <div className="stays-words">
         <h2 id="stays-title" className="display" data-lines>
-          Stay for a night, or for the week
+          Stay for a <em>night</em>, or for the week
         </h2>
         <p className="lede">
           Short stays priced by the night. Message the host directly before you
@@ -109,7 +109,7 @@ export function Market() {
       <div className="wrap">
         <div className="head">
           <h2 id="market-title" className="display" data-lines>
-            Then make it yours
+            Then make it <em>yours</em>
           </h2>
           <p className="lede">
             Furniture, lighting and building materials from Nigerian stores,

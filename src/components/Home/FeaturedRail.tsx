@@ -45,7 +45,7 @@ export default function FeaturedRail() {
   if (loading || items.length === 0) return null;
 
   return (
-    <section className="bg-[#f5f0eb] pb-10">
+    <section className="bg-tile pb-10">
       <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -53,13 +53,13 @@ export default function FeaturedRail() {
               <Sparkles className="h-3.5 w-3.5" />
               Featured
             </p>
-            <h2 className="font-heading mt-1.5 text-[24px] font-bold leading-[1.1] tracking-tight text-primary-dark sm:text-[30px]">
+            <h2 className="font-heading mt-1.5 text-[24px] font-bold leading-[1.1] tracking-tight text-ink sm:text-[30px]">
               Developments worth a look
             </h2>
           </div>
           <Link
             to="/featured"
-            className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-primary-dark transition-colors hover:bg-primary hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-ink transition-colors hover:bg-primary hover:text-white"
           >
             See all featured
             <ArrowRight className="h-3.5 w-3.5" />

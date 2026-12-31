@@ -146,7 +146,7 @@ const Navbar = () => {
         </div>
 
         {!isHome && (
-          <form className="site-search" role="search" onSubmit={handleSearch}>
+          <form className={`site-search${/^\/(buy|rent|shortlet|search|marketplace|marketplace\/products|find-agent|video-tours|new-developments)$/.test(path) ? " is-off" : ""}`} role="search" onSubmit={handleSearch}>
             <select
               value={searchCategory}
               onChange={(e) => setSearchCategory(e.target.value)}

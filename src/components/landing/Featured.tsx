@@ -5,7 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import featuredPropertiesService from "../../api/services/featuredProperties";
 import { useLoad } from "./homeData";
-import FeaturedHouse from "./FeaturedHouse";
+import FeaturedCard from "./FeaturedCard";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -124,7 +124,7 @@ export default function Featured() {
       <div className="featured-in">
         <div className="wrap head">
           <h2 id="featured-title" className="display" data-lines>
-            Featured properties
+            Featured <em>properties</em>
           </h2>
           <div className="featured-tools">
             <button aria-label="Previous properties" onClick={() => move(-1)}>
@@ -155,27 +155,20 @@ export default function Featured() {
           <div className="featured-row" ref={row}>
             {loading ? (
               Array.from({ length: 3 }, (_, index) => (
-                <div className="house is-waiting" key={index} aria-hidden="true">
-                  <div className="house-flyer" />
-                  <div className="house-roof" />
-                  <div className="house-front" />
-                </div>
+                <div className="flyer is-waiting" key={index} aria-hidden="true" />
               ))
             ) : (
               <>
                 {placements.slice(0, SHOWN).map((item) => (
-                  <FeaturedHouse key={item.id} item={item} eager={near} />
+                  <FeaturedCard key={item.id} item={item} eager={near} />
                 ))}
                 <Link className="featured-more" to="/featured" data-stop>
-                  <span className="house-roof" aria-hidden="true" />
-                  <span className="house-front">
+                  <span className="flyer-go" aria-hidden="true">
+                    <ArrowRight size={20} />
+                  </span>
+                  <span>
                     <b>View more</b>
-                    <span>See all {placements.length} featured properties</span>
-                    <span className="house-door" aria-hidden="true">
-                      <i>
-                        <ArrowRight size={28} />
-                      </i>
-                    </span>
+                    See all {placements.length} featured properties
                   </span>
                 </Link>
               </>

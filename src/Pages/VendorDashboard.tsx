@@ -114,7 +114,7 @@ const navItems = [
 
 /* ─── Helpers ─── */
 const statusColors: Record<string, string> = {
-  pending: "bg-[#FFF8ED] text-[#F5A623]",
+  pending: "bg-[#FFF8ED] text-accent",
   accepted: "bg-blue-50 text-blue-600",
   "in-progress": "bg-primary/10 text-primary",
   completed: "bg-purple-50 text-purple-600",
@@ -124,7 +124,7 @@ const statusColors: Record<string, string> = {
 
 const earningStatusColors: Record<string, string> = {
   paid: "bg-green-50 text-green-600",
-  pending: "bg-[#FFF8ED] text-[#F5A623]",
+  pending: "bg-[#FFF8ED] text-accent",
   processing: "bg-blue-50 text-blue-600",
 };
 
@@ -145,7 +145,7 @@ const activityIcons: Record<
   review: {
     icon: <Star className="w-4 h-4" />,
     bg: "bg-[#FFF8ED]",
-    color: "text-[#F5A623]",
+    color: "text-accent",
   },
   completed: {
     icon: <CheckCircle className="w-4 h-4" />,
@@ -329,7 +329,7 @@ const VendorDashboard = () => {
               value: String(statsRes.reviews.averageRating || 0),
               label: "Rating",
               change: `${statsRes.reviews.total} reviews`,
-              color: "text-[#F5A623]",
+              color: "text-accent",
               bg: "bg-[#FFF8ED]",
             },
             {
@@ -1006,7 +1006,7 @@ const VendorDashboard = () => {
   }));
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb] flex">
+    <div className="min-h-screen bg-white flex">
       {/* ─── Sidebar (Desktop) ─── */}
       <motion.aside
         initial={false}
@@ -1083,7 +1083,7 @@ const VendorDashboard = () => {
                   </span>
                 )}
               {sidebarOpen && item.id === "jobs" && pendingJobs.length > 0 && (
-                <span className="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F5A623] text-white">
+                <span className="ml-auto px-2 py-0.5 rounded-full text-[10px] font-bold bg-accent text-white">
                   {pendingJobs.length}
                 </span>
               )}
@@ -1228,15 +1228,15 @@ const VendorDashboard = () => {
           <div className="flex items-center gap-4">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden w-9 h-9 rounded-xl bg-white/60 backdrop-blur-sm border border-white/40 flex items-center justify-center text-primary-dark hover:bg-primary hover:text-white transition-all shadow-sm"
+              className="lg:hidden w-9 h-9 rounded-xl bg-white border border-line flex items-center justify-center text-ink hover:bg-primary hover:text-white transition-all shadow-sm"
             >
               <Menu className="w-4 h-4" />
             </button>
             <div>
-              <h1 className="font-heading font-bold text-primary-dark text-lg">
+              <h1 className="font-heading font-bold text-ink text-lg">
                 {navItems.find((n) => n.id === activeNav)?.label || "Overview"}
               </h1>
-              <p className="text-text-subtle text-xs">
+              <p className="text-ink-3 text-xs">
                 {vendorCategory} · Service Vendor
               </p>
             </div>
@@ -1244,7 +1244,7 @@ const VendorDashboard = () => {
           <div className="flex items-center gap-3">
             <button
               onClick={() => setActiveNav("messages")}
-              className="relative w-9 h-9 rounded-xl bg-white/60 backdrop-blur-sm border border-white/40 flex items-center justify-center text-text-secondary hover:bg-white transition-all shadow-sm"
+              className="relative w-9 h-9 rounded-xl bg-white border border-line flex items-center justify-center text-ink-2 hover:bg-white transition-all shadow-sm"
             >
               <Bell className="w-4 h-4" />
               {totalUnread > 0 && (
@@ -1271,7 +1271,7 @@ const VendorDashboard = () => {
               {/* Without a posted service there is no price to book against,
                   so the vendor is invisible to buyers until they add one. */}
               {servicesLoaded && services.length === 0 && (
-                <div className="mb-6 bg-amber-50 border border-amber-200 rounded-[20px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+                <div className="mb-6 bg-amber-50 border border-amber-200 rounded-[24px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
                   <div className="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                     <ClipboardList className="w-5 h-5" />
                   </div>
@@ -1303,10 +1303,10 @@ const VendorDashboard = () => {
               ) : (
                 <>
                   <div className="mb-6">
-                    <h2 className="font-heading text-[1.3rem] sm:text-[1.6rem] font-bold text-primary-dark">
+                    <h2 className="font-heading text-[1.3rem] sm:text-[1.6rem] font-bold text-ink">
                       Welcome back, {vendorName.split(" ")[0]}
                     </h2>
-                    <p className="text-text-secondary text-sm mt-1">
+                    <p className="text-ink-2 text-sm mt-1">
                       Here's your service overview
                     </p>
                   </div>
@@ -1319,7 +1319,7 @@ const VendorDashboard = () => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.05, duration: 0.3, ease }}
-                        className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
+                        className="bg-tile rounded-[24px] p-5 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
                       >
                         <div
                           className={`w-10 h-10 rounded-2xl ${s.bg} flex items-center justify-center ${s.color} mb-3`}
@@ -1329,10 +1329,10 @@ const VendorDashboard = () => {
                           {i === 2 && <Star className="w-5 h-5" />}
                           {i === 3 && <Eye className="w-5 h-5" />}
                         </div>
-                        <p className="font-heading font-bold text-primary-dark text-xl">
+                        <p className="font-heading font-bold text-ink text-xl">
                           {s.value}
                         </p>
-                        <p className="text-text-secondary text-xs mt-0.5">
+                        <p className="text-ink-2 text-xs mt-0.5">
                           {s.label}
                         </p>
                         <p className="text-primary text-[11px] font-medium mt-1 flex items-center gap-1">
@@ -1348,12 +1348,12 @@ const VendorDashboard = () => {
                     {/* Left */}
                     <div className="flex-1 flex flex-col gap-6">
                       {/* Incoming Requests */}
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                      <div className="bg-tile rounded-[24px] overflow-hidden">
                         <div className="px-6 py-5 border-b border-white/30 flex items-center justify-between">
-                          <h3 className="font-heading font-bold text-primary-dark text-base">
+                          <h3 className="font-heading font-bold text-ink text-base">
                             Incoming Requests
                           </h3>
-                          <span className="px-2.5 py-1 rounded-full bg-[#FFF8ED] text-[#F5A623] text-xs font-medium">
+                          <span className="px-2.5 py-1 rounded-full bg-[#FFF8ED] text-accent text-xs font-medium">
                             {pendingJobs.length} pending
                           </span>
                         </div>
@@ -1365,10 +1365,10 @@ const VendorDashboard = () => {
                             >
                               <ConversationAvatar name={job.client} size="sm" />
                               <div className="flex-1 min-w-0">
-                                <p className="font-heading font-semibold text-primary-dark text-sm">
+                                <p className="font-heading font-semibold text-ink text-sm">
                                   {job.title}
                                 </p>
-                                <p className="text-text-secondary text-xs truncate">
+                                <p className="text-ink-2 text-xs truncate">
                                   {job.client} · {job.address}
                                 </p>
                                 <p className="text-primary font-heading font-bold text-xs mt-0.5">
@@ -1381,7 +1381,7 @@ const VendorDashboard = () => {
                                 >
                                   {job.status}
                                 </span>
-                                <span className="text-text-subtle text-[11px] flex items-center gap-1">
+                                <span className="text-ink-3 text-[11px] flex items-center gap-1">
                                   <Clock className="w-3 h-3" />
                                   {job.date}
                                 </span>
@@ -1396,7 +1396,7 @@ const VendorDashboard = () => {
                           ))}
                           {pendingJobs.length === 0 && (
                             <div className="text-center py-8">
-                              <p className="text-text-secondary text-sm">
+                              <p className="text-ink-2 text-sm">
                                 No pending requests
                               </p>
                             </div>
@@ -1416,9 +1416,9 @@ const VendorDashboard = () => {
                       </div>
 
                       {/* Active Jobs */}
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                      <div className="bg-tile rounded-[24px] overflow-hidden">
                         <div className="px-6 py-5 border-b border-white/30 flex items-center justify-between">
-                          <h3 className="font-heading font-bold text-primary-dark text-base">
+                          <h3 className="font-heading font-bold text-ink text-base">
                             Active Jobs
                           </h3>
                           <span className="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
@@ -1429,19 +1429,19 @@ const VendorDashboard = () => {
                           {activeJobs.map((job) => (
                             <div
                               key={job.id}
-                              className="flex gap-4 bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl p-4 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                              className="flex gap-4 bg-tile rounded-2xl p-4 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
                             >
                               <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
                                 <Wrench className="w-5 h-5" />
                               </div>
                               <div className="flex-1 min-w-0">
-                                <p className="font-heading font-bold text-primary-dark text-sm">
+                                <p className="font-heading font-bold text-ink text-sm">
                                   {job.title}
                                 </p>
-                                <p className="text-text-secondary text-xs mt-0.5">
+                                <p className="text-ink-2 text-xs mt-0.5">
                                   {job.client}
                                 </p>
-                                <p className="text-text-secondary text-[11px] mt-0.5 flex items-center gap-1">
+                                <p className="text-ink-2 text-[11px] mt-0.5 flex items-center gap-1">
                                   <MapPin className="w-3 h-3" />
                                   {job.address}
                                 </p>
@@ -1460,7 +1460,7 @@ const VendorDashboard = () => {
                           ))}
                           {activeJobs.length === 0 && (
                             <div className="text-center py-8">
-                              <p className="text-text-secondary text-sm">
+                              <p className="text-ink-2 text-sm">
                                 No active jobs
                               </p>
                             </div>
@@ -1472,7 +1472,7 @@ const VendorDashboard = () => {
                     {/* Right */}
                     <div className="xl:w-90 shrink-0 flex flex-col gap-6">
                       {/* Performance */}
-                      <div className="bg-primary rounded-[20px] p-6 text-white">
+                      <div className="bg-primary rounded-[24px] p-6 text-white">
                         <h3 className="font-heading font-bold text-base mb-4">
                           Performance
                         </h3>
@@ -1482,7 +1482,7 @@ const VendorDashboard = () => {
                               Rating
                             </span>
                             <div className="flex items-center gap-1.5">
-                              <Star className="w-4 h-4 text-[#F5A623] fill-[#F5A623]" />
+                              <Star className="w-4 h-4 text-accent fill-accent" />
                               <span className="font-heading font-bold">
                                 {avgRating}
                               </span>
@@ -1519,8 +1519,8 @@ const VendorDashboard = () => {
                       </div>
 
                       {/* Recent Activity */}
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
-                        <h3 className="font-heading font-bold text-primary-dark text-sm mb-4">
+                      <div className="bg-tile rounded-[24px] p-6">
+                        <h3 className="font-heading font-bold text-ink text-sm mb-4">
                           Recent Activity
                         </h3>
                         <div className="relative">
@@ -1534,15 +1534,15 @@ const VendorDashboard = () => {
                                   className="flex items-start gap-3 relative"
                                 >
                                   <div
-                                    className={`w-9 h-9 rounded-full ${cfg.bg} flex items-center justify-center ${cfg.color} shrink-0 relative z-10 border-2 border-[#f5f0eb]`}
+                                    className={`w-9 h-9 rounded-full ${cfg.bg} flex items-center justify-center ${cfg.color} shrink-0 relative z-10 border-2 border-tile`}
                                   >
                                     {cfg.icon}
                                   </div>
                                   <div className="flex-1 min-w-0 pt-1">
-                                    <p className="text-primary-dark text-xs font-medium leading-snug">
+                                    <p className="text-ink text-xs font-medium leading-snug">
                                       {item.text}
                                     </p>
-                                    <p className="text-text-subtle text-[11px] mt-0.5 flex items-center gap-1">
+                                    <p className="text-ink-3 text-[11px] mt-0.5 flex items-center gap-1">
                                       <Clock className="w-3 h-3" />
                                       {item.time}
                                     </p>
@@ -1555,8 +1555,8 @@ const VendorDashboard = () => {
                       </div>
 
                       {/* Quick Actions */}
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
-                        <h3 className="font-heading font-bold text-primary-dark text-sm mb-4">
+                      <div className="bg-tile rounded-[24px] p-6">
+                        <h3 className="font-heading font-bold text-ink text-sm mb-4">
                           Quick Actions
                         </h3>
                         <div className="flex flex-col gap-2.5">
@@ -1575,15 +1575,15 @@ const VendorDashboard = () => {
                             <button
                               key={action.label}
                               onClick={() => setActiveNav(action.nav)}
-                              className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 hover:border-primary hover:bg-white/80 hover:-translate-y-0.5 transition-all duration-200 text-left"
+                              className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl bg-white border border-line hover:border-primary hover:bg-white/80 hover:-translate-y-0.5 transition-all duration-200 text-left"
                             >
                               <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
                                 {action.icon}
                               </div>
-                              <span className="flex-1 font-heading font-medium text-primary-dark text-sm">
+                              <span className="flex-1 font-heading font-medium text-ink text-sm">
                                 {action.label}
                               </span>
-                              <ArrowUpRight className="w-3.5 h-3.5 text-text-subtle" />
+                              <ArrowUpRight className="w-3.5 h-3.5 text-ink-3" />
                             </button>
                           ))}
                         </div>
@@ -1627,7 +1627,7 @@ const VendorDashboard = () => {
                     className={`h-9 px-4 rounded-full text-sm font-medium transition-all ${
                       jobTab === tab.key
                         ? "bg-primary text-white shadow-lg shadow-glow/30"
-                        : "bg-white/60 backdrop-blur-sm border border-white/40 text-text-secondary hover:bg-white/80"
+                        : "bg-white border border-line text-ink-2 hover:bg-white/80"
                     }`}
                   >
                     {tab.label} ({tab.count})
@@ -1635,19 +1635,19 @@ const VendorDashboard = () => {
                 ))}
               </div>
 
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+              <div className="bg-tile rounded-[24px] overflow-hidden">
                 <div className="p-4 flex flex-col gap-3">
                   {filteredJobs.map((job) => (
                     <div
                       key={job.id}
                       onClick={() => handleOpenJobChat(job)}
-                      className="flex flex-col sm:flex-row gap-4 bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl p-5 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:border-primary/40 transition-all cursor-pointer"
+                      className="flex flex-col sm:flex-row gap-4 bg-tile rounded-2xl p-5 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:border-primary/40 transition-all cursor-pointer"
                     >
                       <div className="flex items-start gap-4 flex-1 min-w-0">
                         <ConversationAvatar name={job.client} size="md" />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <p className="font-heading font-bold text-primary-dark text-sm">
+                            <p className="font-heading font-bold text-ink text-sm">
                               {job.title}
                             </p>
                             <span
@@ -1656,14 +1656,14 @@ const VendorDashboard = () => {
                               {job.status}
                             </span>
                           </div>
-                          <p className="text-text-secondary text-xs mt-1">
+                          <p className="text-ink-2 text-xs mt-1">
                             {job.client}
                           </p>
-                          <p className="text-text-secondary text-[11px] mt-0.5 flex items-center gap-1">
+                          <p className="text-ink-2 text-[11px] mt-0.5 flex items-center gap-1">
                             <MapPin className="w-3 h-3" />
                             {job.address}
                           </p>
-                          <p className="text-text-subtle text-xs mt-1.5">
+                          <p className="text-ink-3 text-xs mt-1.5">
                             {job.description}
                           </p>
                           {Array.isArray(job.attachments) &&
@@ -1682,7 +1682,7 @@ const VendorDashboard = () => {
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         onClick={(e) => e.stopPropagation()}
-                                        className="relative w-14 h-14 rounded-lg overflow-hidden border border-border-light bg-black/5 hover:ring-2 hover:ring-primary transition-all"
+                                        className="relative w-14 h-14 rounded-lg overflow-hidden border border-line bg-black/5 hover:ring-2 hover:ring-primary transition-all"
                                         title={
                                           isVideo ? "Open video" : "Open photo"
                                         }
@@ -1718,7 +1718,7 @@ const VendorDashboard = () => {
                               You earn {formatCurrency(job.vendorFee ?? job.amount)}
                             </span>
                             {!!job.platformFee && (
-                              <span className="text-text-subtle text-[11px]">
+                              <span className="text-ink-3 text-[11px]">
                                 after 10% fee · customer pays{" "}
                                 {formatCurrency(
                                   job.escrowAmount ??
@@ -1727,7 +1727,7 @@ const VendorDashboard = () => {
                                 )}
                               </span>
                             )}
-                            <span className="text-text-subtle text-[11px] flex items-center gap-1">
+                            <span className="text-ink-3 text-[11px] flex items-center gap-1">
                               <Clock className="w-3 h-3" />
                               {job.date}
                             </span>
@@ -1757,7 +1757,7 @@ const VendorDashboard = () => {
                                   e.stopPropagation();
                                   handleAcceptJob(job.id);
                                 }}
-                                className="h-8 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors shadow-sm flex items-center gap-1.5"
+                                className="h-8 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors shadow-sm flex items-center gap-1.5"
                               >
                                 <CheckCircle className="w-3.5 h-3.5" /> Accept
                               </button>
@@ -1781,12 +1781,12 @@ const VendorDashboard = () => {
                                 e.stopPropagation();
                                 handleStartJob(job.id);
                               }}
-                              className="h-8 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors shadow-sm flex items-center gap-1.5"
+                              className="h-8 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors shadow-sm flex items-center gap-1.5"
                             >
                               <Play className="w-3.5 h-3.5" /> Start job
                             </button>
                           ) : (
-                            <span className="flex items-center gap-1 text-text-secondary text-xs font-medium bg-gray-100 px-3 py-1 rounded-full">
+                            <span className="flex items-center gap-1 text-ink-2 text-xs font-medium bg-tile px-3 py-1 rounded-full">
                               <Lock className="w-3 h-3" /> Waiting for escrow
                               payment
                             </span>
@@ -1800,7 +1800,7 @@ const VendorDashboard = () => {
                                 setCompleteNotes("");
                                 setCompleteFiles([]);
                               }}
-                              className="h-8 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors shadow-sm flex items-center gap-1.5"
+                              className="h-8 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors shadow-sm flex items-center gap-1.5"
                             >
                               <CheckCircle className="w-3.5 h-3.5" /> Mark
                               Complete
@@ -1847,18 +1847,18 @@ const VendorDashboard = () => {
                     <div className="px-6 py-14 sm:py-20 text-center">
                       <div className="relative inline-flex mb-6">
                         <div className="absolute inset-0 rounded-full bg-primary/15 blur-2xl scale-110" />
-                        <div className="relative w-20 h-20 rounded-full bg-linear-to-br from-primary to-primary-dark flex items-center justify-center shadow-[0_8px_24px_rgba(31,111,67,0.3)]">
+                        <div className="relative w-20 h-20 rounded-full bg-linear-to-br from-primary to-stage flex items-center justify-center shadow-[0_8px_24px_rgba(31,111,67,0.3)]">
                           <Briefcase className="w-10 h-10 text-white" />
                         </div>
                       </div>
-                      <h3 className="font-heading font-bold text-primary-dark text-xl mb-3">
+                      <h3 className="font-heading font-bold text-ink text-xl mb-3">
                         {jobTab === "pending"
                           ? "No new requests yet"
                           : jobTab === "active"
                             ? "Nothing in progress"
                             : "No completed jobs yet"}
                       </h3>
-                      <p className="text-text-secondary text-sm leading-relaxed max-w-md mx-auto mb-6">
+                      <p className="text-ink-2 text-sm leading-relaxed max-w-md mx-auto mb-6">
                         {jobTab === "pending"
                           ? "When a client books your service from your profile, it lands here. Tap any job card to jump straight into the conversation with them."
                           : jobTab === "active"
@@ -1866,29 +1866,29 @@ const VendorDashboard = () => {
                             : "Jobs you mark as complete will be archived here for your records."}
                       </p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto text-left">
-                        <div className="flex items-start gap-3 px-4 py-3 rounded-2xl bg-white/60 backdrop-blur-sm border border-white/50">
+                        <div className="flex items-start gap-3 px-4 py-3 rounded-2xl bg-white border border-line">
                           <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
                             <MessageCircle className="w-4 h-4" />
                           </div>
                           <div>
-                            <p className="font-heading font-semibold text-primary-dark text-xs">
+                            <p className="font-heading font-semibold text-ink text-xs">
                               Tap to open chat
                             </p>
-                            <p className="text-text-secondary text-[11px] mt-0.5 leading-snug">
+                            <p className="text-ink-2 text-[11px] mt-0.5 leading-snug">
                               Every job card is a shortcut to the client's
                               conversation.
                             </p>
                           </div>
                         </div>
-                        <div className="flex items-start gap-3 px-4 py-3 rounded-2xl bg-white/60 backdrop-blur-sm border border-white/50">
+                        <div className="flex items-start gap-3 px-4 py-3 rounded-2xl bg-white border border-line">
                           <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
                             <CheckCircle className="w-4 h-4" />
                           </div>
                           <div>
-                            <p className="font-heading font-semibold text-primary-dark text-xs">
+                            <p className="font-heading font-semibold text-ink text-xs">
                               Accept &amp; deliver
                             </p>
-                            <p className="text-text-secondary text-[11px] mt-0.5 leading-snug">
+                            <p className="text-ink-2 text-[11px] mt-0.5 leading-snug">
                               Action buttons on each card move the job through
                               its stages.
                             </p>
@@ -1912,17 +1912,17 @@ const VendorDashboard = () => {
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="font-heading font-bold text-primary-dark text-lg">
+                  <h2 className="font-heading font-bold text-ink text-lg">
                     Service menu
                   </h2>
-                  <p className="text-text-secondary text-xs mt-0.5">
+                  <p className="text-ink-2 text-xs mt-0.5">
                     The services customers can book you for. Archived ones are
                     hidden from the marketplace.
                   </p>
                 </div>
                 <button
                   onClick={() => openServiceModal("add")}
-                  className="h-10 px-5 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 shrink-0"
+                  className="h-10 px-5 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 shrink-0"
                 >
                   <Plus className="w-4 h-4" /> Add service
                 </button>
@@ -1933,17 +1933,17 @@ const VendorDashboard = () => {
                   <Loader2 className="w-6 h-6 text-primary animate-spin" />
                 </div>
               ) : services.length === 0 ? (
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] py-14 text-center">
-                  <ClipboardList className="w-10 h-10 text-text-subtle mx-auto mb-3" />
-                  <h3 className="font-heading font-bold text-primary-dark text-lg">
+                <div className="bg-white border border-line rounded-[24px] py-14 text-center">
+                  <ClipboardList className="w-10 h-10 text-ink-3 mx-auto mb-3" />
+                  <h3 className="font-heading font-bold text-ink text-lg">
                     No services yet
                   </h3>
-                  <p className="text-text-secondary text-sm mt-1">
+                  <p className="text-ink-2 text-sm mt-1">
                     Add your first bookable service so customers can hire you.
                   </p>
                   <button
                     onClick={() => openServiceModal("add")}
-                    className="mt-4 h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+                    className="mt-4 h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2"
                   >
                     <Plus className="w-4 h-4" />
                     Add a service
@@ -1958,7 +1958,7 @@ const VendorDashboard = () => {
                     if (items.length === 0) return null;
                     return (
                       <div key={bucket}>
-                        <p className="text-[11px] font-bold text-text-subtle tracking-widest uppercase mb-2">
+                        <p className="text-[11px] font-bold text-ink-3 tracking-widest uppercase mb-2">
                           {bucket === "active" ? "Active" : "Archived"} ·{" "}
                           {items.length}
                         </p>
@@ -1968,43 +1968,43 @@ const VendorDashboard = () => {
                             return (
                               <div
                                 key={s.id}
-                                className={`bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5 ${
+                                className={`bg-tile rounded-[24px] p-5 ${
                                   s.active ? "" : "opacity-60"
                                 }`}
                               >
                                 <div className="flex items-start justify-between gap-3">
                                   <div className="min-w-0">
-                                    <p className="font-heading font-bold text-primary-dark text-sm">
+                                    <p className="font-heading font-bold text-ink text-sm">
                                       {s.name}
                                     </p>
-                                    <p className="text-text-secondary text-xs mt-1 line-clamp-2">
+                                    <p className="text-ink-2 text-xs mt-1 line-clamp-2">
                                       {s.description}
                                     </p>
                                   </div>
                                   <div className="text-right shrink-0">
-                                    <p className="font-heading font-bold text-primary-dark text-base">
+                                    <p className="font-heading font-bold text-ink text-base">
                                       {s.priceLabel}
                                     </p>
                                     {!!s.duration && (
-                                      <p className="text-text-subtle text-[11px] mt-0.5">
+                                      <p className="text-ink-3 text-[11px] mt-0.5">
                                         {s.duration}
                                       </p>
                                     )}
                                   </div>
                                 </div>
-                                <p className="text-text-subtle text-[11px] mt-2">
+                                <p className="text-ink-3 text-[11px] mt-2">
                                   You keep {formatCurrency(net)} after 10% fee
                                 </p>
                                 <div className="flex items-center gap-2 mt-3 pt-3 border-t border-white/50">
                                   <button
                                     onClick={() => openServiceModal("edit", s)}
-                                    className="h-8 px-3.5 rounded-full bg-white border border-border-light text-primary-dark text-xs font-bold hover:border-primary hover:text-primary transition-colors inline-flex items-center gap-1.5"
+                                    className="h-8 px-3.5 rounded-full bg-white border border-line text-ink text-xs font-bold hover:border-primary hover:text-primary transition-colors inline-flex items-center gap-1.5"
                                   >
                                     <Pencil className="w-3 h-3" /> Edit
                                   </button>
                                   <button
                                     onClick={() => handleToggleServiceActive(s)}
-                                    className="h-8 px-3.5 rounded-full bg-white border border-border-light text-text-secondary text-xs font-medium hover:bg-gray-50 transition-colors inline-flex items-center gap-1.5"
+                                    className="h-8 px-3.5 rounded-full bg-white border border-line text-ink-2 text-xs font-medium hover:bg-tile transition-colors inline-flex items-center gap-1.5"
                                   >
                                     {s.active ? (
                                       <>
@@ -2039,17 +2039,17 @@ const VendorDashboard = () => {
             >
               <div className="flex items-center justify-between">
                 <div>
-                  <h2 className="font-heading font-bold text-primary-dark text-lg">
+                  <h2 className="font-heading font-bold text-ink text-lg">
                     Availability
                   </h2>
-                  <p className="text-text-secondary text-xs mt-0.5">
+                  <p className="text-ink-2 text-xs mt-0.5">
                     Control when you appear in search and how much work you take.
                   </p>
                 </div>
                 <button
                   onClick={handleSaveAvailability}
                   disabled={avSaving || avLoading}
-                  className="h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 disabled:opacity-60 shrink-0"
+                  className="h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 disabled:opacity-60 shrink-0"
                 >
                   {avSaving && <Loader2 className="w-4 h-4 animate-spin" />}
                   Save
@@ -2064,17 +2064,17 @@ const VendorDashboard = () => {
                 <>
                   {/* Accepting toggle */}
                   <div
-                    className="rounded-[20px] p-5 flex items-center gap-4"
+                    className="rounded-[24px] p-5 flex items-center gap-4"
                     style={{ background: "hsl(150, 40%, 94%)" }}
                   >
                     <Power
-                      className={`w-5 h-5 ${avAccepting ? "text-primary" : "text-text-subtle"}`}
+                      className={`w-5 h-5 ${avAccepting ? "text-primary" : "text-ink-3"}`}
                     />
                     <div className="flex-1">
-                      <p className="font-heading font-bold text-primary-dark text-sm">
+                      <p className="font-heading font-bold text-ink text-sm">
                         {avAccepting ? "Accepting bookings" : "Not accepting"}
                       </p>
-                      <p className="text-text-secondary text-xs mt-0.5">
+                      <p className="text-ink-2 text-xs mt-0.5">
                         {avAccepting
                           ? "You appear in search and can receive requests."
                           : "You're hidden from search until you turn this back on."}
@@ -2083,7 +2083,7 @@ const VendorDashboard = () => {
                     <button
                       onClick={() => setAvAccepting((v) => !v)}
                       className={`relative w-12 h-7 rounded-full transition-colors shrink-0 ${
-                        avAccepting ? "bg-primary" : "bg-gray-300"
+                        avAccepting ? "bg-primary" : "bg-surface-2"
                       }`}
                     >
                       <span
@@ -2095,11 +2095,11 @@ const VendorDashboard = () => {
                   </div>
 
                   {/* Working hours */}
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
-                    <h3 className="font-heading font-bold text-primary-dark text-sm mb-3">
+                  <div className="bg-tile rounded-[24px] p-6">
+                    <h3 className="font-heading font-bold text-ink text-sm mb-3">
                       Working hours
                     </h3>
-                    <div className="divide-y divide-border-light">
+                    <div className="divide-y divide-line">
                       {avSchedule.map((row) => (
                         <div
                           key={row.day}
@@ -2108,7 +2108,7 @@ const VendorDashboard = () => {
                           <button
                             onClick={() => toggleAvDay(row.day)}
                             className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${
-                              row.on ? "bg-primary" : "bg-gray-300"
+                              row.on ? "bg-primary" : "bg-surface-2"
                             }`}
                           >
                             <span
@@ -2118,12 +2118,12 @@ const VendorDashboard = () => {
                             />
                           </button>
                           <span
-                            className={`flex-1 text-sm font-bold ${row.on ? "text-primary-dark" : "text-text-subtle"}`}
+                            className={`flex-1 text-sm font-bold ${row.on ? "text-ink" : "text-ink-3"}`}
                           >
                             {row.day}
                           </span>
                           <span
-                            className={`text-xs font-medium ${row.on ? "text-text-secondary" : "text-text-subtle"}`}
+                            className={`text-xs font-medium ${row.on ? "text-ink-2" : "text-ink-3"}`}
                           >
                             {row.hours}
                           </span>
@@ -2133,49 +2133,49 @@ const VendorDashboard = () => {
                   </div>
 
                   {/* Max jobs / day */}
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 flex items-center justify-between">
+                  <div className="bg-tile rounded-[24px] p-6 flex items-center justify-between">
                     <div>
-                      <h3 className="font-heading font-bold text-primary-dark text-sm">
+                      <h3 className="font-heading font-bold text-ink text-sm">
                         Max jobs per day
                       </h3>
-                      <p className="text-text-secondary text-xs mt-0.5">
+                      <p className="text-ink-2 text-xs mt-0.5">
                         We stop new bookings once you hit this.
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
                       <button
                         onClick={() => setAvMaxJobs((n) => Math.max(1, n - 1))}
-                        className="w-8 h-8 rounded-full border border-border-light bg-white flex items-center justify-center hover:border-primary transition-colors"
+                        className="w-8 h-8 rounded-full border border-line bg-white flex items-center justify-center hover:border-primary transition-colors"
                       >
-                        <span className="text-lg leading-none text-text-secondary">
+                        <span className="text-lg leading-none text-ink-2">
                           −
                         </span>
                       </button>
-                      <span className="font-heading font-bold text-primary-dark text-lg w-6 text-center">
+                      <span className="font-heading font-bold text-ink text-lg w-6 text-center">
                         {avMaxJobs}
                       </span>
                       <button
                         onClick={() => setAvMaxJobs((n) => n + 1)}
-                        className="w-8 h-8 rounded-full border border-border-light bg-white flex items-center justify-center hover:border-primary transition-colors"
+                        className="w-8 h-8 rounded-full border border-line bg-white flex items-center justify-center hover:border-primary transition-colors"
                       >
-                        <Plus className="w-3.5 h-3.5 text-text-secondary" />
+                        <Plus className="w-3.5 h-3.5 text-ink-2" />
                       </button>
                     </div>
                   </div>
 
                   {/* Blackouts */}
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
-                    <h3 className="font-heading font-bold text-primary-dark text-sm">
+                  <div className="bg-tile rounded-[24px] p-6">
+                    <h3 className="font-heading font-bold text-ink text-sm">
                       Time off
                     </h3>
-                    <p className="text-text-secondary text-xs mt-0.5 mb-3">
+                    <p className="text-ink-2 text-xs mt-0.5 mb-3">
                       Block specific dates you're not available.
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
                       {avBlackouts.map((b) => (
                         <span
                           key={b.id}
-                          className="inline-flex items-center gap-1.5 rounded-full bg-primary-dark text-white text-xs font-bold px-3 py-1.5"
+                          className="inline-flex items-center gap-1.5 rounded-full bg-stage text-white text-xs font-bold px-3 py-1.5"
                         >
                           {b.date}
                           <button
@@ -2193,12 +2193,12 @@ const VendorDashboard = () => {
                         value={blackoutDate}
                         min={new Date().toISOString().slice(0, 10)}
                         onChange={(e) => setBlackoutDate(e.target.value)}
-                        className="h-10 px-3 rounded-xl bg-white border border-border-light text-sm text-primary-dark focus:outline-none focus:border-primary transition-colors"
+                        className="h-10 px-3 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-primary transition-colors"
                       />
                       <button
                         onClick={handleAddBlackout}
                         disabled={!blackoutDate}
-                        className="h-10 px-4 rounded-full bg-white border border-border-light text-primary-dark text-xs font-bold hover:border-primary hover:text-primary transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
+                        className="h-10 px-4 rounded-full bg-white border border-line text-ink text-xs font-bold hover:border-primary hover:text-primary transition-colors disabled:opacity-50 inline-flex items-center gap-1.5"
                       >
                         <Plus className="w-3.5 h-3.5" /> Block date
                       </button>
@@ -2219,7 +2219,7 @@ const VendorDashboard = () => {
             >
               {/* Balance hero - available to withdraw (matches the app) */}
               <div
-                className="rounded-[20px] p-6 sm:p-8 text-white"
+                className="rounded-[24px] p-6 sm:p-8 text-white"
                 style={{ background: "hsl(160, 30%, 12%)" }}
               >
                 <p className="text-white/60 text-[11px] font-bold tracking-widest uppercase">
@@ -2231,7 +2231,7 @@ const VendorDashboard = () => {
                 <button
                   onClick={handleWithdraw}
                   disabled={(earningsSummary?.available ?? 0) <= 0 || withdrawing}
-                  className="mt-4 h-11 px-8 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="mt-4 h-11 px-8 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {withdrawing ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -2271,23 +2271,23 @@ const VendorDashboard = () => {
               </div>
 
               {/* Payout account */}
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
+              <div className="bg-tile rounded-[24px] p-6">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                       <Landmark className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="font-heading font-bold text-primary-dark text-sm">
+                      <h3 className="font-heading font-bold text-ink text-sm">
                         Payout account
                       </h3>
                       {bankAccount ? (
-                        <p className="text-text-secondary text-xs mt-0.5">
+                        <p className="text-ink-2 text-xs mt-0.5">
                           {bankAccount.accountName} · {bankAccount.bankName} ··
                           {bankAccount.accountNumber.slice(-4)}
                         </p>
                       ) : (
-                        <p className="text-text-secondary text-xs mt-0.5">
+                        <p className="text-ink-2 text-xs mt-0.5">
                           Add a bank account to receive withdrawals.
                         </p>
                       )}
@@ -2295,25 +2295,25 @@ const VendorDashboard = () => {
                   </div>
                   <button
                     onClick={() => setShowBankForm((v) => !v)}
-                    className="h-9 px-4 rounded-full border border-border-light bg-white text-primary-dark text-xs font-bold hover:border-primary hover:text-primary transition-colors shrink-0"
+                    className="h-9 px-4 rounded-full border border-line bg-white text-ink text-xs font-bold hover:border-primary hover:text-primary transition-colors shrink-0"
                   >
                     {showBankForm ? "Close" : bankAccount ? "Change" : "Add bank"}
                   </button>
                 </div>
 
                 {showBankForm && (
-                  <div className="mt-5 pt-5 border-t border-border-light">
-                    <label className="block text-xs font-bold text-primary-dark mb-1.5">
+                  <div className="mt-5 pt-5 border-t border-line">
+                    <label className="block text-xs font-bold text-ink mb-1.5">
                       Bank
                     </label>
                     <div className="relative">
-                      <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                      <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                       <input
                         type="text"
                         value={bankQuery}
                         onChange={(e) => setBankQuery(e.target.value)}
                         placeholder="Search banks"
-                        className="w-full h-10 pl-10 pr-4 rounded-xl bg-white/80 border border-border-light text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                        className="w-full h-10 pl-10 pr-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                       />
                     </div>
                     <div className="flex flex-wrap gap-2 mt-2.5 max-h-28 overflow-y-auto">
@@ -2335,8 +2335,8 @@ const VendorDashboard = () => {
                               }}
                               className={`h-8 px-3.5 rounded-full text-xs font-bold transition-colors ${
                                 on
-                                  ? "bg-primary-dark text-white"
-                                  : "bg-white border border-border-light text-text-secondary hover:border-primary"
+                                  ? "bg-stage text-white"
+                                  : "bg-white border border-line text-ink-2 hover:border-primary"
                               }`}
                             >
                               {b.name}
@@ -2344,13 +2344,13 @@ const VendorDashboard = () => {
                           );
                         })}
                       {banks.length === 0 && (
-                        <p className="text-text-subtle text-xs py-2">
+                        <p className="text-ink-3 text-xs py-2">
                           Loading banks…
                         </p>
                       )}
                     </div>
 
-                    <label className="block text-xs font-bold text-primary-dark mt-4 mb-1.5">
+                    <label className="block text-xs font-bold text-ink mt-4 mb-1.5">
                       Account number
                     </label>
                     <input
@@ -2361,12 +2361,12 @@ const VendorDashboard = () => {
                         setAcctNumber(e.target.value.replace(/[^0-9]/g, "").slice(0, 10))
                       }
                       placeholder="10-digit account number"
-                      className="w-full h-10 px-4 rounded-xl bg-white/80 border border-border-light text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                      className="w-full h-10 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                     />
 
                     <div className="mt-2.5 min-h-6">
                       {resolving ? (
-                        <p className="text-text-subtle text-xs flex items-center gap-1.5">
+                        <p className="text-ink-3 text-xs flex items-center gap-1.5">
                           <Loader2 className="w-3.5 h-3.5 animate-spin" /> Verifying
                           account…
                         </p>
@@ -2384,7 +2384,7 @@ const VendorDashboard = () => {
                     <button
                       onClick={handleSaveBank}
                       disabled={!resolvedName || savingBank}
-                      className="mt-3 h-10 px-6 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2"
+                      className="mt-3 h-10 px-6 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-2"
                     >
                       {savingBank && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                       Save payout account
@@ -2394,9 +2394,9 @@ const VendorDashboard = () => {
               </div>
 
               {/* History Table */}
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+              <div className="bg-tile rounded-[24px] overflow-hidden">
                 <div className="px-6 py-5 border-b border-white/30">
-                  <h3 className="font-heading font-bold text-primary-dark text-base">
+                  <h3 className="font-heading font-bold text-ink text-base">
                     Earnings History
                   </h3>
                 </div>
@@ -2410,26 +2410,26 @@ const VendorDashboard = () => {
                         <DollarSign className="w-5 h-5" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="font-heading font-semibold text-primary-dark text-sm truncate">
+                        <p className="font-heading font-semibold text-ink text-sm truncate">
                           {earning.jobTitle}
                         </p>
-                        <p className="text-text-secondary text-xs mt-0.5">
+                        <p className="text-ink-2 text-xs mt-0.5">
                           {earning.client}
                           {/* A job pays out in two halves, so without this the
                               same title appears twice with no way to tell the
                               deposit from the balance. */}
                           {earning.kind === "DEPOSIT" && (
-                            <span className="text-text-subtle"> · Deposit</span>
+                            <span className="text-ink-3"> · Deposit</span>
                           )}
                           {earning.kind === "FINAL" && (
-                            <span className="text-text-subtle">
+                            <span className="text-ink-3">
                               {" "}
                               · On completion
                             </span>
                           )}
                         </p>
                       </div>
-                      <span className="text-text-subtle text-xs shrink-0 hidden sm:block">
+                      <span className="text-ink-3 text-xs shrink-0 hidden sm:block">
                         {earning.date}
                       </span>
                       <span
@@ -2437,7 +2437,7 @@ const VendorDashboard = () => {
                       >
                         {earning.status}
                       </span>
-                      <span className="font-heading font-bold text-primary-dark text-sm shrink-0">
+                      <span className="font-heading font-bold text-ink text-sm shrink-0">
                         {formatCurrency(earning.amount)}
                       </span>
                     </div>
@@ -2501,7 +2501,7 @@ const VendorDashboard = () => {
                   transition={{ duration: 0.4, ease }}
                 >
                   <div
-                    className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden"
+                    className="bg-tile rounded-[24px] overflow-hidden"
                     style={{ height: "calc(100vh - 140px)" }}
                   >
                     <div className="flex h-full">
@@ -2510,7 +2510,7 @@ const VendorDashboard = () => {
                         className={`${mobileChat ? "hidden md:flex" : "flex"} flex-col w-full md:w-85 lg:w-90 shrink-0 border-r border-white/30 bg-white/30 backdrop-blur-sm`}
                       >
                         <div className="px-4 pt-4 pb-3 border-b border-white/30">
-                          <p className="font-heading font-bold text-primary-dark text-sm">
+                          <p className="font-heading font-bold text-ink text-sm">
                             Conversations
                           </p>
                         </div>
@@ -2519,8 +2519,8 @@ const VendorDashboard = () => {
                             <ConversationsSkeleton />
                           ) : vendorConversations.length === 0 ? (
                             <div className="px-6 py-12 text-center">
-                              <MessageCircle className="w-8 h-8 text-text-subtle mx-auto mb-3" />
-                              <p className="text-text-secondary text-sm">
+                              <MessageCircle className="w-8 h-8 text-ink-3 mx-auto mb-3" />
+                              <p className="text-ink-2 text-sm">
                                 No conversations yet
                               </p>
                             </div>
@@ -2532,7 +2532,7 @@ const VendorDashboard = () => {
                                   setSelectedConvo(convo.id);
                                   setMobileChat(true);
                                 }}
-                                className={`w-full flex items-start gap-3 px-4 py-3.5 text-left transition-all hover:bg-white/40 ${selectedConvo === convo.id ? "bg-white/50 backdrop-blur-sm border-l-2 border-primary" : "border-l-2 border-transparent"}`}
+                                className={`w-full flex items-start gap-3 px-4 py-3.5 text-left transition-all hover:bg-white/40 ${selectedConvo === convo.id ? "bg-white border-l-2 border-primary" : "border-l-2 border-transparent"}`}
                               >
                                 <div className="relative shrink-0">
                                   <ConversationAvatar
@@ -2549,7 +2549,7 @@ const VendorDashboard = () => {
                                   <div className="flex items-center justify-between gap-2">
                                     <div className="flex items-center gap-1.5 min-w-0">
                                       <p
-                                        className={`text-sm truncate ${convo.unread > 0 ? "font-bold text-primary-dark" : "font-medium text-primary-dark"}`}
+                                        className={`text-sm truncate ${convo.unread > 0 ? "font-bold text-ink" : "font-medium text-ink"}`}
                                       >
                                         {convo.name}
                                       </p>
@@ -2557,12 +2557,12 @@ const VendorDashboard = () => {
                                         {convo.role}
                                       </span>
                                     </div>
-                                    <span className="text-text-subtle text-[10px] shrink-0">
+                                    <span className="text-ink-3 text-[10px] shrink-0">
                                       {convo.time}
                                     </span>
                                   </div>
                                   <p
-                                    className={`text-xs mt-0.5 truncate ${convo.unread > 0 ? "text-primary-dark font-medium" : "text-text-secondary"}`}
+                                    className={`text-xs mt-0.5 truncate ${convo.unread > 0 ? "text-ink font-medium" : "text-ink-2"}`}
                                   >
                                     {convo.lastMessage}
                                   </p>
@@ -2582,7 +2582,7 @@ const VendorDashboard = () => {
                             <div className="px-5 py-3.5 border-b border-white/30 bg-white/20 backdrop-blur-sm flex items-center gap-3">
                               <button
                                 onClick={() => setMobileChat(false)}
-                                className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-text-secondary hover:bg-white/80 transition-colors shrink-0"
+                                className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-ink-2 hover:bg-white/80 transition-colors shrink-0"
                               >
                                 <ArrowLeft className="w-4 h-4" />
                               </button>
@@ -2593,14 +2593,14 @@ const VendorDashboard = () => {
                               />
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-1.5">
-                                  <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                                  <p className="font-heading font-bold text-ink text-sm truncate">
                                     {activeConvo.name}
                                   </p>
                                   <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 bg-primary/10 text-primary">
                                     {activeConvo.role}
                                   </span>
                                 </div>
-                                <p className="text-text-subtle text-[11px]">
+                                <p className="text-ink-3 text-[11px]">
                                   Active now
                                 </p>
                               </div>
@@ -2625,7 +2625,7 @@ const VendorDashboard = () => {
                                       className={`flex ${msg.sender === "you" ? "justify-end" : "justify-start"}`}
                                     >
                                       <div
-                                        className={`max-w-[75%] px-4 py-2.5 rounded-2xl ${msg.sender === "you" ? "bg-primary text-white rounded-br-md shadow-sm" : "bg-white/70 backdrop-blur-sm border border-white/40 text-primary-dark rounded-bl-md shadow-sm"}`}
+                                        className={`max-w-[75%] px-4 py-2.5 rounded-2xl ${msg.sender === "you" ? "bg-primary text-white rounded-br-md shadow-sm" : "bg-white border border-line text-ink rounded-bl-md shadow-sm"}`}
                                       >
                                         {msg.text && (
                                           <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">
@@ -2637,7 +2637,7 @@ const VendorDashboard = () => {
                                           isYou={msg.sender === "you"}
                                         />
                                         <p
-                                          className={`text-[10px] mt-1 ${msg.sender === "you" ? "text-white/60" : "text-text-subtle"}`}
+                                          className={`text-[10px] mt-1 ${msg.sender === "you" ? "text-white/60" : "text-ink-3"}`}
                                         >
                                           {msg.time}
                                         </p>
@@ -2653,7 +2653,7 @@ const VendorDashboard = () => {
                                   {chatFiles.map((f, i) => (
                                     <div
                                       key={i}
-                                      className="flex items-center gap-1.5 bg-white/60 border border-white/40 rounded-lg px-2.5 py-1.5 text-xs text-primary-dark"
+                                      className="flex items-center gap-1.5 bg-white border border-line rounded-lg px-2.5 py-1.5 text-xs text-ink"
                                     >
                                       {f.type.startsWith("image/") ? (
                                         <ImageIcon className="w-3.5 h-3.5 text-primary shrink-0" />
@@ -2669,7 +2669,7 @@ const VendorDashboard = () => {
                                             prev.filter((_, j) => j !== i),
                                           )
                                         }
-                                        className="ml-0.5 text-text-subtle hover:text-red-500 transition-colors"
+                                        className="ml-0.5 text-ink-3 hover:text-red-500 transition-colors"
                                         aria-label="Remove attachment"
                                       >
                                         <X className="w-3 h-3" />
@@ -2689,7 +2689,7 @@ const VendorDashboard = () => {
                                 />
                                 <button
                                   onClick={() => chatFileInputRef.current?.click()}
-                                  className="w-10 h-10 rounded-full bg-white/60 border border-white/40 flex items-center justify-center text-text-secondary hover:text-primary hover:border-primary transition-all shrink-0"
+                                  className="w-10 h-10 rounded-full bg-white border border-line flex items-center justify-center text-ink-2 hover:text-primary hover:border-primary transition-all shrink-0"
                                   title="Attach a photo or PDF"
                                 >
                                   <Paperclip className="w-4 h-4" />
@@ -2706,12 +2706,12 @@ const VendorDashboard = () => {
                                       ? "Add a message (optional)..."
                                       : "Type a message..."
                                   }
-                                  className="flex-1 h-10 px-4 rounded-full bg-white/60 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                                  className="flex-1 h-10 px-4 rounded-full bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                                 />
                                 <button
                                   onClick={handleSend}
                                   disabled={!canSend}
-                                  className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0 shadow-sm"
+                                  className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-stage transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0 shadow-sm"
                                 >
                                   {chatUploading ? (
                                     <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
@@ -2725,12 +2725,12 @@ const VendorDashboard = () => {
                         ) : (
                           <div className="flex-1 flex flex-col items-center justify-center text-center p-10">
                             <div className="w-16 h-16 rounded-full bg-white/20 border border-white/30 flex items-center justify-center mb-4">
-                              <MessageCircle className="w-7 h-7 text-text-subtle" />
+                              <MessageCircle className="w-7 h-7 text-ink-3" />
                             </div>
-                            <h3 className="font-heading font-bold text-primary-dark text-lg">
+                            <h3 className="font-heading font-bold text-ink text-lg">
                               No messages yet
                             </h3>
-                            <p className="text-text-secondary text-sm mt-2 max-w-xs">
+                            <p className="text-ink-2 text-sm mt-2 max-w-xs">
                               Start a conversation with a client to view
                               messages here.
                             </p>
@@ -2753,7 +2753,7 @@ const VendorDashboard = () => {
             >
               {/* Rating Summary */}
               <div className="flex flex-col sm:flex-row gap-6">
-                <div className="bg-primary rounded-[20px] p-6 text-white sm:w-60 shrink-0 flex flex-col items-center justify-center">
+                <div className="bg-primary rounded-[24px] p-6 text-white sm:w-60 shrink-0 flex flex-col items-center justify-center">
                   <p className="font-heading font-bold text-[3rem] leading-none">
                     {avgRating}
                   </p>
@@ -2761,7 +2761,7 @@ const VendorDashboard = () => {
                     {[1, 2, 3, 4, 5].map((s) => (
                       <Star
                         key={s}
-                        className={`w-4 h-4 ${s <= Math.round(Number(avgRating)) ? "text-[#F5A623] fill-[#F5A623]" : "text-white/30"}`}
+                        className={`w-4 h-4 ${s <= Math.round(Number(avgRating)) ? "text-accent fill-accent" : "text-white/30"}`}
                       />
                     ))}
                   </div>
@@ -2770,24 +2770,24 @@ const VendorDashboard = () => {
                   </p>
                 </div>
 
-                <div className="flex-1 bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
-                  <h3 className="font-heading font-bold text-primary-dark text-sm mb-4">
+                <div className="flex-1 bg-tile rounded-[24px] p-6">
+                  <h3 className="font-heading font-bold text-ink text-sm mb-4">
                     Rating Distribution
                   </h3>
                   <div className="flex flex-col gap-2.5">
                     {ratingDist.map((r) => (
                       <div key={r.star} className="flex items-center gap-3">
-                        <span className="text-sm text-text-secondary w-12 shrink-0 flex items-center gap-1">
+                        <span className="text-sm text-ink-2 w-12 shrink-0 flex items-center gap-1">
                           {r.star}{" "}
-                          <Star className="w-3 h-3 text-[#F5A623] fill-[#F5A623]" />
+                          <Star className="w-3 h-3 text-accent fill-accent" />
                         </span>
-                        <div className="flex-1 h-2 rounded-full bg-white/50 overflow-hidden">
+                        <div className="flex-1 h-2 rounded-full bg-white overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-[#F5A623]"
+                            className="h-full rounded-full bg-accent"
                             style={{ width: `${r.pct}%` }}
                           />
                         </div>
-                        <span className="text-xs text-text-secondary w-16 shrink-0 text-right">
+                        <span className="text-xs text-ink-2 w-16 shrink-0 text-right">
                           {r.count} ({r.pct}%)
                         </span>
                       </div>
@@ -2797,9 +2797,9 @@ const VendorDashboard = () => {
               </div>
 
               {/* Review Cards */}
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+              <div className="bg-tile rounded-[24px] overflow-hidden">
                 <div className="px-6 py-5 border-b border-white/30">
-                  <h3 className="font-heading font-bold text-primary-dark text-base">
+                  <h3 className="font-heading font-bold text-ink text-base">
                     All Reviews
                   </h3>
                 </div>
@@ -2814,10 +2814,10 @@ const VendorDashboard = () => {
                         />
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center justify-between gap-2">
-                            <p className="font-heading font-semibold text-primary-dark text-sm">
+                            <p className="font-heading font-semibold text-ink text-sm">
                               {review.client}
                             </p>
-                            <span className="text-text-subtle text-[11px] shrink-0">
+                            <span className="text-ink-3 text-[11px] shrink-0">
                               {review.date}
                             </span>
                           </div>
@@ -2825,14 +2825,14 @@ const VendorDashboard = () => {
                             {[1, 2, 3, 4, 5].map((s) => (
                               <Star
                                 key={s}
-                                className={`w-3.5 h-3.5 ${s <= review.rating ? "text-[#F5A623] fill-[#F5A623]" : "text-gray-200"}`}
+                                className={`w-3.5 h-3.5 ${s <= review.rating ? "text-accent fill-accent" : "text-gray-200"}`}
                               />
                             ))}
                           </div>
                           <p className="text-xs text-primary font-medium mt-1">
                             {review.jobTitle}
                           </p>
-                          <p className="text-text-secondary text-sm mt-1.5 leading-relaxed">
+                          <p className="text-ink-2 text-sm mt-1.5 leading-relaxed">
                             {review.comment}
                           </p>
 
@@ -2842,7 +2842,7 @@ const VendorDashboard = () => {
                               <p className="text-[11px] font-bold text-primary">
                                 Your public reply
                               </p>
-                              <p className="text-text-secondary text-xs mt-0.5 leading-relaxed">
+                              <p className="text-ink-2 text-xs mt-0.5 leading-relaxed">
                                 {review.reply}
                               </p>
                             </div>
@@ -2853,7 +2853,7 @@ const VendorDashboard = () => {
                                 onChange={(e) => setReviewReplyText(e.target.value)}
                                 rows={2}
                                 placeholder="Thank them, or add helpful context - this reply is public."
-                                className="w-full px-3 py-2 rounded-xl bg-white/80 border border-border-light text-xs text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                                className="w-full px-3 py-2 rounded-xl bg-white border border-line text-xs text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                               />
                               <div className="flex gap-2 mt-2">
                                 <button
@@ -2861,14 +2861,14 @@ const VendorDashboard = () => {
                                     setReplyingReviewId(null);
                                     setReviewReplyText("");
                                   }}
-                                  className="h-8 px-4 rounded-full bg-white border border-border-light text-text-secondary text-xs font-medium hover:bg-gray-50 transition-colors"
+                                  className="h-8 px-4 rounded-full bg-white border border-line text-ink-2 text-xs font-medium hover:bg-tile transition-colors"
                                 >
                                   Cancel
                                 </button>
                                 <button
                                   onClick={() => handleReviewReply(review.id)}
                                   disabled={sendingReviewReply}
-                                  className="h-8 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors disabled:opacity-60"
+                                  className="h-8 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors disabled:opacity-60"
                                 >
                                   {sendingReviewReply ? "Posting…" : "Post reply"}
                                 </button>
@@ -2918,20 +2918,20 @@ const VendorDashboard = () => {
               />
 
               {/* Portfolio / Past Work */}
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
+              <div className="bg-tile rounded-[24px] p-6 sm:p-8">
                 <div className="flex items-start justify-between gap-4 mb-2">
                   <div>
-                    <h3 className="font-heading font-bold text-primary-dark text-base flex items-center gap-2">
+                    <h3 className="font-heading font-bold text-ink text-base flex items-center gap-2">
                       <ImageIcon className="w-4 h-4 text-primary" />
                       Portfolio &amp; Past Work
                     </h3>
-                    <p className="text-text-secondary text-xs mt-1">
+                    <p className="text-ink-2 text-xs mt-1">
                       Photos of finished projects, products you sell, or sites
                       you've worked on. These appear on your public vendor
                       profile.
                     </p>
                   </div>
-                  <span className="shrink-0 text-text-subtle text-[11px]">
+                  <span className="shrink-0 text-ink-3 text-[11px]">
                     {portfolioImages.length}/{MAX_PORTFOLIO_IMAGES}
                   </span>
                 </div>
@@ -2947,7 +2947,7 @@ const VendorDashboard = () => {
                   {portfolioImages.map((url) => (
                     <div
                       key={url}
-                      className="group relative aspect-square rounded-xl overflow-hidden border border-border-light bg-bg-card"
+                      className="group relative aspect-square rounded-xl overflow-hidden border border-line bg-tile-card"
                     >
                       <img
                         src={url}
@@ -2971,7 +2971,7 @@ const VendorDashboard = () => {
                       className={`aspect-square rounded-xl border-2 border-dashed flex flex-col items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                         uploadingPortfolio
                           ? "border-primary/30 bg-primary/5 cursor-wait"
-                          : "border-border-light hover:border-primary hover:bg-primary/5"
+                          : "border-line hover:border-primary hover:bg-primary/5"
                       }`}
                     >
                       <input
@@ -3004,14 +3004,14 @@ const VendorDashboard = () => {
                   )}
                 </div>
 
-                <p className="text-text-subtle text-[11px] mt-4">
+                <p className="text-ink-3 text-[11px] mt-4">
                   Up to {MAX_PORTFOLIO_IMAGES} photos · 10MB each · JPG / PNG /
                   WebP. Vendors with portfolios get noticeably more enquiries.
                 </p>
               </div>
 
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
-                <h3 className="font-heading font-bold text-primary-dark text-base mb-6">
+              <div className="bg-tile rounded-[24px] p-6 sm:p-8">
+                <h3 className="font-heading font-bold text-ink text-base mb-6">
                   Vendor Profile
                 </h3>
 
@@ -3029,73 +3029,73 @@ const VendorDashboard = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Full Name
                     </label>
                     <input
                       type="text"
                       value={profileName}
                       onChange={(e) => setProfileName(e.target.value)}
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Email
                     </label>
                     <input
                       type="email"
                       value={user?.email || ""}
                       disabled
-                      className="w-full h-11 px-4 rounded-xl bg-white/30 border border-white/40 text-sm text-text-subtle opacity-60 cursor-not-allowed"
+                      className="w-full h-11 px-4 rounded-xl bg-white/30 border border-white/40 text-sm text-ink-3 opacity-60 cursor-not-allowed"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Phone
                     </label>
                     <input
                       type="tel"
                       value={profilePhone}
                       onChange={(e) => setProfilePhone(e.target.value)}
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Service Category
                     </label>
                     <input
                       type="text"
                       value={profileCategory}
                       onChange={(e) => setProfileCategory(e.target.value)}
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Service Location/Area
                     </label>
                     <input
                       type="text"
                       value={profileLocation}
                       onChange={(e) => setProfileLocation(e.target.value)}
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Years of Experience
                     </label>
                     <input
                       type="text"
                       value={profileYears}
                       onChange={(e) => setProfileYears(e.target.value)}
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Website
                     </label>
                     <input
@@ -3103,11 +3103,11 @@ const VendorDashboard = () => {
                       value={profileWebsite}
                       onChange={(e) => setProfileWebsite(e.target.value)}
                       placeholder="https://example.com"
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Service Area Specialization
                     </label>
                     <input
@@ -3115,12 +3115,12 @@ const VendorDashboard = () => {
                       value={profileServiceArea}
                       onChange={(e) => setProfileServiceArea(e.target.value)}
                       placeholder="e.g., Lekki, VI, Ikoyi"
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                 </div>
                 <div className="mt-5">
-                  <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                  <label className="block text-sm font-medium text-ink mb-1.5">
                     Bio
                   </label>
                   <textarea
@@ -3128,20 +3128,20 @@ const VendorDashboard = () => {
                     value={profileBio}
                     onChange={(e) => setProfileBio(e.target.value)}
                     placeholder="Tell clients about your experience and specialties..."
-                    className="w-full px-4 py-3 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all resize-none"
                   />
                 </div>
                 <div className="flex items-center gap-3 mt-6">
                   <button
                     onClick={handleSaveProfile}
                     disabled={savingProfile}
-                    className="h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors shadow-lg shadow-glow/30 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors shadow-lg shadow-glow/30 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {savingProfile ? "Saving..." : "Save Changes"}
                   </button>
                   <button
                     onClick={() => setActiveNav("overview")}
-                    className="h-10 px-6 rounded-full border border-white/40 bg-white/60 backdrop-blur-sm text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
+                    className="h-10 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
                   >
                     Cancel
                   </button>
@@ -3149,17 +3149,17 @@ const VendorDashboard = () => {
               </div>
 
               {/* Refer & Earn */}
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
-                <h3 className="font-heading font-bold text-primary-dark text-base mb-1 flex items-center gap-2">
+              <div className="bg-tile rounded-[24px] p-6 sm:p-8">
+                <h3 className="font-heading font-bold text-ink text-base mb-1 flex items-center gap-2">
                   <Gift className="w-4 h-4 text-primary" />
                   Refer &amp; Earn
                 </h3>
-                <p className="text-text-secondary text-sm mb-4">
+                <p className="text-ink-2 text-sm mb-4">
                   Share your personal link - every signup through it is tracked
                   to your account for rewards.
                 </p>
                 {!referralInfo ? (
-                  <p className="text-text-subtle text-sm">Loading…</p>
+                  <p className="text-ink-3 text-sm">Loading…</p>
                 ) : (
                   <>
                     <div className="flex flex-col sm:flex-row gap-2">
@@ -3167,11 +3167,11 @@ const VendorDashboard = () => {
                         readOnly
                         value={referralInfo.referralLink}
                         onFocus={(e) => e.currentTarget.select()}
-                        className="flex-1 h-11 px-4 rounded-xl bg-white/50 border border-white/40 text-sm text-primary-dark focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                        className="flex-1 h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                       />
                       <button
                         onClick={copyReferralLink}
-                        className="h-11 px-5 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors shadow-lg shadow-glow/30 inline-flex items-center justify-center gap-2 shrink-0"
+                        className="h-11 px-5 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors shadow-lg shadow-glow/30 inline-flex items-center justify-center gap-2 shrink-0"
                       >
                         {referralCopied ? (
                           <>
@@ -3185,9 +3185,9 @@ const VendorDashboard = () => {
                       </button>
                     </div>
                     <div className="flex flex-wrap items-center gap-3 mt-3">
-                      <span className="text-xs text-text-secondary">
+                      <span className="text-xs text-ink-2">
                         Code:{" "}
-                        <span className="font-mono font-bold text-primary-dark tracking-widest">
+                        <span className="font-mono font-bold text-ink tracking-widest">
                           {referralInfo.referralCode}
                         </span>
                       </span>
@@ -3197,12 +3197,12 @@ const VendorDashboard = () => {
                         )}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-xs font-bold text-primary hover:text-primary-dark transition-colors"
+                        className="text-xs font-bold text-primary hover:text-ink transition-colors"
                       >
                         Share on WhatsApp →
                       </a>
-                      <span className="text-xs text-text-secondary">
-                        <b className="text-primary-dark">
+                      <span className="text-xs text-ink-2">
+                        <b className="text-ink">
                           {referralInfo.totalReferrals}
                         </b>{" "}
                         {referralInfo.totalReferrals === 1
@@ -3216,11 +3216,11 @@ const VendorDashboard = () => {
               </div>
 
               {/* Danger Zone */}
-              <div className="bg-white/70 backdrop-blur-md border border-red-100 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
+              <div className="bg-tile border-red-100 rounded-[24px] p-6 sm:p-8">
                 <h3 className="font-heading font-bold text-red-600 text-base mb-2">
                   Account
                 </h3>
-                <p className="text-text-secondary text-sm mb-4">
+                <p className="text-ink-2 text-sm mb-4">
                   Log out of your vendor account.
                 </p>
                 <button
@@ -3252,13 +3252,13 @@ const VendorDashboard = () => {
               exit={{ opacity: 0, y: 20, scale: 0.97 }}
               transition={{ duration: 0.25, ease }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-white rounded-[20px] shadow-2xl p-6 max-h-[88vh] overflow-y-auto"
+              className="w-full max-w-md bg-white rounded-[24px] shadow-2xl p-6 max-h-[88vh] overflow-y-auto"
             >
-              <h3 className="font-heading font-bold text-primary-dark text-lg">
+              <h3 className="font-heading font-bold text-ink text-lg">
                 {serviceModal.mode === "edit" ? "Edit service" : "Add a service"}
               </h3>
 
-              <label className="block text-xs font-bold text-primary-dark mt-4 mb-1.5">
+              <label className="block text-xs font-bold text-ink mt-4 mb-1.5">
                 Service name
               </label>
               <input
@@ -3266,10 +3266,10 @@ const VendorDashboard = () => {
                 value={svcName}
                 onChange={(e) => setSvcName(e.target.value)}
                 placeholder="e.g. Deep clean (2-bed apartment)"
-                className="w-full h-11 px-4 rounded-xl bg-white border border-border-light text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
               />
 
-              <label className="block text-xs font-bold text-primary-dark mt-3 mb-1.5">
+              <label className="block text-xs font-bold text-ink mt-3 mb-1.5">
                 What's included
               </label>
               <textarea
@@ -3277,10 +3277,10 @@ const VendorDashboard = () => {
                 onChange={(e) => setSvcDesc(e.target.value)}
                 rows={3}
                 placeholder="What does the customer get for this price?"
-                className="w-full px-4 py-2.5 rounded-xl bg-white border border-border-light text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                className="w-full px-4 py-2.5 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
               />
 
-              <label className="block text-xs font-bold text-primary-dark mt-3 mb-1.5">
+              <label className="block text-xs font-bold text-ink mt-3 mb-1.5">
                 Pricing
               </label>
               <div className="flex gap-2 mb-2">
@@ -3291,7 +3291,7 @@ const VendorDashboard = () => {
                     className={`flex-1 h-9 rounded-full text-xs font-bold transition-colors ${
                       svcMode === m
                         ? "bg-primary text-white"
-                        : "bg-white border border-border-light text-text-secondary hover:border-primary"
+                        : "bg-white border border-line text-ink-2 hover:border-primary"
                     }`}
                   >
                     {m === "FIXED" ? "Fixed price" : "From (varies)"}
@@ -3299,7 +3299,7 @@ const VendorDashboard = () => {
                 ))}
               </div>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary text-sm">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-2 text-sm">
                   ₦
                 </span>
                 <input
@@ -3310,17 +3310,17 @@ const VendorDashboard = () => {
                     setSvcPrice(e.target.value.replace(/[^0-9]/g, ""))
                   }
                   placeholder="0"
-                  className="w-full h-11 pl-8 pr-4 rounded-xl bg-white border border-border-light text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                  className="w-full h-11 pl-8 pr-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                 />
               </div>
               {Number(svcPrice) > 0 && (
-                <p className="text-text-subtle text-[11px] mt-1.5">
+                <p className="text-ink-3 text-[11px] mt-1.5">
                   You keep {formatCurrency(Math.round(Number(svcPrice) * 0.9))}{" "}
                   after 10% fee
                 </p>
               )}
 
-              <label className="block text-xs font-bold text-primary-dark mt-3 mb-1.5">
+              <label className="block text-xs font-bold text-ink mt-3 mb-1.5">
                 Typical duration (optional)
               </label>
               <input
@@ -3328,21 +3328,21 @@ const VendorDashboard = () => {
                 value={svcDuration}
                 onChange={(e) => setSvcDuration(e.target.value)}
                 placeholder="e.g. 2–3 hours"
-                className="w-full h-11 px-4 rounded-xl bg-white border border-border-light text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
               />
 
               <div className="flex gap-2.5 mt-5">
                 <button
                   onClick={() => setServiceModal(null)}
                   disabled={savingService}
-                  className="flex-1 h-10 rounded-full bg-white border border-border-light text-text-secondary text-sm font-medium hover:bg-gray-50 transition-colors"
+                  className="flex-1 h-10 rounded-full bg-white border border-line text-ink-2 text-sm font-medium hover:bg-tile transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleSaveService}
                   disabled={savingService}
-                  className="flex-1 h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="flex-1 h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {savingService && <Loader2 className="w-4 h-4 animate-spin" />}
                   {serviceModal.mode === "edit" ? "Save changes" : "Add service"}
@@ -3369,18 +3369,18 @@ const VendorDashboard = () => {
               exit={{ opacity: 0, y: 20, scale: 0.97 }}
               transition={{ duration: 0.25, ease }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md bg-white rounded-[20px] shadow-2xl p-6"
+              className="w-full max-w-md bg-white rounded-[24px] shadow-2xl p-6"
             >
-              <h3 className="font-heading font-bold text-primary-dark text-lg">
+              <h3 className="font-heading font-bold text-ink text-lg">
                 Mark "{completeTarget.title}" complete?
               </h3>
-              <p className="text-text-secondary text-xs mt-1">
+              <p className="text-ink-2 text-xs mt-1">
                 The customer will be asked to confirm. Once they do, your{" "}
                 {formatCurrency(completeTarget.vendorFee ?? completeTarget.amount)}{" "}
                 is released from escrow.
               </p>
 
-              <label className="block text-xs font-bold text-primary-dark mt-4 mb-1.5">
+              <label className="block text-xs font-bold text-ink mt-4 mb-1.5">
                 Note for the customer (optional)
               </label>
               <textarea
@@ -3388,17 +3388,17 @@ const VendorDashboard = () => {
                 onChange={(e) => setCompleteNotes(e.target.value)}
                 rows={3}
                 placeholder="What was done, anything they should know…"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-border-light text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
               />
 
-              <label className="block text-xs font-bold text-primary-dark mt-3 mb-1.5">
+              <label className="block text-xs font-bold text-ink mt-3 mb-1.5">
                 Proof photos (optional)
               </label>
               <div className="flex flex-wrap gap-2">
                 {completeFiles.map((f, i) => (
                   <div
                     key={`${f.name}-${i}`}
-                    className="relative w-16 h-16 rounded-xl overflow-hidden border border-border-light"
+                    className="relative w-16 h-16 rounded-xl overflow-hidden border border-line"
                   >
                     <img
                       src={URL.createObjectURL(f)}
@@ -3416,7 +3416,7 @@ const VendorDashboard = () => {
                   </div>
                 ))}
                 {completeFiles.length < 5 && (
-                  <label className="w-16 h-16 rounded-xl border-2 border-dashed border-border-light hover:border-primary flex items-center justify-center cursor-pointer transition-colors">
+                  <label className="w-16 h-16 rounded-xl border-2 border-dashed border-line hover:border-primary flex items-center justify-center cursor-pointer transition-colors">
                     <input
                       type="file"
                       accept="image/*"
@@ -3440,14 +3440,14 @@ const VendorDashboard = () => {
                 <button
                   onClick={() => setCompleteTarget(null)}
                   disabled={completing}
-                  className="flex-1 h-10 rounded-full bg-white border border-border-light text-text-secondary text-sm font-medium hover:bg-gray-50 transition-colors"
+                  className="flex-1 h-10 rounded-full bg-white border border-line text-ink-2 text-sm font-medium hover:bg-tile transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleCompleteSubmit}
                   disabled={completing}
-                  className="flex-1 h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="flex-1 h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {completing && <Loader2 className="w-4 h-4 animate-spin" />}
                   Mark complete
@@ -3474,11 +3474,11 @@ const VendorDashboard = () => {
               exit={{ opacity: 0, y: 20, scale: 0.97 }}
               transition={{ duration: 0.25, ease }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg bg-white rounded-[20px] shadow-2xl p-6 max-h-[85vh] flex flex-col"
+              className="w-full max-w-lg bg-white rounded-[24px] shadow-2xl p-6 max-h-[85vh] flex flex-col"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="font-heading font-bold text-primary-dark text-lg">
+                  <h3 className="font-heading font-bold text-ink text-lg">
                     Dispute · {disputeTarget.title}
                   </h3>
                   {disputeData && (
@@ -3490,9 +3490,9 @@ const VendorDashboard = () => {
                 </div>
                 <button
                   onClick={() => setDisputeTarget(null)}
-                  className="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors shrink-0"
+                  className="w-8 h-8 rounded-full bg-tile hover:bg-surface-2 flex items-center justify-center transition-colors shrink-0"
                 >
-                  <X className="w-4 h-4 text-text-secondary" />
+                  <X className="w-4 h-4 text-ink-2" />
                 </button>
               </div>
 
@@ -3523,7 +3523,7 @@ const VendorDashboard = () => {
                           className={`max-w-[85%] ${mine ? "self-end" : "self-start"}`}
                         >
                           <p
-                            className={`text-[10px] font-bold mb-0.5 ${mine ? "text-right text-primary" : "text-text-subtle"}`}
+                            className={`text-[10px] font-bold mb-0.5 ${mine ? "text-right text-primary" : "text-ink-3"}`}
                           >
                             {mine ? "You" : m.author}
                           </p>
@@ -3531,7 +3531,7 @@ const VendorDashboard = () => {
                             className={`rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${
                               mine
                                 ? "bg-primary text-white"
-                                : "bg-gray-100 text-primary-dark"
+                                : "bg-tile text-ink"
                             }`}
                           >
                             {m.body}
@@ -3559,7 +3559,7 @@ const VendorDashboard = () => {
                       );
                     })}
                     {disputeData.thread.length === 0 && (
-                      <p className="text-text-subtle text-xs text-center py-4">
+                      <p className="text-ink-3 text-xs text-center py-4">
                         No messages yet - respond with your side and any evidence.
                       </p>
                     )}
@@ -3571,7 +3571,7 @@ const VendorDashboard = () => {
                       {disputeFiles.map((f, i) => (
                         <div
                           key={`${f.name}-${i}`}
-                          className="relative w-12 h-12 rounded-lg overflow-hidden border border-border-light"
+                          className="relative w-12 h-12 rounded-lg overflow-hidden border border-line"
                         >
                           <img
                             src={URL.createObjectURL(f)}
@@ -3594,8 +3594,8 @@ const VendorDashboard = () => {
                   )}
 
                   {/* Reply row */}
-                  <div className="flex items-end gap-2 mt-3 pt-3 border-t border-border-light">
-                    <label className="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center cursor-pointer transition-colors shrink-0">
+                  <div className="flex items-end gap-2 mt-3 pt-3 border-t border-line">
+                    <label className="w-10 h-10 rounded-full bg-tile hover:bg-surface-2 flex items-center justify-center cursor-pointer transition-colors shrink-0">
                       <input
                         type="file"
                         accept="image/*"
@@ -3610,19 +3610,19 @@ const VendorDashboard = () => {
                           e.currentTarget.value = "";
                         }}
                       />
-                      <Paperclip className="w-4 h-4 text-text-secondary" />
+                      <Paperclip className="w-4 h-4 text-ink-2" />
                     </label>
                     <textarea
                       value={disputeReply}
                       onChange={(e) => setDisputeReply(e.target.value)}
                       rows={2}
                       placeholder="Explain your side of the story…"
-                      className="flex-1 px-3.5 py-2.5 rounded-2xl bg-white border border-border-light text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                      className="flex-1 px-3.5 py-2.5 rounded-2xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                     />
                     <button
                       onClick={handleDisputeSend}
                       disabled={disputeSending}
-                      className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary-dark transition-colors disabled:opacity-60 shrink-0"
+                      className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-stage transition-colors disabled:opacity-60 shrink-0"
                     >
                       {disputeSending ? (
                         <Loader2 className="w-4 h-4 animate-spin" />

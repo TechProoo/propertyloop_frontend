@@ -127,7 +127,7 @@ export default function AdSlot({
         aria-label={`Sponsored by ${ad.brandName}: ${ad.headline}`}
         className={`group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-black/[0.06] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${className}`}
       >
-        <div className="relative aspect-[16/10] overflow-hidden bg-gray-100">
+        <div className="relative aspect-[16/10] overflow-hidden bg-tile">
           <img
             src={ad.imageUrl}
             alt={ad.brandName}
@@ -143,14 +143,14 @@ export default function AdSlot({
           </span>
         </div>
         <div className="flex flex-1 flex-col p-4">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-3">
             {ad.brandName}
           </p>
-          <p className="mt-1 line-clamp-2 text-[15px] font-bold leading-snug text-gray-900">
+          <p className="mt-1 line-clamp-2 text-[15px] font-bold leading-snug text-ink">
             {ad.headline}
           </p>
           {ad.body && (
-            <p className="mt-1 line-clamp-2 text-[13px] leading-snug text-gray-500">
+            <p className="mt-1 line-clamp-2 text-[13px] leading-snug text-ink-2">
               {ad.body}
             </p>
           )}
@@ -171,7 +171,7 @@ export default function AdSlot({
       rel="noreferrer sponsored"
       onClick={onClick}
       aria-label={`Sponsored by ${ad.brandName}: ${ad.headline}`}
-      className={`group relative block overflow-hidden rounded-3xl bg-gray-900 ring-1 ring-black/[0.06] shadow-sm transition-all duration-300 hover:shadow-xl ${className}`}
+      className={`group relative block overflow-hidden rounded-[28px] bg-gray-900 ring-1 ring-black/[0.06] shadow-sm transition-all duration-300 hover:shadow-xl ${className}`}
     >
       <div className="relative h-44 overflow-hidden sm:h-56 md:h-60">
         <img
@@ -205,7 +205,7 @@ export default function AdSlot({
             {ad.body}
           </p>
         )}
-        <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-900 shadow-sm transition-all duration-200 group-hover:gap-2.5 group-hover:bg-primary group-hover:text-white">
+        <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-sm transition-all duration-200 group-hover:gap-2.5 group-hover:bg-primary group-hover:text-white">
           {ad.ctaLabel}
           <ExternalLink className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
         </span>

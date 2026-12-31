@@ -394,7 +394,7 @@ export default function ManageListing() {
           </Card>
 
           {/* Logbook quick link */}
-          <div className="rounded-[20px] p-5" style={{ background: C.primarySoft, border: "1px solid #cfe5d8" }}>
+          <div className="rounded-[24px] p-5" style={{ background: C.primarySoft, border: "1px solid #cfe5d8" }}>
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-[11px] grid place-items-center bg-white" style={{ color: C.primary }}>
                 <ClipboardList className="w-5 h-5" />

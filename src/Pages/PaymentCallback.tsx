@@ -51,22 +51,22 @@ const PaymentCallback = () => {
   }, [reference]);
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb] flex items-center justify-center px-6">
+    <div className="min-h-screen bg-white flex items-center justify-center px-6">
       <motion.div
         initial={{ opacity: 0, y: 16, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.45, ease }}
-        className="w-full max-w-md bg-white/80 backdrop-blur-md border border-white/50 rounded-[24px] shadow-[0_8px_40px_rgba(0,0,0,0.08)] p-8 sm:p-10 text-center"
+        className="w-full max-w-md bg-tile rounded-[24px] p-8 sm:p-10 text-center"
       >
         {state === "verifying" && (
           <>
             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-5">
               <Loader2 className="w-8 h-8 text-primary animate-spin" />
             </div>
-            <h1 className="font-heading font-bold text-primary-dark text-2xl">
+            <h1 className="font-display text-ink text-2xl">
               Confirming your payment…
             </h1>
-            <p className="text-text-secondary text-sm mt-2 leading-relaxed">
+            <p className="text-ink-2 text-sm mt-2 leading-relaxed">
               Hold on a moment while we confirm the transaction with Paystack.
             </p>
           </>
@@ -77,16 +77,16 @@ const PaymentCallback = () => {
             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-5">
               <ShieldCheck className="w-8 h-8 text-primary" />
             </div>
-            <h1 className="font-heading font-bold text-primary-dark text-2xl">
+            <h1 className="font-display text-ink text-2xl">
               Payment secured
             </h1>
-            <p className="text-text-secondary text-sm mt-2 leading-relaxed">
+            <p className="text-ink-2 text-sm mt-2 leading-relaxed">
               Your money is held safely in escrow. The vendor can now start the
               job, and nothing is released until you confirm the work is done.
             </p>
             <Link
               to="/dashboard"
-              className="mt-6 inline-flex items-center justify-center h-11 px-8 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors shadow-lg shadow-glow/30"
+              className="mt-6 inline-flex items-center justify-center h-11 px-8 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors shadow-lg shadow-glow/30"
             >
               Back to my bookings
             </Link>
@@ -96,19 +96,19 @@ const PaymentCallback = () => {
         {state === "pending" && (
           <>
             <div className="w-16 h-16 rounded-full bg-[#FFF8ED] flex items-center justify-center mx-auto mb-5">
-              <AlertCircle className="w-8 h-8 text-[#F5A623]" />
+              <AlertCircle className="w-8 h-8 text-accent" />
             </div>
-            <h1 className="font-heading font-bold text-primary-dark text-2xl">
+            <h1 className="font-display text-ink text-2xl">
               Still confirming
             </h1>
-            <p className="text-text-secondary text-sm mt-2 leading-relaxed">
+            <p className="text-ink-2 text-sm mt-2 leading-relaxed">
               If you completed the payment, your booking will show as secured in
               a moment or two - check your dashboard. You haven't been charged
               twice.
             </p>
             <Link
               to="/dashboard"
-              className="mt-6 inline-flex items-center justify-center h-11 px-8 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors shadow-lg shadow-glow/30"
+              className="mt-6 inline-flex items-center justify-center h-11 px-8 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors shadow-lg shadow-glow/30"
             >
               Back to my bookings
             </Link>

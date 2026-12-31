@@ -50,15 +50,15 @@ function Policy({ p }: { p: Storefront["policies"][number] }) {
           ? Clock
           : Tag;
   return (
-    <div className="flex items-start gap-3 rounded-2xl border border-border-light bg-white/70 backdrop-blur-sm px-4 py-3">
-      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-black/5 text-primary-dark">
+    <div className="flex items-start gap-3 rounded-[24px] bg-tile px-4 py-3">
+      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-black/5 text-ink">
         <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0">
-        <p className="font-heading font-bold text-primary-dark text-sm leading-tight">
+        <p className="font-heading font-bold text-ink text-sm leading-tight">
           {p.label}
         </p>
-        <p className="text-text-secondary text-xs leading-relaxed mt-0.5">
+        <p className="text-ink-2 text-xs leading-relaxed mt-0.5">
           {p.detail}
         </p>
       </div>
@@ -68,21 +68,21 @@ function Policy({ p }: { p: Storefront["policies"][number] }) {
 
 function StorefrontNotFound({ slug }: { slug: string }) {
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
       <main className="mx-auto max-w-3xl px-6 py-20 text-center">
-        <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/70 border border-border-light text-text-subtle">
+        <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-[24px] bg-tile text-ink-3">
           <Store className="h-7 w-7" />
         </div>
-        <h1 className="font-heading font-bold text-primary-dark text-2xl">
+        <h1 className="font-display text-ink text-2xl">
           No storefront at /store/{slug}
         </h1>
-        <p className="text-text-secondary text-sm mt-2">
+        <p className="text-ink-2 text-sm mt-2">
           This vendor hasn't opened their store on PropertyLoop yet. Browse the marketplace for similar vendors you can buy from today.
         </p>
         <Link
           to="/marketplace"
-          className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors"
+          className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-semibold hover:bg-stage transition-colors"
         >
           Visit the marketplace
           <ArrowRight className="h-4 w-4" />
@@ -197,7 +197,7 @@ const VendorStorefront = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <div className="flex items-center justify-center py-40">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -230,7 +230,7 @@ const VendorStorefront = () => {
   };
 
   return (
-    <div className="min-h-screen" style={{ background: "#f5f0eb" }}>
+    <div className="min-h-screen bg-white">
       <Seo
         title={`${store.name} · Storefront`}
         description={store.tagline}
@@ -256,7 +256,7 @@ const VendorStorefront = () => {
         <span className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-white/10 blur-3xl" />
         <span className="pointer-events-none absolute -bottom-32 left-1/4 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 py-12 lg:py-16">
+        <div className="relative z-10 page py-12 lg:py-16">
           {/* Breadcrumbs */}
           <nav
             aria-label="Breadcrumb"
@@ -279,7 +279,7 @@ const VendorStorefront = () => {
 
           <div className="flex flex-col lg:flex-row lg:items-end gap-8">
             <div className="flex items-end gap-5">
-              <div className="h-24 w-24 lg:h-28 lg:w-28 rounded-3xl overflow-hidden border-4 border-white/30 shadow-2xl shrink-0 bg-white/10">
+              <div className="h-24 w-24 lg:h-28 lg:w-28 rounded-[28px] overflow-hidden border-4 border-white/30 shadow-2xl shrink-0 bg-white/10">
                 <StoreLogo logo={store.logo} name={store.name} />
               </div>
               <div className="pb-1 min-w-0">
@@ -294,7 +294,7 @@ const VendorStorefront = () => {
                     </span>
                   )}
                 </div>
-                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-tight">
+                <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl text-white tracking-tight leading-tight">
                   {store.name}
                 </h1>
                 <p className="mt-2 text-white/80 text-sm sm:text-base max-w-xl">
@@ -314,7 +314,7 @@ const VendorStorefront = () => {
               <button
                 onClick={handleMessageVendor}
                 disabled={messagingVendor}
-                className="h-10 px-4 rounded-full bg-white text-primary-dark text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-white/90 transition-colors shadow disabled:opacity-60"
+                className="h-10 px-4 rounded-full bg-white text-ink text-xs font-semibold inline-flex items-center gap-1.5 hover:bg-white/90 transition-colors shadow disabled:opacity-60"
               >
                 {messagingVendor ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -329,7 +329,7 @@ const VendorStorefront = () => {
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
                 Cart
-                <span className="h-5 min-w-[20px] px-1.5 rounded-full bg-white text-primary-dark text-[10px] font-bold inline-flex items-center justify-center">
+                <span className="h-5 min-w-[20px] px-1.5 rounded-full bg-white text-ink text-[10px] font-bold inline-flex items-center justify-center">
                   {count}
                 </span>
               </Link>
@@ -369,13 +369,13 @@ const VendorStorefront = () => {
         </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-6 lg:px-10 py-10 lg:py-14">
+      <main className="page py-10 lg:py-14">
         {user?.role === "AGENT" && <AgentStoreLink slug={store.slug} name={store.name} />}
 
         {/* ─── Promo banner ────────────────────────────────────────────── */}
         {store.promo && (
           <section
-            className="rounded-3xl overflow-hidden shadow-sm mb-10 flex flex-col sm:flex-row sm:items-center gap-4 p-5 sm:p-7"
+            className="rounded-[28px] overflow-hidden shadow-sm mb-10 flex flex-col sm:flex-row sm:items-center gap-4 p-5 sm:p-7"
             style={{
               background: `linear-gradient(100deg, ${store.accent}, ${store.accent}dd)`,
             }}
@@ -397,7 +397,7 @@ const VendorStorefront = () => {
             {!!store.promo.percentOff && (
             <button
               onClick={copyPromo}
-              className="shrink-0 h-11 px-5 rounded-full bg-white text-primary-dark text-sm font-bold inline-flex items-center gap-2 hover:bg-white/90 transition-colors"
+              className="shrink-0 h-11 px-5 rounded-full bg-white text-ink text-sm font-bold inline-flex items-center gap-2 hover:bg-white/90 transition-colors"
             >
               {promoCopied ? (
                 <>
@@ -426,10 +426,10 @@ const VendorStorefront = () => {
         <section className="mb-12">
           <div className="flex items-end justify-between mb-5">
             <div>
-              <h2 className="font-heading font-bold text-primary-dark text-2xl">
+              <h2 className="font-display text-ink text-2xl">
                 Shop by collection
               </h2>
-              <p className="text-text-secondary text-sm mt-1">
+              <p className="text-ink-2 text-sm mt-1">
                 Curated by {store.name.split(" ")[0]}
               </p>
             </div>
@@ -439,7 +439,7 @@ const VendorStorefront = () => {
               <button
                 key={c.id}
                 onClick={() => setActiveCollection(c.id)}
-                className="group relative aspect-4/5 rounded-3xl overflow-hidden border border-black/5 shadow-sm text-left"
+                className="group relative aspect-4/5 rounded-[28px] overflow-hidden border border-black/5 shadow-sm text-left"
               >
                 <img
                   src={c.image}
@@ -466,10 +466,10 @@ const VendorStorefront = () => {
         <section>
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
             <div>
-              <h2 className="font-heading font-bold text-primary-dark text-2xl">
+              <h2 className="font-display text-ink text-2xl">
                 Inventory
               </h2>
-              <p className="text-text-secondary text-sm mt-1">
+              <p className="text-ink-2 text-sm mt-1">
                 {products.length}{" "}
                 {products.length === 1 ? "product" : "products"} available
               </p>
@@ -477,12 +477,12 @@ const VendorStorefront = () => {
 
             <div className="flex flex-col sm:flex-row gap-3">
               <div className="relative sm:w-64">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search this store"
-                  className="w-full h-10 pl-10 pr-4 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary"
+                  className="w-full h-10 pl-10 pr-4 rounded-full bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary"
                 />
               </div>
               <div className="flex gap-2 overflow-x-auto">
@@ -495,8 +495,8 @@ const VendorStorefront = () => {
                     onClick={() => setActiveCollection(c.id)}
                     className={`shrink-0 h-10 px-4 rounded-full text-xs font-semibold border transition-all whitespace-nowrap ${
                       activeCollection === c.id
-                        ? "bg-primary-dark text-white border-primary-dark"
-                        : "bg-white/70 text-primary-dark border-border-light hover:border-primary"
+                        ? "bg-stage text-white border-stage"
+                        : "bg-white text-ink border-line hover:border-primary"
                     }`}
                   >
                     {c.label}
@@ -507,14 +507,14 @@ const VendorStorefront = () => {
           </div>
 
           {products.length === 0 ? (
-            <div className="text-center py-20 bg-white/60 rounded-3xl border border-border-light">
-              <div className="w-14 h-14 mx-auto rounded-full bg-white border border-border-light flex items-center justify-center mb-3">
-                <Package className="w-6 h-6 text-text-subtle" />
+            <div className="text-center py-20 bg-tile rounded-[28px]">
+              <div className="w-14 h-14 mx-auto rounded-full bg-white border border-line flex items-center justify-center mb-3">
+                <Package className="w-6 h-6 text-ink-3" />
               </div>
-              <h3 className="font-heading font-bold text-primary-dark text-lg">
+              <h3 className="font-heading font-bold text-ink text-lg">
                 Nothing matches
               </h3>
-              <p className="text-text-secondary text-sm mt-1">
+              <p className="text-ink-2 text-sm mt-1">
                 Try a different search or collection.
               </p>
             </div>
@@ -525,7 +525,7 @@ const VendorStorefront = () => {
                 return (
                   <article
                     key={p.id}
-                    className="group relative overflow-hidden rounded-3xl bg-white border border-border-light shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col"
+                    className="group relative overflow-hidden rounded-[28px] bg-tile hover: hover:-translate-y-0.5 transition-all duration-300 flex flex-col"
                   >
                     <Link
                       to={`/store/${store.slug}/product/${p.id}`}
@@ -553,7 +553,7 @@ const VendorStorefront = () => {
                           </span>
                         )}
                         {p.bulkEligible && (
-                          <span className="px-2 py-0.5 rounded-full bg-white/90 backdrop-blur-sm text-primary-dark text-[10px] font-bold uppercase tracking-wide">
+                          <span className="px-2 py-0.5 rounded-full bg-white text-ink text-[10px] font-bold uppercase tracking-wide">
                             Bulk price
                           </span>
                         )}
@@ -572,26 +572,26 @@ const VendorStorefront = () => {
                       className={`absolute top-3 right-3 h-9 w-9 rounded-full inline-flex items-center justify-center border transition-all ${
                         saved
                           ? "bg-red-500 text-white border-red-500"
-                          : "bg-white/80 text-primary-dark border-white/70 hover:bg-white"
+                          : "bg-white text-ink border-line hover:bg-white"
                       }`}
                     >
                       <Heart className={`h-4 w-4 ${saved ? "fill-current" : ""}`} />
                     </button>
 
                     <div className="p-4 flex-1 flex flex-col">
-                      <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
+                      <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold">
                         {p.category}
                       </p>
                       <Link
                         to={`/store/${store.slug}/product/${p.id}`}
-                        className="font-heading font-bold text-primary-dark text-sm leading-snug mt-0.5 line-clamp-2 hover:text-primary transition-colors"
+                        className="font-heading font-bold text-ink text-sm leading-snug mt-0.5 line-clamp-2 hover:text-primary transition-colors"
                       >
                         {p.name}
                       </Link>
 
-                      <div className="mt-2 flex items-center gap-1.5 text-xs text-text-secondary">
-                        <Star className="h-3 w-3 text-[#F5A623] fill-[#F5A623]" />
-                        <span className="font-semibold text-primary-dark">
+                      <div className="mt-2 flex items-center gap-1.5 text-xs text-ink-2">
+                        <Star className="h-3 w-3 text-accent fill-accent" />
+                        <span className="font-semibold text-ink">
                           {ratingText(p.rating)}
                         </span>
                         {p.reviews > 0 && <span>({p.reviews})</span>}
@@ -599,11 +599,11 @@ const VendorStorefront = () => {
 
                       <div className="mt-auto pt-3 flex items-end justify-between gap-2">
                         <div>
-                          <p className="font-heading font-bold text-primary-dark text-base leading-none">
+                          <p className="font-heading font-bold text-ink text-base leading-none">
                             {naira(p.priceNaira)}
                           </p>
                           {p.compareAtNaira && (
-                            <p className="text-text-subtle text-xs line-through mt-1">
+                            <p className="text-ink-3 text-xs line-through mt-1">
                               {naira(p.compareAtNaira)}
                             </p>
                           )}
@@ -620,7 +620,7 @@ const VendorStorefront = () => {
                               image: p.image,
                             })
                           }
-                          className="h-9 px-3 rounded-full bg-primary-dark text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-black transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="h-9 px-3 rounded-full bg-stage text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-black transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           <ShoppingBag className="h-3.5 w-3.5" />
                           Add
@@ -636,11 +636,11 @@ const VendorStorefront = () => {
 
         {/* ─── About + reviews ────────────────────────────────────────── */}
         <section className="mt-16 grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 rounded-3xl bg-white/80 border border-border-light p-6 lg:p-8">
-            <h2 className="font-heading font-bold text-primary-dark text-xl">
+          <div className="lg:col-span-2 rounded-[28px] bg-tile p-6 lg:p-8">
+            <h2 className="font-heading font-bold text-ink text-xl">
               About {store.name}
             </h2>
-            <p className="text-text-secondary text-sm leading-relaxed mt-3">
+            <p className="text-ink-2 text-sm leading-relaxed mt-3">
               {store.bio}
             </p>
 
@@ -648,10 +648,10 @@ const VendorStorefront = () => {
               <div className="flex items-start gap-3">
                 <MapPin className="h-4 w-4 text-primary mt-0.5" />
                 <div>
-                  <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
+                  <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold">
                     Based in
                   </p>
-                  <p className="text-primary-dark text-sm font-medium">
+                  <p className="text-ink text-sm font-medium">
                     {store.location}
                   </p>
                 </div>
@@ -660,10 +660,10 @@ const VendorStorefront = () => {
                 <div className="flex items-start gap-3">
                   <Truck className="h-4 w-4 text-primary mt-0.5" />
                   <div>
-                    <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
+                    <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold">
                       Delivery price
                     </p>
-                    <p className="text-primary-dark text-sm font-medium">
+                    <p className="text-ink text-sm font-medium">
                       {store.deliveryFeeNaira ? `${naira(store.deliveryFeeNaira)} per order` : "Free"}
                       {!!store.deliveryFeeNaira && !!store.freeDeliveryFrom && `, free from ${naira(store.freeDeliveryFrom)}`}
                     </p>
@@ -674,10 +674,10 @@ const VendorStorefront = () => {
                 <div className="flex items-start gap-3">
                   <Truck className="h-4 w-4 text-primary mt-0.5" />
                   <div>
-                    <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
+                    <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold">
                       Delivers to
                     </p>
-                    <p className="text-primary-dark text-sm font-medium">
+                    <p className="text-ink text-sm font-medium">
                       {store.deliveryAreas.join(" · ")}
                     </p>
                   </div>
@@ -686,10 +686,10 @@ const VendorStorefront = () => {
               <div className="flex items-start gap-3">
                 <Phone className="h-4 w-4 text-primary mt-0.5" />
                 <div>
-                  <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
+                  <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold">
                     Phone
                   </p>
-                  <p className="text-primary-dark text-sm font-medium">
+                  <p className="text-ink text-sm font-medium">
                     {store.phone}
                   </p>
                 </div>
@@ -697,10 +697,10 @@ const VendorStorefront = () => {
               <div className="flex items-start gap-3">
                 <Mail className="h-4 w-4 text-primary mt-0.5" />
                 <div>
-                  <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
+                  <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold">
                     Email
                   </p>
-                  <p className="text-primary-dark text-sm font-medium">
+                  <p className="text-ink text-sm font-medium">
                     {store.email}
                   </p>
                 </div>
@@ -708,16 +708,16 @@ const VendorStorefront = () => {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white/80 border border-border-light p-6 lg:p-8">
-            <h2 className="font-heading font-bold text-primary-dark text-xl">
+          <div className="rounded-[28px] bg-tile p-6 lg:p-8">
+            <h2 className="font-heading font-bold text-ink text-xl">
               Buyer reviews
             </h2>
             <div className="mt-3 flex items-center gap-2">
-              <Star className="h-4 w-4 text-[#F5A623] fill-[#F5A623]" />
-              <span className="font-heading font-bold text-primary-dark text-lg">
+              <Star className="h-4 w-4 text-accent fill-accent" />
+              <span className="font-heading font-bold text-ink text-lg">
                 {ratingText(store.rating)}
               </span>
-              <span className="text-text-secondary text-sm">
+              <span className="text-ink-2 text-sm">
                 {store.reviews > 0
                   ? `· ${store.reviews} ${store.reviews === 1 ? "review" : "reviews"}`
                   : "· Buyers can rate this store after delivery"}
@@ -727,25 +727,25 @@ const VendorStorefront = () => {
               {store.reviewsList.map((r) => (
                 <li
                   key={r.author + r.when}
-                  className="rounded-2xl bg-white border border-border-light p-4"
+                  className="rounded-2xl bg-white border border-line p-4"
                 >
                   <div className="flex items-center justify-between">
-                    <p className="font-heading font-bold text-primary-dark text-sm">
+                    <p className="font-heading font-bold text-ink text-sm">
                       {r.author}
                     </p>
                     <div className="flex items-center gap-0.5">
                       {Array.from({ length: r.rating }).map((_, i) => (
                         <Star
                           key={i}
-                          className="h-3 w-3 text-[#F5A623] fill-[#F5A623]"
+                          className="h-3 w-3 text-accent fill-accent"
                         />
                       ))}
                     </div>
                   </div>
-                  <p className="text-text-secondary text-xs mt-2 leading-relaxed">
+                  <p className="text-ink-2 text-xs mt-2 leading-relaxed">
                     {r.comment}
                   </p>
-                  <p className="text-text-subtle text-[11px] mt-2">{r.when}</p>
+                  <p className="text-ink-3 text-[11px] mt-2">{r.when}</p>
                 </li>
               ))}
             </ul>
@@ -753,23 +753,23 @@ const VendorStorefront = () => {
         </section>
 
         {/* ─── Platform footer ─────────────────────────────────────────── */}
-        <section className="mt-14 rounded-3xl bg-white/70 border border-border-light px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center gap-4">
+        <section className="mt-14 rounded-[28px] bg-tile px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center gap-4">
           <div className="flex items-center gap-3 flex-1 min-w-0">
             <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <ShieldCheck className="h-5 w-5" />
             </span>
             <div className="min-w-0">
-              <p className="font-heading font-bold text-primary-dark text-sm">
+              <p className="font-heading font-bold text-ink text-sm">
                 Checkout is secured by PropertyLoop
               </p>
-              <p className="text-text-secondary text-xs leading-relaxed">
+              <p className="text-ink-2 text-xs leading-relaxed">
                 You pay through PropertyLoop with Paystack. The store prepares and delivers your order.
               </p>
             </div>
           </div>
           <Link
             to="/marketplace"
-            className="shrink-0 h-10 px-5 rounded-full border border-border text-primary-dark text-xs font-semibold inline-flex items-center gap-1.5 hover:border-primary hover:text-primary transition-colors"
+            className="shrink-0 h-10 px-5 rounded-full border border-line text-ink text-xs font-semibold inline-flex items-center gap-1.5 hover:border-primary hover:text-primary transition-colors"
           >
             Discover more stores
             <ChevronRight className="h-3.5 w-3.5" />
@@ -782,7 +782,7 @@ const VendorStorefront = () => {
       {/* Toast notification */}
       {toast && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-[fadeInUp_0.25s_ease-out]">
-          <div className="flex items-center gap-2 px-5 py-3 rounded-full bg-primary-dark text-white text-sm font-medium shadow-lg shadow-black/20">
+          <div className="flex items-center gap-2 px-5 py-3 rounded-full bg-stage text-white text-sm font-medium shadow-lg shadow-black/20">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             {toast}
           </div>

@@ -139,7 +139,7 @@ export default function ProductForm({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-100 flex items-end sm:items-center justify-center bg-[#0b1d13]/70 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-100 flex items-end sm:items-center justify-center bg-stage/70 backdrop-blur-sm sm:p-6"
     >
       <motion.div
         ref={sheet}
@@ -170,13 +170,13 @@ export default function ProductForm({
           aria-label="Close"
           disabled={saving}
           onClick={onClose}
-          className="absolute z-10 top-4 right-4 w-11 h-11 rounded-full bg-[#f1f4ee] text-primary grid place-items-center hover:rotate-90 hover:bg-[#e4ecdf] transition-all duration-300"
+          className="absolute z-10 top-4 right-4 w-11 h-11 rounded-full bg-tile text-primary grid place-items-center hover:rotate-90 hover:bg-[#e4ecdf] transition-all duration-300"
         >
           <X className="w-5 h-5" />
         </button>
 
         {done ? (
-          <div className="overflow-y-auto bg-[#0b1d13] px-6 py-12 flex flex-col items-center text-center">
+          <div className="overflow-y-auto bg-stage px-6 py-12 flex flex-col items-center text-center">
             <motion.div
               initial={{ y: 90, scale: 0.7, rotate: -8, opacity: 0 }}
               animate={{ y: 0, scale: 1, rotate: 0, opacity: 1 }}
@@ -188,20 +188,20 @@ export default function ProductForm({
                 initial={{ scale: 0, rotate: -120 }}
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ ...SPRING, delay: 0.5 }}
-                className="absolute -top-4 -right-4 w-14 h-14 rounded-full bg-[#a3e635] text-[#12301c] grid place-items-center"
+                className="absolute -top-4 -right-4 w-14 h-14 rounded-full bg-lime text-[#12301c] grid place-items-center"
               >
                 <Check className="w-7 h-7" strokeWidth={3} />
               </motion.span>
             </motion.div>
             <h2 className="mt-9 font-display text-[34px] leading-tight text-white">
               {initial ? "Changes " : "It’s on the "}
-              <em className="text-[#a3e635]">{initial ? "saved" : "shelf"}</em>
+              <em className="text-lime">{initial ? "saved" : "shelf"}</em>
             </h2>
             <p className="mt-2 text-[15px] text-white/70">
               {initial ? "Buyers see the new details now." : "Buyers can find it in the marketplace now."}
             </p>
             <div className="mt-7 flex flex-wrap justify-center gap-3">
-              <button type="button" onClick={onClose} className="h-[52px] px-8 rounded-full bg-[#a3e635] text-[#12301c] font-heading font-bold hover:brightness-110 transition">
+              <button type="button" onClick={onClose} className="h-[52px] px-8 rounded-full bg-lime text-[#12301c] font-heading font-bold hover:brightness-110 transition">
                 Done
               </button>
               {!initial && (
@@ -221,7 +221,7 @@ export default function ProductForm({
           </div>
         ) : (
           <div className="grid md:grid-cols-[290px_minmax(0,1fr)] min-h-0 overflow-y-auto md:overflow-hidden">
-            <div className="hidden md:flex flex-col justify-center bg-[#0b1d13] p-6">
+            <div className="hidden md:flex flex-col justify-center bg-stage p-6">
               <motion.div initial={{ rotate: -5, opacity: 0, x: -30 }} animate={{ rotate: 0, opacity: 1, x: 0 }} transition={{ ...SPRING, delay: 0.12 }}>
                 {card}
               </motion.div>
@@ -229,7 +229,7 @@ export default function ProductForm({
             </div>
 
             <form noValidate onSubmit={save} className="p-5 sm:p-7 space-y-8 md:overflow-y-auto md:max-h-[94dvh]">
-              <h2 className="pr-12 font-display text-[32px] leading-tight text-[#1a2120]">
+              <h2 className="pr-12 font-display text-[32px] leading-tight text-ink">
                 {initial ? "Edit " : "Add a "}
                 <em className="text-primary">product</em>
               </h2>
@@ -420,7 +420,7 @@ function ProductPreview({
 }) {
   return (
     <div className="rounded-[28px] bg-white p-2.5" role="group" aria-label="Preview of your product">
-      <div className="relative aspect-square rounded-[20px] overflow-hidden bg-[#e4ecdf]">
+      <div className="relative aspect-square rounded-[24px] overflow-hidden bg-[#e4ecdf]">
         <AnimatePresence initial={false}>
           {photo ? (
             <motion.img
@@ -451,7 +451,7 @@ function ProductPreview({
                 animate={{ scale: 1, rotate: 0 }}
                 exit={{ scale: 0 }}
                 transition={SPRING}
-                className="h-7 px-3 rounded-full bg-[#a3e635] text-[#12301c] flex items-center font-heading font-bold text-xs"
+                className="h-7 px-3 rounded-full bg-lime text-[#12301c] flex items-center font-heading font-bold text-xs"
               >
                 {text}
               </motion.span>
@@ -460,8 +460,8 @@ function ProductPreview({
         </div>
       </div>
       <div className="px-1.5 pt-3 pb-1.5">
-        <p className="min-h-4 text-[13px] text-[#5d655e] truncate">{category || <Blank wide="w-1/3" />}</p>
-        <p className="mt-1 min-h-5 font-heading font-semibold text-[15.5px] leading-snug text-[#1a2120] line-clamp-2">{name || <Blank wide="w-4/5" />}</p>
+        <p className="min-h-4 text-[13px] text-ink-3 truncate">{category || <Blank wide="w-1/3" />}</p>
+        <p className="mt-1 min-h-5 font-heading font-semibold text-[15.5px] leading-snug text-ink line-clamp-2">{name || <Blank wide="w-4/5" />}</p>
         <p className={`mt-1.5 font-heading font-bold text-[20px] ${price ? "text-primary" : "text-[#b9c2b8]"}`}>
           <RollingNaira value={price} />
           {compareAt > 0 && (

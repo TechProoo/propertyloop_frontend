@@ -125,9 +125,9 @@ const PropertyDetail = () => {
 
   if (loadingPage) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
-        <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+        <main className="w-full gutter pt-5 pb-0">
           <div className="max-w-7xl mx-auto py-8">
             <DetailSkeleton />
           </div>
@@ -139,21 +139,21 @@ const PropertyDetail = () => {
 
   if (!listing) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <div className="flex flex-col items-center justify-center py-32 px-6">
-          <div className="w-20 h-20 rounded-full bg-bg-accent border border-border-light flex items-center justify-center mb-6">
-            <Home className="w-8 h-8 text-text-subtle" />
+          <div className="w-20 h-20 rounded-full bg-primary-soft border border-line flex items-center justify-center mb-6">
+            <Home className="w-8 h-8 text-ink-3" />
           </div>
-          <h1 className="font-heading font-bold text-primary-dark text-2xl mb-2">
+          <h1 className="font-display text-ink text-2xl mb-2">
             Property not found
           </h1>
-          <p className="text-text-secondary text-sm mb-6">
+          <p className="text-ink-2 text-sm mb-6">
             The property you're looking for doesn't exist or has been removed.
           </p>
           <Link
             to="/buy"
-            className="h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+            className="h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             Browse Properties
@@ -323,7 +323,7 @@ const PropertyDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Seo
         title={`${listing.title} · ${listing.location}`}
         description={
@@ -365,10 +365,10 @@ const PropertyDetail = () => {
       />
       <Navbar />
 
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+      <main className="w-full gutter pt-5 pb-0">
         <div className="max-w-7xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-6">
+          <div className="flex items-center gap-2 text-ink-2 text-sm mb-6">
             <Link to="/" className="hover:text-primary transition-colors">
               Home
             </Link>
@@ -390,7 +390,7 @@ const PropertyDetail = () => {
                   : "Buy"}
             </Link>
             <span>/</span>
-            <span className="text-primary-dark font-medium truncate max-w-50">
+            <span className="text-ink font-medium truncate max-w-50">
               {listing.title}
             </span>
           </div>
@@ -400,7 +400,7 @@ const PropertyDetail = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease }}
-            className="relative overflow-hidden rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] mb-8"
+            className="relative overflow-hidden rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] mb-8"
           >
             <div className="relative h-75 sm:h-100 lg:h-125 bg-black">
               {/* Blurred backdrop so sub-resolution images don't get upscaled.
@@ -454,7 +454,7 @@ const PropertyDetail = () => {
                       : "Shortlet"}
                 </span>
                 {listing.verified && (
-                  <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-primary text-xs font-medium">
+                  <span className="flex items-center gap-1 px-3 py-1 rounded-full bg-white text-primary text-xs font-medium">
                     <CheckCircle className="w-3.5 h-3.5" />
                     Verified
                   </span>
@@ -498,7 +498,7 @@ const PropertyDetail = () => {
                 any thumbnail past the first rowful (often the last several) was
                 clipped off the edge and could never be opened. */}
             {listing.images.length > 1 && (
-              <div className="flex gap-2 p-3 bg-white/70 backdrop-blur-md overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="flex gap-2 p-3 bg-white overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {listing.images.map((img, i) => (
                   <button
                     key={i}
@@ -530,20 +530,20 @@ const PropertyDetail = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h1 className="font-heading font-bold text-primary-dark text-xl sm:text-2xl leading-tight">
+                    <h1 className="font-display text-ink text-xl sm:text-2xl leading-tight">
                       {listing.title}
                     </h1>
-                    <p className="text-text-secondary text-sm mt-1.5 flex items-center gap-1.5">
+                    <p className="text-ink-2 text-sm mt-1.5 flex items-center gap-1.5">
                       <MapPin className="w-4 h-4 text-primary" />
                       {listing.address}, {listing.location}
                     </p>
                   </div>
                   <div className="flex items-center gap-1 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium shrink-0">
-                    <Star className="w-3.5 h-3.5 text-[#F5A623] fill-[#F5A623]" />
+                    <Star className="w-3.5 h-3.5 text-accent fill-accent" />
                     {listing.rating}
                   </div>
                 </div>
@@ -551,42 +551,42 @@ const PropertyDetail = () => {
                 {/* Spec pills */}
                 <div className="flex flex-wrap gap-3 mt-5">
                   {listing.beds > 0 && (
-                    <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-sm border border-border-light text-sm">
+                    <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-line text-sm">
                       <Bed className="w-4 h-4 text-primary" />
-                      <span className="font-heading font-bold text-primary-dark">
+                      <span className="font-heading font-bold text-ink">
                         {listing.beds}
                       </span>
-                      <span className="text-text-secondary">Bedrooms</span>
+                      <span className="text-ink-2">Bedrooms</span>
                     </div>
                   )}
                   {listing.baths > 0 && (
-                    <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-sm border border-border-light text-sm">
+                    <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-line text-sm">
                       <Bath className="w-4 h-4 text-primary" />
-                      <span className="font-heading font-bold text-primary-dark">
+                      <span className="font-heading font-bold text-ink">
                         {listing.baths}
                       </span>
-                      <span className="text-text-secondary">Bathrooms</span>
+                      <span className="text-ink-2">Bathrooms</span>
                     </div>
                   )}
-                  <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-sm border border-border-light text-sm">
+                  {listing.sqft && (<div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-line text-sm">
                     <Maximize className="w-4 h-4 text-primary" />
-                    <span className="font-heading font-bold text-primary-dark">
+                    <span className="font-heading font-bold text-ink">
                       {listing.sqft}
                     </span>
-                    <span className="text-text-secondary">m²</span>
-                  </div>
-                  <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-sm border border-border-light text-sm">
+                    <span className="text-ink-2">m²</span>
+                  </div>)}
+                  <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-line text-sm">
                     <Building2 className="w-4 h-4 text-primary" />
-                    <span className="text-text-secondary">
+                    <span className="text-ink-2">
                       {listing.propertyType}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white/80 backdrop-blur-sm border border-border-light text-sm">
+                  {listing.yearBuilt && (<div className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-line text-sm">
                     <Calendar className="w-4 h-4 text-primary" />
-                    <span className="text-text-secondary">
+                    <span className="text-ink-2">
                       Built {listing.yearBuilt}
                     </span>
-                  </div>
+                  </div>)}
                 </div>
               </motion.div>
 
@@ -595,9 +595,9 @@ const PropertyDetail = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
               >
-                <h2 className="font-heading font-bold text-primary-dark text-lg mb-4">
+                <h2 className="font-heading font-bold text-ink text-lg mb-4">
                   About This Property
                 </h2>
                 {listing.description ? (
@@ -608,7 +608,7 @@ const PropertyDetail = () => {
                     }}
                   />
                 ) : (
-                  <p className="text-text-subtle text-sm italic">
+                  <p className="text-ink-3 text-sm italic">
                     No description provided.
                   </p>
                 )}
@@ -619,19 +619,19 @@ const PropertyDetail = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
               >
-                <h2 className="font-heading font-bold text-primary-dark text-lg mb-4">
+                <h2 className="font-heading font-bold text-ink text-lg mb-4">
                   Features & Amenities
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {listing.features.map((f) => (
                     <div
                       key={f}
-                      className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white/60 border border-border-light"
+                      className="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-white border border-line"
                     >
                       <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                      <span className="text-primary-dark text-sm">{f}</span>
+                      <span className="text-ink text-sm">{f}</span>
                     </div>
                   ))}
                 </div>
@@ -643,10 +643,10 @@ const PropertyDetail = () => {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.21, duration: 0.4, ease }}
-                  className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                  className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
                 >
                   <div className="flex items-center justify-between mb-5">
-                    <h2 className="font-heading font-bold text-primary-dark text-lg">
+                    <h2 className="font-heading font-bold text-ink text-lg">
                       Verified Documents
                     </h2>
                     <span className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium">
@@ -666,17 +666,17 @@ const PropertyDetail = () => {
                       return (
                         <div
                           key={i}
-                          className="flex items-center gap-4 bg-white/60 backdrop-blur-sm border border-border-light rounded-2xl p-4"
+                          className="flex items-center gap-4 bg-white border border-line rounded-2xl p-4"
                         >
                           <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
                             <FileText className="w-5 h-5" />
                           </div>
 
                           <div className="flex-1 min-w-0">
-                            <p className="font-heading font-semibold text-primary-dark text-sm">
+                            <p className="font-heading font-semibold text-ink text-sm">
                               {docTypeLabel[doc.type] || doc.type}
                             </p>
-                            <p className="text-text-secondary text-xs mt-0.5">
+                            <p className="text-ink-2 text-xs mt-0.5">
                               Verified Apr 2026
                             </p>
                           </div>
@@ -690,7 +690,7 @@ const PropertyDetail = () => {
                     })}
                   </div>
 
-                  <p className="text-text-subtle text-[11px] mt-4 leading-relaxed">
+                  <p className="text-ink-3 text-[11px] mt-4 leading-relaxed">
                     Documents are verified by PropertyLoop. For your safety,
                     original copies are not displayed publicly - request them
                     directly from the listing agent.
@@ -703,18 +703,18 @@ const PropertyDetail = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.22, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
               >
-                <h2 className="font-heading font-bold text-primary-dark text-lg mb-5">
+                <h2 className="font-heading font-bold text-ink text-lg mb-5">
                   Price History
                 </h2>
                 {priceHistory.length === 0 ? (
                   <div className="text-center py-6">
-                    <Clock className="w-8 h-8 text-text-subtle mx-auto mb-2" />
-                    <p className="text-text-secondary text-sm">
+                    <Clock className="w-8 h-8 text-ink-3 mx-auto mb-2" />
+                    <p className="text-ink-2 text-sm">
                       No price history available yet.
                     </p>
-                    <p className="text-text-subtle text-xs mt-1">
+                    <p className="text-ink-3 text-xs mt-1">
                       Price changes will appear here once tracked.
                     </p>
                   </div>
@@ -731,7 +731,7 @@ const PropertyDetail = () => {
                       return (
                         <div
                           key={entry.id}
-                          className="flex items-center gap-4 bg-white/60 border border-border-light rounded-2xl p-4"
+                          className="flex items-center gap-4 bg-white border border-line rounded-2xl p-4"
                         >
                           <div
                             className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${increased ? "bg-red-50 text-red-500" : "bg-green-50 text-green-600"}`}
@@ -739,16 +739,16 @@ const PropertyDetail = () => {
                             {increased ? "↑" : "↓"}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="text-sm text-primary-dark font-heading font-semibold">
+                            <p className="text-sm text-ink font-heading font-semibold">
                               ₦{entry.newPrice.toLocaleString("en-NG")}
                             </p>
-                            <p className="text-text-secondary text-xs mt-0.5">
+                            <p className="text-ink-2 text-xs mt-0.5">
                               from ₦{entry.oldPrice.toLocaleString("en-NG")} ·{" "}
                               {increased ? "+" : "-"}
                               {pct}%
                             </p>
                           </div>
-                          <span className="text-text-subtle text-xs shrink-0">
+                          <span className="text-ink-3 text-xs shrink-0">
                             {new Date(entry.changedAt).toLocaleDateString(
                               "en-NG",
                               {
@@ -770,17 +770,17 @@ const PropertyDetail = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.25, duration: 0.4, ease }}
-                className="bg-white/60 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
               >
                 <div className="flex items-center gap-3 mb-5">
                   <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-text-subtle text-[10px] uppercase tracking-widest">
+                    <p className="text-ink-3 text-[10px] uppercase tracking-widest">
                       Neighbourhood Intelligence
                     </p>
-                    <h3 className="font-heading font-bold text-primary-dark text-base">
+                    <h3 className="font-heading font-bold text-ink text-base">
                       {listing.location}
                     </h3>
                   </div>
@@ -792,7 +792,7 @@ const PropertyDetail = () => {
                       icon: <Zap className="w-4 h-4" />,
                       label: "Power",
                       score: 7.8,
-                      color: "#F5A623",
+                      color: "#b9842c",
                       bg: "bg-[#FFF8ED]",
                       desc: "16-20hrs daily",
                     },
@@ -831,7 +831,7 @@ const PropertyDetail = () => {
                   ].map((item) => (
                     <div
                       key={item.label}
-                      className="bg-white/80 backdrop-blur-md border border-white/50 rounded-2xl p-4"
+                      className="bg-white border border-line rounded-2xl p-4"
                     >
                       <div className="flex items-start justify-between mb-2">
                         <div
@@ -847,10 +847,10 @@ const PropertyDetail = () => {
                           {item.score}
                         </span>
                       </div>
-                      <p className="font-heading font-semibold text-primary-dark text-[12px]">
+                      <p className="font-heading font-semibold text-ink text-[12px]">
                         {item.label}
                       </p>
-                      <div className="w-full h-1 rounded-full bg-border-light overflow-hidden mt-2 mb-1.5">
+                      <div className="w-full h-1 rounded-full bg-line overflow-hidden mt-2 mb-1.5">
                         <div
                           className="h-full rounded-full"
                           style={{
@@ -859,7 +859,7 @@ const PropertyDetail = () => {
                           }}
                         />
                       </div>
-                      <p className="text-text-subtle text-[10px]">
+                      <p className="text-ink-3 text-[10px]">
                         {item.desc}
                       </p>
                     </div>
@@ -872,7 +872,7 @@ const PropertyDetail = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.32, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8"
+                className="bg-tile rounded-[24px] p-6 sm:p-8"
               >
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0 mb-2">
@@ -881,10 +881,10 @@ const PropertyDetail = () => {
                       <ClipboardList className="w-5 h-5" />
                     </div>
                     <div className="min-w-0">
-                      <h2 className="font-heading font-bold text-primary-dark text-lg">
+                      <h2 className="font-heading font-bold text-ink text-lg">
                         Property Logbook
                       </h2>
-                      <p className="text-text-subtle text-[11px] truncate">
+                      <p className="text-ink-3 text-[11px] truncate">
                         Property ID: PL-{listing.id.slice(0, 5).toUpperCase()}
                       </p>
                     </div>
@@ -895,18 +895,18 @@ const PropertyDetail = () => {
                     {logbookEntries.length !== 1 ? "s" : ""}
                   </span>
                 </div>
-                <p className="text-text-secondary text-xs mb-5 leading-relaxed">
+                <p className="text-ink-2 text-xs mb-5 leading-relaxed">
                   Every maintenance, repair, and service performed on this
                   property is permanently recorded with verified vendor details.
                 </p>
 
                 {logbookEntries.length === 0 ? (
                   <div className="text-center py-6">
-                    <ClipboardList className="w-8 h-8 text-text-subtle mx-auto mb-2" />
-                    <p className="text-text-secondary text-sm">
+                    <ClipboardList className="w-8 h-8 text-ink-3 mx-auto mb-2" />
+                    <p className="text-ink-2 text-sm">
                       No logbook entries yet.
                     </p>
-                    <p className="text-text-subtle text-xs mt-1">
+                    <p className="text-ink-3 text-xs mt-1">
                       Service records will appear here once vendors complete
                       jobs.
                     </p>
@@ -916,14 +916,14 @@ const PropertyDetail = () => {
                     {logbookEntries.map((entry) => (
                       <div
                         key={entry.id}
-                        className="flex items-start gap-4 bg-white/60 border border-border-light rounded-2xl p-4"
+                        className="flex items-start gap-4 bg-white border border-line rounded-2xl p-4"
                       >
                         <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                           <ClipboardList className="w-4 h-4 text-primary" />
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <p className="text-sm text-primary-dark font-heading font-semibold">
+                            <p className="text-sm text-ink font-heading font-semibold">
                               {entry.title}
                             </p>
                             {entry.verified && (
@@ -933,17 +933,17 @@ const PropertyDetail = () => {
                               </span>
                             )}
                           </div>
-                          <p className="text-text-subtle text-xs mt-0.5">
+                          <p className="text-ink-3 text-xs mt-0.5">
                             {entry.category} · by {entry.vendorName}
                           </p>
                           {entry.description && (
-                            <p className="text-text-secondary text-xs mt-1 leading-relaxed">
+                            <p className="text-ink-2 text-xs mt-1 leading-relaxed">
                               {entry.description}
                             </p>
                           )}
-                          <p className="text-text-subtle text-xs mt-1.5">
+                          <p className="text-ink-3 text-xs mt-1.5">
                             Cost:{" "}
-                            <span className="font-medium text-primary-dark">
+                            <span className="font-medium text-ink">
                               ₦{entry.cost.toLocaleString("en-NG")}
                             </span>
                             {" · "}
@@ -972,9 +972,9 @@ const PropertyDetail = () => {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15, duration: 0.4, ease }}
-                  className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 mb-6"
+                  className="bg-tile rounded-[24px] p-6 mb-6"
                 >
-                  <h3 className="font-heading font-bold text-primary-dark text-sm mb-4">
+                  <h3 className="font-heading font-bold text-ink text-sm mb-4">
                     Listed by
                   </h3>
                   <div className="flex items-center gap-4 mb-4">
@@ -990,7 +990,7 @@ const PropertyDetail = () => {
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                        <p className="font-heading font-bold text-ink text-sm truncate">
                           {isHouseStock ? "PropertyLoop" : agent.name}
                         </p>
                         {(isHouseStock || agent.verified) && (
@@ -998,17 +998,17 @@ const PropertyDetail = () => {
                         )}
                       </div>
                       {isHouseStock ? (
-                        <p className="text-text-secondary text-xs">
+                        <p className="text-ink-2 text-xs">
                           Listed and checked by our own team
                         </p>
                       ) : (
                         <>
-                          <p className="text-text-secondary text-xs">
+                          <p className="text-ink-2 text-xs">
                             {agent.agency}
                           </p>
-                          <div className="flex items-center gap-3 text-text-secondary text-xs mt-1">
+                          <div className="flex items-center gap-3 text-ink-2 text-xs mt-1">
                             <span className="flex items-center gap-1">
-                              <Star className="w-3 h-3 text-[#F5A623] fill-[#F5A623]" />
+                              <Star className="w-3 h-3 text-accent fill-accent" />
                               {agent.rating}
                             </span>
                             <span>{agent.listings} listings</span>
@@ -1022,7 +1022,7 @@ const PropertyDetail = () => {
                   {listing.type === "SHORTLET" && listing.status === "ACTIVE" && (
                     <Link
                       to={`/shortlet-booking?listingId=${listing.id}`}
-                      className="mb-2.5 h-11 w-full rounded-full bg-primary-dark text-white text-sm font-bold hover:bg-primary transition-colors inline-flex items-center justify-center gap-2"
+                      className="mb-2.5 h-11 w-full rounded-full bg-stage text-white text-sm font-bold hover:bg-primary transition-colors inline-flex items-center justify-center gap-2"
                     >
                       <CalendarDays className="w-4 h-4" />
                       Request to book
@@ -1032,7 +1032,7 @@ const PropertyDetail = () => {
                   {listing.type === "RENT" && listing.status === "ACTIVE" && (
                     <Link
                       to={`/apply-to-rent?listingId=${listing.id}`}
-                      className="mb-2.5 h-11 w-full rounded-full bg-primary-dark text-white text-sm font-bold hover:bg-primary transition-colors inline-flex items-center justify-center gap-2"
+                      className="mb-2.5 h-11 w-full rounded-full bg-stage text-white text-sm font-bold hover:bg-primary transition-colors inline-flex items-center justify-center gap-2"
                     >
                       <FileText className="w-4 h-4" />
                       Apply to rent
@@ -1059,7 +1059,7 @@ const PropertyDetail = () => {
                           /* ignore */
                         }
                       }}
-                      className="h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2 shadow-lg shadow-glow/40"
+                      className="h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2 shadow-lg shadow-glow/40"
                     >
                       <Send className="w-4 h-4" />
                       {isHouseStock ? "Message PropertyLoop" : "Message Agent"}
@@ -1068,7 +1068,7 @@ const PropertyDetail = () => {
                       href={`mailto:${
                         isHouseStock ? "support.propertyloop@propertyloop.ng" : agent.email
                       }?subject=Enquiry: ${listing.title}`}
-                      className="h-11 rounded-full bg-white/80 border border-border-light text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-2"
+                      className="h-11 rounded-full bg-white border border-line text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-2"
                     >
                       <Mail className="w-4 h-4" />
                       Email
@@ -1080,7 +1080,7 @@ const PropertyDetail = () => {
                     offerStatus === "idle" && (
                       <button
                         onClick={() => setOfferStatus("form")}
-                        className="mt-2 h-11 w-full rounded-full bg-primary-dark text-white text-sm font-bold hover:bg-primary transition-colors inline-flex items-center justify-center gap-2"
+                        className="mt-2 h-11 w-full rounded-full bg-stage text-white text-sm font-bold hover:bg-primary transition-colors inline-flex items-center justify-center gap-2"
                       >
                         <Handshake className="w-4 h-4" />
                         {listing.type === "SHORTLET"
@@ -1093,7 +1093,7 @@ const PropertyDetail = () => {
                   {listing.type !== "SHORTLET" && viewingStatus === "idle" && (
                     <button
                       onClick={() => setViewingStatus("form")}
-                      className="mt-2 h-11 w-full rounded-full border border-border-light bg-white/80 text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-2"
+                      className="mt-2 h-11 w-full rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-2"
                     >
                       <CalendarDays className="w-4 h-4" />
                       Schedule a Viewing
@@ -1111,11 +1111,11 @@ const PropertyDetail = () => {
                   )}
 
                   {/* Report listing */}
-                  <div className="mt-4 border-t border-border-light pt-4">
+                  <div className="mt-4 border-t border-line pt-4">
                     {!showReportForm && !reportSubmitted && (
                       <button
                         onClick={() => setShowReportForm(true)}
-                        className="flex items-center gap-1.5 text-xs text-text-subtle hover:text-red-500 transition-colors mx-auto"
+                        className="flex items-center gap-1.5 text-xs text-ink-3 hover:text-red-500 transition-colors mx-auto"
                       >
                         <Flag className="w-3 h-3" />
                         Report this listing
@@ -1129,7 +1129,7 @@ const PropertyDetail = () => {
                     )}
                     {showReportForm && !reportSubmitted && (
                       <div>
-                        <p className="text-xs font-semibold text-primary-dark mb-2">
+                        <p className="text-xs font-semibold text-ink mb-2">
                           What's wrong with this listing?
                         </p>
                         <textarea
@@ -1137,7 +1137,7 @@ const PropertyDetail = () => {
                           value={reportReason}
                           onChange={(e) => setReportReason(e.target.value)}
                           placeholder="Describe the issue (e.g. fake listing, wrong details)…"
-                          className="w-full px-3 py-2.5 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-xs placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                          className="w-full px-3 py-2.5 rounded-2xl bg-white border border-line text-ink text-xs placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                         />
                         <div className="flex gap-2 mt-2">
                           <button
@@ -1145,7 +1145,7 @@ const PropertyDetail = () => {
                               setShowReportForm(false);
                               setReportReason("");
                             }}
-                            className="flex-1 h-8 rounded-full border border-border-light text-text-secondary text-xs hover:bg-gray-50 transition-colors"
+                            className="flex-1 h-8 rounded-full border border-line text-ink-2 text-xs hover:bg-tile transition-colors"
                           >
                             Cancel
                           </button>
@@ -1186,22 +1186,22 @@ const PropertyDetail = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -15 }}
                     transition={{ duration: 0.4, ease }}
-                    className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 mb-6"
+                    className="bg-tile rounded-[24px] p-6 mb-6"
                   >
                     {/* Offer Form */}
                     {offerStatus === "form" && (
                       <>
-                        <h3 className="font-heading font-bold text-primary-dark text-sm mb-4 flex items-center gap-2">
+                        <h3 className="font-heading font-bold text-ink text-sm mb-4 flex items-center gap-2">
                           <Handshake className="w-4 h-4 text-primary" />
                           Submit Your Offer
                         </h3>
                         <div className="flex flex-col gap-3">
                           <div>
-                            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                            <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                               Offer Amount (₦)
                             </label>
                             <div className="relative">
-                              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-text-subtle">
+                              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm text-ink-3">
                                 ₦
                               </span>
                               <input
@@ -1213,10 +1213,10 @@ const PropertyDetail = () => {
                                     ? "e.g. 70,000"
                                     : "e.g. 60,000,000"
                                 }
-                                className="w-full h-11 pl-10 pr-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                                className="w-full h-11 pl-10 pr-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                               />
                             </div>
-                            <p className="text-text-subtle text-[11px] mt-1">
+                            <p className="text-ink-3 text-[11px] mt-1">
                               {listing.type === "SHORTLET"
                                 ? "Asking rate"
                                 : "Asking price"}
@@ -1229,14 +1229,14 @@ const PropertyDetail = () => {
                             </p>
                           </div>
                           <div>
-                            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                            <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                               Note to Agent (optional)
                             </label>
                             <textarea
                               value={offerNote}
                               onChange={(e) => setOfferNote(e.target.value)}
                               placeholder="Any conditions or message for the agent..."
-                              className="w-full h-20 px-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                              className="w-full h-20 px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                             />
                           </div>
                         </div>
@@ -1251,13 +1251,13 @@ const PropertyDetail = () => {
                               setOfferStatus("idle");
                               setOfferError("");
                             }}
-                            className="flex-1 h-10 rounded-full bg-white/80 border border-border-light text-primary-dark text-sm font-medium hover:bg-bg-accent transition-all"
+                            className="flex-1 h-10 rounded-full bg-white border border-line text-ink text-sm font-medium hover:bg-primary-soft transition-all"
                           >
                             Cancel
                           </button>
                           <button
                             onClick={handleSubmitOffer}
-                            className="flex-1 h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2"
+                            className="flex-1 h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2"
                           >
                             <Send className="w-3.5 h-3.5" />
                             Send Offer
@@ -1272,10 +1272,10 @@ const PropertyDetail = () => {
                         <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-3 animate-pulse">
                           <Clock className="w-6 h-6 text-primary" />
                         </div>
-                        <p className="font-heading font-bold text-primary-dark text-sm">
+                        <p className="font-heading font-bold text-ink text-sm">
                           Sending your offer…
                         </p>
-                        <p className="text-text-secondary text-xs mt-1">
+                        <p className="text-ink-2 text-xs mt-1">
                           Delivering it to {agent?.name || "the agent"}.
                         </p>
                       </div>
@@ -1296,10 +1296,10 @@ const PropertyDetail = () => {
                         >
                           <CheckCircle className="w-6 h-6 text-white" />
                         </motion.div>
-                        <p className="font-heading font-bold text-primary-dark text-sm">
+                        <p className="font-heading font-bold text-ink text-sm">
                           Offer sent!
                         </p>
-                        <p className="text-text-secondary text-xs mt-1 max-w-xs mx-auto">
+                        <p className="text-ink-2 text-xs mt-1 max-w-xs mx-auto">
                           Your offer is now in {agent?.name || "the agent"}'s
                           inbox. Opening the conversation…
                         </p>
@@ -1317,7 +1317,7 @@ const PropertyDetail = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -15 }}
                     transition={{ duration: 0.4, ease }}
-                    className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 mb-6"
+                    className="bg-tile rounded-[24px] p-6 mb-6"
                   >
                     {viewingStatus === "done" ? (
                       <div className="text-center py-4">
@@ -1333,22 +1333,22 @@ const PropertyDetail = () => {
                         >
                           <CalendarDays className="w-6 h-6 text-white" />
                         </motion.div>
-                        <p className="font-heading font-bold text-primary-dark text-sm">
+                        <p className="font-heading font-bold text-ink text-sm">
                           Viewing requested!
                         </p>
-                        <p className="text-text-secondary text-xs mt-1 max-w-xs mx-auto">
+                        <p className="text-ink-2 text-xs mt-1 max-w-xs mx-auto">
                           The agent will confirm your viewing time shortly.
                         </p>
                       </div>
                     ) : (
                       <>
-                        <h3 className="font-heading font-bold text-primary-dark text-sm mb-4 flex items-center gap-2">
+                        <h3 className="font-heading font-bold text-ink text-sm mb-4 flex items-center gap-2">
                           <CalendarDays className="w-4 h-4 text-primary" />
                           Schedule a Viewing
                         </h3>
                         <div className="flex flex-col gap-3">
                           <div>
-                            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                            <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                               Your Name
                             </label>
                             <input
@@ -1356,11 +1356,11 @@ const PropertyDetail = () => {
                               value={viewingName}
                               onChange={(e) => setViewingName(e.target.value)}
                               placeholder="Enter your name"
-                              className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                              className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                            <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                               Phone Number
                             </label>
                             <input
@@ -1368,11 +1368,11 @@ const PropertyDetail = () => {
                               value={viewingPhone}
                               onChange={(e) => setViewingPhone(e.target.value)}
                               placeholder="e.g. 08012345678"
-                              className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                              className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                            <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                               Preferred Date & Time
                             </label>
                             <input
@@ -1380,11 +1380,11 @@ const PropertyDetail = () => {
                               value={viewingDate}
                               onChange={(e) => setViewingDate(e.target.value)}
                               min={new Date().toISOString().slice(0, 16)}
-                              className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors"
+                              className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors"
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                            <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                               Notes (optional)
                             </label>
                             <textarea
@@ -1392,7 +1392,7 @@ const PropertyDetail = () => {
                               onChange={(e) => setViewingNotes(e.target.value)}
                               placeholder="Anything the agent should know..."
                               rows={2}
-                              className="w-full px-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                              className="w-full px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                             />
                           </div>
 
@@ -1408,7 +1408,7 @@ const PropertyDetail = () => {
                                 setViewingStatus("idle");
                                 setViewingError("");
                               }}
-                              className="flex-1 h-11 rounded-full border border-border-light bg-white/80 text-primary-dark text-sm font-medium hover:bg-bg-accent transition-colors"
+                              className="flex-1 h-11 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary-soft transition-colors"
                             >
                               Cancel
                             </button>
@@ -1448,7 +1448,7 @@ const PropertyDetail = () => {
                                   setViewingStatus("form");
                                 }
                               }}
-                              className="flex-1 h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2"
+                              className="flex-1 h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors disabled:opacity-60 inline-flex items-center justify-center gap-2"
                             >
                               <CalendarDays className="w-4 h-4" />
                               {viewingStatus === "submitting"
@@ -1470,10 +1470,10 @@ const PropertyDetail = () => {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.25, duration: 0.4, ease }}
-                  className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden"
+                  className="bg-tile rounded-[24px] overflow-hidden"
                 >
-                  <div className="px-6 py-5 border-b border-border-light">
-                    <h2 className="font-heading font-bold text-primary-dark text-lg">
+                  <div className="px-6 py-5 border-b border-line">
+                    <h2 className="font-heading font-bold text-ink text-lg">
                       Similar Properties
                     </h2>
                   </div>
@@ -1482,7 +1482,7 @@ const PropertyDetail = () => {
                       <Link
                         key={s.id}
                         to={`/property/${s.id}`}
-                        className="group flex gap-4 bg-white/60 backdrop-blur-sm border border-border-light rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                        className="group flex gap-4 bg-tile rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
                       >
                         <div className="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative">
                           <img
@@ -1500,18 +1500,18 @@ const PropertyDetail = () => {
                           </span>
                         </div>
                         <div className="flex-1 min-w-0 py-0.5">
-                          <p className="font-heading font-bold text-primary-dark text-[15px]">
+                          <p className="font-heading font-bold text-ink text-[15px]">
                             {s.priceLabel}
                           </p>
-                          <p className="font-heading font-semibold text-primary-dark text-sm leading-snug mt-0.5 truncate">
+                          <p className="font-heading font-semibold text-ink text-sm leading-snug mt-0.5 truncate">
                             {s.title}
                           </p>
-                          <p className="text-text-secondary text-xs mt-0.5 flex items-center gap-1">
+                          <p className="text-ink-2 text-xs mt-0.5 flex items-center gap-1">
                             <MapPin className="w-3 h-3" />
                             {s.location}
                           </p>
                           {s.beds > 0 && (
-                            <div className="flex items-center gap-3 text-text-secondary text-[11px] mt-2">
+                            <div className="flex items-center gap-3 text-ink-2 text-[11px] mt-2">
                               <span className="flex items-center gap-1">
                                 <Bed className="w-3 h-3" />
                                 {s.beds}
@@ -1520,10 +1520,10 @@ const PropertyDetail = () => {
                                 <Bath className="w-3 h-3" />
                                 {s.baths}
                               </span>
-                              <span className="flex items-center gap-1">
+                              {s.sqft && (<span className="flex items-center gap-1">
                                 <Maximize className="w-3 h-3" />
                                 {s.sqft}m²
-                              </span>
+                              </span>)}
                             </div>
                           )}
                         </div>
@@ -1533,7 +1533,7 @@ const PropertyDetail = () => {
                   <div className="px-4 pb-4">
                     <Link
                       to={listing.type === "RENT" ? "/rent" : "/buy"}
-                      className="w-full h-10 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 inline-flex items-center justify-center gap-2"
+                      className="w-full h-10 rounded-full bg-white border border-line text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 inline-flex items-center justify-center gap-2"
                     >
                       Browse all properties
                       <ArrowRight className="w-4 h-4" />

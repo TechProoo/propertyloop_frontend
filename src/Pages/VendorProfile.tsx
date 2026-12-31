@@ -105,7 +105,7 @@ const ReviewDisputeSection = ({
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.25, duration: 0.4, ease }}
-      className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mt-6"
+      className="bg-tile rounded-[24px] p-6 sm:p-8 mt-6"
     >
       <div className="flex flex-col sm:flex-row gap-3">
         <button
@@ -113,7 +113,7 @@ const ReviewDisputeSection = ({
             setShowReviewForm(!showReviewForm);
             setShowDisputeForm(false);
           }}
-          className="flex-1 h-10 sm:h-11 rounded-full bg-primary text-white text-xs sm:text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4"
+          className="flex-1 h-10 sm:h-11 rounded-full bg-primary text-white text-xs sm:text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4"
         >
           <Star className="w-3 h-3 sm:w-4 sm:h-4" />{" "}
           <span className="hidden xs:inline">Write a Review</span>
@@ -124,7 +124,7 @@ const ReviewDisputeSection = ({
             setShowDisputeForm(!showDisputeForm);
             setShowReviewForm(false);
           }}
-          className="flex-1 h-10 sm:h-11 rounded-full bg-white/60 border border-border-light text-text-secondary text-xs sm:text-sm font-medium hover:border-red-300 hover:text-red-500 transition-all inline-flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4"
+          className="flex-1 h-10 sm:h-11 rounded-full bg-white border border-line text-ink-2 text-xs sm:text-sm font-medium hover:border-red-300 hover:text-red-500 transition-all inline-flex items-center justify-center gap-1 sm:gap-2 px-2 sm:px-4"
         >
           <Flag className="w-3 h-3 sm:w-4 sm:h-4" />{" "}
           <span className="hidden xs:inline">Report Vendor</span>
@@ -142,22 +142,22 @@ const ReviewDisputeSection = ({
           {reviewSubmitted ? (
             <div className="text-center py-6">
               <CheckCircle className="w-10 h-10 text-primary mx-auto mb-2" />
-              <p className="font-heading font-bold text-primary-dark">
+              <p className="font-heading font-bold text-ink">
                 Review submitted!
               </p>
-              <p className="text-text-secondary text-xs mt-1">
+              <p className="text-ink-2 text-xs mt-1">
                 Thank you for your feedback.
               </p>
             </div>
           ) : (
             <>
               <div className="flex items-center justify-between mb-3">
-                <p className="font-heading font-semibold text-primary-dark text-sm">
+                <p className="font-heading font-semibold text-ink text-sm">
                   Rate {targetName}
                 </p>
                 <button
                   onClick={() => setShowReviewForm(false)}
-                  className="text-text-subtle hover:text-primary-dark"
+                  className="text-ink-3 hover:text-ink"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -170,7 +170,7 @@ const ReviewDisputeSection = ({
                     className="transition-transform hover:scale-110"
                   >
                     <Star
-                      className={`w-6 h-6 ${star <= reviewRating ? "text-[#F5A623] fill-[#F5A623]" : "text-border-light"}`}
+                      className={`w-6 h-6 ${star <= reviewRating ? "text-accent fill-accent" : "text-line"}`}
                     />
                   </button>
                 ))}
@@ -180,7 +180,7 @@ const ReviewDisputeSection = ({
                 onChange={(e) => setReviewText(e.target.value)}
                 placeholder="Share your experience..."
                 rows={3}
-                className="w-full px-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
               />
               {reviewError && (
                 <p className="text-red-600 text-xs mt-2">{reviewError}</p>
@@ -190,7 +190,7 @@ const ReviewDisputeSection = ({
                 disabled={
                   reviewRating === 0 || !reviewText.trim() || reviewLoading
                 }
-                className="mt-3 h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="mt-3 h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <Send className="w-3.5 h-3.5" />{" "}
                 {reviewLoading ? "Submitting..." : "Submit Review"}
@@ -210,22 +210,22 @@ const ReviewDisputeSection = ({
           {disputeSubmitted ? (
             <div className="text-center py-6">
               <CheckCircle className="w-10 h-10 text-primary mx-auto mb-2" />
-              <p className="font-heading font-bold text-primary-dark">
+              <p className="font-heading font-bold text-ink">
                 Report submitted!
               </p>
-              <p className="text-text-secondary text-xs mt-1">
+              <p className="text-ink-2 text-xs mt-1">
                 Our team will review your report within 24-48 hours.
               </p>
             </div>
           ) : (
             <>
               <div className="flex items-center justify-between mb-3">
-                <p className="font-heading font-semibold text-primary-dark text-sm">
+                <p className="font-heading font-semibold text-ink text-sm">
                   Report {targetName}
                 </p>
                 <button
                   onClick={() => setShowDisputeForm(false)}
-                  className="text-text-subtle hover:text-primary-dark"
+                  className="text-ink-3 hover:text-ink"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -235,7 +235,7 @@ const ReviewDisputeSection = ({
                 onChange={(e) => setDisputeText(e.target.value)}
                 placeholder="Describe the issue..."
                 rows={3}
-                className="w-full px-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                className="w-full px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
               />
               <button
                 onClick={handleDisputeSubmit}
@@ -326,7 +326,7 @@ const VendorProfile = () => {
 
   if (loadingVendor) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <div className="flex items-center justify-center py-32">
           <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
@@ -338,21 +338,21 @@ const VendorProfile = () => {
 
   if (!vendor) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <div className="flex flex-col items-center justify-center py-32 px-6">
-          <div className="w-20 h-20 rounded-full bg-bg-accent border border-border-light flex items-center justify-center mb-6">
-            <Wrench className="w-8 h-8 text-text-subtle" />
+          <div className="w-20 h-20 rounded-full bg-primary-soft border border-line flex items-center justify-center mb-6">
+            <Wrench className="w-8 h-8 text-ink-3" />
           </div>
-          <h1 className="font-heading font-bold text-primary-dark text-2xl mb-2">
+          <h1 className="font-display text-ink text-2xl mb-2">
             Vendor not found
           </h1>
-          <p className="text-text-secondary text-sm mb-6">
+          <p className="text-ink-2 text-sm mb-6">
             The vendor you're looking for doesn't exist or has been removed.
           </p>
           <Link
             to="/services"
-            className="h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+            className="h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Artisan Corner
@@ -364,7 +364,7 @@ const VendorProfile = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Seo
         title={`${vendor.name} · ${vendor.category || "Service Vendor"}`}
         description={`${vendor.name} - verified ${vendor.category || "service"} vendor on PropertyLoop. View portfolio, reviews, and book directly with secure escrow.`}
@@ -442,10 +442,10 @@ const VendorProfile = () => {
         )}
       </AnimatePresence>
 
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+      <main className="w-full gutter pt-5 pb-0">
         <div className="max-w-7xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
+          <div className="flex items-center gap-2 text-ink-2 text-sm mb-8">
             <Link to="/" className="hover:text-primary transition-colors">
               Home
             </Link>
@@ -457,7 +457,7 @@ const VendorProfile = () => {
               Artisan Corner
             </Link>
             <span>/</span>
-            <span className="text-primary-dark font-medium">{vendor.name}</span>
+            <span className="text-ink font-medium">{vendor.name}</span>
           </div>
 
           {/* ─── Hero / Vendor Header ─── */}
@@ -465,7 +465,7 @@ const VendorProfile = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease }}
-            className="relative overflow-hidden rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] mb-10"
+            className="relative overflow-hidden rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] mb-10"
           >
             {/* Banner background */}
             <div
@@ -474,7 +474,7 @@ const VendorProfile = () => {
                 backgroundImage: `url(${vendor.banner})`,
               }}
             />
-            <div className="absolute inset-0 bg-primary-dark/60" />
+            <div className="absolute inset-0 bg-stage/60" />
             <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/5" />
             <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-white/5" />
 
@@ -483,7 +483,7 @@ const VendorProfile = () => {
                 {/* Photo + badge */}
                 <div className="relative shrink-0">
                   <div
-                    className="w-32 h-32 lg:w-40 lg:h-40 rounded-3xl overflow-hidden border-4 border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)] cursor-zoom-in group/photo"
+                    className="w-32 h-32 lg:w-40 lg:h-40 rounded-[28px] overflow-hidden border-4 border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)] cursor-zoom-in group/photo"
                     onClick={() => openLightbox([vendor.photo], 0)}
                   >
                     <img
@@ -506,7 +506,7 @@ const VendorProfile = () => {
 
                 {/* Info */}
                 <div className="flex-1">
-                  <h1 className="font-heading text-[1.8rem] sm:text-[2.2rem] lg:text-[2.8rem] leading-[1.1] font-bold text-white tracking-tight">
+                  <h1 className="font-display text-[1.8rem] sm:text-[2.2rem] lg:text-[2.8rem] leading-[1.1] text-white tracking-tight">
                     {vendor.name}
                   </h1>
                   <p className="text-white/60 text-sm mt-1.5 flex items-center gap-2">
@@ -523,7 +523,7 @@ const VendorProfile = () => {
                     {[
                       {
                         icon: (
-                          <Star className="w-3.5 h-3.5 text-[#F5A623] fill-[#F5A623]" />
+                          <Star className="w-3.5 h-3.5 text-accent fill-accent" />
                         ),
                         value: vendor.rating.toString(),
                         label: "Rating",
@@ -557,14 +557,14 @@ const VendorProfile = () => {
                 <div className="hidden lg:flex flex-col gap-3 shrink-0">
                   <Link
                     to={`/book-service/${vendor.id}`}
-                    className="h-11 px-6 rounded-full bg-white text-primary-dark text-sm font-bold hover:bg-white/90 transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(0,0,0,0.15)]"
+                    className="h-11 px-6 rounded-full bg-white text-ink text-sm font-bold hover:bg-white/90 transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(0,0,0,0.15)]"
                   >
                     <Wrench className="w-4 h-4" />
                     Book Now
                   </Link>
                   <a
                     href={formatTel(vendor.phone)}
-                    className="h-11 px-6 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-sm font-medium hover:bg-white hover:text-primary-dark transition-all inline-flex items-center gap-2"
+                    className="h-11 px-6 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-sm font-medium hover:bg-white hover:text-ink transition-all inline-flex items-center gap-2"
                   >
                     <Phone className="w-4 h-4" />
                     Call
@@ -578,14 +578,14 @@ const VendorProfile = () => {
           <div className="lg:hidden flex gap-3 mb-8 -mt-4">
             <Link
               to={`/book-service/${vendor.id}`}
-              className="flex-1 h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2"
+              className="flex-1 h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2"
             >
               <Wrench className="w-4 h-4" />
               Book Now
             </Link>
             <a
               href={formatTel(vendor.phone)}
-              className="flex-1 h-11 rounded-full bg-white/80 border border-border-light text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-2"
+              className="flex-1 h-11 rounded-full bg-white border border-line text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-2"
             >
               <Phone className="w-4 h-4" />
               Call
@@ -601,12 +601,12 @@ const VendorProfile = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
               >
-                <h2 className="font-heading font-bold text-primary-dark text-lg mb-4">
+                <h2 className="font-heading font-bold text-ink text-lg mb-4">
                   About {vendor.name.split(" ")[0]}
                 </h2>
-                <p className="text-text-secondary text-sm leading-relaxed">
+                <p className="text-ink-2 text-sm leading-relaxed">
                   {vendor.bio ||
                     "Professional service provider dedicated to delivering quality work."}
                 </p>
@@ -618,10 +618,10 @@ const VendorProfile = () => {
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-text-subtle text-[11px]">
+                      <p className="text-ink-3 text-[11px]">
                         Service Area
                       </p>
-                      <p className="text-primary-dark text-sm font-medium">
+                      <p className="text-ink text-sm font-medium">
                         {vendor.serviceArea || vendor.location || "Available"}
                       </p>
                     </div>
@@ -631,8 +631,8 @@ const VendorProfile = () => {
                       <Clock className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-text-subtle text-[11px]">Experience</p>
-                      <p className="text-primary-dark text-sm font-medium">
+                      <p className="text-ink-3 text-[11px]">Experience</p>
+                      <p className="text-ink text-sm font-medium">
                         {vendor.yearsExperience} years
                       </p>
                     </div>
@@ -642,8 +642,8 @@ const VendorProfile = () => {
                       <Wrench className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-text-subtle text-[11px]">Category</p>
-                      <p className="text-primary-dark text-sm font-medium">
+                      <p className="text-ink-3 text-[11px]">Category</p>
+                      <p className="text-ink text-sm font-medium">
                         {vendor.category}
                       </p>
                     </div>
@@ -654,7 +654,7 @@ const VendorProfile = () => {
                         <Globe className="w-4 h-4" />
                       </div>
                       <div>
-                        <p className="text-text-subtle text-[11px]">Website</p>
+                        <p className="text-ink-3 text-[11px]">Website</p>
                         <a
                           href={vendor.website}
                           target="_blank"
@@ -675,13 +675,13 @@ const VendorProfile = () => {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.12, duration: 0.4, ease }}
-                  className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                  className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
                 >
                   <div className="flex items-center justify-between mb-4">
-                    <h2 className="font-heading font-bold text-primary-dark text-lg">
+                    <h2 className="font-heading font-bold text-ink text-lg">
                       Services
                     </h2>
-                    <span className="text-text-subtle text-xs">
+                    <span className="text-ink-3 text-xs">
                       {services.length}{" "}
                       {services.length === 1 ? "service" : "services"}
                     </span>
@@ -690,25 +690,25 @@ const VendorProfile = () => {
                     {services.map((s) => (
                       <div
                         key={s.id}
-                        className="flex items-start gap-4 rounded-2xl border border-border-light bg-white/70 px-4 py-3.5"
+                        className="flex items-start gap-4 rounded-2xl border border-line bg-white px-4 py-3.5"
                       >
                         <div className="min-w-0 flex-1">
-                          <p className="font-heading font-bold text-primary-dark text-sm">
+                          <p className="font-heading font-bold text-ink text-sm">
                             {s.name}
                           </p>
                           {s.description && (
-                            <p className="text-text-secondary text-xs leading-relaxed mt-1">
+                            <p className="text-ink-2 text-xs leading-relaxed mt-1">
                               {s.description}
                             </p>
                           )}
                           {s.duration && (
-                            <p className="text-text-subtle text-[11px] mt-1.5 flex items-center gap-1.5">
+                            <p className="text-ink-3 text-[11px] mt-1.5 flex items-center gap-1.5">
                               <Clock className="w-3 h-3" />
                               {s.duration}
                             </p>
                           )}
                         </div>
-                        <p className="font-heading font-bold text-primary-dark text-sm whitespace-nowrap shrink-0">
+                        <p className="font-heading font-bold text-ink text-sm whitespace-nowrap shrink-0">
                           {s.priceLabel}
                         </p>
                       </div>
@@ -717,7 +717,7 @@ const VendorProfile = () => {
                   {!isOwnProfile && (
                     <Link
                       to={`/book-service/${vendor.id}`}
-                      className="mt-5 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors"
+                      className="mt-5 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors"
                     >
                       Book a service
                       <ArrowRight className="w-4 h-4" />
@@ -732,9 +732,9 @@ const VendorProfile = () => {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.15, duration: 0.4, ease }}
-                  className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                  className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
                 >
-                  <h2 className="font-heading font-bold text-primary-dark text-lg mb-4">
+                  <h2 className="font-heading font-bold text-ink text-lg mb-4">
                     Portfolio
                   </h2>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -742,7 +742,7 @@ const VendorProfile = () => {
                       <div
                         key={i}
                         onClick={() => openLightbox(vendor.portfolioImages, i)}
-                        className="relative h-32 rounded-xl overflow-hidden border border-border-light shadow-sm hover:shadow-md transition-shadow cursor-zoom-in group/port"
+                        className="relative h-32 rounded-xl overflow-hidden border border-line shadow-sm hover:shadow-md transition-shadow cursor-zoom-in group/port"
                       >
                         <img
                           src={img}
@@ -763,22 +763,22 @@ const VendorProfile = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8"
+                className="bg-tile rounded-[24px] p-6 sm:p-8"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="font-heading font-bold text-primary-dark text-lg">
+                  <h2 className="font-heading font-bold text-ink text-lg">
                     Client Reviews
                   </h2>
                   {/* Rating hidden until platform has enough reviews
                   <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium">
-                    <Star className="w-3.5 h-3.5 text-[#F5A623] fill-[#F5A623]" />
+                    <Star className="w-3.5 h-3.5 text-accent fill-accent" />
                     {vendor.rating} / 5.0
                   </div>
                   */}
                 </div>
 
                 {reviews.length === 0 ? (
-                  <p className="text-text-secondary text-sm text-center py-8">
+                  <p className="text-ink-2 text-sm text-center py-8">
                     No reviews yet. Be the first to review!
                   </p>
                 ) : (
@@ -786,7 +786,7 @@ const VendorProfile = () => {
                     {reviews.map((review: any, i: number) => (
                       <div
                         key={i}
-                        className="bg-white/60 backdrop-blur-sm border border-border-light rounded-2xl p-5"
+                        className="bg-white border border-line rounded-2xl p-5"
                       >
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-3">
@@ -794,10 +794,10 @@ const VendorProfile = () => {
                               {review.clientName?.charAt(0) || "U"}
                             </div>
                             <div>
-                              <p className="font-heading font-semibold text-primary-dark text-sm">
+                              <p className="font-heading font-semibold text-ink text-sm">
                                 {review.clientName}
                               </p>
-                              <p className="text-text-subtle text-[11px]">
+                              <p className="text-ink-3 text-[11px]">
                                 {new Date(
                                   review.createdAt,
                                 ).toLocaleDateString()}
@@ -809,13 +809,13 @@ const VendorProfile = () => {
                               (_, j) => (
                                 <Star
                                   key={j}
-                                  className="w-3 h-3 text-[#F5A623] fill-[#F5A623]"
+                                  className="w-3 h-3 text-accent fill-accent"
                                 />
                               ),
                             )}
                           </div>
                         </div>
-                        <p className="text-text-secondary text-sm leading-relaxed">
+                        <p className="text-ink-2 text-sm leading-relaxed">
                           {review.comment}
                         </p>
                       </div>
@@ -829,8 +829,8 @@ const VendorProfile = () => {
             <div className="lg:w-80 shrink-0">
               <div className="sticky top-[calc(2rem+var(--dl-bar-h))]">
                 {/* Contact card */}
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden mb-4">
-                  <div className="h-24 bg-linear-to-r from-primary-dark to-primary/60" />
+                <div className="bg-tile rounded-[24px] overflow-hidden mb-4">
+                  <div className="h-24 bg-linear-to-r from-stage to-primary/60" />
                   <div className="p-6">
                     <div className="flex items-center gap-3 mb-5 -mt-12 relative z-10">
                       <img
@@ -840,10 +840,10 @@ const VendorProfile = () => {
                         className="w-16 h-16 rounded-2xl object-cover border-4 border-white shadow-md"
                       />
                       <div>
-                        <p className="font-heading font-bold text-primary-dark text-sm">
+                        <p className="font-heading font-bold text-ink text-sm">
                           {vendor.name}
                         </p>
-                        <p className="text-text-secondary text-xs">
+                        <p className="text-ink-2 text-xs">
                           {vendor.category}
                         </p>
                       </div>
@@ -852,13 +852,13 @@ const VendorProfile = () => {
                     {/* Price + hire. Mirrors the app: a vendor with no posted
                         services can't be booked, only contacted. */}
                     {!isOwnProfile && (
-                      <div className="rounded-2xl border border-border-light bg-primary/[0.04] px-4 py-3.5 mb-5">
+                      <div className="rounded-2xl border border-line bg-primary/[0.04] px-4 py-3.5 mb-5">
                         {cheapestService ? (
                           <>
-                            <p className="text-text-subtle text-[11px] font-semibold uppercase tracking-wide">
+                            <p className="text-ink-3 text-[11px] font-semibold uppercase tracking-wide">
                               From
                             </p>
-                            <p className="font-heading font-bold text-primary-dark text-xl mt-0.5">
+                            <p className="font-heading font-bold text-ink text-xl mt-0.5">
                               {cheapestService.priceLabel.replace(
                                 /^from\s+/i,
                                 "",
@@ -866,7 +866,7 @@ const VendorProfile = () => {
                             </p>
                             <Link
                               to={`/book-service/${vendor.id}`}
-                              className="mt-3 w-full h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2"
+                              className="mt-3 w-full h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2"
                             >
                               Hire {vendor.name.split(" ")[0]}
                               <ArrowRight className="w-4 h-4" />
@@ -874,10 +874,10 @@ const VendorProfile = () => {
                           </>
                         ) : (
                           <>
-                            <p className="font-heading font-bold text-primary-dark text-sm">
+                            <p className="font-heading font-bold text-ink text-sm">
                               Contact for pricing
                             </p>
-                            <p className="text-text-secondary text-xs leading-relaxed mt-1">
+                            <p className="text-ink-2 text-xs leading-relaxed mt-1">
                               {vendor.name.split(" ")[0]} hasn't published a
                               service menu yet. Reach out to discuss what you
                               need.
@@ -890,30 +890,30 @@ const VendorProfile = () => {
                     <div className="space-y-3 mb-5">
                       <a
                         href={formatTel(vendor.phone)}
-                        className="w-full h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2"
+                        className="w-full h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2"
                       >
                         <Phone className="w-4 h-4" />
                         Call
                       </a>
                       <a
                         href={`mailto:${vendor.email}`}
-                        className="w-full h-10 rounded-full bg-white/80 border border-border-light text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-2"
+                        className="w-full h-10 rounded-full bg-white border border-line text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-2"
                       >
                         <Mail className="w-4 h-4" />
                         Email
                       </a>
                     </div>
 
-                    <div className="h-px bg-border-light mb-4" />
+                    <div className="h-px bg-line mb-4" />
 
                     <div className="space-y-2 text-xs">
-                      <div className="flex items-center gap-2 text-text-secondary">
+                      <div className="flex items-center gap-2 text-ink-2">
                         <Wrench className="w-3.5 h-3.5 text-primary" />
                         <span>{vendor.jobsCount} jobs completed</span>
                       </div>
                       {/* Rating hidden until platform has enough reviews
-                      <div className="flex items-center gap-2 text-text-secondary">
-                        <Star className="w-3.5 h-3.5 text-[#F5A623]" />
+                      <div className="flex items-center gap-2 text-ink-2">
+                        <Star className="w-3.5 h-3.5 text-accent" />
                         <span>
                           {vendor.rating} rating ({reviews.length} reviews)
                         </span>

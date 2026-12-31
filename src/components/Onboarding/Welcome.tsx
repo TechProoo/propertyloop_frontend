@@ -118,10 +118,10 @@ const Welcome = ({ data }: Props) => {
         transition={{ delay: 0.2 }}
         className="text-center mb-8"
       >
-        <h1 className="font-heading text-[1.8rem] sm:text-[2.5rem] font-bold text-primary-dark leading-tight">
+        <h1 className="font-display text-[1.8rem] sm:text-[2.5rem] text-ink leading-tight">
           {config.heading}
         </h1>
-        <p className="text-text-secondary font-body text-sm mt-2 max-w-sm mx-auto">
+        <p className="text-ink-2 font-body text-sm mt-2 max-w-sm mx-auto">
           {config.subheading}
         </p>
       </motion.div>
@@ -133,7 +133,7 @@ const Welcome = ({ data }: Props) => {
         transition={{ delay: 0.3 }}
         className="text-center mb-8"
       >
-        <p className="text-primary-dark font-heading font-semibold text-lg">
+        <p className="text-ink font-heading font-semibold text-lg">
           Welcome, {data.fullName.split(" ")[0]}
         </p>
       </motion.div>
@@ -143,9 +143,9 @@ const Welcome = ({ data }: Props) => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.4 }}
-        className="backdrop-blur-md bg-white/60 rounded-[28px] border border-border-light shadow-[0_8px_32px_rgba(0,0,0,0.06)] p-6 sm:p-8"
+        className=" bg-tile rounded-[28px] p-6 sm:p-8"
       >
-        <h3 className="font-heading font-bold text-primary-dark text-sm mb-5">
+        <h3 className="font-heading font-bold text-ink text-sm mb-5">
           What you can do next
         </h3>
 
@@ -158,14 +158,14 @@ const Welcome = ({ data }: Props) => {
               transition={{ delay: 0.5 + i * 0.1 }}
               className="flex gap-4 items-start"
             >
-              <div className="w-10 h-10 rounded-2xl bg-bg-accent border border-border-light flex items-center justify-center text-primary shrink-0">
+              <div className="w-10 h-10 rounded-2xl bg-primary-soft border border-line flex items-center justify-center text-primary shrink-0">
                 {feature.icon}
               </div>
               <div>
-                <h4 className="font-heading font-semibold text-primary-dark text-sm">
+                <h4 className="font-heading font-semibold text-ink text-sm">
                   {feature.title}
                 </h4>
-                <p className="text-text-secondary text-xs mt-0.5 leading-relaxed">
+                <p className="text-ink-2 text-xs mt-0.5 leading-relaxed">
                   {feature.desc}
                 </p>
               </div>
@@ -185,7 +185,7 @@ const Welcome = ({ data }: Props) => {
           href={config.ctaHref}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.98 }}
-          className="flex items-center gap-2 px-10 py-3 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-primary-dark transition-colors"
+          className="flex items-center gap-2 px-10 py-3 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-stage transition-colors"
         >
           {config.cta}
           <ArrowRight className="w-4 h-4" />

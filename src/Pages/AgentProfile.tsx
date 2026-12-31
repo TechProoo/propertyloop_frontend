@@ -118,7 +118,7 @@ const ReviewDisputeSection = ({
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.25, duration: 0.4, ease }}
-      className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mt-6"
+      className="bg-tile rounded-[24px] p-6 sm:p-8 mt-6"
     >
       <div className="flex flex-col sm:flex-row gap-3">
         <button
@@ -126,7 +126,7 @@ const ReviewDisputeSection = ({
             setShowReviewForm(!showReviewForm);
             setShowDisputeForm(false);
           }}
-          className="flex-1 h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2"
+          className="flex-1 h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2"
         >
           <Star className="w-4 h-4" /> Write a Review
         </button>
@@ -135,7 +135,7 @@ const ReviewDisputeSection = ({
             setShowDisputeForm(!showDisputeForm);
             setShowReviewForm(false);
           }}
-          className="flex-1 h-11 rounded-full bg-white/60 border border-border-light text-text-secondary text-sm font-medium hover:border-red-300 hover:text-red-500 transition-all inline-flex items-center justify-center gap-2"
+          className="flex-1 h-11 rounded-full bg-white border border-line text-ink-2 text-sm font-medium hover:border-red-300 hover:text-red-500 transition-all inline-flex items-center justify-center gap-2"
         >
           <Flag className="w-4 h-4" /> Report{" "}
           {targetType === "agent" ? "Agent" : "Vendor"}
@@ -154,22 +154,22 @@ const ReviewDisputeSection = ({
             {reviewSubmitted ? (
               <div className="text-center py-6">
                 <CheckCircle className="w-10 h-10 text-primary mx-auto mb-2" />
-                <p className="font-heading font-bold text-primary-dark">
+                <p className="font-heading font-bold text-ink">
                   Review submitted!
                 </p>
-                <p className="text-text-secondary text-xs mt-1">
+                <p className="text-ink-2 text-xs mt-1">
                   Thank you for your feedback.
                 </p>
               </div>
             ) : (
               <>
                 <div className="flex items-center justify-between mb-3">
-                  <p className="font-heading font-semibold text-primary-dark text-sm">
+                  <p className="font-heading font-semibold text-ink text-sm">
                     Rate {targetName}
                   </p>
                   <button
                     onClick={() => setShowReviewForm(false)}
-                    className="text-text-subtle hover:text-primary-dark"
+                    className="text-ink-3 hover:text-ink"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -182,7 +182,7 @@ const ReviewDisputeSection = ({
                       className="transition-transform hover:scale-110"
                     >
                       <Star
-                        className={`w-6 h-6 ${star <= reviewRating ? "text-[#F5A623] fill-[#F5A623]" : "text-border-light"}`}
+                        className={`w-6 h-6 ${star <= reviewRating ? "text-accent fill-accent" : "text-line"}`}
                       />
                     </button>
                   ))}
@@ -192,7 +192,7 @@ const ReviewDisputeSection = ({
                   onChange={(e) => setReviewText(e.target.value)}
                   placeholder="Share your experience..."
                   rows={3}
-                  className="w-full px-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                  className="w-full px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                 />
                 {reviewError && (
                   <p className="mt-3 text-xs text-red-600">{reviewError}</p>
@@ -202,7 +202,7 @@ const ReviewDisputeSection = ({
                   disabled={
                     reviewRating === 0 || !reviewText.trim() || reviewSubmitting
                   }
-                  className="mt-3 h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="mt-3 h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Send className="w-3.5 h-3.5" />
                   {reviewSubmitting ? "Submitting..." : "Submit Review"}
@@ -223,22 +223,22 @@ const ReviewDisputeSection = ({
             {disputeSubmitted ? (
               <div className="text-center py-6">
                 <CheckCircle className="w-10 h-10 text-primary mx-auto mb-2" />
-                <p className="font-heading font-bold text-primary-dark">
+                <p className="font-heading font-bold text-ink">
                   Report submitted!
                 </p>
-                <p className="text-text-secondary text-xs mt-1">
+                <p className="text-ink-2 text-xs mt-1">
                   Our team will review your report within 24-48 hours.
                 </p>
               </div>
             ) : (
               <>
                 <div className="flex items-center justify-between mb-3">
-                  <p className="font-heading font-semibold text-primary-dark text-sm">
+                  <p className="font-heading font-semibold text-ink text-sm">
                     Report {targetName}
                   </p>
                   <button
                     onClick={() => setShowDisputeForm(false)}
-                    className="text-text-subtle hover:text-primary-dark"
+                    className="text-ink-3 hover:text-ink"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -248,7 +248,7 @@ const ReviewDisputeSection = ({
                   onChange={(e) => setDisputeText(e.target.value)}
                   placeholder="Describe the issue..."
                   rows={3}
-                  className="w-full px-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                  className="w-full px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                 />
                 <button
                   onClick={handleDisputeSubmit}
@@ -365,7 +365,7 @@ const AgentProfile = () => {
 
   if (loadingAgent) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <div className="flex items-center justify-center py-32">
           <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
@@ -377,21 +377,21 @@ const AgentProfile = () => {
 
   if (!agent) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <div className="flex flex-col items-center justify-center py-32 px-6">
-          <div className="w-20 h-20 rounded-full bg-bg-accent border border-border-light flex items-center justify-center mb-6">
-            <Users className="w-8 h-8 text-text-subtle" />
+          <div className="w-20 h-20 rounded-full bg-primary-soft border border-line flex items-center justify-center mb-6">
+            <Users className="w-8 h-8 text-ink-3" />
           </div>
-          <h1 className="font-heading font-bold text-primary-dark text-2xl mb-2">
+          <h1 className="font-display text-ink text-2xl mb-2">
             Agent not found
           </h1>
-          <p className="text-text-secondary text-sm mb-6">
+          <p className="text-ink-2 text-sm mb-6">
             The agent you're looking for doesn't exist or has been removed.
           </p>
           <Link
             to="/find-agent"
-            className="h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+            className="h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Find Agent
@@ -406,7 +406,7 @@ const AgentProfile = () => {
   const similarAgents: any[] = [];
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Seo
         title={`${agent.name}${agent.agency ? ` · ${agent.agency}` : ""}`}
         description={`${agent.name} is a verified real estate agent on PropertyLoop${agent.location ? ` operating in ${agent.location}` : ""}. View listings, ratings, and contact directly.`}
@@ -459,10 +459,10 @@ const AgentProfile = () => {
         )}
       </AnimatePresence>
 
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+      <main className="w-full gutter pt-5 pb-0">
         <div className="max-w-7xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
+          <div className="flex items-center gap-2 text-ink-2 text-sm mb-8">
             <Link to="/" className="hover:text-primary transition-colors">
               Home
             </Link>
@@ -474,7 +474,7 @@ const AgentProfile = () => {
               Find Agent
             </Link>
             <span>/</span>
-            <span className="text-primary-dark font-medium">{agent.name}</span>
+            <span className="text-ink font-medium">{agent.name}</span>
           </div>
 
           {/* ─── Hero / Agent Header ─── */}
@@ -482,10 +482,10 @@ const AgentProfile = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease }}
-            className="relative overflow-hidden rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] mb-10"
+            className="relative overflow-hidden rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] mb-10"
           >
             {/* Background */}
-            <div className="absolute inset-0 bg-primary-dark" />
+            <div className="absolute inset-0 bg-stage" />
             <div
               className="absolute inset-0 opacity-20 bg-cover bg-center"
               style={{
@@ -501,7 +501,7 @@ const AgentProfile = () => {
                 {/* Photo + badge */}
                 <div className="relative shrink-0">
                   <div
-                    className="w-32 h-32 lg:w-40 lg:h-40 rounded-3xl overflow-hidden border-4 border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)] cursor-zoom-in group/photo"
+                    className="w-32 h-32 lg:w-40 lg:h-40 rounded-[28px] overflow-hidden border-4 border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.3)] cursor-zoom-in group/photo"
                     onClick={() => setLightboxSrc(agent.photo)}
                   >
                     <img
@@ -526,7 +526,7 @@ const AgentProfile = () => {
 
                 {/* Info */}
                 <div className="flex-1">
-                  <h1 className="font-heading text-[1.8rem] sm:text-[2.2rem] lg:text-[2.8rem] leading-[1.1] font-bold text-white tracking-tight">
+                  <h1 className="font-display text-[1.8rem] sm:text-[2.2rem] lg:text-[2.8rem] leading-[1.1] text-white tracking-tight">
                     {agent.name}
                   </h1>
                   <p className="text-white/60 text-sm mt-1.5 flex items-center gap-2">
@@ -555,7 +555,7 @@ const AgentProfile = () => {
                     {[
                       {
                         icon: (
-                          <Star className="w-3.5 h-3.5 text-[#F5A623] fill-[#F5A623]" />
+                          <Star className="w-3.5 h-3.5 text-accent fill-accent" />
                         ),
                         value: agent.rating.toString(),
                         label: "Rating",
@@ -594,7 +594,7 @@ const AgentProfile = () => {
                 <div className="hidden lg:flex flex-col gap-3 shrink-0">
                   <a
                     href={`mailto:${agent.email}`}
-                    className="h-11 px-6 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-sm font-medium hover:bg-white hover:text-primary-dark transition-all inline-flex items-center gap-2"
+                    className="h-11 px-6 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-sm font-medium hover:bg-white hover:text-ink transition-all inline-flex items-center gap-2"
                   >
                     <Mail className="w-4 h-4" />
                     Email
@@ -602,7 +602,7 @@ const AgentProfile = () => {
                   {isLoggedIn && (
                     <button
                       onClick={() => setShowMsgBox(!showMsgBox)}
-                      className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+                      className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2"
                     >
                       <Send className="w-4 h-4" />
                       Message
@@ -617,7 +617,7 @@ const AgentProfile = () => {
           <div className="lg:hidden flex flex-col gap-3 mb-8 -mt-4">
             <a
               href={`mailto:${agent.email}`}
-              className="h-11 rounded-full bg-white/80 border border-border-light text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-2"
+              className="h-11 rounded-full bg-white border border-line text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-2"
             >
               <Mail className="w-4 h-4" />
               Email
@@ -625,7 +625,7 @@ const AgentProfile = () => {
             {isLoggedIn && (
               <button
                 onClick={() => setShowMsgBox(!showMsgBox)}
-                className="h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2"
+                className="h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4" />
                 Message Agent
@@ -641,15 +641,15 @@ const AgentProfile = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 mb-8"
+                className="bg-tile rounded-[24px] p-6 mb-8"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-heading font-bold text-primary-dark text-base">
+                  <h3 className="font-heading font-bold text-ink text-base">
                     Message {agent.name.split(" ")[0]}
                   </h3>
                   <button
                     onClick={() => setShowMsgBox(false)}
-                    className="text-text-subtle hover:text-primary-dark"
+                    className="text-ink-3 hover:text-ink"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -662,7 +662,7 @@ const AgentProfile = () => {
                   }}
                   placeholder="Type your message..."
                   rows={4}
-                  className="w-full px-4 py-3 rounded-2xl bg-white/60 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors resize-none mb-4"
+                  className="w-full px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-colors resize-none mb-4"
                 />
                 {msgError && (
                   <div className="mb-4 px-4 py-3 rounded-2xl bg-red-50 border border-red-200 flex items-start gap-2">
@@ -677,7 +677,7 @@ const AgentProfile = () => {
                 <button
                   onClick={handleSendMessage}
                   disabled={!msgText.trim() || sending}
-                  className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send className="w-4 h-4" />
                   {sending ? "Sending..." : "Send Message"}
@@ -695,12 +695,12 @@ const AgentProfile = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
               >
-                <h2 className="font-heading font-bold text-primary-dark text-lg mb-4">
+                <h2 className="font-heading font-bold text-ink text-lg mb-4">
                   About {agent.name.split(" ")[0]}
                 </h2>
-                <p className="text-text-secondary text-sm leading-relaxed">
+                <p className="text-ink-2 text-sm leading-relaxed">
                   {agent.bio}
                 </p>
 
@@ -711,8 +711,8 @@ const AgentProfile = () => {
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-text-subtle text-[11px]">Location</p>
-                      <p className="text-primary-dark text-sm font-medium">
+                      <p className="text-ink-3 text-[11px]">Location</p>
+                      <p className="text-ink text-sm font-medium">
                         {agent.location}
                       </p>
                     </div>
@@ -722,8 +722,8 @@ const AgentProfile = () => {
                       <Clock className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-text-subtle text-[11px]">Experience</p>
-                      <p className="text-primary-dark text-sm font-medium">
+                      <p className="text-ink-3 text-[11px]">Experience</p>
+                      <p className="text-ink text-sm font-medium">
                         {agent.yearsExperience} years
                       </p>
                     </div>
@@ -733,8 +733,8 @@ const AgentProfile = () => {
                       <Briefcase className="w-4 h-4" />
                     </div>
                     <div>
-                      <p className="text-text-subtle text-[11px]">Agency</p>
-                      <p className="text-primary-dark text-sm font-medium">
+                      <p className="text-ink-3 text-[11px]">Agency</p>
+                      <p className="text-ink text-sm font-medium">
                         {agent.agency}
                       </p>
                     </div>
@@ -745,7 +745,7 @@ const AgentProfile = () => {
                         <Globe className="w-4 h-4" />
                       </div>
                       <div>
-                        <p className="text-text-subtle text-[11px]">Website</p>
+                        <p className="text-ink-3 text-[11px]">Website</p>
                         <a
                           href={agent.website}
                           target="_blank"
@@ -765,15 +765,15 @@ const AgentProfile = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8"
+                className="bg-tile rounded-[24px] p-6 sm:p-8"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <h2 className="font-heading font-bold text-primary-dark text-lg">
+                  <h2 className="font-heading font-bold text-ink text-lg">
                     Client Reviews
                   </h2>
                   {/* Rating hidden until platform has enough reviews
                   <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-medium">
-                    <Star className="w-3.5 h-3.5 text-[#F5A623] fill-[#F5A623]" />
+                    <Star className="w-3.5 h-3.5 text-accent fill-accent" />
                     {agent.rating} / 5.0
                   </div>
                   */}
@@ -784,7 +784,7 @@ const AgentProfile = () => {
                     agent.reviews.map((review: any, i: number) => (
                       <div
                         key={i}
-                        className="bg-white/60 backdrop-blur-sm border border-border-light rounded-2xl p-5"
+                        className="bg-white border border-line rounded-2xl p-5"
                       >
                         <div className="flex items-center justify-between mb-2">
                           <div className="flex items-center gap-3">
@@ -801,13 +801,13 @@ const AgentProfile = () => {
                               {(review.reviewerName ||
                                 review.clientName ||
                                 review.name) && (
-                                <p className="font-heading font-semibold text-primary-dark text-sm">
+                                <p className="font-heading font-semibold text-ink text-sm">
                                   {review.reviewerName ||
                                     review.clientName ||
                                     review.name}
                                 </p>
                               )}
-                              <p className="text-text-subtle text-[11px]">
+                              <p className="text-ink-3 text-[11px]">
                                 {review.createdAt
                                   ? new Date(
                                       review.createdAt,
@@ -821,19 +821,19 @@ const AgentProfile = () => {
                               (_, j) => (
                                 <Star
                                   key={j}
-                                  className="w-3 h-3 text-[#F5A623] fill-[#F5A623]"
+                                  className="w-3 h-3 text-accent fill-accent"
                                 />
                               ),
                             )}
                           </div>
                         </div>
-                        <p className="text-text-secondary text-sm leading-relaxed">
+                        <p className="text-ink-2 text-sm leading-relaxed">
                           {review.comment || review.text}
                         </p>
                       </div>
                     ))
                   ) : (
-                    <p className="text-text-secondary text-sm text-center py-6">
+                    <p className="text-ink-2 text-sm text-center py-6">
                       No reviews yet. Be the first to review this agent!
                     </p>
                   )}
@@ -856,13 +856,13 @@ const AgentProfile = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden mb-6"
+                className="bg-tile rounded-[24px] overflow-hidden mb-6"
               >
-                <div className="px-6 py-5 border-b border-border-light flex items-center justify-between">
-                  <h2 className="font-heading font-bold text-primary-dark text-lg">
+                <div className="px-6 py-5 border-b border-line flex items-center justify-between">
+                  <h2 className="font-heading font-bold text-ink text-lg">
                     Active Listings
                   </h2>
-                  <span className="text-xs text-text-secondary">
+                  <span className="text-xs text-ink-2">
                     {agent.activeListings.length} properties
                   </span>
                 </div>
@@ -871,7 +871,7 @@ const AgentProfile = () => {
                     agent.activeListings.map((listing: any, i: number) => (
                       <div
                         key={i}
-                        className="group flex gap-4 bg-white/60 backdrop-blur-sm border border-border-light rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+                        className="group flex gap-4 bg-tile rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
                       >
                         <div className="w-24 h-24 rounded-xl overflow-hidden shrink-0 relative">
                           <img
@@ -887,18 +887,18 @@ const AgentProfile = () => {
                           </span>
                         </div>
                         <div className="flex-1 min-w-0 py-0.5">
-                          <p className="font-heading font-bold text-primary-dark text-[15px]">
+                          <p className="font-heading font-bold text-ink text-[15px]">
                             {listing.priceLabel || listing.price}
                           </p>
-                          <p className="font-heading font-semibold text-primary-dark text-sm leading-snug mt-0.5 truncate">
+                          <p className="font-heading font-semibold text-ink text-sm leading-snug mt-0.5 truncate">
                             {listing.title}
                           </p>
-                          <p className="text-text-secondary text-xs mt-0.5 flex items-center gap-1">
+                          <p className="text-ink-2 text-xs mt-0.5 flex items-center gap-1">
                             <MapPin className="w-3 h-3" />
                             {listing.address}
                           </p>
                           {listing.beds > 0 && (
-                            <div className="flex items-center gap-3 text-text-secondary text-[11px] mt-2">
+                            <div className="flex items-center gap-3 text-ink-2 text-[11px] mt-2">
                               <span className="flex items-center gap-1">
                                 <Bed className="w-3 h-3" />
                                 {listing.beds}
@@ -917,7 +917,7 @@ const AgentProfile = () => {
                       </div>
                     ))
                   ) : (
-                    <p className="text-text-secondary text-sm text-center py-6">
+                    <p className="text-ink-2 text-sm text-center py-6">
                       No active listings at the moment.
                     </p>
                   )}
@@ -927,7 +927,7 @@ const AgentProfile = () => {
                     onClick={() =>
                       navigate(`/buy?search=${encodeURIComponent(agent.name)}`)
                     }
-                    className="w-full h-10 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
+                    className="w-full h-10 rounded-full bg-white border border-line text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
                   >
                     View all {agent.listings} listings
                   </button>
@@ -939,10 +939,10 @@ const AgentProfile = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.25, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden"
+                className="bg-tile rounded-[24px] overflow-hidden"
               >
-                <div className="px-6 py-5 border-b border-border-light">
-                  <h2 className="font-heading font-bold text-primary-dark text-lg">
+                <div className="px-6 py-5 border-b border-line">
+                  <h2 className="font-heading font-bold text-ink text-lg">
                     Similar Agents
                   </h2>
                 </div>
@@ -951,7 +951,7 @@ const AgentProfile = () => {
                     <button
                       key={sa.id}
                       onClick={() => navigate(`/agent/${sa.id}`)}
-                      className="flex items-center gap-4 bg-white/60 backdrop-blur-sm border border-border-light rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer text-left w-full"
+                      className="flex items-center gap-4 bg-tile rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer text-left w-full"
                     >
                       <div className="w-12 h-12 rounded-full overflow-hidden shrink-0">
                         <img
@@ -961,15 +961,15 @@ const AgentProfile = () => {
                         />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="font-heading font-semibold text-primary-dark text-sm">
+                        <p className="font-heading font-semibold text-ink text-sm">
                           {sa.name}
                         </p>
-                        <p className="text-text-secondary text-xs truncate">
+                        <p className="text-ink-2 text-xs truncate">
                           {sa.agency} · {sa.location}
                         </p>
                       </div>
-                      <div className="flex items-center gap-1 text-xs text-text-secondary shrink-0">
-                        <Star className="w-3 h-3 text-[#F5A623] fill-[#F5A623]" />
+                      <div className="flex items-center gap-1 text-xs text-ink-2 shrink-0">
+                        <Star className="w-3 h-3 text-accent fill-accent" />
                         {sa.rating}
                       </div>
                     </button>
@@ -978,7 +978,7 @@ const AgentProfile = () => {
                 <div className="px-4 pb-4">
                   <Link
                     to="/find-agent"
-                    className="w-full h-10 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 inline-flex items-center justify-center gap-2"
+                    className="w-full h-10 rounded-full bg-white border border-line text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 inline-flex items-center justify-center gap-2"
                   >
                     Browse all agents
                     <ArrowUpRight className="w-4 h-4" />
@@ -989,15 +989,15 @@ const AgentProfile = () => {
           </div>
 
           {/* ─── Trust banner ─── */}
-          <div className="mb-20 bg-white/60 backdrop-blur-sm border border-border-light rounded-[20px] px-8 py-6 flex flex-col sm:flex-row items-center gap-6">
+          <div className="mb-20 bg-tile rounded-[24px] px-8 py-6 flex flex-col sm:flex-row items-center gap-6">
             <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-7 h-7 text-primary" />
             </div>
             <div className="flex-1 text-center sm:text-left">
-              <h3 className="font-heading font-bold text-primary-dark text-lg">
+              <h3 className="font-heading font-bold text-ink text-lg">
                 All agents are KYC-verified
               </h3>
-              <p className="text-text-secondary text-sm mt-1">
+              <p className="text-ink-2 text-sm mt-1">
                 {agent.name} has been verified through Smile Identity. Every
                 agent on PropertyLoop passes identity verification before they
                 can list properties.
@@ -1006,7 +1006,7 @@ const AgentProfile = () => {
             {isLoggedIn ? (
               <button
                 onClick={() => setShowMsgBox(true)}
-                className="shrink-0 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors duration-300 inline-flex items-center gap-2"
+                className="shrink-0 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors duration-300 inline-flex items-center gap-2"
               >
                 <Send className="w-4 h-4" />
                 Contact {agent.name.split(" ")[0]}
@@ -1014,7 +1014,7 @@ const AgentProfile = () => {
             ) : (
               <a
                 href={`mailto:${agent.email}`}
-                className="shrink-0 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors duration-300 inline-flex items-center gap-2"
+                className="shrink-0 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors duration-300 inline-flex items-center gap-2"
               >
                 <Mail className="w-4 h-4" />
                 Contact {agent.name.split(" ")[0]}

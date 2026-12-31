@@ -220,7 +220,7 @@ const Onboarding = () => {
   const progressSteps = visibleSteps.slice(0, -1);
 
   return (
-    <div className="min-h-screen bg-bg relative overflow-hidden">
+    <div className="min-h-screen bg-tile relative overflow-hidden">
       {/* Decorative background shapes */}
       <div
         className="absolute top-0 right-0 w-150 h-150 rounded-full opacity-30 pointer-events-none"
@@ -238,7 +238,7 @@ const Onboarding = () => {
       />
 
       {/* Top bar */}
-      <div className="w-full px-6 md:px-12 lg:px-20 py-4 flex items-center justify-between relative z-10">
+      <div className="w-full gutter py-4 flex items-center justify-between relative z-10">
         <a href="/">
           <img className="w-30" src={Logo} alt="PropertyLoop" />
         </a>
@@ -250,7 +250,7 @@ const Onboarding = () => {
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-heading font-semibold transition-all ${
                     i <= stepIndex
                       ? "bg-primary text-white shadow-lg shadow-glow/40"
-                      : "bg-white/60 backdrop-blur-sm text-text-secondary border border-border-light"
+                      : "bg-white text-ink-2 border border-line"
                   }`}
                 >
                   {i < stepIndex ? (
@@ -274,7 +274,7 @@ const Onboarding = () => {
                 {i < progressSteps.length - 1 && (
                   <div
                     className={`w-5 sm:w-12 h-0.5 rounded-full transition-all ${
-                      i < stepIndex ? "bg-primary" : "bg-border-light"
+                      i < stepIndex ? "bg-primary" : "bg-line"
                     }`}
                   />
                 )}
@@ -284,14 +284,14 @@ const Onboarding = () => {
         )}
         <a
           href="/"
-          className="text-sm font-medium text-text-secondary hover:text-primary transition-colors"
+          className="text-sm font-medium text-ink-2 hover:text-primary transition-colors"
         >
           Back to Home
         </a>
       </div>
 
       {/* Step content */}
-      <div className="relative z-10 px-6 md:px-12 lg:px-20 pb-12">
+      <div className="relative z-10 gutter pb-12">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep}

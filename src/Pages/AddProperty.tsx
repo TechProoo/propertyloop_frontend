@@ -781,7 +781,7 @@ const AddProperty = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <AnimatePresence>
         {submitting && (
           <Uploading
@@ -794,7 +794,7 @@ const AddProperty = () => {
 
       <Navbar />
 
-      <main className="w-full px-4 sm:px-6 md:px-12 lg:px-20 pt-5 pb-20">
+      <main className="w-full gutter pt-5 pb-20">
         <div ref={top} className="max-w-6xl mx-auto scroll-mt-28">
           {capError && (
             <div className="mb-5 rounded-[22px] bg-[#fbeee6] p-4 flex items-start gap-3">
@@ -823,12 +823,12 @@ const AddProperty = () => {
                 initial={{ opacity: 0, y: -18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={SPRING}
-                className="rounded-[32px] bg-[#0b1d13] text-white px-6 sm:px-9 pt-7 pb-5"
+                className="rounded-[32px] bg-stage text-white px-6 sm:px-9 pt-7 pb-5"
               >
                 <div className="flex items-end justify-between gap-5">
                   <div>
                     <h1 className="font-display text-[34px] sm:text-[46px] leading-[1.05]">
-                      List your <em className="text-[#a3e635]">property</em>
+                      List your <em className="text-lime">property</em>
                     </h1>
                     <AnimatePresence mode="wait" initial={false}>
                       <motion.p
@@ -857,7 +857,7 @@ const AddProperty = () => {
                       >
                         <span className="block h-1.5 rounded-full bg-white/15 overflow-hidden">
                           <motion.span
-                            className="block h-full rounded-full bg-[#a3e635] origin-left"
+                            className="block h-full rounded-full bg-lime origin-left"
                             initial={false}
                             animate={{ scaleX: i < stepIndex ? 1 : i === stepIndex ? 0.5 : 0 }}
                             transition={{ type: "spring", stiffness: 120, damping: 20 }}
@@ -866,7 +866,7 @@ const AddProperty = () => {
                         <span
                           className={`mt-2 flex items-center gap-1.5 font-heading font-semibold text-[13.5px] transition-colors ${i <= stepIndex ? "text-white" : "text-white/50"}`}
                         >
-                          {i < stepIndex && <Check className="w-4 h-4 text-[#a3e635]" strokeWidth={3} />}
+                          {i < stepIndex && <Check className="w-4 h-4 text-lime" strokeWidth={3} />}
                           {stepLabels[s]}
                         </span>
                       </button>
@@ -1196,15 +1196,15 @@ const AddProperty = () => {
                                     initial={{ opacity: 0, x: 24 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     transition={{ ...SPRING, delay: 0.12 + i * 0.05 }}
-                                    className="group w-full flex items-center gap-4 py-3 px-2 -mx-2 rounded-xl text-left hover:bg-[#f1f4ee] transition-colors"
+                                    className="group w-full flex items-center gap-4 py-3 px-2 -mx-2 rounded-xl text-left hover:bg-tile transition-colors"
                                   >
-                                    <span className="w-24 shrink-0 text-[14px] text-[#5d655e]">{row.label}</span>
-                                    <span className="flex-1 min-w-0 truncate font-heading font-semibold text-[15px] text-[#1a2120]">{row.value}</span>
+                                    <span className="w-24 shrink-0 text-[14px] text-ink-3">{row.label}</span>
+                                    <span className="flex-1 min-w-0 truncate font-heading font-semibold text-[15px] text-ink">{row.value}</span>
                                     <PenLine className="w-4 h-4 shrink-0 text-[#b9c2b8] group-hover:text-primary transition-colors" />
                                   </motion.button>
                                 ))}
                             </div>
-                            <div className="pl-prose rounded-[22px] bg-[#f1f4ee] p-5" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(form.description) }} />
+                            <div className="pl-prose rounded-[22px] bg-tile p-5" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(form.description) }} />
                           </Group>
 
                           {(askPhone || askAgency) && (
@@ -1269,7 +1269,7 @@ const AddProperty = () => {
                                 >
                                   {agreedTerms && <Check className="w-4 h-4 text-white" strokeWidth={3.5} />}
                                 </motion.span>
-                                <span className="text-[14.5px] leading-relaxed text-[#4d524f]">
+                                <span className="text-[14.5px] leading-relaxed text-ink-2">
                                   Everything here is accurate, and I agree to the{" "}
                                   <a href="/legal/terms" target="_blank" rel="noopener" className="text-primary font-semibold hover:underline">
                                     Terms of Service
@@ -1312,7 +1312,7 @@ const AddProperty = () => {
                             aria-label="Back"
                             onClick={goBack}
                             whileTap={{ scale: 0.9 }}
-                            className="w-[60px] h-[60px] shrink-0 rounded-full bg-[#f1f4ee] text-primary grid place-items-center hover:bg-[#e4ecdf] transition-colors"
+                            className="w-[60px] h-[60px] shrink-0 rounded-full bg-tile text-primary grid place-items-center hover:bg-[#e4ecdf] transition-colors"
                           >
                             <ArrowLeft className="w-5 h-5" />
                           </motion.button>
@@ -1336,7 +1336,7 @@ const AddProperty = () => {
                   transition={{ ...SPRING, delay: 0.2 }}
                   className="hidden lg:block sticky top-28"
                 >
-                  <p className="mb-3 pl-2 font-heading font-semibold text-[14px] text-[#5d655e]">What buyers will see</p>
+                  <p className="mb-3 pl-2 font-heading font-semibold text-[14px] text-ink-3">What buyers will see</p>
                   <ListingPreview draft={draft} />
                 </motion.aside>
               </div>
@@ -1367,10 +1367,10 @@ const FileRow = forwardRef<HTMLDivElement, { icon: LucideIcon; name: string; onR
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, x: 60 }}
         transition={SPRING}
-        className="flex items-center gap-3 h-[60px] pl-2.5 pr-4 rounded-[22px] bg-[#f1f4ee]"
+        className="flex items-center gap-3 h-[60px] pl-2.5 pr-4 rounded-[22px] bg-tile"
       >
         <Badge icon={icon} good />
-        <span className="flex-1 min-w-0 truncate font-heading font-semibold text-[14.5px] text-[#1a2120]">{name}</span>
+        <span className="flex-1 min-w-0 truncate font-heading font-semibold text-[14.5px] text-ink">{name}</span>
         <button type="button" onClick={onRemove} aria-label={`Remove ${name}`} className="text-[#7f857f] hover:text-red-600 transition-colors">
           <X className="w-5 h-5" />
         </button>
@@ -1385,7 +1385,7 @@ function AddFile({ icon: Icon, label, onClick }: { icon: LucideIcon; label: stri
       type="button"
       onClick={onClick}
       whileTap={{ scale: 0.98 }}
-      className="group w-full h-[60px] rounded-[22px] border-2 border-dashed border-[#cfd8cb] flex items-center justify-center gap-2.5 font-heading font-semibold text-[15px] text-primary hover:border-primary hover:bg-[#f1f4ee] transition-colors"
+      className="group w-full h-[60px] rounded-[22px] border-2 border-dashed border-[#cfd8cb] flex items-center justify-center gap-2.5 font-heading font-semibold text-[15px] text-primary hover:border-primary hover:bg-tile transition-colors"
     >
       <Icon className="w-5 h-5 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" />
       {label}
@@ -1435,7 +1435,7 @@ function AddLine({
         whileTap={{ scale: 0.88 }}
         animate={{ rotate: on ? 90 : 0 }}
         transition={SPRING}
-        className={`w-[66px] h-[66px] shrink-0 rounded-[22px] grid place-items-center transition-colors ${on ? "bg-primary text-white" : "bg-[#f1f4ee] text-[#a3aaa3]"}`}
+        className={`w-[66px] h-[66px] shrink-0 rounded-[22px] grid place-items-center transition-colors ${on ? "bg-primary text-white" : "bg-tile text-[#a3aaa3]"}`}
       >
         <Plus className="w-6 h-6" />
       </motion.button>
@@ -1459,7 +1459,7 @@ function Uploading({ photos, at, videoPct }: { photos: string[]; at: number | nu
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-100 bg-[#0b1d13]/85 backdrop-blur-sm grid place-items-center px-6"
+      className="fixed inset-0 z-100 bg-stage/85 backdrop-blur-sm grid place-items-center px-6"
     >
       <motion.div initial={{ y: 40, scale: 0.94 }} animate={{ y: 0, scale: 1 }} transition={SPRING} className="w-full max-w-md text-center">
         <div className="flex flex-wrap justify-center gap-2.5">
@@ -1483,7 +1483,7 @@ function Uploading({ photos, at, videoPct }: { photos: string[]; at: number | nu
         <p className="mt-2 text-[14.5px] text-white/70">Please keep this page open.</p>
         <div className="mt-6 h-2 rounded-full bg-white/15 overflow-hidden">
           <motion.div
-            className="h-full rounded-full bg-[#a3e635]"
+            className="h-full rounded-full bg-lime"
             initial={{ width: "4%" }}
             animate={{ width: `${Math.max(4, videoPct ?? (sent / Math.max(1, photos.length)) * 100)}%` }}
             transition={{ duration: 0.4 }}
@@ -1500,7 +1500,7 @@ function Live({ draft, note, onAgain }: { draft: Draft; note: string; onAgain: (
     box.current?.scrollIntoView({ block: "start" });
   }, []);
   return (
-    <div ref={box} className="scroll-mt-28 rounded-[32px] bg-[#0b1d13] px-6 py-12 sm:py-16 flex flex-col items-center text-center">
+    <div ref={box} className="scroll-mt-28 rounded-[32px] bg-stage px-6 py-12 sm:py-16 flex flex-col items-center text-center">
       <motion.div
         initial={{ y: 120, scale: 0.7, rotate: -8, opacity: 0 }}
         animate={{ y: 0, scale: 1, rotate: 0, opacity: 1 }}
@@ -1512,21 +1512,21 @@ function Live({ draft, note, onAgain }: { draft: Draft; note: string; onAgain: (
           initial={{ scale: 0, rotate: -120 }}
           animate={{ scale: 1, rotate: 0 }}
           transition={{ ...SPRING, delay: 0.55 }}
-          className="absolute -top-4 -right-4 w-14 h-14 rounded-full bg-[#a3e635] text-[#12301c] grid place-items-center"
+          className="absolute -top-4 -right-4 w-14 h-14 rounded-full bg-lime text-[#12301c] grid place-items-center"
         >
           <Check className="w-7 h-7" strokeWidth={3} />
         </motion.span>
       </motion.div>
       <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }}>
         <h1 className="mt-10 font-display text-[36px] sm:text-[44px] leading-tight text-white">
-          Your listing is <em className="text-[#a3e635]">live</em>
+          Your listing is <em className="text-lime">live</em>
         </h1>
         <p className="mt-2 text-[15px] text-white/70">Buyers can find it now. You can edit it from your dashboard.</p>
         {note && <p className="mt-4 mx-auto max-w-md rounded-[18px] bg-white/10 px-4 py-3 text-[14px] text-white">{note}</p>}
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Link
             to="/agent-dashboard/listings"
-            className="h-[52px] px-7 rounded-full bg-[#a3e635] text-[#12301c] font-heading font-bold flex items-center hover:brightness-110 transition"
+            className="h-[52px] px-7 rounded-full bg-lime text-[#12301c] font-heading font-bold flex items-center hover:brightness-110 transition"
           >
             See my listings
           </Link>

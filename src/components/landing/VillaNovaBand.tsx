@@ -10,7 +10,7 @@ export default function VillaNovaBand() {
       <Link to="/villa-nova">
         <div className="estate-words wrap">
           <h2 id="estate-title" className="display" data-lines>
-            Villa Nova, Abijo
+            Villa Nova, <em>Abijo</em>
           </h2>
           <div>
             <p>

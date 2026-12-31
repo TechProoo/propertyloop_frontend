@@ -357,7 +357,7 @@ function BringBuyerModal({
         role="dialog"
         aria-modal="true"
         aria-label="Bring a buyer"
-        className="w-full max-w-md rounded-[20px] p-6 max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-md rounded-[24px] p-6 max-h-[90vh] overflow-y-auto"
         style={{ background: C.card }}
       >
         {done ? (

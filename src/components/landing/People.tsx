@@ -60,7 +60,7 @@ export function Agents() {
       <div className="wrap agents-in">
         <div className="agents-words">
           <h2 id="agents-title" className="display" data-lines>
-            Deal with someone you can name
+            Deal with someone <em>you can name</em>
           </h2>
           <p className="lede">
             Message an agent straight from the listing. A tick beside their name
@@ -152,7 +152,7 @@ export function Logbook() {
     <section className="wrap logbook" aria-labelledby="logbook-title">
       <div className="logbook-words">
         <h2 id="logbook-title" className="display" data-lines>
-          Every home keeps a logbook
+          Every home keeps a <em>logbook</em>
         </h2>
         <p className="lede">
           Listings, sales, rentals and repairs are written down against the
@@ -208,7 +208,7 @@ export function Partners() {
       <div className="partners-photo">
         <img src={avenue} alt="" loading="lazy" />
         <h2 id="partners-title" className="display wrap" data-lines>
-          Work with PropertyLoop
+          Work with <em>PropertyLoop</em>
         </h2>
       </div>
       <ul className="partners-logos wrap" aria-label="Our partners">

@@ -146,7 +146,7 @@ const Feed = () => {
     meta?.roles.find((r) => r.role === role)?.count ?? 0;
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb] font-heading">
+    <div className="min-h-screen bg-white font-heading">
       <Seo
         title="Community Feed"
         description="Updates, market insights, completed projects and property tips from verified agents, buyers and developers across Nigeria."
@@ -234,7 +234,7 @@ const Feed = () => {
         {/* ── CENTER FEED ── */}
         <main className="min-w-0">
           {/* composer */}
-          <div className="bg-white rounded-[20px] p-4.5 shadow-[0_1px_10px_rgba(0,0,0,0.05)] mb-5">
+          <div className="bg-white rounded-[24px] p-4.5 shadow-[0_1px_10px_rgba(0,0,0,0.05)] mb-5">
             <div className="flex items-center gap-3.5">
               <Avatar
                 author={{ name: user?.name || "You", avatarUrl: user?.avatarUrl || null }}
@@ -307,7 +307,7 @@ const Feed = () => {
           {loading && posts.length === 0 ? (
             <div className="flex flex-col gap-5">
               {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="bg-white rounded-[20px] p-5 animate-pulse">
+                <div key={i} className="bg-white rounded-[24px] p-5 animate-pulse">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-full bg-surface-2" />
                     <div className="space-y-2">
@@ -322,7 +322,7 @@ const Feed = () => {
               ))}
             </div>
           ) : posts.length === 0 ? (
-            <div className="bg-white rounded-[20px] p-10 text-center">
+            <div className="bg-white rounded-[24px] p-10 text-center">
               <p className="font-display text-xl text-ink">Nothing here yet</p>
               <p className="text-sm text-ink-3 mt-2 max-w-xs mx-auto">
                 {hashtag
@@ -335,7 +335,7 @@ const Feed = () => {
               </p>
               <button
                 onClick={() => openComposer("Photos")}
-                className="mt-5 bg-primary text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-primary-light transition-colors"
+                className="mt-5 bg-primary text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-primary-press transition-colors"
               >
                 Create a post
               </button>

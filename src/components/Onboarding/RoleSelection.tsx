@@ -94,11 +94,11 @@ const RoleSelection = ({ selectedRole, onSelectRole, onContinue }: Props) => {
     <div className="max-w-4xl mx-auto pt-8 lg:pt-16">
       {/* Header */}
       <div className="text-center mb-12">
-        <h1 className="font-heading text-[2rem] sm:text-[2.5rem] lg:text-[3rem] font-bold text-primary-dark leading-tight">
+        <h1 className="font-display text-[2rem] sm:text-[2.5rem] lg:text-[3rem] text-ink leading-tight">
           Welcome to{" "}
-          <span className="text-primary">PropertyLoop</span>
+          <em className="text-primary">PropertyLoop</em>
         </h1>
-        <p className="text-text-secondary font-body text-base mt-3 max-w-md mx-auto">
+        <p className="text-ink-2 font-body text-base mt-3 max-w-md mx-auto">
           How would you like to use the platform? Choose the option that best
           describes you.
         </p>
@@ -118,8 +118,8 @@ const RoleSelection = ({ selectedRole, onSelectRole, onContinue }: Props) => {
               transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
               className={`relative text-left rounded-[24px] p-6 border transition-all cursor-pointer ${
                 isSelected
-                  ? "bg-white/80 backdrop-blur-md border-primary shadow-[0_8px_32px_rgba(31,111,67,0.15)]"
-                  : "bg-white/50 backdrop-blur-sm border-border-light shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:bg-white/70 hover:border-border"
+                  ? "bg-white border-primary shadow-[0_8px_32px_rgba(31,111,67,0.15)]"
+                  : "bg-white border-line shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:bg-white/70 hover:border-line"
               }`}
             >
               {/* Selected indicator */}
@@ -142,28 +142,28 @@ const RoleSelection = ({ selectedRole, onSelectRole, onContinue }: Props) => {
                 className={`w-12 h-12 rounded-2xl flex items-center justify-center mb-4 transition-colors ${
                   isSelected
                     ? "bg-primary text-white shadow-lg shadow-glow/30"
-                    : "bg-bg-accent text-primary"
+                    : "bg-primary-soft text-primary"
                 }`}
               >
                 {role.icon}
               </div>
 
               {/* Content */}
-              <h3 className="font-heading font-bold text-primary-dark text-lg">
+              <h3 className="font-heading font-bold text-ink text-lg">
                 {role.title}
               </h3>
               <p className="text-primary text-xs font-medium mt-0.5">
                 {role.subtitle}
               </p>
-              <p className="text-text-secondary text-sm mt-2 leading-relaxed">
+              <p className="text-ink-2 text-sm mt-2 leading-relaxed">
                 {role.description}
               </p>
 
               {/* Feature list */}
               <div className="mt-4 flex flex-col gap-2">
                 {role.features.map((f, i) => (
-                  <div key={i} className="flex items-center gap-2 text-text-secondary">
-                    <span className={`${isSelected ? "text-primary" : "text-primary-muted"}`}>
+                  <div key={i} className="flex items-center gap-2 text-ink-2">
+                    <span className={`${isSelected ? "text-primary" : "text-ink-2"}`}>
                       {f.icon}
                     </span>
                     <span className="text-xs">{f.text}</span>
@@ -173,7 +173,7 @@ const RoleSelection = ({ selectedRole, onSelectRole, onContinue }: Props) => {
 
               {/* KYC / trade verification note */}
               {role.kycNote && (
-                <div className="mt-3.5 flex items-center gap-1.5 text-[11px] font-medium text-text-subtle">
+                <div className="mt-3.5 flex items-center gap-1.5 text-[11px] font-medium text-ink-3">
                   <Shield className="w-3 h-3" />
                   {role.kycNote}
                 </div>
@@ -192,8 +192,8 @@ const RoleSelection = ({ selectedRole, onSelectRole, onContinue }: Props) => {
           whileTap={selectedRole ? { scale: 0.98 } : {}}
           className={`flex items-center gap-2 px-10 py-3 rounded-full font-heading font-semibold text-sm transition-all ${
             selectedRole
-              ? "bg-primary text-white shadow-lg shadow-glow/40 hover:bg-primary-dark"
-              : "bg-white/40 text-text-subtle border border-border-light cursor-not-allowed"
+              ? "bg-primary text-white shadow-lg shadow-glow/40 hover:bg-stage"
+              : "bg-white/40 text-ink-3 border border-line cursor-not-allowed"
           }`}
         >
           {selectedRole ? `Continue as ${roleLabels[selectedRole]}` : "Continue"}

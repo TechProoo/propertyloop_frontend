@@ -94,7 +94,7 @@ export default function AgentLayout() {
     if (currentPage === "/agent-dashboard/settings") {
       return (
         <div className="mx-auto max-w-[760px] px-4 py-8">
-          <Link className="mb-5 inline-block text-sm font-semibold text-[#1f6f43]" to="/agent-dashboard/subscription">
+          <Link className="mb-5 inline-block text-sm font-semibold text-primary" to="/agent-dashboard/subscription">
             Back to billing
           </Link>
           <Outlet />

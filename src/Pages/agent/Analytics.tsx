@@ -62,34 +62,7 @@ export default function AgentAnalytics() {
         {stat(loading ? "-" : closed.toString(), "Deals closed", undefined, "flat")}
       </div>
 
-      <div className="mt-4 grid gap-4 items-start grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        {/* Views & leads chart (illustrative) */}
-        <Card>
-          <div className="flex items-center justify-between">
-            <h3 className="m-0 text-base font-extrabold" style={{ color: C.ink }}>Views &amp; leads</h3>
-            <div className="flex gap-4 text-xs font-semibold" style={{ color: C.ink2 }}>
-              <span><i className="inline-block w-[9px] h-[9px] rounded-[3px] mr-1.5 align-middle" style={{ background: C.primary }} />Views</span>
-              <span><i className="inline-block w-[9px] h-[9px] rounded-[3px] mr-1.5 align-middle" style={{ background: C.accent }} />Leads</span>
-            </div>
-          </div>
-          <div className="h-[200px] mt-2 relative">
-            <svg viewBox="0 0 600 200" preserveAspectRatio="none" className="w-full h-full block">
-              <defs>
-                <linearGradient id="an-g" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0" stopColor={C.primary} stopOpacity="0.2" />
-                  <stop offset="1" stopColor={C.primary} stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <path d="M0 150 L60 140 L120 148 L180 120 L240 128 L300 96 L360 104 L420 70 L480 80 L540 48 L600 56 L600 200 L0 200 Z" fill="url(#an-g)" />
-              <path d="M0 150 L60 140 L120 148 L180 120 L240 128 L300 96 L360 104 L420 70 L480 80 L540 48 L600 56" fill="none" stroke={C.primary} strokeWidth="2.5" />
-              <path d="M0 184 L60 180 L120 182 L180 172 L240 176 L300 165 L360 168 L420 158 L480 162 L540 150 L600 154" fill="none" stroke={C.accent} strokeWidth="2.5" strokeDasharray="2 5" />
-            </svg>
-          </div>
-          <p className="text-xs mt-1 mb-0" style={{ color: C.ink3 }}>
-            Trend is illustrative - connect a time-series endpoint to plot real daily figures.
-          </p>
-        </Card>
-
+      <div className="mt-4 grid gap-4 items-start grid-cols-1 lg:grid-cols-2">
         {/* Lead funnel */}
         <Card>
           <h3 className="m-0 text-base font-extrabold" style={{ color: C.ink }}>Lead funnel</h3>
@@ -107,10 +80,9 @@ export default function AgentAnalytics() {
             ))}
           </div>
         </Card>
-      </div>
 
       {/* Top performing */}
-      <Card className="mt-4">
+      <Card>
         <h3 className="m-0 text-base font-extrabold" style={{ color: C.ink }}>Top performing listings</h3>
         <div className="mt-2">
           {top.length === 0 ? (
@@ -133,6 +105,7 @@ export default function AgentAnalytics() {
           )}
         </div>
       </Card>
+      </div>
     </div>
   );
 }

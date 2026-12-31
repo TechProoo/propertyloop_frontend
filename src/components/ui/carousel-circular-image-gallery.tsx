@@ -183,7 +183,7 @@ export const ImageGallery = forwardRef<ImageGalleryHandle, ImageGalleryProps>(
               disabled={disabled}
               aria-label="Previous Image"
             >
-              <ChevronLeft className="w-5 h-5 text-primary-dark" />
+              <ChevronLeft className="w-5 h-5 text-ink" />
             </button>
 
             <button
@@ -192,7 +192,7 @@ export const ImageGallery = forwardRef<ImageGalleryHandle, ImageGalleryProps>(
               disabled={disabled}
               aria-label="Next Image"
             >
-              <ChevronRight className="w-5 h-5 text-primary-dark" />
+              <ChevronRight className="w-5 h-5 text-ink" />
             </button>
           </>
         )}

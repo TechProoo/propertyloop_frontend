@@ -64,14 +64,14 @@ export default function ListingPreview({ draft, compact = false }: { draft: Draf
       <div className={`min-w-0 flex-1 ${compact ? "py-1.5" : "px-2.5 pt-4 pb-2.5"}`}>
         <p className={`font-heading font-bold ${compact ? "text-[18px]" : "text-[24px]"} ${draft.price ? "text-primary" : "text-[#b9c2b8]"}`}>
           <RollingNaira value={draft.price} />
-          {draft.price > 0 && draft.per && <span className="text-[14px] font-medium text-[#5d655e]"> {draft.per}</span>}
+          {draft.price > 0 && draft.per && <span className="text-[14px] font-medium text-ink-3"> {draft.per}</span>}
         </p>
-        <Line text={draft.title} blank="w-4/5 h-4" className="mt-1 font-heading font-semibold text-[15.5px] leading-snug text-[#1a2120] line-clamp-2" />
+        <Line text={draft.title} blank="w-4/5 h-4" className="mt-1 font-heading font-semibold text-[15.5px] leading-snug text-ink line-clamp-2" />
         <Line
           text={draft.area}
           blank="w-1/2 h-3"
           icon
-          className="mt-1.5 flex items-center gap-1.5 text-[13.5px] text-[#5d655e]"
+          className="mt-1.5 flex items-center gap-1.5 text-[13.5px] text-ink-3"
         />
         {!compact && (
           <motion.div layout className="mt-3 flex flex-wrap gap-2 min-h-8">
@@ -84,7 +84,7 @@ export default function ListingPreview({ draft, compact = false }: { draft: Draf
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0, opacity: 0 }}
                   transition={SPRING}
-                  className="h-8 px-3 rounded-full bg-[#f1f4ee] flex items-center gap-1.5 font-heading font-semibold text-[13px] text-[#4d524f]"
+                  className="h-8 px-3 rounded-full bg-tile flex items-center gap-1.5 font-heading font-semibold text-[13px] text-ink-2"
                 >
                   <Icon className="w-3.5 h-3.5 text-primary" />
                   {text}

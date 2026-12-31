@@ -68,7 +68,7 @@ const MarketplaceSpotlight = () => {
     <section className="relative py-20 sm:py-28 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-transparent pointer-events-none" />
 
-      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="relative page">
         {/* ─── Section header ─────────────────────────────────────── */}
         <div className="flex flex-col lg:flex-row lg:items-end gap-4 lg:justify-between mb-10">
           <div className="max-w-2xl">
@@ -76,18 +76,18 @@ const MarketplaceSpotlight = () => {
               <Sparkles className="h-3 w-3" />
               New · Marketplace
             </span>
-            <h2 className="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-primary-dark tracking-tight leading-[1.1]">
+            <h2 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl text-ink tracking-tight leading-[1.1]">
               Branded storefronts
               <br />
-              <span className="text-primary">for every corner of a home.</span>
+              <em className="text-primary">for every corner of a home.</em>
             </h2>
-            <p className="mt-4 text-text-secondary text-sm sm:text-base max-w-xl">
+            <p className="mt-4 text-ink-2 text-sm sm:text-base max-w-xl">
               Furniture, materials, lighting, smart home — each vendor runs their own storefront on PropertyLoop. Checkout, delivery and buyer protection are handled by us.
             </p>
           </div>
           <Link
             to="/marketplace"
-            className="shrink-0 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary-dark text-white text-sm font-bold hover:bg-black transition-colors self-start lg:self-auto"
+            className="shrink-0 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-stage text-white text-sm font-bold hover:bg-black transition-colors self-start lg:self-auto"
           >
             Visit the marketplace
             <ArrowRight className="h-4 w-4" />
@@ -100,7 +100,7 @@ const MarketplaceSpotlight = () => {
             <Link
               key={s.slug}
               to={`/store/${s.slug}`}
-              className="group relative overflow-hidden rounded-3xl shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300"
+              className="group relative overflow-hidden rounded-[28px] shadow-[0_6px_24px_rgba(0,0,0,0.08)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300"
               style={{ backgroundColor: s.accent }}
             >
               <div
@@ -163,21 +163,21 @@ const MarketplaceSpotlight = () => {
         </div>
 
         {/* ─── Secondary row: vendors CTA ─────────────────────────── */}
-        <div className="mt-10 rounded-3xl bg-white/80 border border-border-light px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center gap-5">
+        <div className="mt-10 rounded-[28px] bg-tile px-6 lg:px-8 py-6 flex flex-col sm:flex-row sm:items-center gap-5">
           <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
             <Store className="h-6 w-6" />
           </span>
           <div className="flex-1 min-w-0">
-            <p className="font-heading font-bold text-primary-dark text-base">
+            <p className="font-heading font-bold text-ink text-base">
               Have products to sell? Open your store in minutes.
             </p>
-            <p className="text-text-secondary text-sm mt-0.5">
+            <p className="text-ink-2 text-sm mt-0.5">
               Keep your brand. Your URL, your prices, your inventory. We handle checkout and only earn when you earn.
             </p>
           </div>
           <Link
             to="/onboarding?role=vendor"
-            className="shrink-0 h-10 px-5 rounded-full bg-primary-dark text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-black transition-colors"
+            className="shrink-0 h-10 px-5 rounded-full bg-stage text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-black transition-colors"
           >
             Start selling
             <ArrowRight className="h-3.5 w-3.5" />

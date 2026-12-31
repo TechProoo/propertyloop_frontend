@@ -14,7 +14,7 @@ export default function RateItem({ orderNumber, productId, name, given }: { orde
     return (
       <p className="mt-2 flex items-center gap-1 text-xs font-semibold text-primary">
         You rated this {saved}
-        <Star className="h-3.5 w-3.5 text-[#F5A623] fill-[#F5A623]" />
+        <Star className="h-3.5 w-3.5 text-accent fill-accent" />
       </p>
     );
   }
@@ -34,7 +34,7 @@ export default function RateItem({ orderNumber, productId, name, given }: { orde
 
   return (
     <div className="mt-2">
-      {!rating && <p className="text-xs text-text-secondary">How was it?</p>}
+      {!rating && <p className="text-xs text-ink-2">How was it?</p>}
       <div role="radiogroup" aria-label={`Rate ${name}`} className="flex items-center -ml-1.5">
         {[1, 2, 3, 4, 5].map((n) => (
           <button
@@ -46,7 +46,7 @@ export default function RateItem({ orderNumber, productId, name, given }: { orde
             onClick={() => setRating(n)}
             className="p-1 sm:p-1.5"
           >
-            <Star className={`h-6 w-6 transition-colors ${n <= rating ? "text-[#F5A623] fill-[#F5A623]" : "text-[#cfd8cb]"}`} />
+            <Star className={`h-6 w-6 transition-colors ${n <= rating ? "text-accent fill-accent" : "text-[#cfd8cb]"}`} />
           </button>
         ))}
       </div>
@@ -59,13 +59,13 @@ export default function RateItem({ orderNumber, productId, name, given }: { orde
             rows={2}
             aria-label="Your review"
             placeholder="Tell other buyers about it (optional)"
-            className="w-full rounded-xl border border-border-light px-3.5 py-2.5 text-sm text-primary-dark focus:outline-none focus:border-primary"
+            className="w-full rounded-xl border border-line px-3.5 py-2.5 text-sm text-ink focus:outline-none focus:border-primary"
           />
           <div className="flex flex-wrap items-center gap-3">
-            <button type="button" onClick={send} disabled={busy} className="h-10 px-5 rounded-full bg-primary-dark text-white text-sm font-bold disabled:opacity-60">
+            <button type="button" onClick={send} disabled={busy} className="h-10 px-5 rounded-full bg-stage text-white text-sm font-bold disabled:opacity-60">
               {busy ? "Sending…" : "Send rating"}
             </button>
-            <span className="text-xs text-text-secondary">Shown with your first name.</span>
+            <span className="text-xs text-ink-2">Shown with your first name.</span>
           </div>
         </div>
       )}

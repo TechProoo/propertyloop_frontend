@@ -173,7 +173,7 @@ const ServiceLoop = () => {
   return (
     <section
       ref={sectionRef}
-      className="w-full px-6 md:px-12 lg:px-20 py-10 sm:py-14 lg:py-28 bg-bg"
+      className="w-full gutter py-10 sm:py-14 lg:py-28 bg-tile"
     >
       <div className="max-w-7xl mx-auto">
        <div className="rounded-[32px] bg-gradient-to-b from-[#eef3ee] to-bg px-5 sm:px-10 lg:px-16 py-8 sm:py-10 lg:py-16">
@@ -188,13 +188,13 @@ const ServiceLoop = () => {
             </p>
             <h2
               data-sl-heading
-              className="font-heading text-[2rem] sm:text-[2.5rem] lg:text-[3rem] leading-[1.1] font-bold text-primary-dark tracking-tight"
+              className="font-display text-[2rem] sm:text-[2.5rem] lg:text-[3rem] leading-[1.1] text-ink tracking-tight"
             >
-              Verified Home <span className="text-primary">Services</span>
+              Verified Home <em className="text-primary">Services</em>
             </h2>
             <p
               data-sl-subtitle
-              className="text-text-secondary text-sm leading-relaxed mt-3 max-w-lg"
+              className="text-ink-2 text-sm leading-relaxed mt-3 max-w-lg"
             >
               Book trusted, KYC-verified vendors for any home service. Connect
               with professionals you can trust for plumbing, electrical,
@@ -203,7 +203,7 @@ const ServiceLoop = () => {
           </div>
           <AuthGate
             href="/services"
-            className="shrink-0 h-10 px-6 rounded-full border border-border bg-white/80 backdrop-blur-sm text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 inline-flex items-center"
+            className="shrink-0 h-10 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 inline-flex items-center"
           >
             <span data-sl-viewall>Browse all vendors</span>
           </AuthGate>
@@ -215,7 +215,7 @@ const ServiceLoop = () => {
             <button
               key={i}
               data-sl-pill
-              className="flex items-center gap-2.5 px-5 py-3 rounded-full bg-white border border-border-light text-primary-dark text-[15px] font-semibold hover:border-primary transition-all duration-300"
+              className="flex items-center gap-2.5 px-5 py-3 rounded-full bg-white border border-line text-ink text-[15px] font-semibold hover:border-primary transition-all duration-300"
             >
               <span className="text-primary">{cat.icon}</span>
               {cat.label}
@@ -229,7 +229,7 @@ const ServiceLoop = () => {
             {[1, 2, 3].map((i) => (
               <div
                 key={i}
-                className="h-80 bg-linear-to-br from-white/40 to-white/20 rounded-[20px] animate-pulse"
+                className="h-80 bg-linear-to-br from-white/40 to-white/20 rounded-[24px] animate-pulse"
               />
             ))}
           </div>
@@ -238,15 +238,15 @@ const ServiceLoop = () => {
             <div className="w-20 h-20 rounded-full bg-red-50 flex items-center justify-center mb-4">
               <WifiOff className="w-8 h-8 text-red-400" />
             </div>
-            <h3 className="font-heading font-bold text-primary-dark text-lg">
+            <h3 className="font-heading font-bold text-ink text-lg">
               Couldn’t load vendors
             </h3>
-            <p className="text-text-secondary text-sm mt-2 max-w-sm">
+            <p className="text-ink-2 text-sm mt-2 max-w-sm">
               Check your internet connection and try again.
             </p>
             <button
               onClick={loadVendors}
-              className="mt-6 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+              className="mt-6 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center gap-2"
             >
               <RotateCcw className="w-4 h-4" /> Try Again
             </button>
@@ -256,16 +256,16 @@ const ServiceLoop = () => {
             <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-4">
               <Wrench className="w-8 h-8 text-primary/50" />
             </div>
-            <h3 className="font-heading font-bold text-primary-dark text-lg">
+            <h3 className="font-heading font-bold text-ink text-lg">
               Quality Vendors Coming Soon
             </h3>
-            <p className="text-text-secondary text-sm mt-2 max-w-sm">
+            <p className="text-ink-2 text-sm mt-2 max-w-sm">
               We're onboarding verified vendors. Browse our full services
               catalog to see what's available.
             </p>
             <Link
               to="/services"
-              className="mt-6 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center"
+              className="mt-6 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center"
             >
               Browse All Services
             </Link>
@@ -277,24 +277,24 @@ const ServiceLoop = () => {
                 key={vendor.id}
                 href={`/vendor/${vendor.id}`}
                 data-sl-card
-                className="group relative bg-white border border-border-light rounded-[24px] p-[18px] shadow-[0_2px_14px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.09)] hover:-translate-y-1 transition-all duration-300 block"
+                className="group relative bg-white border border-line rounded-[24px] p-[18px] shadow-[0_2px_14px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.09)] hover:-translate-y-1 transition-all duration-300 block"
               >
                 {/* Tag + arrow over the logo box */}
-                <span className="absolute top-7 left-7 z-10 px-3.5 py-1.5 rounded-full bg-white border border-border-light text-primary-dark text-[13px] font-bold">
+                <span className="absolute top-7 left-7 z-10 px-3.5 py-1.5 rounded-full bg-white border border-line text-ink text-[13px] font-bold">
                   {vendor.category || "Service"}
                 </span>
                 <div
                   className={`absolute top-7 right-7 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-300 ${
                     i % 3 === 1
-                      ? "bg-primary hover:bg-primary-dark"
-                      : "bg-[#1a2120] group-hover:bg-primary"
+                      ? "bg-primary hover:bg-stage"
+                      : "bg-ink group-hover:bg-primary"
                   }`}
                 >
                   <ArrowUpRight className="w-4 h-4 text-white" />
                 </div>
 
                 {/* Logo / banner box */}
-                <div className="h-[150px] rounded-2xl bg-bg-accent overflow-hidden relative flex items-center justify-center">
+                <div className="h-[150px] rounded-2xl bg-primary-soft overflow-hidden relative flex items-center justify-center">
                   {vendor.bannerImage ? (
                     <img
                       src={vendor.bannerImage}
@@ -316,12 +316,12 @@ const ServiceLoop = () => {
                       />
                     </>
                   ) : (
-                    <Wrench className="w-12 h-12 text-text-subtle/40" />
+                    <Wrench className="w-12 h-12 text-ink-3/40" />
                   )}
                 </div>
 
                 {/* Meta row - avatar + name */}
-                <div className="mt-3.5 bg-bg-accent rounded-2xl p-4 flex items-center gap-3">
+                <div className="mt-3.5 bg-primary-soft rounded-2xl p-4 flex items-center gap-3">
                   <img
                     src={vendor.avatarUrl || FallbackImg}
                     alt=""
@@ -330,7 +330,7 @@ const ServiceLoop = () => {
                     }}
                     className="w-10 h-10 rounded-full object-cover border-2 border-white shrink-0"
                   />
-                  <h4 className="font-heading font-bold text-primary-dark text-[15px] truncate flex-1 min-w-0">
+                  <h4 className="font-heading font-bold text-ink text-[15px] truncate flex-1 min-w-0">
                     {vendor.name}
                   </h4>
                   {vendor.verified && (
@@ -340,10 +340,10 @@ const ServiceLoop = () => {
 
                 {/* Jobs / price row */}
                 <div className="flex items-center justify-between mt-3.5 px-1 pb-1">
-                  <span className="text-text-subtle text-sm">
+                  <span className="text-ink-3 text-sm">
                     {vendor.jobsCount} jobs
                   </span>
-                  <span className="font-heading font-bold text-primary-dark text-[15px]">
+                  <span className="font-heading font-bold text-ink text-[15px]">
                     {vendor.priceLabel || "From ₦15,000"}
                   </span>
                 </div>
@@ -355,23 +355,23 @@ const ServiceLoop = () => {
         {/* Trust strip */}
         <div
           data-sl-banner
-          className="mt-11 bg-white border border-border-light rounded-[24px] px-6 sm:px-9 py-7 flex flex-col sm:flex-row items-center gap-6 shadow-[0_2px_14px_rgba(0,0,0,0.04)]"
+          className="mt-11 bg-white border border-line rounded-[24px] px-6 sm:px-9 py-7 flex flex-col sm:flex-row items-center gap-6 shadow-[0_2px_14px_rgba(0,0,0,0.04)]"
         >
           <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0 text-primary">
             <Shield className="w-7 h-7" />
           </div>
           <div className="flex-1 text-center sm:text-left">
-            <h3 className="font-heading font-bold text-primary-dark text-lg">
+            <h3 className="font-heading font-bold text-ink text-lg">
               KYC-verified, trusted vendors
             </h3>
-            <p className="text-text-secondary text-sm mt-1 leading-relaxed">
+            <p className="text-ink-2 text-sm mt-1 leading-relaxed">
               Every vendor is identity-verified and rated by the community.
               Browse, message, and book directly - no middlemen.
             </p>
           </div>
           <Link
             to="/how-it-works"
-            className="shrink-0 h-12 px-7 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors duration-300 inline-flex items-center"
+            className="shrink-0 h-12 px-7 rounded-full bg-primary text-white text-sm font-semibold hover:bg-stage transition-colors duration-300 inline-flex items-center"
           >
             Learn how it works
           </Link>

@@ -596,7 +596,7 @@ const AgentDashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb] flex">
+    <div className="min-h-screen bg-white flex">
       {/* ─── Sidebar (Desktop) ─── */}
       <motion.aside
         initial={false}
@@ -834,15 +834,15 @@ const AgentDashboard = () => {
           <div className="flex items-center gap-4">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden w-9 h-9 rounded-xl bg-white/60 backdrop-blur-sm border border-white/40 flex items-center justify-center text-primary-dark hover:bg-primary hover:text-white transition-all shadow-sm"
+              className="lg:hidden w-9 h-9 rounded-xl bg-white border border-line flex items-center justify-center text-ink hover:bg-primary hover:text-white transition-all shadow-sm"
             >
               <Menu className="w-4 h-4" />
             </button>
             <div>
-              <h1 className="font-heading font-bold text-primary-dark text-lg">
+              <h1 className="font-heading font-bold text-ink text-lg">
                 {navItems.find((n) => n.id === activeNav)?.label || "Overview"}
               </h1>
-              <p className="text-text-subtle text-xs">
+              <p className="text-ink-3 text-xs">
                 {agent.agency} · {agent.location}
               </p>
             </div>
@@ -851,7 +851,7 @@ const AgentDashboard = () => {
             <Link
               to="/add-property"
               data-tour="add-listing"
-              className="hidden sm:inline-flex items-center gap-2 h-9 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors shadow-lg shadow-glow/30"
+              className="hidden sm:inline-flex items-center gap-2 h-9 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors shadow-lg shadow-glow/30"
             >
               <PlusCircle className="w-3.5 h-3.5" />
               Add Listing
@@ -860,7 +860,7 @@ const AgentDashboard = () => {
               <button
                 onClick={() => setNotifOpen((o) => !o)}
                 aria-label="Notifications"
-                className="relative w-9 h-9 rounded-xl bg-white/60 backdrop-blur-sm border border-white/40 flex items-center justify-center text-text-secondary hover:bg-white transition-all shadow-sm"
+                className="relative w-9 h-9 rounded-xl bg-white border border-line flex items-center justify-center text-ink-2 hover:bg-white transition-all shadow-sm"
               >
                 <Bell className="w-4 h-4" />
                 {unreadNotifCount > 0 && (
@@ -877,9 +877,9 @@ const AgentDashboard = () => {
                     className="fixed inset-0 z-40"
                     onClick={() => setNotifOpen(false)}
                   />
-                  <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-border-light bg-white shadow-xl shadow-black/5 z-50 overflow-hidden">
-                    <div className="flex items-center justify-between px-4 py-3 border-b border-border-light">
-                      <p className="font-heading font-bold text-primary-dark text-sm">
+                  <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-line bg-white shadow-xl shadow-black/5 z-50 overflow-hidden">
+                    <div className="flex items-center justify-between px-4 py-3 border-b border-line">
+                      <p className="font-heading font-bold text-ink text-sm">
                         Notifications
                       </p>
                       {unreadNotifCount > 0 && (
@@ -893,7 +893,7 @@ const AgentDashboard = () => {
                     </div>
                     <div className="max-h-96 overflow-y-auto">
                       {notifications.length === 0 ? (
-                        <div className="px-4 py-10 text-center text-text-subtle text-xs">
+                        <div className="px-4 py-10 text-center text-ink-3 text-xs">
                           You're all caught up 🎉
                         </div>
                       ) : (
@@ -907,7 +907,7 @@ const AgentDashboard = () => {
                                 n.onClick();
                                 setNotifOpen(false);
                               }}
-                              className={`w-full flex items-start gap-3 px-4 py-3 text-left border-b border-border-light/60 last:border-0 hover:bg-bg-accent/60 transition-colors ${
+                              className={`w-full flex items-start gap-3 px-4 py-3 text-left border-b border-line last:border-0 hover:bg-primary-soft/60 transition-colors ${
                                 isUnread ? "bg-primary/5" : ""
                               }`}
                             >
@@ -916,14 +916,14 @@ const AgentDashboard = () => {
                               </span>
                               <span className="flex-1 min-w-0">
                                 <span className="flex items-center gap-2">
-                                  <span className="font-heading font-semibold text-primary-dark text-xs truncate">
+                                  <span className="font-heading font-semibold text-ink text-xs truncate">
                                     {n.title}
                                   </span>
                                   {isUnread && (
                                     <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                                   )}
                                 </span>
-                                <span className="block text-text-subtle text-[11px] mt-0.5 leading-snug">
+                                <span className="block text-ink-3 text-[11px] mt-0.5 leading-snug">
                                   {n.desc}
                                 </span>
                               </span>
@@ -1005,10 +1005,10 @@ const AgentDashboard = () => {
                 <>
                   {/* Welcome */}
                   <div className="mb-6">
-                    <h2 className="font-heading text-[1.3rem] sm:text-[1.6rem] font-bold text-primary-dark">
+                    <h2 className="font-heading text-[1.3rem] sm:text-[1.6rem] font-bold text-ink">
                       Welcome back, {agent.name.split(" ")[0]}
                     </h2>
-                    <p className="text-text-secondary text-sm mt-1">
+                    <p className="text-ink-2 text-sm mt-1">
                       Here's your performance overview
                     </p>
                   </div>
@@ -1021,17 +1021,17 @@ const AgentDashboard = () => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.05, duration: 0.3, ease }}
-                        className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
+                        className="bg-tile rounded-[24px] p-5 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
                       >
                         <div
                           className={`w-10 h-10 rounded-2xl ${s.bg} flex items-center justify-center ${s.color} mb-3`}
                         >
                           {s.icon}
                         </div>
-                        <p className="font-heading font-bold text-primary-dark text-xl">
+                        <p className="font-heading font-bold text-ink text-xl">
                           {s.value}
                         </p>
-                        <p className="text-text-secondary text-xs mt-0.5">
+                        <p className="text-ink-2 text-xs mt-0.5">
                           {s.label}
                         </p>
                         <p className="text-primary text-[11px] font-medium mt-1 flex items-center gap-1">
@@ -1047,9 +1047,9 @@ const AgentDashboard = () => {
                     {/* Left */}
                     <div className="flex-1 min-w-0 flex flex-col gap-6">
                       {/* My Listings */}
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                      <div className="bg-tile rounded-[24px] overflow-hidden">
                         <div className="px-6 py-5 border-b border-white/30 flex items-center justify-between">
-                          <h3 className="font-heading font-bold text-primary-dark text-base">
+                          <h3 className="font-heading font-bold text-ink text-base">
                             My Listings
                           </h3>
                           <Link
@@ -1071,7 +1071,7 @@ const AgentDashboard = () => {
                             .map((listing) => (
                               <div
                                 key={listing.id}
-                                className="group flex gap-4 bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                                className="group flex gap-4 bg-tile rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
                               >
                                 <Link
                                   to={`/property/${listing.id}`}
@@ -1090,17 +1090,17 @@ const AgentDashboard = () => {
                                     </span>
                                   </div>
                                   <div className="flex-1 min-w-0 py-0.5">
-                                    <p className="font-heading font-bold text-primary-dark text-sm">
+                                    <p className="font-heading font-bold text-ink text-sm">
                                       {listing.priceLabel}
                                     </p>
-                                    <p className="font-heading font-semibold text-primary-dark text-xs leading-snug mt-0.5 truncate">
+                                    <p className="font-heading font-semibold text-ink text-xs leading-snug mt-0.5 truncate">
                                       {listing.title}
                                     </p>
-                                    <p className="text-text-secondary text-[11px] mt-0.5 flex items-center gap-1">
+                                    <p className="text-ink-2 text-[11px] mt-0.5 flex items-center gap-1">
                                       <MapPin className="w-3 h-3" />
                                       {listing.location}
                                     </p>
-                                    <div className="flex items-center gap-3 text-text-secondary text-[11px] mt-1.5">
+                                    <div className="flex items-center gap-3 text-ink-2 text-[11px] mt-1.5">
                                       <span className="flex items-center gap-1">
                                         <Bed className="w-3 h-3" />
                                         {listing.beds}
@@ -1140,13 +1140,13 @@ const AgentDashboard = () => {
                                         listing.status === "ACTIVE"
                                           ? "white"
                                           : listing.status === "PENDING_REVIEW"
-                                            ? "#F5A623"
+                                            ? "#b9842c"
                                             : "#6B7280",
                                       borderColor:
                                         listing.status === "ACTIVE"
                                           ? "hsl(142,71%,45%)"
                                           : listing.status === "PENDING_REVIEW"
-                                            ? "#F5A623"
+                                            ? "#b9842c"
                                             : "#E5E7EB",
                                     }}
                                   >
@@ -1183,7 +1183,7 @@ const AgentDashboard = () => {
                             ))}
                           {agentListings.length === 0 && (
                             <div className="text-center py-8">
-                              <p className="text-text-secondary text-sm">
+                              <p className="text-ink-2 text-sm">
                                 No listings yet
                               </p>
                               <Link
@@ -1202,9 +1202,9 @@ const AgentDashboard = () => {
                       {agentListings.filter(
                         (l) => l.status === "SOLD" || l.status === "RENTED",
                       ).length > 0 && (
-                        <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                        <div className="bg-tile rounded-[24px] overflow-hidden">
                           <div className="px-6 py-5 border-b border-white/30">
-                            <h3 className="font-heading font-bold text-primary-dark text-base">
+                            <h3 className="font-heading font-bold text-ink text-base">
                               Property Logbook
                             </h3>
                           </div>
@@ -1217,7 +1217,7 @@ const AgentDashboard = () => {
                               .map((listing) => (
                                 <div
                                   key={listing.id}
-                                  className="flex items-center gap-3 bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] transition-all"
+                                  className="flex items-center gap-3 bg-tile rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] transition-all"
                                 >
                                   <img
                                     src={listing.coverImage}
@@ -1225,10 +1225,10 @@ const AgentDashboard = () => {
                                     className="w-16 h-16 rounded-lg object-cover shrink-0"
                                   />
                                   <div className="flex-1 min-w-0">
-                                    <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                                    <p className="font-heading font-bold text-ink text-sm truncate">
                                       {listing.title}
                                     </p>
-                                    <p className="text-text-secondary text-xs mt-0.5">
+                                    <p className="text-ink-2 text-xs mt-0.5">
                                       {listing.location}
                                     </p>
                                     <span
@@ -1253,7 +1253,7 @@ const AgentDashboard = () => {
                     {/* Right */}
                     <div className="xl:w-90 shrink-0 flex flex-col gap-6">
                       {/* Performance */}
-                      <div className="bg-primary rounded-[20px] p-6 text-white">
+                      <div className="bg-primary rounded-[24px] p-6 text-white">
                         <h3 className="font-heading font-bold text-base mb-4">
                           Performance
                         </h3>
@@ -1263,7 +1263,7 @@ const AgentDashboard = () => {
                               Rating
                             </span>
                             <div className="flex items-center gap-1.5">
-                              <Star className="w-4 h-4 text-[#F5A623] fill-[#F5A623]" />
+                              <Star className="w-4 h-4 text-accent fill-accent" />
                               <span className="font-heading font-bold">
                                 {agent.rating}
                               </span>
@@ -1300,35 +1300,35 @@ const AgentDashboard = () => {
                       </div>
 
                       {/* Quick Actions */}
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
-                        <h3 className="font-heading font-bold text-primary-dark text-sm mb-4">
+                      <div className="bg-tile rounded-[24px] p-6">
+                        <h3 className="font-heading font-bold text-ink text-sm mb-4">
                           Quick Actions
                         </h3>
                         <div className="flex flex-col gap-2.5">
                           <Link
                             to="/add-property"
-                            className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 hover:border-primary hover:bg-white/80 hover:-translate-y-0.5 transition-all duration-200"
+                            className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl bg-white border border-line hover:border-primary hover:bg-white/80 hover:-translate-y-0.5 transition-all duration-200"
                           >
                             <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
                               <PlusCircle className="w-4 h-4" />
                             </div>
-                            <span className="flex-1 font-heading font-medium text-primary-dark text-sm text-left">
+                            <span className="flex-1 font-heading font-medium text-ink text-sm text-left">
                               Add New Listing
                             </span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-text-subtle" />
+                            <ArrowUpRight className="w-3.5 h-3.5 text-ink-3" />
                           </Link>
                           <button
                             type="button"
                             onClick={() => setActiveNav("settings")}
-                            className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 hover:border-primary hover:bg-white/80 hover:-translate-y-0.5 transition-all duration-200"
+                            className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl bg-white border border-line hover:border-primary hover:bg-white/80 hover:-translate-y-0.5 transition-all duration-200"
                           >
                             <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
                               <Briefcase className="w-4 h-4" />
                             </div>
-                            <span className="flex-1 font-heading font-medium text-primary-dark text-sm text-left">
+                            <span className="flex-1 font-heading font-medium text-ink text-sm text-left">
                               Edit Agent Profile
                             </span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-text-subtle" />
+                            <ArrowUpRight className="w-3.5 h-3.5 text-ink-3" />
                           </button>
                         </div>
                       </div>
@@ -1346,9 +1346,9 @@ const AgentDashboard = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease }}
             >
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+              <div className="bg-tile rounded-[24px] overflow-hidden">
                 <div className="px-6 py-5 border-b border-white/30 flex items-center justify-between">
-                  <h2 className="font-heading font-bold text-primary-dark text-base">
+                  <h2 className="font-heading font-bold text-ink text-base">
                     My Listings (
                     {
                       agentListings.filter(
@@ -1360,7 +1360,7 @@ const AgentDashboard = () => {
                   </h2>
                   <Link
                     to="/add-property"
-                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors shadow-sm"
+                    className="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors shadow-sm"
                   >
                     <PlusCircle className="w-3.5 h-3.5" /> Add Listing
                   </Link>
@@ -1375,12 +1375,12 @@ const AgentDashboard = () => {
                         idx === 0 ? "Under Review" : "Approved";
                       const reviewBadge =
                         reviewStatus === "Under Review"
-                          ? "bg-[#FFF8ED] text-[#F5A623]"
+                          ? "bg-[#FFF8ED] text-accent"
                           : "bg-primary/10 text-primary";
                       return (
                         <div
                           key={listing.id}
-                          className="group bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl overflow-hidden hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col relative"
+                          className="group bg-tile rounded-2xl overflow-hidden hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col relative"
                         >
                           <Link
                             to={`/property/${listing.id}`}
@@ -1408,17 +1408,17 @@ const AgentDashboard = () => {
                               </span>
                             </div>
                             <div className="p-3">
-                              <p className="font-heading font-bold text-primary-dark text-sm">
+                              <p className="font-heading font-bold text-ink text-sm">
                                 {listing.priceLabel}
                               </p>
-                              <p className="text-primary-dark text-xs leading-snug mt-0.5 truncate">
+                              <p className="text-ink text-xs leading-snug mt-0.5 truncate">
                                 {listing.title}
                               </p>
-                              <p className="text-text-secondary text-xs mt-1 flex items-center gap-1">
+                              <p className="text-ink-2 text-xs mt-1 flex items-center gap-1">
                                 <MapPin className="w-3 h-3" />{" "}
                                 {listing.location}
                               </p>
-                              <div className="flex items-center gap-3 text-text-secondary text-[11px] mt-1.5">
+                              <div className="flex items-center gap-3 text-ink-2 text-[11px] mt-1.5">
                                 <span className="flex items-center gap-1">
                                   <Bed className="w-3 h-3" /> {listing.beds}
                                 </span>
@@ -1431,10 +1431,10 @@ const AgentDashboard = () => {
                                 </span>
                               </div>
                               <div className="flex items-center gap-2 mt-2 text-[11px]">
-                                <span className="flex items-center gap-1 text-text-secondary">
+                                <span className="flex items-center gap-1 text-ink-2">
                                   <Eye className="w-3 h-3" /> 142 views
                                 </span>
-                                <span className="flex items-center gap-1 text-text-secondary">
+                                <span className="flex items-center gap-1 text-ink-2">
                                   <Users className="w-3 h-3" /> 8 leads
                                 </span>
                                 <span
@@ -1474,13 +1474,13 @@ const AgentDashboard = () => {
                                   listing.status === "ACTIVE"
                                     ? "white"
                                     : listing.status === "PENDING_REVIEW"
-                                      ? "#F5A623"
+                                      ? "#b9842c"
                                       : "#6B7280",
                                 borderColor:
                                   listing.status === "ACTIVE"
                                     ? "hsl(142,71%,45%)"
                                     : listing.status === "PENDING_REVIEW"
-                                      ? "#F5A623"
+                                      ? "#b9842c"
                                       : "#E5E7EB",
                               }}
                             >
@@ -1511,7 +1511,7 @@ const AgentDashboard = () => {
                             )}
                             <button
                               onClick={() => openEdit(listing)}
-                              className="flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[10px] font-medium border border-border-light bg-white text-text-secondary hover:text-primary hover:border-primary transition-all"
+                              className="flex items-center justify-center gap-1 px-2 py-1 rounded-lg text-[10px] font-medium border border-line bg-white text-ink-2 hover:text-primary hover:border-primary transition-all"
                             >
                               <Pencil className="w-3 h-3" />
                               Edit
@@ -1519,13 +1519,13 @@ const AgentDashboard = () => {
                             <button
                               onClick={() => openLogbook(listing)}
                               title="Logbook"
-                              className="flex items-center justify-center px-2 py-1 rounded-lg text-[10px] font-medium border border-border-light bg-white text-text-secondary hover:text-primary hover:border-primary transition-all"
+                              className="flex items-center justify-center px-2 py-1 rounded-lg text-[10px] font-medium border border-line bg-white text-ink-2 hover:text-primary hover:border-primary transition-all"
                             >
                               <Wrench className="w-3 h-3" />
                             </button>
                             <button
                               onClick={() => deleteListing(listing.id)}
-                              className="flex items-center justify-center px-2 py-1 rounded-lg text-[10px] font-medium border border-border-light bg-white text-red-400 hover:text-red-600 hover:border-red-300 transition-all"
+                              className="flex items-center justify-center px-2 py-1 rounded-lg text-[10px] font-medium border border-line bg-white text-red-400 hover:text-red-600 hover:border-red-300 transition-all"
                             >
                               <Trash2 className="w-3 h-3" />
                             </button>
@@ -1536,16 +1536,16 @@ const AgentDashboard = () => {
                 </div>
                 {agentListings.length === 0 && (
                   <div className="text-center py-16">
-                    <Home className="w-12 h-12 text-text-subtle mx-auto mb-3" />
-                    <p className="text-primary-dark font-heading font-bold text-base">
+                    <Home className="w-12 h-12 text-ink-3 mx-auto mb-3" />
+                    <p className="text-ink font-heading font-bold text-base">
                       No listings yet
                     </p>
-                    <p className="text-text-secondary text-sm mt-1">
+                    <p className="text-ink-2 text-sm mt-1">
                       Add your first property listing
                     </p>
                     <Link
                       to="/add-property"
-                      className="mt-4 inline-flex items-center gap-2 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors"
+                      className="mt-4 inline-flex items-center gap-2 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors"
                     >
                       <PlusCircle className="w-4 h-4" /> Add Listing
                     </Link>
@@ -1568,17 +1568,17 @@ const AgentDashboard = () => {
                 {stats.map((s, i) => (
                   <div
                     key={i}
-                    className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5"
+                    className="bg-tile rounded-[24px] p-5"
                   >
                     <div
                       className={`w-10 h-10 rounded-2xl ${s.bg} flex items-center justify-center ${s.color} mb-3`}
                     >
                       {s.icon}
                     </div>
-                    <p className="font-heading font-bold text-primary-dark text-xl">
+                    <p className="font-heading font-bold text-ink text-xl">
                       {s.value}
                     </p>
-                    <p className="text-text-secondary text-xs mt-0.5">
+                    <p className="text-ink-2 text-xs mt-0.5">
                       {s.label}
                     </p>
                     <p className="text-primary text-[11px] font-medium mt-1 flex items-center gap-1">
@@ -1590,8 +1590,8 @@ const AgentDashboard = () => {
 
               <div className="flex flex-col xl:flex-row gap-6">
                 {/* Performance Breakdown */}
-                <div className="flex-1 bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
-                  <h3 className="font-heading font-bold text-primary-dark text-base mb-5">
+                <div className="flex-1 bg-tile rounded-[24px] p-6">
+                  <h3 className="font-heading font-bold text-ink text-base mb-5">
                     Performance Overview
                   </h3>
                   <div className="flex flex-col gap-4">
@@ -1633,14 +1633,14 @@ const AgentDashboard = () => {
                         key={i}
                         className="flex items-center justify-between py-2 border-b border-white/20 last:border-0"
                       >
-                        <span className="text-text-secondary text-sm">
+                        <span className="text-ink-2 text-sm">
                           {item.label}
                         </span>
                         <div className="flex items-center gap-3">
-                          <span className="font-heading font-bold text-primary-dark text-sm">
+                          <span className="font-heading font-bold text-ink text-sm">
                             {item.value}
                           </span>
-                          <span className="text-text-secondary text-xs">
+                          <span className="text-ink-2 text-xs">
                             {item.sub}
                           </span>
                         </div>
@@ -1650,8 +1650,8 @@ const AgentDashboard = () => {
                 </div>
 
                 {/* Lead Funnel */}
-                <div className="xl:w-90 shrink-0 bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
-                  <h3 className="font-heading font-bold text-primary-dark text-base mb-5">
+                <div className="xl:w-90 shrink-0 bg-tile rounded-[24px] p-6">
+                  <h3 className="font-heading font-bold text-ink text-base mb-5">
                     Lead Funnel
                   </h3>
                   <div className="flex flex-col gap-3">
@@ -1673,7 +1673,7 @@ const AgentDashboard = () => {
                           pct: Math.round(
                             (Math.max(0, pending) / totalLeads) * 100,
                           ),
-                          color: "bg-[#F5A623]",
+                          color: "bg-accent",
                         },
                         {
                           source: "Converted",
@@ -1685,14 +1685,14 @@ const AgentDashboard = () => {
                     })().map((item, i) => (
                       <div key={i}>
                         <div className="flex items-center justify-between mb-1.5">
-                          <span className="text-sm text-primary-dark font-medium">
+                          <span className="text-sm text-ink font-medium">
                             {item.source}
                           </span>
-                          <span className="text-xs text-text-secondary">
+                          <span className="text-xs text-ink-2">
                             {item.count} leads ({item.pct}%)
                           </span>
                         </div>
-                        <div className="h-2 rounded-full bg-white/50 overflow-hidden">
+                        <div className="h-2 rounded-full bg-white overflow-hidden">
                           <div
                             className={`h-full rounded-full ${item.color}`}
                             style={{ width: `${item.pct}%` }}
@@ -1716,14 +1716,14 @@ const AgentDashboard = () => {
               transition={{ duration: 0.35, ease }}
               className="flex-1 min-w-0"
             >
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+              <div className="bg-tile rounded-[24px] overflow-hidden">
                 {/* Header */}
-                <div className="px-6 py-5 border-b border-border-light flex items-center justify-between">
+                <div className="px-6 py-5 border-b border-line flex items-center justify-between">
                   <div>
-                    <h2 className="font-heading font-bold text-primary-dark text-lg">
+                    <h2 className="font-heading font-bold text-ink text-lg">
                       Viewings
                     </h2>
-                    <p className="text-text-secondary text-xs mt-0.5">
+                    <p className="text-ink-2 text-xs mt-0.5">
                       Property inspection requests from buyers
                     </p>
                   </div>
@@ -1749,7 +1749,7 @@ const AgentDashboard = () => {
                       className={`shrink-0 px-4 py-1.5 rounded-full text-xs font-medium border transition-all ${
                         viewingFilter === f
                           ? "bg-primary text-white border-primary"
-                          : "bg-white/80 text-primary-dark border-border-light hover:border-primary"
+                          : "bg-white text-ink border-line hover:border-primary"
                       }`}
                     >
                       {f === "ALL"
@@ -1768,7 +1768,7 @@ const AgentDashboard = () => {
 
                 {/* List */}
                 {viewingsLoading ? (
-                  <div className="px-6 py-12 text-center text-text-secondary text-sm">
+                  <div className="px-6 py-12 text-center text-ink-2 text-sm">
                     Loading viewings…
                   </div>
                 ) : (
@@ -1780,13 +1780,13 @@ const AgentDashboard = () => {
                     if (filtered.length === 0) {
                       return (
                         <div className="px-6 py-16 text-center">
-                          <div className="w-14 h-14 rounded-full bg-bg-accent border border-border-light flex items-center justify-center mx-auto mb-3">
-                            <CalendarDays className="w-6 h-6 text-text-subtle" />
+                          <div className="w-14 h-14 rounded-full bg-primary-soft border border-line flex items-center justify-center mx-auto mb-3">
+                            <CalendarDays className="w-6 h-6 text-ink-3" />
                           </div>
-                          <p className="font-heading font-bold text-primary-dark text-sm">
+                          <p className="font-heading font-bold text-ink text-sm">
                             No viewings yet
                           </p>
-                          <p className="text-text-secondary text-xs mt-1">
+                          <p className="text-ink-2 text-xs mt-1">
                             Buyers who schedule a viewing on your listings will
                             appear here.
                           </p>
@@ -1794,7 +1794,7 @@ const AgentDashboard = () => {
                       );
                     }
                     return (
-                      <div className="divide-y divide-border-light">
+                      <div className="divide-y divide-line">
                         {filtered.map((v) => {
                           const statusColors: Record<string, string> = {
                             PENDING:
@@ -1805,7 +1805,7 @@ const AgentDashboard = () => {
                               "bg-green-50 text-green-700 border-green-200",
                             CANCELLED: "bg-red-50 text-red-500 border-red-200",
                             NO_SHOW:
-                              "bg-gray-100 text-gray-500 border-gray-200",
+                              "bg-tile text-ink-2 border-line",
                           };
                           const scheduled = new Date(v.scheduledFor);
                           return (
@@ -1822,10 +1822,10 @@ const AgentDashboard = () => {
                                     </span>
                                   </div>
                                   <div>
-                                    <p className="font-heading font-bold text-primary-dark text-sm">
+                                    <p className="font-heading font-bold text-ink text-sm">
                                       {v.clientName}
                                     </p>
-                                    <p className="text-text-secondary text-xs">
+                                    <p className="text-ink-2 text-xs">
                                       {formatPhoneDisplay(v.clientPhone)}
                                     </p>
                                   </div>
@@ -1837,12 +1837,12 @@ const AgentDashboard = () => {
                                   </span>
                                 </div>
                                 {v.listing && (
-                                  <p className="text-text-secondary text-xs mt-2 flex items-center gap-1">
+                                  <p className="text-ink-2 text-xs mt-2 flex items-center gap-1">
                                     <Home className="w-3.5 h-3.5 shrink-0" />
                                     {v.listing.title} · {v.listing.location}
                                   </p>
                                 )}
-                                <p className="text-text-secondary text-xs mt-1 flex items-center gap-1">
+                                <p className="text-ink-2 text-xs mt-1 flex items-center gap-1">
                                   <CalendarDays className="w-3.5 h-3.5 shrink-0" />
                                   {scheduled.toLocaleDateString("en-GB", {
                                     weekday: "short",
@@ -1857,7 +1857,7 @@ const AgentDashboard = () => {
                                   })}
                                 </p>
                                 {v.notes && (
-                                  <p className="text-text-secondary text-xs mt-1 italic">
+                                  <p className="text-ink-2 text-xs mt-1 italic">
                                     "{v.notes}"
                                   </p>
                                 )}
@@ -1896,7 +1896,7 @@ const AgentDashboard = () => {
                                 )}
                                 <a
                                   href={formatTel(v.clientPhone)}
-                                  className="h-8 px-3 rounded-full bg-white/80 border border-border-light text-primary-dark text-xs font-medium hover:bg-primary hover:text-white hover:border-primary transition-colors inline-flex items-center gap-1.5"
+                                  className="h-8 px-3 rounded-full bg-white border border-line text-ink text-xs font-medium hover:bg-primary hover:text-white hover:border-primary transition-colors inline-flex items-center gap-1.5"
                                 >
                                   <Phone className="w-3.5 h-3.5" />
                                   Call
@@ -1991,7 +1991,7 @@ const AgentDashboard = () => {
                                         [v.id]: false,
                                       }));
                                     }}
-                                    className="h-8 px-3 rounded-full bg-white/80 border border-red-200 text-red-500 text-xs font-medium hover:bg-red-50 transition-colors disabled:opacity-50"
+                                    className="h-8 px-3 rounded-full bg-white border border-red-200 text-red-500 text-xs font-medium hover:bg-red-50 transition-colors disabled:opacity-50"
                                   >
                                     Cancel
                                   </button>
@@ -2035,7 +2035,7 @@ const AgentDashboard = () => {
                   transition={{ duration: 0.4, ease }}
                 >
                   <div
-                    className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden"
+                    className="bg-tile rounded-[24px] overflow-hidden"
                     style={{ height: "calc(100vh - 140px)" }}
                   >
                     <div className="flex h-full">
@@ -2044,7 +2044,7 @@ const AgentDashboard = () => {
                         className={`${mobileChat ? "hidden md:flex" : "flex"} flex-col w-full md:w-85 lg:w-90 shrink-0 border-r border-white/30 bg-white/30 backdrop-blur-sm`}
                       >
                         <div className="px-4 pt-4 pb-3 border-b border-white/30">
-                          <p className="font-heading font-bold text-primary-dark text-sm">
+                          <p className="font-heading font-bold text-ink text-sm">
                             Conversations
                           </p>
                         </div>
@@ -2056,10 +2056,10 @@ const AgentDashboard = () => {
                               <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                                 <MessageCircle className="w-6 h-6 text-primary" />
                               </div>
-                              <h3 className="font-heading font-bold text-primary-dark text-base">
+                              <h3 className="font-heading font-bold text-ink text-base">
                                 No messages yet
                               </h3>
-                              <p className="text-text-secondary text-sm mt-2 max-w-xs">
+                              <p className="text-ink-2 text-sm mt-2 max-w-xs">
                                 When buyers contact you through your profile,
                                 conversations will appear here.
                               </p>
@@ -2072,7 +2072,7 @@ const AgentDashboard = () => {
                                   setSelectedConvo(convo.id);
                                   setMobileChat(true);
                                 }}
-                                className={`w-full flex items-start gap-3 px-4 py-3.5 text-left transition-all hover:bg-white/40 ${selectedConvo === convo.id ? "bg-white/50 backdrop-blur-sm border-l-2 border-primary" : "border-l-2 border-transparent"}`}
+                                className={`w-full flex items-start gap-3 px-4 py-3.5 text-left transition-all hover:bg-white/40 ${selectedConvo === convo.id ? "bg-white border-l-2 border-primary" : "border-l-2 border-transparent"}`}
                               >
                                 <div className="relative shrink-0">
                                   <ConversationAvatar
@@ -2089,7 +2089,7 @@ const AgentDashboard = () => {
                                   <div className="flex items-center justify-between gap-2">
                                     <div className="flex items-center gap-1.5 min-w-0">
                                       <p
-                                        className={`text-sm truncate ${convo.unread > 0 ? "font-bold text-primary-dark" : "font-medium text-primary-dark"}`}
+                                        className={`text-sm truncate ${convo.unread > 0 ? "font-bold text-ink" : "font-medium text-ink"}`}
                                       >
                                         {convo.name}
                                       </p>
@@ -2097,12 +2097,12 @@ const AgentDashboard = () => {
                                         {convo.role}
                                       </span>
                                     </div>
-                                    <span className="text-text-subtle text-[10px] shrink-0">
+                                    <span className="text-ink-3 text-[10px] shrink-0">
                                       {convo.time}
                                     </span>
                                   </div>
                                   <p
-                                    className={`text-xs mt-0.5 truncate ${convo.unread > 0 ? "text-primary-dark font-medium" : "text-text-secondary"}`}
+                                    className={`text-xs mt-0.5 truncate ${convo.unread > 0 ? "text-ink font-medium" : "text-ink-2"}`}
                                   >
                                     {convo.lastMessage}
                                   </p>
@@ -2122,7 +2122,7 @@ const AgentDashboard = () => {
                             <div className="px-5 py-3.5 border-b border-white/30 bg-white/20 backdrop-blur-sm flex items-center gap-3">
                               <button
                                 onClick={() => setMobileChat(false)}
-                                className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-text-secondary hover:bg-white/80 transition-colors shrink-0"
+                                className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-ink-2 hover:bg-white/80 transition-colors shrink-0"
                               >
                                 <ArrowLeft className="w-4 h-4" />
                               </button>
@@ -2133,14 +2133,14 @@ const AgentDashboard = () => {
                               />
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-1.5">
-                                  <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                                  <p className="font-heading font-bold text-ink text-sm truncate">
                                     {activeConvo.name}
                                   </p>
                                   <span className="px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 bg-blue-50 text-blue-600">
                                     {activeConvo.role}
                                   </span>
                                 </div>
-                                <p className="text-text-subtle text-[11px]">
+                                <p className="text-ink-3 text-[11px]">
                                   Active now
                                 </p>
                               </div>
@@ -2165,13 +2165,13 @@ const AgentDashboard = () => {
                                       className={`flex ${msg.sender === "you" ? "justify-end" : "justify-start"}`}
                                     >
                                       <div
-                                        className={`max-w-[75%] px-4 py-2.5 rounded-2xl ${msg.sender === "you" ? "bg-primary text-white rounded-br-md shadow-sm" : "bg-white/70 backdrop-blur-sm border border-white/40 text-primary-dark rounded-bl-md shadow-sm"}`}
+                                        className={`max-w-[75%] px-4 py-2.5 rounded-2xl ${msg.sender === "you" ? "bg-primary text-white rounded-br-md shadow-sm" : "bg-white border border-line text-ink rounded-bl-md shadow-sm"}`}
                                       >
                                         <p className="text-sm leading-relaxed">
                                           {msg.text}
                                         </p>
                                         <p
-                                          className={`text-[10px] mt-1 ${msg.sender === "you" ? "text-white/60" : "text-text-subtle"}`}
+                                          className={`text-[10px] mt-1 ${msg.sender === "you" ? "text-white/60" : "text-ink-3"}`}
                                         >
                                           {msg.time}
                                         </p>
@@ -2191,12 +2191,12 @@ const AgentDashboard = () => {
                                     e.key === "Enter" && handleSend()
                                   }
                                   placeholder="Type a message..."
-                                  className="flex-1 h-10 px-4 rounded-full bg-white/60 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                                  className="flex-1 h-10 px-4 rounded-full bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                                 />
                                 <button
                                   onClick={handleSend}
                                   disabled={!chatInput.trim()}
-                                  className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0 shadow-sm"
+                                  className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-stage transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0 shadow-sm"
                                 >
                                   <Send className="w-4 h-4" />
                                 </button>
@@ -2208,42 +2208,42 @@ const AgentDashboard = () => {
                             <div className="max-w-md text-center">
                               <div className="relative inline-flex mb-6">
                                 <div className="absolute inset-0 rounded-full bg-primary/20 blur-2xl scale-110" />
-                                <div className="relative w-20 h-20 rounded-full bg-linear-to-br from-primary to-primary-dark flex items-center justify-center shadow-[0_8px_24px_rgba(31,111,67,0.3)]">
+                                <div className="relative w-20 h-20 rounded-full bg-linear-to-br from-primary to-stage flex items-center justify-center shadow-[0_8px_24px_rgba(31,111,67,0.3)]">
                                   <MessageCircle className="w-10 h-10 text-white" />
                                 </div>
                               </div>
-                              <h3 className="font-heading font-bold text-primary-dark text-xl mb-3">
+                              <h3 className="font-heading font-bold text-ink text-xl mb-3">
                                 Your inbox is quiet - for now
                               </h3>
-                              <p className="text-text-secondary text-sm leading-relaxed mb-6">
+                              <p className="text-ink-2 text-sm leading-relaxed mb-6">
                                 When a buyer wants to negotiate or ask about one
                                 of your listings, their conversation will appear
                                 here.
                               </p>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
-                                <div className="flex items-start gap-3 px-4 py-3 rounded-2xl bg-white/50 backdrop-blur-sm border border-white/40">
+                                <div className="flex items-start gap-3 px-4 py-3 rounded-2xl bg-white border border-line">
                                   <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
                                     <Briefcase className="w-4 h-4" />
                                   </div>
                                   <div>
-                                    <p className="font-heading font-semibold text-primary-dark text-xs">
+                                    <p className="font-heading font-semibold text-ink text-xs">
                                       Listing inquiries
                                     </p>
-                                    <p className="text-text-secondary text-[11px] mt-0.5 leading-snug">
+                                    <p className="text-ink-2 text-[11px] mt-0.5 leading-snug">
                                       Buyers reach out about specific
                                       properties.
                                     </p>
                                   </div>
                                 </div>
-                                <div className="flex items-start gap-3 px-4 py-3 rounded-2xl bg-white/50 backdrop-blur-sm border border-white/40">
+                                <div className="flex items-start gap-3 px-4 py-3 rounded-2xl bg-white border border-line">
                                   <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
                                     <TrendingUp className="w-4 h-4" />
                                   </div>
                                   <div>
-                                    <p className="font-heading font-semibold text-primary-dark text-xs">
+                                    <p className="font-heading font-semibold text-ink text-xs">
                                       Price negotiations
                                     </p>
-                                    <p className="text-text-secondary text-[11px] mt-0.5 leading-snug">
+                                    <p className="text-ink-2 text-[11px] mt-0.5 leading-snug">
                                       Counter-offers will land in your inbox.
                                     </p>
                                   </div>
@@ -2275,8 +2275,8 @@ const AgentDashboard = () => {
               />
 
               {/* Agent Profile */}
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
-                <h3 className="font-heading font-bold text-primary-dark text-base mb-6">
+              <div className="bg-tile rounded-[24px] p-6 sm:p-8">
+                <h3 className="font-heading font-bold text-ink text-base mb-6">
                   Agent Profile
                 </h3>
 
@@ -2294,62 +2294,62 @@ const AgentDashboard = () => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Full Name
                     </label>
                     <input
                       type="text"
                       value={profileName}
                       onChange={(e) => setProfileName(e.target.value)}
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Email
                     </label>
                     <input
                       type="email"
                       value={user?.email || ""}
                       disabled
-                      className="w-full h-11 px-4 rounded-xl bg-white/30 border border-white/40 text-sm text-text-subtle opacity-60 cursor-not-allowed"
+                      className="w-full h-11 px-4 rounded-xl bg-white/30 border border-white/40 text-sm text-ink-3 opacity-60 cursor-not-allowed"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Phone
                     </label>
                     <input
                       type="tel"
                       value={profilePhone}
                       onChange={(e) => setProfilePhone(e.target.value)}
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Agency Name
                     </label>
                     <input
                       type="text"
                       value={profileAgency}
                       onChange={(e) => setProfileAgency(e.target.value)}
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Location
                     </label>
                     <input
                       type="text"
                       value={profileLocation}
                       onChange={(e) => setProfileLocation(e.target.value)}
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Years of Experience
                     </label>
                     <input
@@ -2358,11 +2358,11 @@ const AgentDashboard = () => {
                       onChange={(e) =>
                         setProfileYears(parseInt(e.target.value) || 0)
                       }
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Website
                     </label>
                     <input
@@ -2370,11 +2370,11 @@ const AgentDashboard = () => {
                       value={profileWebsite}
                       onChange={(e) => setProfileWebsite(e.target.value)}
                       placeholder="https://example.com"
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                    <label className="block text-sm font-medium text-ink mb-1.5">
                       Specialties (comma-separated)
                     </label>
                     <input
@@ -2382,12 +2382,12 @@ const AgentDashboard = () => {
                       value={profileSpecialties}
                       onChange={(e) => setProfileSpecialties(e.target.value)}
                       placeholder="e.g., Residential, Commercial, Rentals"
-                      className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                      className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                     />
                   </div>
                 </div>
                 <div className="mt-5">
-                  <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                  <label className="block text-sm font-medium text-ink mb-1.5">
                     Bio
                   </label>
                   <textarea
@@ -2395,20 +2395,20 @@ const AgentDashboard = () => {
                     value={profileBio}
                     onChange={(e) => setProfileBio(e.target.value)}
                     placeholder="Tell your clients about your experience and specialties..."
-                    className="w-full px-4 py-3 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all resize-none"
+                    className="w-full px-4 py-3 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all resize-none"
                   />
                 </div>
                 <div className="flex items-center gap-3 mt-6">
                   <button
                     onClick={handleSaveProfile}
                     disabled={savingProfile}
-                    className="h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors shadow-lg shadow-glow/30 disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors shadow-lg shadow-glow/30 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     {savingProfile ? "Saving..." : "Save Changes"}
                   </button>
                   <button
                     onClick={() => setActiveNav("overview")}
-                    className="h-10 px-6 rounded-full border border-white/40 bg-white/60 backdrop-blur-sm text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
+                    className="h-10 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
                   >
                     Cancel
                   </button>
@@ -2416,8 +2416,8 @@ const AgentDashboard = () => {
               </div>
 
               {/* Notification Preferences */}
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
-                <h3 className="font-heading font-bold text-primary-dark text-base mb-6">
+              <div className="bg-tile rounded-[24px] p-6 sm:p-8">
+                <h3 className="font-heading font-bold text-ink text-base mb-6">
                   Notifications
                 </h3>
                 <div className="flex flex-col gap-4">
@@ -2446,13 +2446,13 @@ const AgentDashboard = () => {
                     return (
                       <label
                         key={pref.label}
-                        className="flex items-center justify-between py-3 border-b border-border-light last:border-0 cursor-pointer"
+                        className="flex items-center justify-between py-3 border-b border-line last:border-0 cursor-pointer"
                       >
                         <div>
-                          <p className="text-sm font-medium text-primary-dark">
+                          <p className="text-sm font-medium text-ink">
                             {pref.label}
                           </p>
-                          <p className="text-xs text-text-secondary mt-0.5">
+                          <p className="text-xs text-ink-2 mt-0.5">
                             {pref.desc}
                           </p>
                         </div>
@@ -2460,7 +2460,7 @@ const AgentDashboard = () => {
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleNotif(pref.label)}
-                          className="w-5 h-5 rounded border-border-light text-primary focus:ring-primary/20 cursor-pointer"
+                          className="w-5 h-5 rounded border-line text-primary focus:ring-primary/20 cursor-pointer"
                         />
                       </label>
                     );
@@ -2469,11 +2469,11 @@ const AgentDashboard = () => {
               </div>
 
               {/* Account / Danger zone */}
-              <div className="bg-white/70 backdrop-blur-md border border-red-100 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
+              <div className="bg-tile border-red-100 rounded-[24px] p-6 sm:p-8">
                 <h3 className="font-heading font-bold text-red-600 text-base mb-2">
                   Account
                 </h3>
-                <p className="text-text-secondary text-sm mb-4">
+                <p className="text-ink-2 text-sm mb-4">
                   Log out of your agent account.
                 </p>
                 <button
@@ -2505,23 +2505,23 @@ const AgentDashboard = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.25, ease }}
-              className="bg-white rounded-3xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-[28px] shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-6 border-b border-border-light">
-                <h2 className="font-heading font-bold text-primary-dark text-lg">
+              <div className="flex items-center justify-between p-6 border-b border-line">
+                <h2 className="font-heading font-bold text-ink text-lg">
                   Edit Listing
                 </h2>
                 <button
                   onClick={() => setEditingListing(null)}
-                  className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-text-secondary hover:text-primary transition-colors"
+                  className="w-8 h-8 rounded-full bg-tile flex items-center justify-center text-ink-2 hover:text-primary transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
               <div className="p-6 flex flex-col gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-text-secondary mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Title
                   </label>
                   <input
@@ -2529,11 +2529,11 @@ const AgentDashboard = () => {
                     onChange={(e) =>
                       setEditForm((f) => ({ ...f, title: e.target.value }))
                     }
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                    className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-text-secondary mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Price (₦)
                   </label>
                   <input
@@ -2542,12 +2542,12 @@ const AgentDashboard = () => {
                     onChange={(e) =>
                       setEditForm((f) => ({ ...f, priceNaira: e.target.value }))
                     }
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                    className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-text-secondary mb-1">
+                    <label className="block text-xs font-medium text-ink-2 mb-1">
                       Bedrooms
                     </label>
                     <input
@@ -2556,11 +2556,11 @@ const AgentDashboard = () => {
                       onChange={(e) =>
                         setEditForm((f) => ({ ...f, beds: e.target.value }))
                       }
-                      className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                      className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-text-secondary mb-1">
+                    <label className="block text-xs font-medium text-ink-2 mb-1">
                       Bathrooms
                     </label>
                     <input
@@ -2569,13 +2569,13 @@ const AgentDashboard = () => {
                       onChange={(e) =>
                         setEditForm((f) => ({ ...f, baths: e.target.value }))
                       }
-                      className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                      className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                     />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-text-secondary mb-1">
+                    <label className="block text-xs font-medium text-ink-2 mb-1">
                       Sqft
                     </label>
                     <input
@@ -2583,11 +2583,11 @@ const AgentDashboard = () => {
                       onChange={(e) =>
                         setEditForm((f) => ({ ...f, sqft: e.target.value }))
                       }
-                      className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                      className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-text-secondary mb-1">
+                    <label className="block text-xs font-medium text-ink-2 mb-1">
                       Year Built
                     </label>
                     <input
@@ -2598,12 +2598,12 @@ const AgentDashboard = () => {
                           yearBuilt: e.target.value,
                         }))
                       }
-                      className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                      className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-text-secondary mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Address
                   </label>
                   <input
@@ -2611,11 +2611,11 @@ const AgentDashboard = () => {
                     onChange={(e) =>
                       setEditForm((f) => ({ ...f, address: e.target.value }))
                     }
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                    className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-text-secondary mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Location / City
                   </label>
                   <input
@@ -2623,11 +2623,11 @@ const AgentDashboard = () => {
                     onChange={(e) =>
                       setEditForm((f) => ({ ...f, location: e.target.value }))
                     }
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                    className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-text-secondary mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Description
                   </label>
                   <textarea
@@ -2639,7 +2639,7 @@ const AgentDashboard = () => {
                         description: e.target.value,
                       }))
                     }
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary resize-none"
+                    className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary resize-none"
                   />
                 </div>
                 {editError && (
@@ -2650,14 +2650,14 @@ const AgentDashboard = () => {
                 <div className="flex gap-3 pt-1">
                   <button
                     onClick={() => setEditingListing(null)}
-                    className="flex-1 py-2.5 rounded-xl border border-gray-200 text-text-secondary text-sm font-medium hover:bg-gray-50 transition-colors"
+                    className="flex-1 py-2.5 rounded-xl border border-line text-ink-2 text-sm font-medium hover:bg-tile transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={saveEdit}
                     disabled={editSaving}
-                    className="flex-1 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors disabled:opacity-60"
+                    className="flex-1 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-stage transition-colors disabled:opacity-60"
                   >
                     {editSaving ? "Saving…" : "Save Changes"}
                   </button>
@@ -2684,26 +2684,26 @@ const AgentDashboard = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.25, ease }}
-              className="bg-white rounded-3xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-[28px] shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-6 border-b border-border-light">
+              <div className="flex items-center justify-between p-6 border-b border-line">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
                     <ClipboardList className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <h2 className="font-heading font-bold text-primary-dark text-base truncate">
+                    <h2 className="font-heading font-bold text-ink text-base truncate">
                       Property Logbook
                     </h2>
-                    <p className="text-text-subtle text-xs truncate">
+                    <p className="text-ink-3 text-xs truncate">
                       {logbookListing.title}
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setLogbookListing(null)}
-                  className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-text-secondary hover:text-primary transition-colors shrink-0"
+                  className="w-8 h-8 rounded-full bg-tile flex items-center justify-center text-ink-2 hover:text-primary transition-colors shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -2711,13 +2711,13 @@ const AgentDashboard = () => {
 
               <div className="p-6 flex flex-col gap-5">
                 {/* Add entry form */}
-                <div className="bg-bg-accent/40 border border-border-light rounded-2xl p-4">
-                  <h3 className="font-heading font-semibold text-primary-dark text-sm mb-3">
+                <div className="bg-primary-soft/40 border border-line rounded-2xl p-4">
+                  <h3 className="font-heading font-semibold text-ink text-sm mb-3">
                     Add maintenance record
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-medium text-text-secondary mb-1">
+                      <label className="block text-xs font-medium text-ink-2 mb-1">
                         Category
                       </label>
                       <input
@@ -2729,11 +2729,11 @@ const AgentDashboard = () => {
                           }))
                         }
                         placeholder="e.g. Plumbing"
-                        className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                        className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-text-secondary mb-1">
+                      <label className="block text-xs font-medium text-ink-2 mb-1">
                         Vendor name
                       </label>
                       <input
@@ -2745,12 +2745,12 @@ const AgentDashboard = () => {
                           }))
                         }
                         placeholder="e.g. ABC Plumbing"
-                        className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                        className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                       />
                     </div>
                   </div>
                   <div className="mt-3">
-                    <label className="block text-xs font-medium text-text-secondary mb-1">
+                    <label className="block text-xs font-medium text-ink-2 mb-1">
                       Title
                     </label>
                     <input
@@ -2759,12 +2759,12 @@ const AgentDashboard = () => {
                         setLogbookForm((f) => ({ ...f, title: e.target.value }))
                       }
                       placeholder="e.g. Replaced kitchen sink valve"
-                      className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                      className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                     />
                   </div>
                   <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-xs font-medium text-text-secondary mb-1">
+                      <label className="block text-xs font-medium text-ink-2 mb-1">
                         Cost (₦)
                       </label>
                       <input
@@ -2777,11 +2777,11 @@ const AgentDashboard = () => {
                           }))
                         }
                         placeholder="0"
-                        className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                        className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-text-secondary mb-1">
+                      <label className="block text-xs font-medium text-ink-2 mb-1">
                         Completed on
                       </label>
                       <input
@@ -2793,12 +2793,12 @@ const AgentDashboard = () => {
                             completedAt: e.target.value,
                           }))
                         }
-                        className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                        className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                       />
                     </div>
                   </div>
                   <div className="mt-3">
-                    <label className="block text-xs font-medium text-text-secondary mb-1">
+                    <label className="block text-xs font-medium text-ink-2 mb-1">
                       Notes (optional)
                     </label>
                     <textarea
@@ -2811,7 +2811,7 @@ const AgentDashboard = () => {
                         }))
                       }
                       placeholder="Anything worth remembering about the work…"
-                      className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary resize-none"
+                      className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary resize-none"
                     />
                   </div>
                   {logbookError && (
@@ -2822,7 +2822,7 @@ const AgentDashboard = () => {
                   <button
                     onClick={saveLogbookEntry}
                     disabled={logbookSaving}
-                    className="mt-3 w-full py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+                    className="mt-3 w-full py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-stage transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
                   >
                     <PlusCircle className="w-4 h-4" />
                     {logbookSaving ? "Saving…" : "Add entry"}
@@ -2832,20 +2832,20 @@ const AgentDashboard = () => {
                 {/* Existing entries */}
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <h3 className="font-heading font-semibold text-primary-dark text-sm">
+                    <h3 className="font-heading font-semibold text-ink text-sm">
                       History
                     </h3>
-                    <span className="text-text-subtle text-xs">
+                    <span className="text-ink-3 text-xs">
                       {logbookEntries.length} record
                       {logbookEntries.length !== 1 ? "s" : ""}
                     </span>
                   </div>
                   {logbookLoading ? (
-                    <p className="text-text-secondary text-sm text-center py-6">
+                    <p className="text-ink-2 text-sm text-center py-6">
                       Loading…
                     </p>
                   ) : logbookEntries.length === 0 ? (
-                    <p className="text-text-secondary text-sm text-center py-6">
+                    <p className="text-ink-2 text-sm text-center py-6">
                       No records yet. Add the first one above.
                     </p>
                   ) : (
@@ -2853,14 +2853,14 @@ const AgentDashboard = () => {
                       {logbookEntries.map((entry) => (
                         <div
                           key={entry.id}
-                          className="flex items-start gap-3 bg-white border border-border-light rounded-2xl p-3"
+                          className="flex items-start gap-3 bg-white border border-line rounded-2xl p-3"
                         >
                           <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
                             <ClipboardList className="w-4 h-4 text-primary" />
                           </div>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <p className="text-sm text-primary-dark font-heading font-semibold truncate">
+                              <p className="text-sm text-ink font-heading font-semibold truncate">
                                 {entry.title}
                               </p>
                               {entry.verified && (
@@ -2870,10 +2870,10 @@ const AgentDashboard = () => {
                                 </span>
                               )}
                             </div>
-                            <p className="text-text-subtle text-xs mt-0.5">
+                            <p className="text-ink-3 text-xs mt-0.5">
                               {entry.category} · by {entry.vendorName}
                             </p>
-                            <p className="text-text-subtle text-xs mt-1">
+                            <p className="text-ink-3 text-xs mt-1">
                               ₦{entry.cost.toLocaleString("en-NG")} ·{" "}
                               {new Date(entry.completedAt).toLocaleDateString(
                                 "en-NG",

@@ -1,54 +1,36 @@
 @import "tailwindcss";
 
+/* The same look as the phone app (propertyloop_mobile/tailwind.config.js):
+   dark green tops, white pages, soft tiles in place of outlines, lime for the
+   one thing to notice. Inter for reading and numbers; the serif is for words. */
 @theme {
-  /* Fonts */
-  --font-heading: "Libre Franklin", sans-serif;
-  --font-body: "Eczar", serif;
+  --font-heading: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
   --font-display: "Playfair Display", Georgia, serif;
 
-  /* Brand */
   --color-primary: #1f6f43;
-  --color-primary-dark: #1a3d2a;
-  --color-primary-light: #2d5a3f;
-  --color-primary-muted: #4a7a5c;
+  --color-primary-press: #175534;
   --color-primary-ink: #134a2d;
   --color-primary-soft: #e3efe7;
 
-  /* Warm gold accent */
+  /* The dark tops, and lime on them */
+  --color-stage: #0b1d13;
+  --color-lime: #a3e635;
+
   --color-accent: #b9842c;
   --color-accent-soft: #f5ead4;
 
-  /* Charcoal ink (editorial text - neutral, not green) */
   --color-ink: #1a2120;
   --color-ink-2: #4d524f;
-  --color-ink-3: #7f857f;
+  --color-ink-3: #6b726b;
 
-  /* Warm neutral surfaces + hairlines */
-  --color-surface-2: #ece6df;
-  --color-surface-3: #ddd5c9;
-  --color-line: #e1dcd3;
-  --color-line-2: #ece6df;
-
-  /* Backgrounds */
-  --color-bg: #f5f7f5;
-  --color-bg-card: rgba(255, 255, 255, 0.85);
-  --color-bg-accent: rgba(31, 111, 67, 0.04);
-
-  /* Borders */
-  --color-border: rgba(31, 111, 67, 0.2);
-  --color-border-light: rgba(31, 111, 67, 0.15);
-
-  /* Text */
-  --color-text-heading: #1f6f43;
-  --color-text-body: #2d5a3f;
-  --color-text-secondary: #4a7a5c;
-  --color-text-subtle: rgba(31, 111, 67, 0.5);
-
-  /* Glow */
-  --color-glow: rgba(31, 111, 67, 0.4);
-  --color-glow-strong: rgba(31, 111, 67, 0.5);
+  /* Cards and fields; then the steps darker than them */
+  --color-tile: #f1f4ee;
+  --color-surface-2: #eceee9;
+  --color-surface-3: #cfd5ca;
+  --color-line: #e3e7df;
+  --color-line-2: #e3e7df;
 }
-
 
 /* ─── Rich text editor (Quill 2.0 via react-quill-new) ─── */
 /* Wrapper styles so the editor blends into the glass-morphism form fields. */
@@ -69,7 +51,7 @@
 }
 .pl-rte .ql-editor {
   min-height: 160px;
-  color: #1f6f43;
+  color: #1a2120;
 }
 .pl-rte .ql-editor.ql-blank::before {
   color: rgba(31, 111, 67, 0.5);
@@ -82,7 +64,7 @@
 
 /* ─── Rendered description output (PropertyDetail + AddProperty review) ─── */
 .pl-prose {
-  color: #4a7a5c;
+  color: #4d524f;
   line-height: 1.7;
   font-size: 0.875rem;
   overflow-wrap: anywhere;
@@ -91,19 +73,19 @@
 }
 .pl-prose p { margin: 0 0 0.75em; max-width: 100%; }
 .pl-prose p:last-child { margin-bottom: 0; }
-.pl-prose strong { color: #1f6f43; font-weight: 600; }
+.pl-prose strong { color: #1a2120; font-weight: 600; }
 .pl-prose em { font-style: italic; }
 .pl-prose u { text-decoration: underline; }
 .pl-prose h2 {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #1a3d2a;
+  color: #1a2120;
   margin: 1.25em 0 0.5em;
 }
 .pl-prose h3 {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #1a3d2a;
+  color: #1a2120;
   margin: 1em 0 0.4em;
 }
 .pl-prose ul, .pl-prose ol { margin: 0 0 0.75em 1.25em; padding: 0; }
@@ -113,7 +95,7 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.pl-prose a:hover { color: #1a3d2a; }
+.pl-prose a:hover { color: #1a2120; }
 
 /* ─── Hide scrollbar but allow scrolling ─── */
 .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
@@ -211,3 +193,44 @@ html[data-dl-bar] {
 .pl-rte-plain .ql-editor.ql-blank::before {
   color: #767d76;
 }
+
+/* ─── The dark top (components/ui/stage.tsx) ─── */
+body { overflow-x: clip; }
+@layer components {
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--color-stage);
+  color: #fff;
+  border-radius: 0 0 32px 32px;
+}
+}
+.stage :is(a, button, select, input):focus-visible { outline: 3px solid var(--color-lime); outline-offset: 2px; }
+.stage form input:focus-visible { outline: none; }
+/* The mask keeps the light off the seam with the menu bar. */
+.stage-light { mask-image: linear-gradient(transparent, #000 9rem); position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.stage-light i { position: absolute; width: 46rem; height: 46rem; border-radius: 50%; }
+.stage-light i:first-child { left: -16rem; top: -14rem; background: radial-gradient(closest-side, rgb(46 143 88 / 0.42), transparent); }
+.stage-light i:last-child { right: -14rem; bottom: -20rem; background: radial-gradient(closest-side, rgb(163 230 53 / 0.17), transparent); }
+/* Nothing below the dark top: the menu bar keeps the curve itself. */
+.site-header:not(.is-home):not(:has(+ .stage, + main > .vn-hero)) { border-radius: 0 0 28px 28px; }
+@media (prefers-reduced-motion: no-preference) {
+  .stage-light i:first-child { animation: stage-lamp-green 5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .stage-light i:last-child { animation: stage-lamp-lime 5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .stage-rise { animation: stage-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .stage-rise:nth-child(2) { animation-delay: 0.07s; }
+  .stage-rise:nth-child(3) { animation-delay: 0.14s; }
+}
+@keyframes stage-lamp-green { from { opacity: 0; transform: translate(-6rem, 4rem); } }
+@keyframes stage-lamp-lime { from { opacity: 0; transform: translateX(7rem) scale(0.8); } }
+@keyframes stage-rise { from { opacity: 0; transform: translateY(16px); } }
+
+/* Playfair's own figures hang below the line; use level ones. */
+.font-display { font-variant-numeric: lining-nums; }
+
+/* The page column: the same edges as the header, 80rem at most. */
+.gutter { padding-inline: clamp(1.25rem, 3.4vw, 3.5rem); }
+.page { width: 100%; max-width: calc(80rem + 2 * clamp(1.25rem, 3.4vw, 3.5rem)); margin-inline: auto; padding-inline: clamp(1.25rem, 3.4vw, 3.5rem); }
+.homes-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr)); }
+.homes-ad { grid-column: 1 / -1; }

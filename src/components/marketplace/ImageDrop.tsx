@@ -91,7 +91,7 @@ export default function ImageDrop({
         className={`group relative w-full overflow-hidden rounded-[24px] grid place-items-center transition-colors duration-300 ${shape} ${
           src
             ? "bg-[#e4ecdf]"
-            : `border-2 border-dashed ${over ? "border-primary bg-[#e3f3d3]" : wrong ? "border-red-400 bg-[#f1f4ee]" : "border-[#cfd8cb] bg-[#f1f4ee] hover:border-primary"}`
+            : `border-2 border-dashed ${over ? "border-primary bg-[#e3f3d3]" : wrong ? "border-red-400 bg-tile" : "border-[#cfd8cb] bg-tile hover:border-primary"}`
         }`}
       >
         <AnimatePresence initial={false}>
@@ -110,14 +110,14 @@ export default function ImageDrop({
               <motion.span
                 animate={compact ? undefined : { y: [0, -6, 0] }}
                 transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                className={`mx-auto rounded-full bg-[#0b1d13] text-[#a3e635] grid place-items-center ${compact ? "w-10 h-10" : "w-14 h-14"}`}
+                className={`mx-auto rounded-full bg-stage text-lime grid place-items-center ${compact ? "w-10 h-10" : "w-14 h-14"}`}
               >
                 <ImagePlus className={compact ? "w-5 h-5" : "w-6 h-6"} />
               </motion.span>
               {!compact && (
                 <>
                   <span className="mt-3 block font-heading font-bold text-[15px] text-primary">{label}</span>
-                  <span className="mt-0.5 block text-[13px] text-[#5d655e]">{hint}</span>
+                  <span className="mt-0.5 block text-[13px] text-ink-3">{hint}</span>
                 </>
               )}
             </motion.span>

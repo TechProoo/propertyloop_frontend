@@ -526,7 +526,7 @@ export const PostCard = ({
     post.poll?.endsAt != null && new Date(post.poll.endsAt) < new Date();
 
   return (
-    <article className="bg-white rounded-[20px] p-5 sm:p-5.5 shadow-[0_1px_10px_rgba(0,0,0,0.05)] mb-5">
+    <article className="bg-white rounded-[24px] p-5 sm:p-5.5 shadow-[0_1px_10px_rgba(0,0,0,0.05)] mb-5">
       {/* head */}
       <div className="flex items-center gap-3">
         <Avatar author={post.author} size={48} onClick={onProfile} />
@@ -777,7 +777,7 @@ export const PostCard = ({
       <div className="flex items-center gap-1.5 mt-4 pt-3.5 border-t border-line-2">
         <button
           onClick={onLike}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-[13.5px] font-bold transition-colors hover:bg-surface-2 ${
+          className={`flex items-center gap-1 px-1 sm:gap-2 sm:px-3.5 py-2 rounded-full text-[13px] sm:text-[13.5px] font-bold transition-colors hover:bg-surface-2 ${
             post.viewer.liked ? "text-primary" : "text-ink-2"
           }`}
         >
@@ -789,14 +789,14 @@ export const PostCard = ({
         </button>
         <button
           onClick={onComments}
-          className="flex items-center gap-2 px-3.5 py-2 rounded-full text-[13.5px] font-bold text-ink-2 hover:bg-surface-2 transition-colors"
+          className="flex items-center gap-1 px-1 sm:gap-2 sm:px-3.5 py-2 rounded-full text-[13px] sm:text-[13.5px] font-bold text-ink-2 hover:bg-surface-2 transition-colors"
         >
           <MessageCircle className="w-[18px] h-[18px]" />
           {post.commentsCount > 0 ? post.commentsCount : "Comment"}
         </button>
         <button
           onClick={onSave}
-          className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-[13.5px] font-bold transition-colors hover:bg-surface-2 ${
+          className={`flex items-center gap-1 px-1 sm:gap-2 sm:px-3.5 py-2 rounded-full text-[13px] sm:text-[13.5px] font-bold transition-colors hover:bg-surface-2 ${
             post.viewer.saved ? "text-primary" : "text-ink-2"
           }`}
         >
@@ -808,7 +808,7 @@ export const PostCard = ({
         </button>
         <button
           onClick={onShare}
-          className="ml-auto flex items-center gap-2 px-3.5 py-2 rounded-full text-[13.5px] font-bold text-ink-2 hover:bg-surface-2 transition-colors"
+          className="ml-auto flex items-center gap-1 px-1 sm:gap-2 sm:px-3.5 py-2 rounded-full text-[13px] sm:text-[13.5px] font-bold text-ink-2 hover:bg-surface-2 transition-colors"
         >
           <Share2 className="w-[18px] h-[18px]" />
           Share
@@ -985,7 +985,7 @@ export const ComposerModal = ({
       className="fixed inset-0 bg-[rgba(20,18,14,0.5)] backdrop-blur-sm z-[100] flex items-start justify-center px-5 py-10 overflow-auto"
       onClick={(e) => e.target === e.currentTarget && onClose()}
     >
-      <div className="bg-white rounded-3xl w-full max-w-[600px] shadow-[0_40px_90px_rgba(0,0,0,0.3)] overflow-hidden">
+      <div className="bg-white rounded-[28px] w-full max-w-[600px] shadow-[0_40px_90px_rgba(0,0,0,0.3)] overflow-hidden">
         <div className="flex items-center justify-between px-5.5 py-4 border-b border-line-2">
           <h3 className="text-lg font-extrabold text-ink">Create a post</h3>
           <button
@@ -1323,7 +1323,7 @@ export const ComposerModal = ({
           <button
             onClick={submit}
             disabled={posting || uploading}
-            className="bg-primary text-white px-8 py-3 rounded-full font-bold text-[15px] hover:bg-primary-light transition-colors disabled:opacity-60"
+            className="bg-primary text-white px-8 py-3 rounded-full font-bold text-[15px] hover:bg-primary-press transition-colors disabled:opacity-60"
           >
             {posting ? "Posting…" : "Post"}
           </button>
@@ -1496,7 +1496,7 @@ const CommentsDrawer = ({
             <button
               onClick={send}
               disabled={sending}
-              className="w-11 h-11 rounded-full bg-primary text-white grid place-items-center shrink-0 hover:bg-primary-light transition-colors disabled:opacity-60"
+              className="w-11 h-11 rounded-full bg-primary text-white grid place-items-center shrink-0 hover:bg-primary-press transition-colors disabled:opacity-60"
             >
               <Send className="w-[18px] h-[18px]" />
             </button>
@@ -1589,7 +1589,7 @@ const ShareSheet = ({
           <span className="flex-1 text-[13px] text-ink-3 truncate">{url}</span>
           <button
             onClick={onCopy}
-            className="bg-primary text-white px-5 py-2.5 rounded-full font-bold text-[13.5px] hover:bg-primary-light transition-colors shrink-0"
+            className="bg-primary text-white px-5 py-2.5 rounded-full font-bold text-[13.5px] hover:bg-primary-press transition-colors shrink-0"
           >
             Copy
           </button>

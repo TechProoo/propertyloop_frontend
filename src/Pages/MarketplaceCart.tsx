@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import {
-  Home,
-  ChevronRight,
+  
+  
   Trash2,
   Plus,
   Minus,
@@ -17,6 +17,7 @@ import Seo from "../components/Seo";
 import { useStoreCart } from "../context/StoreCartContext";
 import { useCartQuote } from "../lib/useCartQuote";
 import DeliveryLines from "../components/marketplace/DeliveryLines";
+import { Stage, stageGhost } from "../components/ui/stage";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -34,80 +35,42 @@ const MarketplaceCart = () => {
     );
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Seo
         title="Your cart · PropertyLoop Marketplace"
         description="Review items from your favourite stores and continue to secure PropertyLoop checkout."
         path="/marketplace/cart"
       />
       <Navbar />
+<Stage back={{ to: "/marketplace", label: "Marketplace" }} title="Your *cart*" body={count === 0 ? "Nothing here yet. Browse the marketplace to add something." : `${count} ${count === 1 ? "item" : "items"} from ${itemsByStore.length} ${itemsByStore.length === 1 ? "store" : "stores"}`}>{count > 0 && <button type="button" onClick={() => { if (window.confirm("Remove every item from your cart?")) clear(); }} className={stageGhost}><Trash2 className="h-4 w-4" aria-hidden="true" /> Clear cart</button>}</Stage>
 
-      <main className="mx-auto max-w-7xl px-6 lg:px-10 py-10">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-text-secondary text-xs mb-6"
-        >
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1 hover:text-primary transition-colors"
-          >
-            <Home className="h-3 w-3" />
-            Home
-          </Link>
-          <ChevronRight className="h-3 w-3 text-text-subtle" />
-          <Link to="/marketplace" className="hover:text-primary transition-colors">
-            Marketplace
-          </Link>
-          <ChevronRight className="h-3 w-3 text-text-subtle" />
-          <span className="text-primary-dark font-semibold">Cart</span>
-        </nav>
+      <main className="page py-8 lg:py-12">
+        
 
-        <header className="mb-8 flex items-end justify-between flex-wrap gap-3">
-          <div>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-primary-dark tracking-tight">
-              Your cart
-            </h1>
-            <p className="mt-2 text-text-secondary text-sm">
-              {count === 0
-                ? "No items yet — browse the marketplace to add some."
-                : `${count} ${count === 1 ? "item" : "items"} across ${itemsByStore.length} ${itemsByStore.length === 1 ? "store" : "stores"}`}
-            </p>
-          </div>
-          {count > 0 && (
-            <button
-              onClick={() => {
-                if (window.confirm("Remove every item from your cart?")) clear();
-              }}
-              className="h-10 px-4 rounded-full border border-border-light bg-white text-xs font-semibold text-text-secondary hover:border-red-400 hover:text-red-600 transition-colors inline-flex items-center gap-1.5"
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-              Clear cart
-            </button>
-          )}
-        </header>
+        
 
         {count === 0 ? (
-          <div className="rounded-3xl bg-white/80 border border-border-light p-12 text-center">
-            <div className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white border border-border-light text-text-subtle">
+          <div className="rounded-[28px] bg-tile p-12 text-center">
+            <div className="mx-auto mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white border border-line text-ink-3">
               <ShoppingBag className="h-7 w-7" />
             </div>
-            <h2 className="font-heading font-bold text-primary-dark text-xl">
+            <h2 className="font-heading font-bold text-ink text-xl">
               Your cart is empty
             </h2>
-            <p className="text-text-secondary text-sm mt-2 max-w-md mx-auto">
+            <p className="text-ink-2 text-sm mt-2 max-w-md mx-auto">
               Products you add from any storefront land here. Head to the marketplace and start browsing.
             </p>
             <div className="mt-6 flex justify-center gap-3">
               <Link
                 to="/marketplace"
-                className="h-11 px-6 rounded-full bg-primary-dark text-white text-sm font-bold inline-flex items-center gap-2 hover:bg-black transition-colors"
+                className="h-11 px-6 rounded-full bg-stage text-white text-sm font-bold inline-flex items-center gap-2 hover:bg-black transition-colors"
               >
                 Browse marketplace
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/marketplace/products"
-                className="h-11 px-6 rounded-full border border-border-light bg-white text-primary-dark text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
+                className="h-11 px-6 rounded-full border border-line bg-white text-ink text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
               >
                 See all products
               </Link>
@@ -120,25 +83,25 @@ const MarketplaceCart = () => {
               {itemsByStore.map((group) => (
                 <div
                   key={group.storeSlug}
-                  className="rounded-3xl bg-white border border-border-light overflow-hidden"
+                  className="rounded-[28px] bg-tile overflow-hidden"
                 >
-                  <div className="px-6 py-4 border-b border-border-light flex items-center justify-between flex-wrap gap-2">
+                  <div className="px-6 py-4 border-b border-line flex items-center justify-between flex-wrap gap-2">
                     <Link
                       to={`/store/${group.storeSlug}`}
-                      className="inline-flex items-center gap-2 font-heading font-bold text-primary-dark text-sm hover:text-primary transition-colors"
+                      className="inline-flex items-center gap-2 font-heading font-bold text-ink text-sm hover:text-primary transition-colors"
                     >
                       <StoreIcon className="h-4 w-4" />
                       {group.storeName}
                     </Link>
-                    <p className="text-text-secondary text-xs">
+                    <p className="text-ink-2 text-xs">
                       {group.items.length}{" "}
                       {group.items.length === 1 ? "item" : "items"} ·{" "}
-                      <span className="font-bold text-primary-dark">
+                      <span className="font-bold text-ink">
                         {naira(group.subtotal)}
                       </span>
                     </p>
                   </div>
-                  <ul className="divide-y divide-border-light">
+                  <ul className="divide-y divide-line">
                     {group.items.map((it) => (
                       <li
                         key={it.productId}
@@ -146,7 +109,7 @@ const MarketplaceCart = () => {
                       >
                         <Link
                           to={`/store/${it.storeSlug}/product/${it.productId}`}
-                          className="h-20 w-20 shrink-0 rounded-2xl overflow-hidden border border-border-light"
+                          className="h-20 w-20 shrink-0 rounded-2xl overflow-hidden border border-line"
                         >
                           <img
                             src={it.image}
@@ -157,23 +120,23 @@ const MarketplaceCart = () => {
                         <div className="flex-1 min-w-0">
                           <Link
                             to={`/store/${it.storeSlug}/product/${it.productId}`}
-                            className="font-heading font-bold text-primary-dark text-sm hover:text-primary transition-colors line-clamp-2"
+                            className="font-heading font-bold text-ink text-sm hover:text-primary transition-colors line-clamp-2"
                           >
                             {it.name}
                           </Link>
                           {it.options && Object.keys(it.options).length > 0 && (
-                            <p className="text-text-subtle text-xs mt-1">
+                            <p className="text-ink-3 text-xs mt-1">
                               {Object.entries(it.options)
                                 .map(([k, v]) => `${k}: ${v}`)
                                 .join(" · ")}
                             </p>
                           )}
-                          <p className="font-heading font-bold text-primary-dark text-sm mt-2">
+                          <p className="font-heading font-bold text-ink text-sm mt-2">
                             {naira(it.priceNaira)}
                           </p>
 
                           <div className="mt-3 flex items-center gap-3">
-                            <div className="inline-flex items-center rounded-full border border-border-light overflow-hidden">
+                            <div className="inline-flex items-center rounded-full border border-line overflow-hidden">
                               <button
                                 aria-label="Decrease"
                                 onClick={() =>
@@ -183,7 +146,7 @@ const MarketplaceCart = () => {
                               >
                                 <Minus className="h-3 w-3" />
                               </button>
-                              <span className="w-8 text-center text-xs font-bold text-primary-dark">
+                              <span className="w-8 text-center text-xs font-bold text-ink">
                                 {it.quantity}
                               </span>
                               <button
@@ -198,14 +161,14 @@ const MarketplaceCart = () => {
                             </div>
                             <button
                               onClick={() => removeItem(it.productId)}
-                              className="inline-flex items-center gap-1 text-xs text-text-secondary hover:text-red-600 transition-colors"
+                              className="inline-flex items-center gap-1 text-xs text-ink-2 hover:text-red-600 transition-colors"
                             >
                               <Trash2 className="h-3 w-3" />
                               Remove
                             </button>
                           </div>
                         </div>
-                        <p className="shrink-0 font-heading font-bold text-primary-dark text-sm">
+                        <p className="shrink-0 font-heading font-bold text-ink text-sm">
                           {naira(it.priceNaira * it.quantity)}
                         </p>
                       </li>
@@ -217,31 +180,31 @@ const MarketplaceCart = () => {
 
             {/* ─── Summary ───────────────────────────────────────── */}
             <aside className="lg:col-span-1">
-              <div className="lg:sticky lg:top-24 rounded-3xl bg-white border border-border-light p-6">
-                <h2 className="font-heading font-bold text-primary-dark text-lg">
+              <div className="lg:sticky lg:top-24 rounded-[28px] bg-tile p-6">
+                <h2 className="font-heading font-bold text-ink text-lg">
                   Order summary
                 </h2>
 
                 <dl className="mt-5 space-y-3 text-sm">
-                  <div className="flex items-center justify-between text-text-secondary">
+                  <div className="flex items-center justify-between text-ink-2">
                     <dt>Subtotal</dt>
-                    <dd className="font-semibold text-primary-dark">
+                    <dd className="font-semibold text-ink">
                       {naira(quote?.subtotal ?? subtotal)}
                     </dd>
                   </div>
                   <DeliveryLines quote={quote} waiting={amount()} />
-                  <div className="flex items-center justify-between text-text-secondary">
+                  <div className="flex items-center justify-between text-ink-2">
                     <dt>Platform fee</dt>
-                    <dd className="font-semibold text-primary-dark">
+                    <dd className="font-semibold text-ink">
                       {amount(quote?.platformFee)}
                     </dd>
                   </div>
-                  <div className="h-px bg-border-light my-2" />
+                  <div className="h-px bg-line my-2" />
                   <div className="flex items-center justify-between">
-                    <dt className="font-heading font-bold text-primary-dark text-base">
+                    <dt className="font-heading font-bold text-ink text-base">
                       Total
                     </dt>
-                    <dd className="font-heading font-bold text-primary-dark text-xl">
+                    <dd className="font-heading font-bold text-ink text-xl">
                       {amount(quote?.total)}
                     </dd>
                   </div>
@@ -258,16 +221,16 @@ const MarketplaceCart = () => {
 
                 <button
                   onClick={() => navigate("/marketplace/checkout")}
-                  className="mt-6 w-full h-12 rounded-full bg-primary-dark text-white text-sm font-bold inline-flex items-center justify-center gap-2 hover:bg-black transition-colors"
+                  className="mt-6 w-full h-12 rounded-full bg-stage text-white text-sm font-bold inline-flex items-center justify-center gap-2 hover:bg-black transition-colors"
                 >
                   Checkout securely
                   <ArrowRight className="h-4 w-4" />
                 </button>
-                <p className="mt-2 text-[11px] text-text-subtle text-center">
+                <p className="mt-2 text-[11px] text-ink-3 text-center">
                   Powered by Paystack · 3-D Secure
                 </p>
 
-                <ul className="mt-5 space-y-3 text-xs text-text-secondary">
+                <ul className="mt-5 space-y-3 text-xs text-ink-2">
                   <li className="flex items-start gap-2">
                     <ShieldCheck className="h-3.5 w-3.5 text-primary mt-0.5 shrink-0" />
                     <span>

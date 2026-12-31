@@ -19,10 +19,11 @@ import {
   BookOpen,
   CheckCircle,
   Home,
-  Clock,
+  
 } from "lucide-react";
 import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
+import { Stage } from "../components/ui/stage";
 
 /* ─── Data ─── */
 
@@ -119,7 +120,7 @@ const faqs = [
   },
   {
     q: "How long does it take to sell?",
-    a: "The average time to sell on PropertyLoop is 45 days, but this varies by property type, location, and pricing.",
+    a: "It depends on the property, the area and the price. Your agent can tell you what similar homes nearby have done.",
   },
   {
     q: "How do I screen buyers?",
@@ -131,28 +132,6 @@ const faqs = [
   },
 ];
 
-const platformStats = [
-  {
-    icon: <Home className="w-4 h-4" />,
-    value: "2,400+",
-    label: "Properties Sold",
-  },
-  {
-    icon: <UserCheck className="w-4 h-4" />,
-    value: "1,200+",
-    label: "Verified Agents",
-  },
-  {
-    icon: <Clock className="w-4 h-4" />,
-    value: "45 days",
-    label: "Avg. Time to Sell",
-  },
-  {
-    icon: <TrendingUp className="w-4 h-4" />,
-    value: "98%",
-    label: "Seller Satisfaction",
-  },
-];
 
 /* ─── Component ─── */
 
@@ -246,7 +225,7 @@ const Sell = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Seo
         title="Sell Your Property in Nigeria"
         description="List your property on PropertyLoop and reach thousands of buyers. Pair with a verified agent or list it yourself - secure escrow on every deal."
@@ -254,67 +233,10 @@ const Sell = () => {
         keywords="sell property Nigeria, list property Lagos, real estate listing, find an agent Nigeria, PropertyLoop sell"
       />
       <Navbar />
-
-      <main className="w-full px-4 sm:px-6 md:px-12 lg:px-20 pt-5 pb-0">
-        <div className="max-w-7xl mx-auto">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
-            <Link to="/" className="hover:text-primary transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">
-              Sell Your Property
-            </span>
-          </div>
-
-          {/* ─── 1. Hero ─── */}
-          <div className="relative overflow-hidden rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] mb-20">
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage:
-                  "url(https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1400&h=600&fit=crop)",
-              }}
-            />
-            <div className="absolute inset-0 bg-linear-to-r from-primary-dark/90 via-primary-dark/75 to-primary-dark/40" />
-            <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/5" />
-            <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-white/5" />
-
-            <div className="relative z-10 p-8 sm:p-10 lg:p-14">
-              <h1 className="font-heading text-[2rem] sm:text-[2.5rem] lg:text-[3.5rem] leading-[1.1] font-bold text-white tracking-tight">
-                Sell Your Property
-                <br />
-                <span className="text-white/70">Through Trusted Agents</span>
-              </h1>
-              <p className="text-white/60 text-sm leading-relaxed mt-4 max-w-xl">
-                On PropertyLoop, every sale is managed by a KYC-verified agent.
-                No DIY listings. Just professional representation, transparent
-                pricing, and verified buyers.
-              </p>
-
-              <div className="flex flex-wrap gap-3 mt-6">
-                {[
-                  { value: "2,400+", label: "Properties Sold" },
-                  { value: "1,200+", label: "Agents" },
-                  { value: "45 days", label: "Avg. Time to Sell" },
-                ].map((s) => (
-                  <div
-                    key={s.label}
-                    className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-sm"
-                  >
-                    <span className="font-heading font-bold text-white">
-                      {s.value}
-                    </span>
-                    <span className="text-white/50">{s.label}</span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 mt-8">
+<Stage title="Sell your property *with an agent*" body="Tell us about the home. An agent handles the listing, the viewings and the offers."><div className="flex flex-wrap items-center gap-3 mt-8">
                 <a
                   href="#valuation"
-                  className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-white text-primary-dark text-sm font-bold hover:bg-white/90 transition-colors duration-300 shadow-[0_4px_16px_rgba(0,0,0,0.15)]"
+                  className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-white text-ink text-sm font-bold hover:bg-white/90 transition-colors duration-300 shadow-[0_4px_16px_rgba(0,0,0,0.15)]"
                 >
                   Connect with an agent
                   <ArrowRight className="w-4 h-4" />
@@ -330,20 +252,21 @@ const Sell = () => {
                     Have a property? Chat us on WhatsApp
                   </a>
                 )}
-              </div>
-            </div>
-          </div>
+              </div></Stage>
+
+      <main className="w-full gutter pt-8 lg:pt-12 pb-0">
+        <div className="max-w-7xl mx-auto">
+                    
+
+                    
 
           {/* ─── 2. How It Works ─── */}
           <section className="mb-20">
             <div className="text-center mb-10">
-              <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                Simple Process
-              </p>
-              <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
-                How Selling <span className="text-primary">Works</span>
+              <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
+                How Selling <em className="text-primary">Works</em>
               </h2>
-              <p className="text-text-secondary text-sm mt-3 max-w-md mx-auto">
+              <p className="text-ink-2 text-sm mt-3 max-w-md mx-auto">
                 From first contact to signed contract - in four steps
               </p>
             </div>
@@ -352,7 +275,7 @@ const Sell = () => {
               {steps.map((step, i) => (
                 <div
                   key={i}
-                  className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
+                  className="group relative overflow-hidden bg-tile rounded-[24px] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
                 >
                   {/* Clipped number circle */}
                   <div className="w-16 h-16 bg-primary/10 rounded-full absolute -right-3 -top-3">
@@ -365,16 +288,16 @@ const Sell = () => {
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-4">
                       {step.icon}
                     </div>
-                    <h3 className="font-heading font-bold text-primary-dark text-lg mb-2">
+                    <h3 className="font-heading font-bold text-ink text-lg mb-2">
                       {step.title}
                     </h3>
-                    <p className="text-text-secondary text-sm leading-relaxed">
+                    <p className="text-ink-2 text-sm leading-relaxed">
                       {step.description}
                     </p>
                   </div>
 
                   {i < 3 && (
-                    <ArrowRight className="hidden lg:block absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-5 h-5 text-border z-20" />
+                    <ArrowRight className="hidden lg:block absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-5 h-5 text-line z-20" />
                   )}
                 </div>
               ))}
@@ -385,13 +308,10 @@ const Sell = () => {
           <section className="mb-20">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
               <div>
-                <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                  Platform Advantages
-                </p>
-                <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
-                  Why Sell <span className="text-primary">With Us</span>
+                <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
+                  Why Sell <em className="text-primary">With Us</em>
                 </h2>
-                <p className="text-text-secondary text-sm leading-relaxed mt-3 max-w-lg">
+                <p className="text-ink-2 text-sm leading-relaxed mt-3 max-w-lg">
                   Every tool a seller needs - verified agents, verified buyers,
                   transparent pricing, and direct messaging.
                 </p>
@@ -402,7 +322,7 @@ const Sell = () => {
               {benefits.map((benefit, i) => (
                 <div
                   key={i}
-                  className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300"
+                  className="group relative overflow-hidden bg-tile rounded-[24px] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300"
                 >
                   {/* Image */}
                   <div className="h-44 overflow-hidden rounded-t-[20px]">
@@ -414,16 +334,16 @@ const Sell = () => {
                   </div>
 
                   {/* Glass content panel */}
-                  <div className="mx-3 mb-3 -mt-6 relative z-10 bg-white/70 backdrop-blur-md border border-white/40 rounded-2xl px-5 pt-4 pb-5 shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
+                  <div className="relative z-10 px-5 pb-5 pt-4">
                     <div className="flex items-center gap-3 mb-2">
                       <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
                         {benefit.icon}
                       </div>
-                      <h3 className="font-heading font-bold text-primary-dark text-[15px] leading-snug">
+                      <h3 className="font-heading font-bold text-ink text-[15px] leading-snug">
                         {benefit.title}
                       </h3>
                     </div>
-                    <p className="text-text-secondary text-[13px] leading-relaxed">
+                    <p className="text-ink-2 text-[13px] leading-relaxed">
                       {benefit.description}
                     </p>
                   </div>
@@ -436,20 +356,17 @@ const Sell = () => {
           <section className="mb-20">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
               <div>
-                <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                  Agent-First Model
-                </p>
-                <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
-                  Find Your <span className="text-primary">Selling Agent</span>
+                <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
+                  Find Your <em className="text-primary">Selling Agent</em>
                 </h2>
-                <p className="text-text-secondary text-sm leading-relaxed mt-3 max-w-lg">
+                <p className="text-ink-2 text-sm leading-relaxed mt-3 max-w-lg">
                   Every agent is KYC-verified. Choose the right professional to
                   represent your property and close the deal.
                 </p>
               </div>
               <Link
                 to="/find-agent"
-                className="shrink-0 h-10 px-6 rounded-full border border-border bg-white/80 backdrop-blur-sm text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 inline-flex items-center"
+                className="shrink-0 h-10 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 inline-flex items-center"
               >
                 View all agents
               </Link>
@@ -460,25 +377,25 @@ const Sell = () => {
                 {Array.from({ length: 6 }).map((_, i) => (
                   <div
                     key={i}
-                    className="bg-white/60 border border-border-light rounded-[20px] overflow-hidden animate-pulse"
+                    className="bg-tile rounded-[24px] overflow-hidden animate-pulse"
                   >
-                    <div className="h-52 bg-border-light/40" />
-                    <div className="mx-3 mb-3 -mt-6 relative z-10 bg-white/70 border border-white/40 rounded-2xl px-5 pt-4 pb-5">
-                      <div className="h-5 w-2/3 bg-border-light/60 rounded-full" />
-                      <div className="h-3 w-1/2 bg-border-light/60 rounded-full mt-2" />
-                      <div className="h-px bg-border-light mt-3 mb-3" />
+                    <div className="h-52 bg-line" />
+                    <div className="relative z-10 px-5 pb-5 pt-4">
+                      <div className="h-5 w-2/3 bg-line rounded-full" />
+                      <div className="h-3 w-1/2 bg-line rounded-full mt-2" />
+                      <div className="h-px bg-line mt-3 mb-3" />
                       <div className="flex gap-3">
-                        <div className="h-3 w-10 bg-border-light/60 rounded-full" />
-                        <div className="h-3 w-14 bg-border-light/60 rounded-full" />
-                        <div className="h-3 w-12 bg-border-light/60 rounded-full" />
+                        <div className="h-3 w-10 bg-line rounded-full" />
+                        <div className="h-3 w-14 bg-line rounded-full" />
+                        <div className="h-3 w-12 bg-line rounded-full" />
                       </div>
                     </div>
                   </div>
                 ))}
               </div>
             ) : agents.length === 0 ? (
-              <div className="bg-white/60 border border-border-light rounded-[20px] p-12 text-center">
-                <p className="text-text-secondary text-sm">
+              <div className="bg-tile rounded-[24px] p-12 text-center">
+                <p className="text-ink-2 text-sm">
                   No verified agents are listed yet. Check back soon, or submit
                   a valuation request and we'll match you to one.
                 </p>
@@ -495,10 +412,10 @@ const Sell = () => {
                         navigate("/onboarding");
                       }
                     }}
-                    className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+                    className="group relative overflow-hidden bg-tile rounded-[24px] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
                   >
                     {/* Photo */}
-                    <div className="h-52 overflow-hidden rounded-t-[20px] relative bg-bg-accent">
+                    <div className="h-52 overflow-hidden relative bg-primary-soft">
                       {agent.avatarUrl ? (
                         <img
                           src={agent.avatarUrl}
@@ -507,37 +424,37 @@ const Sell = () => {
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
-                          <UserCheck className="w-12 h-12 text-text-subtle" />
+                          <UserCheck className="w-12 h-12 text-ink-3" />
                         </div>
                       )}
                       {agent.verified && (
-                        <span className="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-primary text-xs font-medium">
+                        <span className="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-primary text-xs font-medium">
                           <CheckCircle className="w-3.5 h-3.5" />
                           KYC Verified
                         </span>
                       )}
-                      <div className="absolute top-3 right-3 w-10 h-10 bg-[#1a1a1a] rounded-full flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                      <div className="absolute top-3 right-3 w-10 h-10 bg-stage rounded-full flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
                         <ArrowUpRight className="w-4 h-4 text-white" />
                       </div>
                     </div>
 
                     {/* Glass content panel */}
-                    <div className="mx-3 mb-3 -mt-6 relative z-10 bg-white/70 backdrop-blur-md border border-white/40 rounded-2xl px-5 pt-4 pb-5 shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
-                      <h3 className="font-heading font-bold text-primary-dark text-[16px] leading-snug truncate">
+                    <div className="relative z-10 px-5 pb-5 pt-4">
+                      <h3 className="font-heading font-bold text-ink text-[16px] leading-snug truncate">
                         {agent.name}
                       </h3>
-                      <p className="text-text-secondary text-xs mt-0.5 truncate">
+                      <p className="text-ink-2 text-xs mt-0.5 truncate">
                         {[agent.agency, agent.location]
                           .filter(Boolean)
                           .join(" · ") || "Verified agent"}
                       </p>
 
-                      <div className="h-px bg-border-light mt-3 mb-3" />
+                      <div className="h-px bg-line mt-3 mb-3" />
 
-                      <div className="flex items-center gap-4 text-text-secondary text-xs pr-8">
+                      <div className="flex items-center gap-4 text-ink-2 text-xs pr-8">
                         {/* Rating hidden until platform has enough reviews
                         <span className="flex items-center gap-1">
-                          <Star className="w-3.5 h-3.5 text-[#F5A623] fill-[#F5A623]" />
+                          <Star className="w-3.5 h-3.5 text-accent fill-accent" />
                           {agent.rating ? agent.rating.toFixed(1) : "-"}
                         </span>
                         */}
@@ -561,16 +478,16 @@ const Sell = () => {
                 href={`https://wa.me/2347053053040?text=${encodeURIComponent("Hi, I'm a registered buyer on PropertyLoop and I'd like to list a property. Can we discuss?")}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col sm:flex-row items-center gap-5 bg-white/80 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-6 sm:p-8 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
+                className="group flex flex-col sm:flex-row items-center gap-5 bg-tile rounded-[28px] p-6 sm:p-8 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
               >
                 <div className="w-14 h-14 shrink-0 rounded-full bg-[#25D366]/10 flex items-center justify-center text-[#25D366]">
                   <MessageSquare className="w-7 h-7" />
                 </div>
                 <div className="flex-1 text-center sm:text-left">
-                  <p className="font-heading font-bold text-primary-dark text-lg">
+                  <p className="font-heading font-bold text-ink text-lg">
                     Already registered as a buyer?
                   </p>
-                  <p className="text-text-secondary text-sm mt-1">
+                  <p className="text-ink-2 text-sm mt-1">
                     If you have a property you'd like to list, chat with us directly on WhatsApp and we'll take it from there.
                   </p>
                 </div>
@@ -584,22 +501,19 @@ const Sell = () => {
 
           {/* ─── 6. Valuation Form ─── */}
           <section id="valuation" className="mb-20 scroll-mt-8">
-            <div className="bg-white/60 backdrop-blur-sm border border-border-light rounded-[28px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-2 sm:p-3">
-              <div className="relative overflow-hidden bg-white/80 backdrop-blur-md border border-white/40 rounded-[22px] shadow-[0_4px_16px_rgba(0,0,0,0.04)]">
+            <div className="bg-tile rounded-[28px] p-2 sm:p-3">
+              <div className="relative overflow-hidden bg-tile rounded-[22px]">
                 <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-primary/5" />
                 <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-primary/5" />
 
                 <div className="relative z-10 px-5 sm:px-8 md:px-12 lg:px-16 py-8 sm:py-12 lg:py-14 flex flex-col lg:flex-row gap-10 lg:gap-16">
                   {/* Left - copy */}
                   <div className="flex-1 lg:max-w-md">
-                    <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                      Free Property Valuation
-                    </p>
-                    <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
+                    <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
                       What's Your Property{" "}
-                      <span className="text-primary">Worth?</span>
+                      <em className="text-primary">Worth?</em>
                     </h2>
-                    <p className="text-text-secondary text-sm leading-relaxed mt-4">
+                    <p className="text-ink-2 text-sm leading-relaxed mt-4">
                       Get a free, no-obligation valuation from a verified agent.
                       Share your property details and we'll connect you with the
                       right professional within 24 hours.
@@ -611,7 +525,7 @@ const Sell = () => {
                         (badge) => (
                           <span
                             key={badge}
-                            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/50 backdrop-blur-sm border border-white/40 text-text-secondary text-xs"
+                            className="flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-line text-ink-2 text-xs"
                           >
                             <CheckCircle className="w-3.5 h-3.5 text-primary" />
                             {badge}
@@ -621,52 +535,33 @@ const Sell = () => {
                     </div>
 
                     {/* Stats */}
-                    <div className="mt-10 pt-8 border-t border-border-light">
-                      <div className="grid grid-cols-2 gap-3 sm:gap-5">
-                        {platformStats.map((stat, i) => (
-                          <div
-                            key={i}
-                            className="bg-white/60 backdrop-blur-sm border border-border-light rounded-2xl px-3 sm:px-4 py-3 shadow-[0_2px_8px_rgba(0,0,0,0.04)]"
-                          >
-                            <div className="flex items-center gap-2 text-text-secondary mb-1">
-                              <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center text-primary">
-                                {stat.icon}
-                              </div>
-                              <span className="text-[11px]">{stat.label}</span>
-                            </div>
-                            <p className="font-heading font-bold text-primary-dark text-lg">
-                              {stat.value}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
+                    
                   </div>
 
                   {/* Right - form */}
                   <div className="flex-1">
                     {submitted ? (
-                      <div className="h-full flex flex-col items-center justify-center text-center bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] p-10 shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
+                      <div className="h-full flex flex-col items-center justify-center text-center bg-tile rounded-[24px] p-10">
                         <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-5">
                           <CheckCircle className="w-8 h-8 text-primary" />
                         </div>
-                        <h3 className="font-heading font-bold text-primary-dark text-xl">
+                        <h3 className="font-heading font-bold text-ink text-xl">
                           Request Submitted
                         </h3>
-                        <p className="text-text-secondary text-sm mt-2 max-w-xs">
+                        <p className="text-ink-2 text-sm mt-2 max-w-xs">
                           A verified agent will contact you within 24 hours to
                           discuss your property valuation.
                         </p>
                         <button
                           onClick={() => setSubmitted(false)}
-                          className="mt-6 h-10 px-6 rounded-full border border-border-light bg-white/80 backdrop-blur-sm text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
+                          className="mt-6 h-10 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
                         >
                           Submit another
                         </button>
                       </div>
                     ) : (
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] p-6 shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
-                        <h3 className="font-heading font-bold text-primary-dark text-base mb-5">
+                      <div className="bg-tile rounded-[24px] p-6">
+                        <h3 className="font-heading font-bold text-ink text-base mb-5">
                           Property Details
                         </h3>
                         <form
@@ -682,7 +577,7 @@ const Sell = () => {
                             value={valuation.address}
                             onChange={(e) => setVal("address", e.target.value)}
                             disabled={valSubmitting}
-                            className="h-11 px-4 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
+                            className="h-11 px-4 rounded-full bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
                           />
                           <select
                             value={valuation.propertyType}
@@ -690,7 +585,7 @@ const Sell = () => {
                               setVal("propertyType", e.target.value)
                             }
                             disabled={valSubmitting}
-                            className="h-11 px-4 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors appearance-none disabled:opacity-60"
+                            className="h-11 px-4 rounded-full bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors appearance-none disabled:opacity-60"
                           >
                             <option value="">Property type</option>
                             <option value="Flat / Apartment">
@@ -708,7 +603,7 @@ const Sell = () => {
                               value={valuation.beds}
                               onChange={(e) => setVal("beds", e.target.value)}
                               disabled={valSubmitting}
-                              className="h-11 px-4 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
+                              className="h-11 px-4 rounded-full bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
                             />
                             <input
                               type="number"
@@ -717,7 +612,7 @@ const Sell = () => {
                               value={valuation.baths}
                               onChange={(e) => setVal("baths", e.target.value)}
                               disabled={valSubmitting}
-                              className="h-11 px-4 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
+                              className="h-11 px-4 rounded-full bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
                             />
                           </div>
                           <input
@@ -728,12 +623,12 @@ const Sell = () => {
                               setVal("estimatedValue", e.target.value)
                             }
                             disabled={valSubmitting}
-                            className="h-11 px-4 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
+                            className="h-11 px-4 rounded-full bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
                           />
 
-                          <div className="h-px bg-border-light my-1" />
+                          <div className="h-px bg-line my-1" />
 
-                          <h3 className="font-heading font-bold text-primary-dark text-base">
+                          <h3 className="font-heading font-bold text-ink text-base">
                             Your Details
                           </h3>
                           <input
@@ -743,7 +638,7 @@ const Sell = () => {
                             onChange={(e) => setVal("fullName", e.target.value)}
                             disabled={valSubmitting}
                             autoComplete="name"
-                            className="h-11 px-4 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
+                            className="h-11 px-4 rounded-full bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
                           />
                           <input
                             type="tel"
@@ -752,7 +647,7 @@ const Sell = () => {
                             onChange={(e) => setVal("phone", e.target.value)}
                             disabled={valSubmitting}
                             autoComplete="tel"
-                            className="h-11 px-4 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
+                            className="h-11 px-4 rounded-full bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
                           />
                           <input
                             type="email"
@@ -761,7 +656,7 @@ const Sell = () => {
                             onChange={(e) => setVal("email", e.target.value)}
                             disabled={valSubmitting}
                             autoComplete="email"
-                            className="h-11 px-4 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
+                            className="h-11 px-4 rounded-full bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors disabled:opacity-60"
                           />
 
                           {valError && (
@@ -773,7 +668,7 @@ const Sell = () => {
                           <button
                             type="submit"
                             disabled={valSubmitting}
-                            className="mt-2 w-full h-12 rounded-full bg-primary text-white font-bold text-sm hover:bg-primary-dark transition-colors duration-300 inline-flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)] disabled:opacity-60 disabled:cursor-not-allowed"
+                            className="mt-2 w-full h-12 rounded-full bg-primary text-white font-bold text-sm hover:bg-stage transition-colors duration-300 inline-flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)] disabled:opacity-60 disabled:cursor-not-allowed"
                           >
                             {valSubmitting ? "Sending…" : "Get free valuation"}
                             {!valSubmitting && (
@@ -792,13 +687,10 @@ const Sell = () => {
           {/* ─── 6. FAQ ─── */}
           <section className="mb-20">
             <div className="text-center mb-10">
-              <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                Common Questions
-              </p>
-              <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
-                Selling <span className="text-primary">FAQ</span>
+              <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
+                Selling <em className="text-primary">FAQ</em>
               </h2>
-              <p className="text-text-secondary text-sm mt-3 max-w-md mx-auto">
+              <p className="text-ink-2 text-sm mt-3 max-w-md mx-auto">
                 Everything you need to know about selling on PropertyLoop
               </p>
             </div>
@@ -807,7 +699,7 @@ const Sell = () => {
               {faqs.map((faq, i) => (
                 <div
                   key={i}
-                  className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
+                  className="group relative overflow-hidden bg-tile rounded-[24px] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
                 >
                   {/* Clipped number circle */}
                   <div className="w-16 h-16 bg-primary/10 rounded-full absolute -right-3 -top-3">
@@ -816,10 +708,10 @@ const Sell = () => {
                     </span>
                   </div>
 
-                  <h3 className="font-heading font-bold text-primary-dark text-[15px] pr-8 mb-3">
+                  <h3 className="font-heading font-bold text-ink text-[15px] pr-8 mb-3">
                     {faq.q}
                   </h3>
-                  <p className="text-text-secondary text-sm leading-relaxed">
+                  <p className="text-ink-2 text-sm leading-relaxed">
                     {faq.a}
                   </p>
                 </div>

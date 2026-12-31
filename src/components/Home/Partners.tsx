@@ -89,7 +89,7 @@ const Partners = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-[#f5f0eb]">
+    <section ref={sectionRef} className="bg-tile">
       <div className="mx-auto max-w-360 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {/* Heading */}
         <div className="text-center">
@@ -97,10 +97,10 @@ const Partners = () => {
             <Handshake className="h-3 w-3" />
             Our partners
           </span>
-          <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-primary-dark sm:text-[34px]">
+          <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-ink sm:text-[34px]">
             Trusted by industry leaders
           </h2>
-          <p className="mx-auto mt-2 max-w-lg text-[14px] leading-relaxed text-text-secondary">
+          <p className="mx-auto mt-2 max-w-lg text-[14px] leading-relaxed text-ink-2">
             We partner with top financial institutions, payment providers, and
             organisations to deliver a seamless property experience.
           </p>
@@ -112,7 +112,7 @@ const Partners = () => {
             <div
               key={partner.name}
               data-pt-logo
-              className="flex h-24 w-40 items-center justify-center rounded-2xl border border-border-light bg-white px-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] sm:h-[100px] sm:w-[180px]"
+              className="flex h-24 w-40 items-center justify-center rounded-2xl border border-line bg-white px-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] sm:h-[100px] sm:w-[180px]"
             >
               <img
                 src={partner.logo}
@@ -126,10 +126,10 @@ const Partners = () => {
         {/* Why Partner */}
         <div className="mt-12">
           <div className="text-center">
-            <h3 className="font-heading text-[22px] font-bold tracking-tight text-primary-dark sm:text-[26px]">
+            <h3 className="font-heading text-[22px] font-bold tracking-tight text-ink sm:text-[26px]">
               Why partner with PropertyLoop?
             </h3>
-            <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-text-secondary">
+            <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-ink-2">
               Whether you are a bank, fintech, or service provider — there is a
               seat at the table for you.
             </p>
@@ -142,15 +142,15 @@ const Partners = () => {
                 <div
                   key={b.title}
                   data-pt-benefit
-                  className="group rounded-2xl border border-border-light bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_6px_24px_rgba(0,0,0,0.08)]"
+                  className="group rounded-2xl border border-line bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_6px_24px_rgba(0,0,0,0.08)]"
                 >
                   <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h4 className="text-[14px] font-bold text-primary-dark">
+                  <h4 className="text-[14px] font-bold text-ink">
                     {b.title}
                   </h4>
-                  <p className="mt-1 text-[13px] leading-relaxed text-text-secondary">
+                  <p className="mt-1 text-[13px] leading-relaxed text-ink-2">
                     {b.description}
                   </p>
                 </div>
@@ -160,7 +160,7 @@ const Partners = () => {
         </div>
 
         {/* Partner CTA */}
-        <div className="mt-10 overflow-hidden rounded-2xl bg-gradient-to-br from-primary-dark via-primary-dark to-primary shadow-[0_6px_24px_rgba(0,0,0,0.12)]">
+        <div className="mt-10 overflow-hidden rounded-2xl bg-gradient-to-br from-stage via-stage to-primary shadow-[0_6px_24px_rgba(0,0,0,0.12)]">
           <div className="relative px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
             <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-primary/20 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-white/5 blur-2xl" />
@@ -183,7 +183,7 @@ const Partners = () => {
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   <Link
                     to="/contact"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-[13px] font-bold text-primary-dark shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-colors hover:bg-white/90"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-[13px] font-bold text-ink shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-colors hover:bg-white/90"
                   >
                     Get in touch
                     <ArrowRight className="h-3.5 w-3.5" />

@@ -24,6 +24,7 @@ import {
 import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
 import FallbackImg from "../assets/fallback.png";
+import { Stage } from "../components/ui/stage";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -157,76 +158,16 @@ const ServiceEscrow = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
-
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
-        <div className="max-w-7xl mx-auto">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
-            <Link to="/" className="hover:text-primary transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link
-              to="/services"
-              className="hover:text-primary transition-colors"
-            >
-              Artisan Corner
-            </Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">
-              Escrow Payment
-            </span>
-          </div>
-
-          {/* ─── Hero ─── */}
-          <div className="relative overflow-hidden rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] mb-10">
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage:
-                  "url(https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1400&h=600&fit=crop)",
-              }}
-            />
-            <div className="absolute inset-0 bg-linear-to-r from-primary-dark/90 via-primary-dark/75 to-primary-dark/40" />
-            <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/5" />
-            <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-white/5" />
-
-            <div className="relative z-10 p-8 sm:p-10 lg:p-14">
-              <h1 className="font-heading text-[2rem] sm:text-[2.5rem] lg:text-[3.5rem] leading-[1.1] font-bold text-white tracking-tight">
-                Service <span className="text-white/70">Escrow</span>
-              </h1>
-              <p className="text-white/60 text-sm leading-relaxed mt-3 max-w-xl">
-                Every vendor payment on PropertyLoop is protected by
-                Paystack-powered escrow. Funds are only released when you
-                confirm the job is complete.
-              </p>
-              <div className="flex flex-wrap gap-3 mt-6">
-                {[
-                  { value: "Paystack", label: "Powered" },
-                  { value: "100%", label: "Protected" },
-                  { value: "Auto", label: "Logbook Entry" },
-                ].map((s) => (
-                  <div
-                    key={s.label}
-                    className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-sm"
-                  >
-                    <span className="font-heading font-bold text-white">
-                      {s.value}
-                    </span>
-                    <span className="text-white/50">{s.label}</span>
-                  </div>
-                ))}
-              </div>
-              <button
+<Stage title="Service *escrow*" body="Your payment is held until you confirm the job is done."><button
                 onClick={simulateFlow}
                 disabled={simulating}
-                className="mt-8 inline-flex items-center gap-2 h-12 px-8 rounded-full bg-white text-primary-dark text-sm font-bold hover:bg-white/90 transition-colors duration-300 shadow-[0_4px_16px_rgba(0,0,0,0.15)] disabled:opacity-60 disabled:cursor-not-allowed"
+                className="mt-8 inline-flex items-center gap-2 h-12 px-8 rounded-full bg-white text-ink text-sm font-bold hover:bg-white/90 transition-colors duration-300 shadow-[0_4px_16px_rgba(0,0,0,0.15)] disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 {simulating ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-primary-dark/30 border-t-primary-dark rounded-full animate-spin" />
+                    <div className="w-4 h-4 border-2 border-stage/30 border-t-stage rounded-full animate-spin" />
                     Simulating...
                   </>
                 ) : (
@@ -235,17 +176,21 @@ const ServiceEscrow = () => {
                     Simulate Escrow Flow
                   </>
                 )}
-              </button>
-            </div>
-          </div>
+              </button></Stage>
+
+      <main className="w-full gutter pt-8 lg:pt-12 pb-0">
+        <div className="max-w-7xl mx-auto">
+                    
+
+                    
 
           {/* ─── Step Progress Bar ─── */}
-          <div className="mb-10 bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
+          <div className="mb-10 bg-tile rounded-[24px] p-6">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="font-heading font-bold text-primary-dark text-sm">
+              <h3 className="font-heading font-bold text-ink text-sm">
                 Escrow Flow
               </h3>
-              <span className="text-text-secondary text-xs">
+              <span className="text-ink-2 text-xs">
                 Step {activeStep + 1} of {flowSteps.length}
               </span>
             </div>
@@ -262,7 +207,7 @@ const ServiceEscrow = () => {
                         ? "bg-primary text-white shadow-lg shadow-glow/40"
                         : i === activeStep
                           ? "bg-primary text-white shadow-lg shadow-glow/40 ring-4 ring-primary/20"
-                          : "bg-white/60 backdrop-blur-sm text-text-secondary border border-border-light"
+                          : "bg-white text-ink-2 border border-line"
                     }`}
                   >
                     {completed || i < activeStep ? (
@@ -276,7 +221,7 @@ const ServiceEscrow = () => {
                       className={`flex-1 h-1 rounded-full mx-1 transition-all duration-500 ${
                         completed || i < activeStep
                           ? "bg-primary"
-                          : "bg-border-light"
+                          : "bg-line"
                       }`}
                     />
                   )}
@@ -292,7 +237,7 @@ const ServiceEscrow = () => {
                     className={`text-[10px] w-10 text-center shrink-0 ${
                       i <= activeStep || completed
                         ? "text-primary font-medium"
-                        : "text-text-subtle"
+                        : "text-ink-3"
                     }`}
                   >
                     {step.title.split(" ")[0]}
@@ -316,7 +261,7 @@ const ServiceEscrow = () => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -20 }}
                     transition={{ duration: 0.5, ease }}
-                    className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-8 sm:p-10 text-center"
+                    className="bg-tile rounded-[24px] p-8 sm:p-10 text-center"
                   >
                     <motion.div
                       initial={{ scale: 0 }}
@@ -332,36 +277,36 @@ const ServiceEscrow = () => {
                       <CheckCircle className="w-10 h-10 text-white" />
                     </motion.div>
 
-                    <h2 className="font-heading font-bold text-primary-dark text-2xl">
+                    <h2 className="font-display text-ink text-2xl">
                       Escrow Complete!
                     </h2>
-                    <p className="text-text-secondary text-sm mt-2 max-w-md mx-auto">
+                    <p className="text-ink-2 text-sm mt-2 max-w-md mx-auto">
                       The payment has been released to the vendor and the
                       service has been auto-logged to the Property Logbook.
                     </p>
 
                     {/* Transaction summary */}
-                    <div className="bg-white/60 border border-border-light rounded-2xl p-5 mt-6 text-left max-w-sm mx-auto">
+                    <div className="bg-white border border-line rounded-2xl p-5 mt-6 text-left max-w-sm mx-auto">
                       <div className="flex flex-col gap-3">
                         <div className="flex items-center justify-between">
-                          <span className="text-text-secondary text-sm">
+                          <span className="text-ink-2 text-sm">
                             Amount Paid
                           </span>
-                          <span className="font-heading font-bold text-primary-dark">
+                          <span className="font-heading font-bold text-ink">
                             {mockTransaction.payment.amount}
                           </span>
                         </div>
                         <div className="flex items-center justify-between">
-                          <span className="text-text-secondary text-sm">
+                          <span className="text-ink-2 text-sm">
                             Service Fee (10%)
                           </span>
-                          <span className="text-text-secondary text-sm">
+                          <span className="text-ink-2 text-sm">
                             {mockTransaction.payment.serviceFee}
                           </span>
                         </div>
-                        <div className="h-px bg-border-light" />
+                        <div className="h-px bg-line" />
                         <div className="flex items-center justify-between">
-                          <span className="text-text-secondary text-sm">
+                          <span className="text-ink-2 text-sm">
                             Vendor Received
                           </span>
                           <span className="font-heading font-bold text-primary">
@@ -379,13 +324,13 @@ const ServiceEscrow = () => {
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
                       <button
                         onClick={reset}
-                        className="h-10 px-6 rounded-full border border-border-light bg-white/80 text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
+                        className="h-10 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300"
                       >
                         Run again
                       </button>
                       <Link
                         to="/services"
-                        className="h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+                        className="h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center gap-2"
                       >
                         Browse vendors
                         <ArrowRight className="w-4 h-4" />
@@ -400,7 +345,7 @@ const ServiceEscrow = () => {
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -30 }}
                     transition={{ duration: 0.4, ease }}
-                    className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8"
+                    className="bg-tile rounded-[24px] p-6 sm:p-8"
                   >
                     {/* Step badge */}
                     <div className="flex items-center gap-3 mb-5">
@@ -411,20 +356,20 @@ const ServiceEscrow = () => {
                         <p className="text-primary text-xs font-medium">
                           Step {activeStep + 1} of {flowSteps.length}
                         </p>
-                        <h2 className="font-heading font-bold text-primary-dark text-xl">
+                        <h2 className="font-heading font-bold text-ink text-xl">
                           {currentStep.title}
                         </h2>
                       </div>
                     </div>
 
-                    <p className="text-text-secondary text-sm leading-relaxed mb-6">
+                    <p className="text-ink-2 text-sm leading-relaxed mb-6">
                       {currentStep.description}
                     </p>
 
                     {/* Step-specific UI */}
                     {activeStep === 0 && (
                       /* Vendor card */
-                      <div className="bg-white/60 border border-border-light rounded-2xl p-5">
+                      <div className="bg-white border border-line rounded-2xl p-5">
                         <div className="flex items-center gap-4">
                           <img
                             src={mockTransaction.vendor.avatar}
@@ -433,18 +378,18 @@ const ServiceEscrow = () => {
                           />
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="font-heading font-bold text-primary-dark text-sm">
+                              <span className="font-heading font-bold text-ink text-sm">
                                 {mockTransaction.vendor.name}
                               </span>
                               <CheckCircle className="w-3.5 h-3.5 text-primary" />
                             </div>
-                            <p className="text-text-secondary text-xs">
+                            <p className="text-ink-2 text-xs">
                               {mockTransaction.vendor.category} ·{" "}
                               {mockTransaction.vendor.location}
                             </p>
-                            <div className="flex items-center gap-3 text-xs text-text-secondary mt-1">
+                            <div className="flex items-center gap-3 text-xs text-ink-2 mt-1">
                               <span className="flex items-center gap-1">
-                                <Star className="w-3 h-3 text-[#F5A623] fill-[#F5A623]" />
+                                <Star className="w-3 h-3 text-accent fill-accent" />
                                 {mockTransaction.vendor.rating}
                               </span>
                               <span>
@@ -458,31 +403,31 @@ const ServiceEscrow = () => {
 
                     {activeStep === 1 && (
                       /* Job details */
-                      <div className="bg-white/60 border border-border-light rounded-2xl p-5">
-                        <h4 className="font-heading font-bold text-primary-dark text-sm">
+                      <div className="bg-white border border-line rounded-2xl p-5">
+                        <h4 className="font-heading font-bold text-ink text-sm">
                           {mockTransaction.job.title}
                         </h4>
-                        <p className="text-text-secondary text-xs mt-1 leading-relaxed">
+                        <p className="text-ink-2 text-xs mt-1 leading-relaxed">
                           {mockTransaction.job.description}
                         </p>
-                        <div className="h-px bg-border-light my-3" />
+                        <div className="h-px bg-line my-3" />
                         <div className="flex flex-col gap-2 text-xs">
                           <div className="flex items-center gap-2">
                             <MapPin className="w-3.5 h-3.5 text-primary" />
-                            <span className="text-text-secondary">
+                            <span className="text-ink-2">
                               {mockTransaction.job.property}
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
                             <Clock className="w-3.5 h-3.5 text-primary" />
-                            <span className="text-text-secondary">
+                            <span className="text-ink-2">
                               {mockTransaction.job.date} at{" "}
                               {mockTransaction.job.time}
                             </span>
                           </div>
                           <div className="flex items-center gap-2">
                             <DollarSign className="w-3.5 h-3.5 text-primary" />
-                            <span className="font-heading font-bold text-primary-dark">
+                            <span className="font-heading font-bold text-ink">
                               Agreed: {mockTransaction.payment.amount}
                             </span>
                           </div>
@@ -498,37 +443,37 @@ const ServiceEscrow = () => {
                             <Lock className="w-5 h-5" />
                           </div>
                           <div>
-                            <p className="font-heading font-bold text-primary-dark text-sm">
+                            <p className="font-heading font-bold text-ink text-sm">
                               Escrow Secured
                             </p>
-                            <p className="text-text-secondary text-xs">
+                            <p className="text-ink-2 text-xs">
                               ID: {mockTransaction.payment.escrowId}
                             </p>
                           </div>
                         </div>
                         <div className="flex flex-col gap-2.5">
-                          <div className="flex items-center justify-between bg-white/60 rounded-xl px-4 py-3">
-                            <span className="text-text-secondary text-sm">
+                          <div className="flex items-center justify-between bg-white rounded-xl px-4 py-3">
+                            <span className="text-ink-2 text-sm">
                               Amount in Escrow
                             </span>
-                            <span className="font-heading font-bold text-primary-dark text-lg">
+                            <span className="font-heading font-bold text-ink text-lg">
                               {mockTransaction.payment.amount}
                             </span>
                           </div>
-                          <div className="flex items-center justify-between bg-white/60 rounded-xl px-4 py-3">
-                            <span className="text-text-secondary text-sm">
+                          <div className="flex items-center justify-between bg-white rounded-xl px-4 py-3">
+                            <span className="text-ink-2 text-sm">
                               Payment Method
                             </span>
-                            <span className="flex items-center gap-1.5 font-medium text-primary-dark text-sm">
+                            <span className="flex items-center gap-1.5 font-medium text-ink text-sm">
                               <CreditCard className="w-4 h-4 text-primary" />
                               {mockTransaction.payment.method}
                             </span>
                           </div>
-                          <div className="flex items-center justify-between bg-white/60 rounded-xl px-4 py-3">
-                            <span className="text-text-secondary text-sm">
+                          <div className="flex items-center justify-between bg-white rounded-xl px-4 py-3">
+                            <span className="text-ink-2 text-sm">
                               Vendor Status
                             </span>
-                            <span className="px-2.5 py-1 rounded-full bg-[#FFF8ED] text-[#F5A623] text-xs font-medium">
+                            <span className="px-2.5 py-1 rounded-full bg-[#FFF8ED] text-accent text-xs font-medium">
                               Funds Locked
                             </span>
                           </div>
@@ -538,21 +483,21 @@ const ServiceEscrow = () => {
 
                     {activeStep === 3 && (
                       /* Work in progress */
-                      <div className="bg-white/60 border border-border-light rounded-2xl p-5">
+                      <div className="bg-white border border-line rounded-2xl p-5">
                         <div className="flex items-center gap-3 mb-4">
-                          <div className="w-10 h-10 rounded-full bg-[#FFF8ED] flex items-center justify-center text-[#F5A623]">
+                          <div className="w-10 h-10 rounded-full bg-[#FFF8ED] flex items-center justify-center text-accent">
                             <Wrench className="w-5 h-5" />
                           </div>
                           <div>
-                            <p className="font-heading font-bold text-primary-dark text-sm">
+                            <p className="font-heading font-bold text-ink text-sm">
                               Work in Progress
                             </p>
-                            <p className="text-text-secondary text-xs">
+                            <p className="text-ink-2 text-xs">
                               {mockTransaction.vendor.name} is on-site
                             </p>
                           </div>
                         </div>
-                        <div className="w-full h-2 rounded-full bg-border-light overflow-hidden">
+                        <div className="w-full h-2 rounded-full bg-line overflow-hidden">
                           <motion.div
                             initial={{ width: "0%" }}
                             animate={{ width: "75%" }}
@@ -560,7 +505,7 @@ const ServiceEscrow = () => {
                             className="h-full rounded-full bg-primary"
                           />
                         </div>
-                        <p className="text-text-subtle text-xs mt-2 text-center">
+                        <p className="text-ink-3 text-xs mt-2 text-center">
                           Vendor will submit completion request when done
                         </p>
                       </div>
@@ -573,10 +518,10 @@ const ServiceEscrow = () => {
                             <ThumbsUp className="w-6 h-6" />
                           </div>
                           <div>
-                            <p className="font-heading font-bold text-primary-dark text-sm">
+                            <p className="font-heading font-bold text-ink text-sm">
                               Confirm Completion
                             </p>
-                            <p className="text-text-secondary text-xs">
+                            <p className="text-ink-2 text-xs">
                               Job was done satisfactorily - release payment
                             </p>
                           </div>
@@ -586,10 +531,10 @@ const ServiceEscrow = () => {
                             <AlertTriangle className="w-6 h-6" />
                           </div>
                           <div>
-                            <p className="font-heading font-bold text-primary-dark text-sm">
+                            <p className="font-heading font-bold text-ink text-sm">
                               Raise a Dispute
                             </p>
-                            <p className="text-text-secondary text-xs">
+                            <p className="text-ink-2 text-xs">
                               Something isn't right - PropertyLoop will mediate
                             </p>
                           </div>
@@ -602,24 +547,24 @@ const ServiceEscrow = () => {
                       <div className="bg-primary/5 border border-primary/20 rounded-2xl p-5">
                         <div className="flex flex-col gap-3">
                           <div className="flex items-center justify-between">
-                            <span className="text-text-secondary text-sm">
+                            <span className="text-ink-2 text-sm">
                               Total Paid
                             </span>
-                            <span className="font-heading font-bold text-primary-dark">
+                            <span className="font-heading font-bold text-ink">
                               {mockTransaction.payment.amount}
                             </span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="text-text-secondary text-sm">
+                            <span className="text-ink-2 text-sm">
                               Service Fee (10%)
                             </span>
-                            <span className="text-text-secondary text-sm">
+                            <span className="text-ink-2 text-sm">
                               -{mockTransaction.payment.serviceFee}
                             </span>
                           </div>
                           <div className="h-px bg-primary/20" />
                           <div className="flex items-center justify-between">
-                            <span className="font-heading font-bold text-primary-dark text-sm">
+                            <span className="font-heading font-bold text-ink text-sm">
                               Vendor Receives
                             </span>
                             <span className="font-heading font-bold text-primary text-lg">
@@ -641,7 +586,7 @@ const ServiceEscrow = () => {
                       <button
                         onClick={goBack}
                         disabled={activeStep === 0 || simulating}
-                        className="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-primary transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                        className="flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-primary transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                       >
                         <ArrowLeft className="w-4 h-4" />
                         Back
@@ -651,7 +596,7 @@ const ServiceEscrow = () => {
                         disabled={simulating}
                         whileHover={!simulating ? { scale: 1.03 } : {}}
                         whileTap={!simulating ? { scale: 0.98 } : {}}
-                        className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-primary-dark transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-stage transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         {activeStep === flowSteps.length - 1
                           ? "Complete"
@@ -667,8 +612,8 @@ const ServiceEscrow = () => {
             {/* Right - Transaction Summary */}
             <div className="lg:w-90 shrink-0 flex flex-col gap-6">
               {/* Transaction card */}
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
-                <h3 className="font-heading font-bold text-primary-dark text-sm mb-4">
+              <div className="bg-tile rounded-[24px] p-6">
+                <h3 className="font-heading font-bold text-ink text-sm mb-4">
                   Transaction Details
                 </h3>
                 <div className="flex items-center gap-3 mb-4">
@@ -678,43 +623,43 @@ const ServiceEscrow = () => {
                     className="w-10 h-10 rounded-full object-cover border-2 border-white shadow-sm"
                   />
                   <div>
-                    <p className="font-heading font-semibold text-primary-dark text-sm">
+                    <p className="font-heading font-semibold text-ink text-sm">
                       {mockTransaction.vendor.name}
                     </p>
-                    <p className="text-text-secondary text-xs">
+                    <p className="text-ink-2 text-xs">
                       {mockTransaction.vendor.category}
                     </p>
                   </div>
                 </div>
                 <div className="flex flex-col gap-2.5 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-text-secondary">Job</span>
-                    <span className="text-primary-dark font-medium text-right text-xs max-w-45">
+                    <span className="text-ink-2">Job</span>
+                    <span className="text-ink font-medium text-right text-xs max-w-45">
                       {mockTransaction.job.title}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-text-secondary">Property</span>
-                    <span className="text-primary-dark text-xs">
+                    <span className="text-ink-2">Property</span>
+                    <span className="text-ink text-xs">
                       {mockTransaction.job.property}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-text-secondary">Date</span>
-                    <span className="text-primary-dark text-xs">
+                    <span className="text-ink-2">Date</span>
+                    <span className="text-ink text-xs">
                       {mockTransaction.job.date}
                     </span>
                   </div>
-                  <div className="h-px bg-border-light" />
+                  <div className="h-px bg-line" />
                   <div className="flex justify-between">
-                    <span className="text-text-secondary">Amount</span>
-                    <span className="font-heading font-bold text-primary-dark">
+                    <span className="text-ink-2">Amount</span>
+                    <span className="font-heading font-bold text-ink">
                       {mockTransaction.payment.amount}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-text-secondary">Escrow ID</span>
-                    <span className="text-text-subtle text-xs">
+                    <span className="text-ink-2">Escrow ID</span>
+                    <span className="text-ink-3 text-xs">
                       {mockTransaction.payment.escrowId}
                     </span>
                   </div>
@@ -723,15 +668,15 @@ const ServiceEscrow = () => {
 
               {/* Escrow status */}
               <div
-                className={`rounded-[20px] p-6 transition-all duration-500 ${
+                className={`rounded-[24px] p-6 transition-all duration-500 ${
                   completed
                     ? "bg-primary text-white"
-                    : "bg-white/70 backdrop-blur-md border border-white/40 shadow-[0_4px_16px_rgba(0,0,0,0.06)]"
+                    : "bg-tile"
                 }`}
               >
                 <h3
                   className={`font-heading font-bold text-sm mb-3 ${
-                    completed ? "text-white" : "text-primary-dark"
+                    completed ? "text-white" : "text-ink"
                   }`}
                 >
                   Escrow Status
@@ -744,10 +689,10 @@ const ServiceEscrow = () => {
                         completed || i <= activeStep
                           ? completed
                             ? "text-white"
-                            : "text-primary-dark"
+                            : "text-ink"
                           : completed
                             ? "text-white/40"
-                            : "text-text-subtle"
+                            : "text-ink-3"
                       }`}
                     >
                       <div
@@ -762,7 +707,7 @@ const ServiceEscrow = () => {
                                 : "bg-primary/20 text-primary"
                               : completed
                                 ? "bg-white/10"
-                                : "bg-border-light"
+                                : "bg-line"
                         }`}
                       >
                         {completed || i < activeStep ? (
@@ -782,8 +727,8 @@ const ServiceEscrow = () => {
               </div>
 
               {/* How it protects you */}
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
-                <h3 className="font-heading font-bold text-primary-dark text-sm mb-4">
+              <div className="bg-tile rounded-[24px] p-6">
+                <h3 className="font-heading font-bold text-ink text-sm mb-4">
                   How Escrow Protects You
                 </h3>
                 <div className="flex flex-col gap-3">
@@ -809,7 +754,7 @@ const ServiceEscrow = () => {
                       <div className="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0 mt-0.5">
                         {item.icon}
                       </div>
-                      <p className="text-text-secondary text-xs leading-relaxed">
+                      <p className="text-ink-2 text-xs leading-relaxed">
                         {item.text}
                       </p>
                     </div>

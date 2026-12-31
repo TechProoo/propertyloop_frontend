@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, CheckCircle, Send } from "lucide-react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
@@ -7,6 +6,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
+import { Stage } from "../components/ui/stage";
 
 // Brand glyphs - same set used in Footer.tsx (lucide-react too old to ship them)
 type IconProps = { className?: string };
@@ -106,39 +106,14 @@ const Contact = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+<Stage title="Get in *touch*" body="Ask us anything about PropertyLoop. We’ll reply by email." />
+      <main className="w-full gutter pt-8 lg:pt-12 pb-0">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
-            <Link to="/" className="hover:text-primary transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">Contact</span>
-          </div>
+          
 
-          {/* Hero */}
-          <div className="relative overflow-hidden rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] mb-10">
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage:
-                  "url(https://images.unsplash.com/photo-1497366216548-37526070297c?w=1400&h=600&fit=crop)",
-              }}
-            />
-            <div className="absolute inset-0 bg-linear-to-r from-primary-dark/90 via-primary-dark/75 to-primary-dark/40" />
-            <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/5" />
-            <div className="relative z-10 p-8 sm:p-10 lg:p-14">
-              <h1 className="font-heading text-[2rem] sm:text-[2.5rem] lg:text-[3.5rem] leading-[1.1] font-bold text-white tracking-tight">
-                Get in <span className="text-white/70">Touch</span>
-              </h1>
-              <p className="text-white/60 text-sm leading-relaxed mt-3 max-w-xl">
-                Have a question about PropertyLoop? We'd love to hear from you.
-                Send us a message and we'll respond within 24 hours.
-              </p>
-            </div>
-          </div>
+                    
 
           {/* Two-column */}
           <div className="flex flex-col lg:flex-row gap-8 mb-20">
@@ -148,35 +123,35 @@ const Contact = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8"
+                className="bg-tile rounded-[24px] p-6 sm:p-8"
               >
                 {submitted ? (
                   <div className="text-center py-10">
                     <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-5">
                       <CheckCircle className="w-8 h-8 text-primary" />
                     </div>
-                    <h3 className="font-heading font-bold text-primary-dark text-xl">
+                    <h3 className="font-heading font-bold text-ink text-xl">
                       Message Sent!
                     </h3>
-                    <p className="text-text-secondary text-sm mt-2">
+                    <p className="text-ink-2 text-sm mt-2">
                       We'll get back to you within 24 hours.
                     </p>
                     <button
                       onClick={() => setSubmitted(false)}
-                      className="mt-6 h-10 px-6 rounded-full border border-border-light bg-white/80 text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
+                      className="mt-6 h-10 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
                     >
                       Send another message
                     </button>
                   </div>
                 ) : (
                   <>
-                    <h2 className="font-heading font-bold text-primary-dark text-lg mb-5">
+                    <h2 className="font-heading font-bold text-ink text-lg mb-5">
                       Send a Message
                     </h2>
                     <div className="flex flex-col gap-4">
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Full Name
                           </label>
                           <input
@@ -184,7 +159,7 @@ const Contact = () => {
                             placeholder="Your name"
                             value={name}
                             onChange={(e) => setName(e.target.value)}
-                            className={`w-full h-11 px-4 rounded-full bg-white/80 border ${errors.name ? "border-red-400" : "border-border-light"} text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors`}
+                            className={`w-full h-11 px-4 rounded-full bg-white border ${errors.name ? "border-red-400" : "border-line"} text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors`}
                           />
                           {errors.name && (
                             <p className="text-red-500 text-xs mt-1 ml-4">
@@ -193,7 +168,7 @@ const Contact = () => {
                           )}
                         </div>
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Email
                           </label>
                           <input
@@ -201,7 +176,7 @@ const Contact = () => {
                             placeholder="you@email.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className={`w-full h-11 px-4 rounded-full bg-white/80 border ${errors.email ? "border-red-400" : "border-border-light"} text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors`}
+                            className={`w-full h-11 px-4 rounded-full bg-white border ${errors.email ? "border-red-400" : "border-line"} text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors`}
                           />
                           {errors.email && (
                             <p className="text-red-500 text-xs mt-1 ml-4">
@@ -212,7 +187,7 @@ const Contact = () => {
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Phone
                           </label>
                           <input
@@ -220,14 +195,14 @@ const Contact = () => {
                             placeholder="+234 800 000 0000"
                             value={phone}
                             onChange={(e) => setPhone(e.target.value)}
-                            className="w-full h-11 px-4 rounded-full bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                            className="w-full h-11 px-4 rounded-full bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                           />
                         </div>
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Subject
                           </label>
-                          <select className="w-full h-11 px-4 rounded-full bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors appearance-none">
+                          <select className="w-full h-11 px-4 rounded-full bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors appearance-none">
                             <option>General Enquiry</option>
                             <option>Buying / Renting</option>
                             <option>Agent Support</option>
@@ -238,14 +213,14 @@ const Contact = () => {
                         </div>
                       </div>
                       <div>
-                        <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                        <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                           Message
                         </label>
                         <textarea
                           placeholder="How can we help you?"
                           value={message}
                           onChange={(e) => setMessage(e.target.value)}
-                          className={`w-full h-32 px-4 py-3 rounded-2xl bg-white/80 border ${errors.message ? "border-red-400" : "border-border-light"} text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none`}
+                          className={`w-full h-32 px-4 py-3 rounded-2xl bg-white border ${errors.message ? "border-red-400" : "border-line"} text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none`}
                         />
                         {errors.message && (
                           <p className="text-red-500 text-xs mt-1 ml-4">
@@ -255,7 +230,7 @@ const Contact = () => {
                       </div>
                       <button
                         onClick={handleSubmit}
-                        className="w-full h-12 rounded-full bg-primary text-white font-bold text-sm hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]"
+                        className="w-full h-12 rounded-full bg-primary text-white font-bold text-sm hover:bg-stage transition-colors inline-flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]"
                       >
                         <Send className="w-4 h-4" /> Send Message
                       </button>
@@ -271,9 +246,9 @@ const Contact = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6"
+                className="bg-tile rounded-[24px] p-6"
               >
-                <h3 className="font-heading font-bold text-primary-dark text-sm mb-4">
+                <h3 className="font-heading font-bold text-ink text-sm mb-4">
                   Office
                 </h3>
                 <div className="flex flex-col gap-4">
@@ -304,11 +279,11 @@ const Contact = () => {
                       <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
                         {item.icon}
                       </div>
-                      <div>
-                        <p className="text-text-subtle text-[11px]">
+                      <div className="min-w-0 [overflow-wrap:anywhere]">
+                        <p className="text-ink-3 text-[11px]">
                           {item.label}
                         </p>
-                        <p className="text-primary-dark text-sm font-medium">
+                        <p className="text-ink text-sm font-medium">
                           {item.value}
                         </p>
                       </div>
@@ -322,7 +297,7 @@ const Contact = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2, duration: 0.4, ease }}
-                className="rounded-[20px] overflow-hidden border border-border-light shadow-[0_4px_16px_rgba(0,0,0,0.06)] h-[250px]"
+                className="rounded-[24px] overflow-hidden border border-line shadow-[0_4px_16px_rgba(0,0,0,0.06)] h-[250px]"
               >
                 <MapContainer
                   center={[6.4478, 3.4723]}
@@ -350,9 +325,9 @@ const Contact = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.25, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6"
+                className="bg-tile rounded-[24px] p-6"
               >
-                <h3 className="font-heading font-bold text-primary-dark text-sm mb-3">
+                <h3 className="font-heading font-bold text-ink text-sm mb-3">
                   Follow Us
                 </h3>
                 <div className="flex gap-3">
@@ -390,7 +365,7 @@ const Contact = () => {
                       rel="noopener noreferrer"
                       aria-label={label}
                       title={label}
-                      className="w-10 h-10 rounded-full bg-white/80 border border-border-light flex items-center justify-center text-text-secondary hover:bg-primary hover:text-white hover:border-primary transition-all"
+                      className="w-10 h-10 rounded-full bg-white border border-line flex items-center justify-center text-ink-2 hover:bg-primary hover:text-white hover:border-primary transition-all"
                     >
                       <Icon className="w-4 h-4" />
                     </a>

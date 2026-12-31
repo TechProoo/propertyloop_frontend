@@ -72,7 +72,7 @@ export default function AgentNotifications() {
           />
         ) : (
           <div
-            className="rounded-[20px] border overflow-hidden"
+            className="rounded-[24px] border overflow-hidden"
             style={{ background: C.card, borderColor: C.line }}
           >
             {notifications.map((n, i) => {

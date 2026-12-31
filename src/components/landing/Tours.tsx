@@ -67,7 +67,7 @@ export default function Tours() {
         </div>
         <div className="tours-words">
           <h2 id="tours-title" className="display" data-lines>
-            Walk through before you visit
+            Walk through <em>before you visit</em>
           </h2>
           <ul className="rows">
             {homes.map((item, index) => (

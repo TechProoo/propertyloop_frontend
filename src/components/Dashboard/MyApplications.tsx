@@ -14,7 +14,7 @@ const STATUS: Partial<
     tone: "text-primary",
   },
 };
-const CLOSED = { label: "Not going ahead", tone: "text-text-secondary" };
+const CLOSED = { label: "Not going ahead", tone: "text-ink-2" };
 
 /** Homes this buyer has applied to rent. Renders nothing if there are none. */
 export default function MyApplications() {
@@ -49,11 +49,11 @@ export default function MyApplications() {
   };
 
   return (
-    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
-      <h3 className="px-5 pt-5 font-heading font-bold text-primary-dark text-base">
+    <div className="bg-tile rounded-[24px] overflow-hidden">
+      <h3 className="px-5 pt-5 font-heading font-bold text-ink text-base">
         Rental applications
       </h3>
-      <div className="divide-y divide-border-light">
+      <div className="divide-y divide-line">
         {items.map((a) => {
           const status = STATUS[a.status] ?? CLOSED;
           return (
@@ -76,11 +76,11 @@ export default function MyApplications() {
               <div className="flex-1 min-w-0">
                 <Link
                   to={`/property/${a.listingId}`}
-                  className="font-heading font-bold text-primary-dark text-sm hover:text-primary transition-colors"
+                  className="font-heading font-bold text-ink text-sm hover:text-primary transition-colors"
                 >
                   {a.listing?.title ?? "Home to rent"}
                 </Link>
-                <p className="text-text-secondary text-xs mt-1">
+                <p className="text-ink-2 text-xs mt-1">
                   {a.leaseDuration}, moving in {fullDay(a.startDate)}
                 </p>
                 <p className={`text-xs font-medium mt-1.5 ${status.tone}`}>
@@ -91,7 +91,7 @@ export default function MyApplications() {
                 <button
                   disabled={busyId === a.id}
                   onClick={() => withdraw(a)}
-                  className="self-start sm:self-center h-9 px-4 rounded-full bg-white/80 border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50 transition-colors disabled:opacity-50"
+                  className="self-start sm:self-center h-9 px-4 rounded-full bg-white border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50 transition-colors disabled:opacity-50"
                 >
                   {busyId === a.id ? "Withdrawing…" : "Withdraw"}
                 </button>

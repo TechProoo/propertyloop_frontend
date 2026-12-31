@@ -9,6 +9,7 @@ import Footer from "@/components/Home/Footer";
 import Seo from "../components/Seo";
 import { useAuth } from "../context/AuthContext";
 import subscriptionsService, { type SubscriptionInfo } from "../api/services/subscriptions";
+import { Stage } from "../components/ui/stage";
 
 const PATH = "/agent-access";
 
@@ -55,8 +56,8 @@ const QUESTIONS = [
 ];
 
 const button =
-  "inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1f6f43] px-6 font-heading text-[15px] font-bold text-white transition-colors hover:bg-[#185a36] disabled:opacity-60";
-const quiet = "font-semibold text-[#1f6f43] underline-offset-4 hover:underline";
+  "inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 font-heading text-[15px] font-bold text-white transition-colors hover:bg-[#185a36] disabled:opacity-60";
+const quiet = "font-semibold text-primary underline-offset-4 hover:underline";
 
 export default function AgentAccess() {
   const { user, loading, logout } = useAuth();
@@ -111,7 +112,7 @@ export default function AgentAccess() {
           <Link to={`/login?redirect=${PATH}`} className={button} style={{ color: "#fff" }}>
             Sign in to continue <ArrowRight className="h-4 w-4" />
           </Link>
-          <p className="mt-4 text-center text-sm text-[#4d524f]">
+          <p className="mt-4 text-center text-sm text-ink-2">
             No agent account yet?{" "}
             <Link to="/onboarding" className={quiet}>
               Create one
@@ -122,7 +123,7 @@ export default function AgentAccess() {
     if (!isAgent)
       return (
         <>
-          <p className="mb-4 text-sm leading-6 text-[#4d524f]">
+          <p className="mb-4 text-sm leading-6 text-ink-2">
             You’re signed in as {user.email}, which isn’t an agent account.
           </p>
           <button type="button" onClick={switchAccount} disabled={busy} className={button}>
@@ -133,7 +134,7 @@ export default function AgentAccess() {
     if (!confirmed)
       return (
         <>
-          <p className="mb-4 text-sm leading-6 text-[#4d524f]">First, confirm your email address: {user.email}.</p>
+          <p className="mb-4 text-sm leading-6 text-ink-2">First, confirm your email address: {user.email}.</p>
           <Link to="/verify-email-required" className={button} style={{ color: "#fff" }}>
             Confirm my email
           </Link>
@@ -142,7 +143,7 @@ export default function AgentAccess() {
     if (active)
       return (
         <>
-          <p className="mb-4 text-sm leading-6 text-[#4d524f]">
+          <p className="mb-4 text-sm leading-6 text-ink-2">
             Your account is active until{" "}
             {new Date(accessUntil).toLocaleDateString("en-NG", { dateStyle: "medium" })}. You can go back to the app now.
           </p>
@@ -157,7 +158,7 @@ export default function AgentAccess() {
           {busy ? "Opening Paystack…" : plan?.pendingReference ? "Continue payment" : "Pay ₦5,000"}
           {busy ? null : <ArrowRight className="h-4 w-4" />}
         </button>
-        <p className="mt-4 text-center text-sm text-[#4d524f]">
+        <p className="mt-4 text-center text-sm text-ink-2">
           Signed in as {user.email}.{" "}
           <button type="button" onClick={switchAccount} disabled={busy} className={quiet}>
             Not you?
@@ -168,29 +169,22 @@ export default function AgentAccess() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f4ef]">
+    <div className="min-h-screen bg-white">
       <Seo
         title="Agent access"
         description="Finish setting up your PropertyLoop agent account. One monthly plan covers the website and the app."
         path={PATH}
       />
       <Navbar />
+<Stage title="Finish setting up your *agent account*" body="Agents use PropertyLoop on a monthly plan. Pay here and your account opens on both the website and the app." />
 
-      <main className="mx-auto max-w-6xl px-5 pb-20 pt-10 lg:pt-16">
-        <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr] lg:gap-x-16">
-          <div>
-            <h1 className="m-0 max-w-xl font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-[#0b1d13] sm:text-5xl">
-              Finish setting up your agent account
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-[#4d524f]">
-              Agents use PropertyLoop on a monthly plan. Pay here and your account opens on both the website and
-              the app.
-            </p>
-          </div>
+      <main className="page pb-20 pt-8 lg:pt-12">
+        <div className="grid items-start gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-x-16">
+          
 
           <section
             aria-labelledby="plan"
-            className="overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_-32px_rgba(11,29,19,0.45)] lg:sticky lg:top-28 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+            className="overflow-hidden rounded-[28px] bg-white shadow-[0_24px_60px_-32px_rgba(11,29,19,0.45)] lg:sticky lg:top-28 lg:col-start-2 lg:row-start-1"
           >
             <div
               className="px-7 pb-7 pt-8 text-white"
@@ -214,7 +208,7 @@ export default function AgentAccess() {
               <ul className="mt-7 grid list-none gap-3 border-t border-[#e6eae2] p-0 pt-6">
                 {INCLUDED.map((line) => (
                   <li key={line} className="flex items-start gap-3 text-sm leading-5 text-[#273d31]">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#1f6f43]" /> {line}
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> {line}
                   </li>
                 ))}
               </ul>
@@ -227,12 +221,12 @@ export default function AgentAccess() {
           <ol className="m-0 grid list-none gap-7 p-0">
             {STEPS.map((step, i) => (
               <li key={step.title} className="flex gap-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#0b1d13] font-heading text-[15px] font-bold text-[#a3e635]">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-stage font-heading text-[15px] font-bold text-lime">
                   {i + 1}
                 </span>
                 <div className="pt-1.5">
-                  <h2 className="m-0 font-heading text-lg font-bold text-[#0b1d13]">{step.title}</h2>
-                  <p className="mt-1 max-w-md text-[15px] leading-6 text-[#4d524f]">{step.body}</p>
+                  <h2 className="m-0 font-heading text-lg font-bold text-stage">{step.title}</h2>
+                  <p className="mt-1 max-w-md text-[15px] leading-6 text-ink-2">{step.body}</p>
                 </div>
               </li>
             ))}
@@ -240,21 +234,21 @@ export default function AgentAccess() {
         </div>
 
         <section aria-labelledby="questions" className="mt-20 max-w-3xl">
-          <h2 id="questions" className="m-0 font-heading text-3xl font-extrabold tracking-tight text-[#0b1d13]">
+          <h2 id="questions" className="font-display m-0 text-3xl tracking-tight text-stage">
             Before you pay
           </h2>
           <div className="mt-6 border-t border-[#d9dfd4]">
             {QUESTIONS.map(({ q, a }) => (
               <details key={q} className="group border-b border-[#d9dfd4]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-heading text-base font-bold text-[#0b1d13] [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-heading text-base font-bold text-stage [&::-webkit-details-marker]:hidden">
                   {q}
-                  <ChevronDown className="h-5 w-5 shrink-0 text-[#1f6f43] transition-transform group-open:rotate-180" />
+                  <ChevronDown className="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="m-0 pb-5 pr-9 text-[15px] leading-7 text-[#4d524f]">{a}</p>
+                <p className="m-0 pb-5 pr-9 text-[15px] leading-7 text-ink-2">{a}</p>
               </details>
             ))}
           </div>
-          <p className="mt-6 text-[15px] text-[#4d524f]">
+          <p className="mt-6 text-[15px] text-ink-2">
             Still stuck?{" "}
             <Link to="/contact" className={quiet}>
               Contact us

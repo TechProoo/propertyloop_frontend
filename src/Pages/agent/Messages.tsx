@@ -106,7 +106,7 @@ export default function AgentMessages() {
       <div className="mt-[18px] grid gap-4 grid-cols-1 lg:grid-cols-[320px_1fr] lg:items-start">
         {/* Thread list - sticky on large screens */}
         <div
-          className={`rounded-[20px] border overflow-hidden flex-col ${PANEL_H} lg:sticky lg:top-6 ${
+          className={`rounded-[24px] border overflow-hidden flex-col ${PANEL_H} lg:sticky lg:top-6 ${
             mobileThreadOpen ? "hidden lg:flex" : "flex"
           }`}
           style={{ background: C.card, borderColor: C.line }}
@@ -156,7 +156,7 @@ export default function AgentMessages() {
 
         {/* Conversation */}
         <div
-          className={`rounded-[20px] border flex-col overflow-hidden ${PANEL_H} ${
+          className={`rounded-[24px] border flex-col overflow-hidden ${PANEL_H} ${
             mobileThreadOpen ? "flex" : "hidden lg:flex"
           }`}
           style={{ background: C.card, borderColor: C.line }}

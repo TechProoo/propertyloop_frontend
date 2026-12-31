@@ -55,6 +55,7 @@ import umProjMoorehouse from "../assets/ultramodern/p7-moorehouse.jpeg";
 import umProjGreystone from "../assets/ultramodern/p8-greystone.jpg";
 import umProjAhmadu from "../assets/ultramodern/p9-ahmadubello.jpeg";
 import umProjKelloggs from "../assets/ultramodern/p10-kelloggs.jpeg";
+import { Stage, stageButton, stageGhost } from "../components/ui/stage";
 
 /* ─── Ultramodern contact details ─── */
 
@@ -416,10 +417,10 @@ const FacilityManagement = () => {
   };
 
   const input =
-    "w-full text-sm border border-border-light rounded-xl px-3.5 py-2.5 bg-white/80 text-primary-dark focus:outline-none focus:ring-2 focus:ring-primary/30 placeholder:text-text-subtle";
+    "w-full text-sm border border-line rounded-xl px-3.5 py-2.5 bg-white text-ink focus:outline-none focus:ring-2 focus:ring-primary/30 placeholder:text-ink-3";
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Seo
         title="Facility Management"
         description="Facility management for Nigerian buildings - HVAC, plumbing, fire safety and electrical under one contract, delivered on PropertyLoop by Ultramodern Engineering Limited."
@@ -427,97 +428,19 @@ const FacilityManagement = () => {
         keywords="facility management Nigeria, building maintenance Lagos, HVAC maintenance, MEP contractor Nigeria, Ultramodern Engineering"
       />
       <Navbar />
+<Stage title="Buildings that *run properly*, all year round" body={<>PropertyLoop’s facility management is delivered by Ultramodern Engineering Limited, an electromechanical company covering HVAC, plumbing, fire safety and electrical under one contract.</>}><div className="flex flex-wrap gap-3"><a href="#enquiry" className={stageButton}>Get started</a><a href="#disciplines" className={stageGhost}>What we cover</a></div></Stage>
 
       <main
         id="main-content"
-        className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0"
+        className="w-full gutter pt-8 lg:pt-12 pb-0"
       >
         <div className="max-w-7xl mx-auto">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
-            <Link to="/" className="hover:text-primary transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">
-              Facility Management
-            </span>
-          </div>
+                    
 
           {/* ─── Hero ─── */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-20">
+          <section className="grid grid-cols-1 lg:grid-cols-8 gap-6 mb-20">
             {/* Left - headline */}
-            <div className="lg:col-span-4 flex flex-col justify-between">
-              <div>
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-border-light text-primary-dark text-xs font-semibold">
-                  <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                  Facility Management
-                </span>
-
-                <h1 className="font-heading text-[2.25rem] sm:text-[3rem] lg:text-[3.4rem] leading-[1.05] font-bold text-primary-dark tracking-tight mt-6">
-                  Buildings That
-                  <br />
-                  <span className="text-primary">Run Properly.</span>
-                  <br />
-                  Year Round.
-                </h1>
-
-                {/* Discipline chips */}
-                <div className="flex items-center gap-3 mt-8">
-                  {[
-                    { icon: <Wind className="w-4 h-4" />, label: "HVAC" },
-                    {
-                      icon: <Droplets className="w-4 h-4" />,
-                      label: "Plumbing",
-                    },
-                    {
-                      icon: <Flame className="w-4 h-4" />,
-                      label: "Fire safety",
-                    },
-                    { icon: <Zap className="w-4 h-4" />, label: "Electrical" },
-                  ].map((c) => (
-                    <span
-                      key={c.label}
-                      title={c.label}
-                      aria-label={c.label}
-                      className="w-11 h-11 rounded-full bg-white border border-border-light flex items-center justify-center text-primary shadow-[0_2px_10px_rgba(0,0,0,0.04)]"
-                    >
-                      {c.icon}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-10">
-                <div className="flex items-start gap-3">
-                  <span className="mt-2.5 w-10 h-px bg-border shrink-0" />
-                  <p className="text-text-secondary text-sm leading-relaxed max-w-xs">
-                    PropertyLoop's facility management is delivered by{" "}
-                    <strong className="text-primary-dark font-semibold">
-                      Ultramodern Engineering Limited
-                    </strong>{" "}
-                    - an incorporated electromechanical company covering HVAC,
-                    plumbing, fire safety and electrical under one contract.
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-3 mt-7">
-                  <a
-                    href="#enquiry"
-                    className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors duration-300 shadow-[0_4px_16px_rgba(31,111,67,0.25)]"
-                  >
-                    Get started
-                    <ArrowRight className="w-4 h-4" />
-                  </a>
-                  <a
-                    href="#disciplines"
-                    className="inline-flex items-center gap-2 h-12 px-7 rounded-full bg-white border border-border-light text-primary-dark text-sm font-bold hover:bg-primary/5 transition-colors duration-300"
-                  >
-                    Explore
-                  </a>
-                </div>
-              </div>
-            </div>
+            
 
             {/* Centre - hero image */}
             <div className="lg:col-span-5">
@@ -527,14 +450,14 @@ const FacilityManagement = () => {
                   alt="High-rise tower with mechanical services maintained by Ultramodern Engineering"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-primary-dark/70 via-transparent to-primary-dark/20" />
+                <div className="absolute inset-0 bg-linear-to-t from-stage/70 via-transparent to-stage/20" />
 
                 {/* Floating labels */}
-                <span className="absolute top-5 left-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-primary-dark text-xs font-semibold shadow-sm">
+                <span className="absolute top-5 left-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-ink text-xs font-semibold shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                   Preventive maintenance
                 </span>
-                <span className="absolute top-20 right-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-primary-dark text-xs font-semibold shadow-sm">
+                <span className="absolute top-20 right-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-ink text-xs font-semibold shadow-sm">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                   Callout & repairs
                 </span>
@@ -555,10 +478,10 @@ const FacilityManagement = () => {
             {/* Right - offerings */}
             <div className="lg:col-span-3 flex flex-col gap-5">
               <div>
-                <h2 className="font-heading text-[1.75rem] lg:text-[2rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
+                <h2 className="font-display text-[1.75rem] lg:text-[2rem] leading-[1.1] text-ink tracking-tight">
                   Explore Our Offerings
                 </h2>
-                <p className="text-text-secondary text-sm leading-relaxed mt-3">
+                <p className="text-ink-2 text-sm leading-relaxed mt-3">
                   Whether you manage a single block of flats or a full
                   commercial tower, one contract covers the mechanical,
                   electrical and plumbing systems that keep it running - and
@@ -572,8 +495,8 @@ const FacilityManagement = () => {
                   alt="Ultramodern Engineering works in progress on site"
                   className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 to-primary-dark/10" />
-                <span className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-primary-dark text-[11px] font-semibold">
+                <div className="absolute inset-0 bg-linear-to-t from-stage/85 to-stage/10" />
+                <span className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-ink text-[11px] font-semibold">
                   <span className="w-1.5 h-1.5 rounded-full bg-primary" />
                   On site
                 </span>
@@ -592,7 +515,7 @@ const FacilityManagement = () => {
 
           {/* ─── Ultramodern band ─── */}
           <section className="mb-20">
-            <div className="bg-white/60 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden">
+            <div className="bg-tile rounded-[28px] overflow-hidden">
               <div className="flex flex-col lg:flex-row">
                 <div className="flex-1 p-8 sm:p-10 lg:p-12">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold">
@@ -606,7 +529,7 @@ const FacilityManagement = () => {
                     className="h-12 w-auto object-contain mt-6 mb-6 mix-blend-multiply"
                   />
 
-                  <h2 className="font-heading text-[1.5rem] sm:text-[2rem] leading-[1.15] font-bold text-primary-dark tracking-tight">
+                  <h2 className="font-display text-[1.5rem] sm:text-[2rem] leading-[1.15] text-ink tracking-tight">
                     Managed by Ultramodern Engineering Limited
                   </h2>
                   <p className="text-primary text-sm font-medium mt-2">
@@ -614,14 +537,14 @@ const FacilityManagement = () => {
                   </p>
 
                   <div className="mt-5 space-y-4 max-w-2xl">
-                    <p className="text-text-secondary text-sm leading-relaxed">
+                    <p className="text-ink-2 text-sm leading-relaxed">
                       Ultramodern Engineering Limited is an incorporated
                       electromechanical company in Nigeria and a leading
                       electromechanical contractor, providing high-quality MEP
                       (Mechanical, Electrical and Plumbing) solutions across a
                       broad range of sectors.
                     </p>
-                    <p className="text-text-secondary text-sm leading-relaxed">
+                    <p className="text-ink-2 text-sm leading-relaxed">
                       Their stated mission is "to meet our client's needs
                       through the provision of expertise engineering services of
                       international standard at perfection and reasonable cost"
@@ -633,7 +556,7 @@ const FacilityManagement = () => {
                   <div className="flex flex-wrap gap-3 mt-7">
                     <a
                       href={`tel:${UM_PHONE_TEL}`}
-                      className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors"
+                      className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-primary text-white text-sm font-semibold hover:bg-stage transition-colors"
                     >
                       <Phone className="w-4 h-4" />
                       {UM_PHONE}
@@ -642,7 +565,7 @@ const FacilityManagement = () => {
                       href={UM_WEBSITE}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-white border border-border-light text-primary-dark text-sm font-semibold hover:bg-primary/5 transition-colors"
+                      className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-white border border-line text-ink text-sm font-semibold hover:bg-primary/5 transition-colors"
                     >
                       <Globe className="w-4 h-4" />
                       ultramoderneng.com
@@ -651,15 +574,15 @@ const FacilityManagement = () => {
                   </div>
                 </div>
 
-                <div className="lg:w-80 shrink-0 border-t lg:border-t-0 lg:border-l border-border-light p-8 sm:p-10 lg:p-8 bg-primary/[0.03]">
-                  <p className="font-heading font-bold text-primary-dark text-sm mb-5">
+                <div className="lg:w-80 shrink-0 border-t lg:border-t-0 lg:border-l border-line p-8 sm:p-10 lg:p-8 bg-primary/[0.03]">
+                  <p className="font-heading font-bold text-ink text-sm mb-5">
                     Sectors served
                   </p>
                   <ul className="flex flex-col gap-3">
                     {sectors.map((s) => (
                       <li
                         key={s}
-                        className="flex items-center gap-2.5 text-text-secondary text-sm"
+                        className="flex items-center gap-2.5 text-ink-2 text-sm"
                       >
                         <CheckCircle className="w-4 h-4 text-primary shrink-0" />
                         {s}
@@ -667,13 +590,13 @@ const FacilityManagement = () => {
                     ))}
                   </ul>
 
-                  <div className="h-px bg-border-light my-6" />
+                  <div className="h-px bg-line my-6" />
 
-                  <p className="flex items-start gap-2.5 text-text-secondary text-xs leading-relaxed">
+                  <p className="flex items-start gap-2.5 text-ink-2 text-xs leading-relaxed">
                     <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                     {UM_ADDRESS}
                   </p>
-                  <p className="flex items-start gap-2.5 text-text-secondary text-xs leading-relaxed mt-3">
+                  <p className="flex items-start gap-2.5 text-ink-2 text-xs leading-relaxed mt-3">
                     <Clock className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                     Mon-Fri: 8AM-5PM &middot; Sat: 10AM-2PM
                   </p>
@@ -685,13 +608,10 @@ const FacilityManagement = () => {
           {/* ─── Disciplines ─── */}
           <section id="disciplines" className="mb-20 scroll-mt-24">
             <div className="text-center mb-12">
-              <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                Core disciplines
-              </p>
-              <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
-                Four systems, <span className="text-primary">one contract</span>
+              <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
+                Four systems, <em className="text-primary">one contract</em>
               </h2>
-              <p className="text-text-secondary text-sm mt-3 max-w-lg mx-auto leading-relaxed">
+              <p className="text-ink-2 text-sm mt-3 max-w-lg mx-auto leading-relaxed">
                 The systems that actually take a building out of service -
                 cooling, water, fire and power - maintained by the same
                 engineering team rather than four separate contractors.
@@ -702,7 +622,7 @@ const FacilityManagement = () => {
               {disciplines.map((d) => (
                 <article
                   key={d.name}
-                  className="bg-white/60 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden group"
+                  className="bg-tile rounded-[28px] overflow-hidden group"
                 >
                   <div className="relative h-48 overflow-hidden">
                     <img
@@ -710,8 +630,8 @@ const FacilityManagement = () => {
                       alt={d.name}
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-linear-to-t from-primary-dark/75 to-transparent" />
-                    <span className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-primary-dark text-xs font-semibold">
+                    <div className="absolute inset-0 bg-linear-to-t from-stage/75 to-transparent" />
+                    <span className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-sm text-ink text-xs font-semibold">
                       <span className="text-primary">{d.icon}</span>
                       {d.name}
                     </span>
@@ -721,14 +641,14 @@ const FacilityManagement = () => {
                   </div>
 
                   <div className="p-6 sm:p-7">
-                    <p className="text-text-secondary text-sm leading-relaxed">
+                    <p className="text-ink-2 text-sm leading-relaxed">
                       {d.blurb}
                     </p>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mt-5">
                       {d.scope.map((s) => (
                         <li
                           key={s}
-                          className="flex items-start gap-2 text-primary-dark text-xs"
+                          className="flex items-start gap-2 text-ink text-xs"
                         >
                           <CheckCircle className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
                           {s}
@@ -747,11 +667,8 @@ const FacilityManagement = () => {
           {/* ─── What a contract covers ─── */}
           <section className="mb-20">
             <div className="text-center mb-12">
-              <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                What a contract covers
-              </p>
-              <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
-                Maintenance you can <span className="text-primary">prove</span>
+              <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
+                Maintenance you can <em className="text-primary">prove</em>
               </h2>
             </div>
 
@@ -759,15 +676,15 @@ const FacilityManagement = () => {
               {included.map((i) => (
                 <div
                   key={i.title}
-                  className="bg-white/60 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] p-7 hover:border-primary/30 transition-colors"
+                  className="bg-tile rounded-[28px] p-7 hover:border-primary/30 transition-colors"
                 >
                   <div className="w-11 h-11 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-5">
                     {i.icon}
                   </div>
-                  <h3 className="font-heading font-bold text-primary-dark text-base mb-2">
+                  <h3 className="font-heading font-bold text-ink text-base mb-2">
                     {i.title}
                   </h3>
-                  <p className="text-text-secondary text-sm leading-relaxed">
+                  <p className="text-ink-2 text-sm leading-relaxed">
                     {i.description}
                   </p>
                 </div>
@@ -775,7 +692,7 @@ const FacilityManagement = () => {
             </div>
 
             {/* Proof: they already run an annual maintenance contract */}
-            <div className="mt-6 bg-white/60 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden flex flex-col md:flex-row">
+            <div className="mt-6 bg-tile rounded-[28px] overflow-hidden flex flex-col md:flex-row">
               <div className="relative md:w-72 shrink-0 min-h-[180px]">
                 <img
                   src={umLaboratory}
@@ -788,10 +705,10 @@ const FacilityManagement = () => {
                   <CalendarClock className="w-3.5 h-3.5" />
                   Currently running
                 </span>
-                <h3 className="font-heading font-bold text-primary-dark text-lg mt-4">
+                <h3 className="font-heading font-bold text-ink text-lg mt-4">
                   They already hold a live annual maintenance contract
                 </h3>
-                <p className="text-text-secondary text-sm leading-relaxed mt-2 max-w-2xl">
+                <p className="text-ink-2 text-sm leading-relaxed mt-2 max-w-2xl">
                   Ultramodern's profile lists an ongoing annual maintenance
                   contract covering all installations at the Dangote Fertilizer
                   Plant, alongside ongoing HVAC works at Dangote's Refinery.
@@ -801,7 +718,7 @@ const FacilityManagement = () => {
               </div>
             </div>
 
-            <div className="mt-6 bg-primary-dark rounded-3xl p-7 sm:p-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div className="mt-6 bg-stage rounded-[28px] p-7 sm:p-9 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
               <div className="flex items-start gap-4">
                 <div className="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-white shrink-0">
                   <FileCheck className="w-5 h-5" />
@@ -819,7 +736,7 @@ const FacilityManagement = () => {
               </div>
               <Link
                 to="/logbook/about"
-                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white text-primary-dark text-sm font-bold hover:bg-white/90 transition-colors shrink-0"
+                className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-white text-ink text-sm font-bold hover:bg-white/90 transition-colors shrink-0"
               >
                 About the Logbook
                 <ArrowRight className="w-4 h-4" />
@@ -830,12 +747,9 @@ const FacilityManagement = () => {
           {/* ─── How it works ─── */}
           <section className="mb-20">
             <div className="text-center mb-12">
-              <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                How it works
-              </p>
-              <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
+              <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
                 From first call to{" "}
-                <span className="text-primary">running contract</span>
+                <em className="text-primary">running contract</em>
               </h2>
             </div>
 
@@ -843,15 +757,15 @@ const FacilityManagement = () => {
               {steps.map((s) => (
                 <div
                   key={s.step}
-                  className="bg-white/60 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] p-7"
+                  className="bg-tile rounded-[28px] p-7"
                 >
                   <span className="font-heading text-primary/25 text-[2.5rem] leading-none font-bold">
                     {s.step}
                   </span>
-                  <h3 className="font-heading font-bold text-primary-dark text-base mt-3 mb-2">
+                  <h3 className="font-heading font-bold text-ink text-base mt-3 mb-2">
                     {s.title}
                   </h3>
-                  <p className="text-text-secondary text-sm leading-relaxed">
+                  <p className="text-ink-2 text-sm leading-relaxed">
                     {s.description}
                   </p>
                 </div>
@@ -863,12 +777,9 @@ const FacilityManagement = () => {
           <section className="mb-20">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                  Track record
-                </p>
-                <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
+                <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
                   Buildings already{" "}
-                  <span className="text-primary">in their hands</span>
+                  <em className="text-primary">in their hands</em>
                 </h2>
               </div>
               <a
@@ -886,14 +797,14 @@ const FacilityManagement = () => {
               {projects.map((p) => (
                 <div
                   key={p.name}
-                  className="relative h-52 rounded-3xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)] group"
+                  className="relative h-52 rounded-[28px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)] group"
                 >
                   <img
                     src={p.image}
                     alt={p.name}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 via-primary-dark/20 to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-stage/85 via-stage/20 to-transparent" />
                   <div className="absolute bottom-4 left-4 right-4">
                     <h3 className="font-heading font-bold text-white text-sm leading-tight">
                       {p.name}
@@ -904,7 +815,7 @@ const FacilityManagement = () => {
               ))}
             </div>
 
-            <p className="flex items-center gap-2 text-text-subtle text-xs mt-5">
+            <p className="flex items-center gap-2 text-ink-3 text-xs mt-5">
               <Building2 className="w-3.5 h-3.5 text-primary shrink-0" />
               Recent MEP projects across hotels, banking, government and
               manufacturing - the same team now available for ongoing facility
@@ -912,12 +823,12 @@ const FacilityManagement = () => {
             </p>
 
             {/* Completed projects schedule */}
-            <div className="mt-8 bg-white/60 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] overflow-hidden">
+            <div className="mt-8 bg-tile rounded-[28px] overflow-hidden">
               <div className="p-6 sm:p-8 pb-4">
-                <h3 className="font-heading font-bold text-primary-dark text-base">
+                <h3 className="font-heading font-bold text-ink text-base">
                   Selected project schedule
                 </h3>
-                <p className="text-text-secondary text-sm mt-1">
+                <p className="text-ink-2 text-sm mt-1">
                   From Ultramodern's corporate profile - scope and client as
                   they record them.
                 </p>
@@ -925,17 +836,17 @@ const FacilityManagement = () => {
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] text-left">
                   <thead>
-                    <tr className="border-y border-border-light bg-primary/[0.03]">
-                      <th className="font-heading text-primary-dark text-xs font-bold px-6 sm:px-8 py-3">
+                    <tr className="border-y border-line bg-primary/[0.03]">
+                      <th className="font-heading text-ink text-xs font-bold px-6 sm:px-8 py-3">
                         Project
                       </th>
-                      <th className="font-heading text-primary-dark text-xs font-bold px-4 py-3">
+                      <th className="font-heading text-ink text-xs font-bold px-4 py-3">
                         Scope
                       </th>
-                      <th className="font-heading text-primary-dark text-xs font-bold px-4 py-3">
+                      <th className="font-heading text-ink text-xs font-bold px-4 py-3">
                         Client
                       </th>
-                      <th className="font-heading text-primary-dark text-xs font-bold px-6 sm:px-8 py-3">
+                      <th className="font-heading text-ink text-xs font-bold px-6 sm:px-8 py-3">
                         Status
                       </th>
                     </tr>
@@ -944,15 +855,15 @@ const FacilityManagement = () => {
                     {completed.map((c) => (
                       <tr
                         key={c.project}
-                        className="border-b border-border-light last:border-b-0"
+                        className="border-b border-line last:border-b-0"
                       >
-                        <td className="text-primary-dark text-xs font-semibold px-6 sm:px-8 py-3.5 align-top">
+                        <td className="text-ink text-xs font-semibold px-6 sm:px-8 py-3.5 align-top">
                           {c.project}
                         </td>
-                        <td className="text-text-secondary text-xs px-4 py-3.5 align-top">
+                        <td className="text-ink-2 text-xs px-4 py-3.5 align-top">
                           {c.scope}
                         </td>
-                        <td className="text-text-secondary text-xs px-4 py-3.5 align-top whitespace-nowrap">
+                        <td className="text-ink-2 text-xs px-4 py-3.5 align-top whitespace-nowrap">
                           {c.client}
                         </td>
                         <td className="px-6 sm:px-8 py-3.5 align-top">
@@ -978,14 +889,11 @@ const FacilityManagement = () => {
           <section className="mb-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className="lg:col-span-5">
-                <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                  In-house fabrication
-                </p>
-                <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
+                <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
                   Ductwork made,{" "}
-                  <span className="text-primary">not ordered</span>
+                  <em className="text-primary">not ordered</em>
                 </h2>
-                <p className="text-text-secondary text-sm leading-relaxed mt-4">
+                <p className="text-ink-2 text-sm leading-relaxed mt-4">
                   Ultramodern runs its own duct fabrication workshop. When a
                   replacement section or a fitting is needed on your building,
                   it gets made rather than waiting on an importer - which is
@@ -997,7 +905,7 @@ const FacilityManagement = () => {
                   {fabricationKit.map((m) => (
                     <span
                       key={m}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-border-light text-primary-dark text-xs font-medium"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-line text-ink text-xs font-medium"
                     >
                       <Settings2 className="w-3.5 h-3.5 text-primary" />
                       {m}
@@ -1010,14 +918,14 @@ const FacilityManagement = () => {
                 {fabrication.map((f) => (
                   <div
                     key={f.name}
-                    className="relative h-44 sm:h-56 rounded-3xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)]"
+                    className="relative h-44 sm:h-56 rounded-[28px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)]"
                   >
                     <img
                       src={f.image}
                       alt={f.name}
                       className="absolute inset-0 w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 to-transparent" />
+                    <div className="absolute inset-0 bg-linear-to-t from-stage/85 to-transparent" />
                     <p className="absolute bottom-3 left-3 right-3 text-white text-xs font-semibold leading-tight">
                       {f.name}
                     </p>
@@ -1030,11 +938,8 @@ const FacilityManagement = () => {
           {/* ─── Leadership ─── */}
           <section className="mb-20">
             <div className="text-center mb-12">
-              <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                Leadership
-              </p>
-              <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
-                Who you're <span className="text-primary">dealing with</span>
+              <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
+                Who you're <em className="text-primary">dealing with</em>
               </h2>
             </div>
 
@@ -1042,18 +947,18 @@ const FacilityManagement = () => {
               {leadership.map((l) => (
                 <div
                   key={l.name}
-                  className="bg-white/60 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] p-7"
+                  className="bg-tile rounded-[28px] p-7"
                 >
                   <div className="w-11 h-11 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-5">
                     <HardHat className="w-5 h-5" />
                   </div>
-                  <h3 className="font-heading font-bold text-primary-dark text-base">
+                  <h3 className="font-heading font-bold text-ink text-base">
                     {l.name}
                   </h3>
                   <p className="text-primary text-xs font-semibold uppercase tracking-wide mt-1">
                     {l.role}
                   </p>
-                  <p className="text-text-secondary text-sm leading-relaxed mt-3">
+                  <p className="text-ink-2 text-sm leading-relaxed mt-3">
                     {l.bio}
                   </p>
                 </div>
@@ -1065,14 +970,11 @@ const FacilityManagement = () => {
           <section id="enquiry" className="mb-20 scroll-mt-24">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Form */}
-              <div className="lg:col-span-7 bg-white/60 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] p-8 sm:p-10">
-                <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                  Request a survey
-                </p>
-                <h2 className="font-heading text-[1.5rem] sm:text-[2rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
+              <div className="lg:col-span-7 bg-tile rounded-[28px] p-8 sm:p-10">
+                <h2 className="font-display text-[1.5rem] sm:text-[2rem] leading-[1.1] text-ink tracking-tight">
                   Tell us about your building
                 </h2>
-                <p className="text-text-secondary text-sm leading-relaxed mt-3">
+                <p className="text-ink-2 text-sm leading-relaxed mt-3">
                   Send the details and Ultramodern's team will come back with a
                   survey date and a scope. This opens your mail app, addressed
                   to the facility management desk.
@@ -1085,7 +987,7 @@ const FacilityManagement = () => {
                   <div>
                     <label
                       htmlFor="fm-name"
-                      className="block text-primary-dark text-xs font-semibold mb-1.5"
+                      className="block text-ink text-xs font-semibold mb-1.5"
                     >
                       Your name
                     </label>
@@ -1103,7 +1005,7 @@ const FacilityManagement = () => {
                   <div>
                     <label
                       htmlFor="fm-phone"
-                      className="block text-primary-dark text-xs font-semibold mb-1.5"
+                      className="block text-ink text-xs font-semibold mb-1.5"
                     >
                       Phone
                     </label>
@@ -1121,7 +1023,7 @@ const FacilityManagement = () => {
                   <div>
                     <label
                       htmlFor="fm-property"
-                      className="block text-primary-dark text-xs font-semibold mb-1.5"
+                      className="block text-ink text-xs font-semibold mb-1.5"
                     >
                       Property / facility
                     </label>
@@ -1139,7 +1041,7 @@ const FacilityManagement = () => {
                   <div>
                     <label
                       htmlFor="fm-location"
-                      className="block text-primary-dark text-xs font-semibold mb-1.5"
+                      className="block text-ink text-xs font-semibold mb-1.5"
                     >
                       Location
                     </label>
@@ -1157,7 +1059,7 @@ const FacilityManagement = () => {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="fm-service"
-                      className="block text-primary-dark text-xs font-semibold mb-1.5"
+                      className="block text-ink text-xs font-semibold mb-1.5"
                     >
                       What do you need?
                     </label>
@@ -1179,7 +1081,7 @@ const FacilityManagement = () => {
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="fm-message"
-                      className="block text-primary-dark text-xs font-semibold mb-1.5"
+                      className="block text-ink text-xs font-semibold mb-1.5"
                     >
                       Anything else
                     </label>
@@ -1197,7 +1099,7 @@ const FacilityManagement = () => {
                   <div className="sm:col-span-2">
                     <button
                       type="submit"
-                      className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors duration-300 shadow-[0_4px_16px_rgba(31,111,67,0.25)]"
+                      className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors duration-300 shadow-[0_4px_16px_rgba(31,111,67,0.25)]"
                     >
                       Send enquiry
                       <ArrowRight className="w-4 h-4" />
@@ -1208,7 +1110,7 @@ const FacilityManagement = () => {
 
               {/* Direct contact */}
               <div className="lg:col-span-5 flex flex-col gap-5">
-                <div className="bg-primary-dark rounded-3xl p-8 sm:p-9">
+                <div className="bg-stage rounded-[28px] p-8 sm:p-9">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-white/80 text-xs font-semibold">
                     <HardHat className="w-3.5 h-3.5" />
                     Facility management desk
@@ -1279,13 +1181,13 @@ const FacilityManagement = () => {
                   </div>
                 </div>
 
-                <div className="relative flex-1 min-h-[180px] rounded-3xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
+                <div className="relative flex-1 min-h-[180px] rounded-[28px] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.06)]">
                   <img
                     src={umHvacDuct}
                     alt="Commercial HVAC ductwork installation"
                     className="absolute inset-0 w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-stage/85 to-transparent" />
                   <div className="absolute bottom-4 left-5 right-5 flex items-start gap-3">
                     <Sparkles className="w-4 h-4 text-white shrink-0 mt-0.5" />
                     <p className="text-white/85 text-xs leading-relaxed">
@@ -1300,14 +1202,14 @@ const FacilityManagement = () => {
 
           {/* ─── Closing stats ─── */}
           <section className="mb-20">
-            <div className="bg-white/60 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] p-8 sm:p-10">
+            <div className="bg-tile rounded-[28px] p-8 sm:p-10">
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
                 {heroStats.map((s) => (
                   <div key={s.label} className="text-center">
                     <p className="font-heading text-primary text-[2.5rem] leading-none font-bold">
                       {s.value}
                     </p>
-                    <p className="text-text-secondary text-sm mt-2">
+                    <p className="text-ink-2 text-sm mt-2">
                       {s.label}
                     </p>
                   </div>

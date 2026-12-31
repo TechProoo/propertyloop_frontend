@@ -112,7 +112,7 @@ const MarketplaceOrderConfirmation = () => {
   const allDelivered = !!order && order.items.every((it) => it.deliveredAt);
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Seo
         title="Order confirmed · PropertyLoop Marketplace"
         description="Your PropertyLoop Marketplace order."
@@ -123,7 +123,7 @@ const MarketplaceOrderConfirmation = () => {
       <main className="mx-auto max-w-5xl px-6 lg:px-10 py-10">
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-text-secondary text-xs mb-6"
+          className="flex items-center gap-1.5 text-ink-2 text-xs mb-6"
         >
           <Link
             to="/"
@@ -132,24 +132,24 @@ const MarketplaceOrderConfirmation = () => {
             <Home className="h-3 w-3" />
             Home
           </Link>
-          <ChevronRight className="h-3 w-3 text-text-subtle" />
+          <ChevronRight className="h-3 w-3 text-ink-3" />
           <Link to="/marketplace" className="hover:text-primary transition-colors">
             Marketplace
           </Link>
-          <ChevronRight className="h-3 w-3 text-text-subtle" />
-          <span className="text-primary-dark font-semibold">Order</span>
+          <ChevronRight className="h-3 w-3 text-ink-3" />
+          <span className="text-ink font-semibold">Order</span>
         </nav>
 
         {/* ─── Verifying ────────────────────────────────────────────── */}
         {phase === "verifying" && (
-          <div className="rounded-3xl bg-white border border-border-light p-12 text-center">
+          <div className="rounded-[28px] bg-tile p-12 text-center">
             <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary">
               <Loader2 className="h-7 w-7 animate-spin" />
             </div>
-            <h1 className="font-heading font-bold text-primary-dark text-xl">
+            <h1 className="font-heading font-bold text-ink text-xl">
               Confirming your payment…
             </h1>
-            <p className="text-text-secondary text-sm mt-2">
+            <p className="text-ink-2 text-sm mt-2">
               Hold on a moment while we confirm the transaction with Paystack.
             </p>
           </div>
@@ -157,28 +157,28 @@ const MarketplaceOrderConfirmation = () => {
 
         {/* ─── Pending ──────────────────────────────────────────────── */}
         {phase === "pending" && (
-          <div className="rounded-3xl bg-white border border-border-light p-12 text-center">
+          <div className="rounded-[28px] bg-tile p-12 text-center">
             <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">
               <Clock className="h-7 w-7" />
             </div>
-            <h1 className="font-heading font-bold text-primary-dark text-xl">
+            <h1 className="font-heading font-bold text-ink text-xl">
               Still confirming
             </h1>
-            <p className="text-text-secondary text-sm mt-2 max-w-md mx-auto">
+            <p className="text-ink-2 text-sm mt-2 max-w-md mx-auto">
               If you completed payment, your order will confirm in a moment —
               we'll email your receipt. You haven't been charged twice. Reference{" "}
-              <span className="font-mono text-primary-dark">{reference}</span>.
+              <span className="font-mono text-ink">{reference}</span>.
             </p>
             <div className="mt-6 flex justify-center gap-3">
               <button
                 onClick={() => window.location.reload()}
-                className="h-11 px-6 rounded-full bg-primary-dark text-white text-sm font-bold hover:bg-black transition-colors"
+                className="h-11 px-6 rounded-full bg-stage text-white text-sm font-bold hover:bg-black transition-colors"
               >
                 Check again
               </button>
               <Link
                 to="/marketplace"
-                className="h-11 px-6 rounded-full border border-border-light bg-white text-primary-dark text-sm font-semibold hover:border-primary hover:text-primary transition-colors inline-flex items-center"
+                className="h-11 px-6 rounded-full border border-line bg-white text-ink text-sm font-semibold hover:border-primary hover:text-primary transition-colors inline-flex items-center"
               >
                 Back to marketplace
               </Link>
@@ -188,19 +188,19 @@ const MarketplaceOrderConfirmation = () => {
 
         {/* ─── Error ────────────────────────────────────────────────── */}
         {phase === "error" && (
-          <div className="rounded-3xl bg-white border border-border-light p-12 text-center">
-            <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white border border-border-light text-text-subtle">
+          <div className="rounded-[28px] bg-tile p-12 text-center">
+            <div className="mx-auto mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white border border-line text-ink-3">
               <Package className="h-7 w-7" />
             </div>
-            <h1 className="font-heading font-bold text-primary-dark text-xl">
+            <h1 className="font-heading font-bold text-ink text-xl">
               We couldn't find that order
             </h1>
-            <p className="text-text-secondary text-sm mt-2">
+            <p className="text-ink-2 text-sm mt-2">
               The reference may be wrong, or the order was never completed.
             </p>
             <Link
               to="/marketplace"
-              className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary-dark text-white text-sm font-bold hover:bg-black transition-colors"
+              className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-stage text-white text-sm font-bold hover:bg-black transition-colors"
             >
               Back to marketplace
             </Link>
@@ -210,15 +210,15 @@ const MarketplaceOrderConfirmation = () => {
         {/* ─── Paid ─────────────────────────────────────────────────── */}
         {phase === "paid" && order && (
           <>
-            <section className="rounded-3xl bg-white border border-border-light overflow-hidden">
-              <div className="relative px-6 lg:px-10 py-10 bg-gradient-to-br from-primary-dark via-primary to-primary-dark/80 text-white">
+            <section className="rounded-[28px] bg-tile overflow-hidden">
+              <div className="relative px-6 lg:px-10 py-10 bg-gradient-to-br from-stage via-primary to-stage/80 text-white">
                 <span className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-amber-300/20 blur-3xl" />
                 <span className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-emerald-300/15 blur-3xl" />
                 <div className="relative z-10">
                   <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/20 backdrop-blur-sm mb-5">
                     <CheckCircle2 className="h-7 w-7" />
                   </div>
-                  <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight">
+                  <h1 className="font-display text-3xl sm:text-4xl tracking-tight">
                     {allDelivered ? "Order delivered" : "Payment received"}
                   </h1>
                   <p className="mt-3 text-white/80 text-sm sm:text-base max-w-xl">
@@ -243,7 +243,7 @@ const MarketplaceOrderConfirmation = () => {
                     </div>
                     <button
                       onClick={copyReference}
-                      className="h-8 w-8 rounded-full bg-white text-primary-dark inline-flex items-center justify-center hover:bg-white/90 transition-colors"
+                      className="h-8 w-8 rounded-full bg-white text-ink inline-flex items-center justify-center hover:bg-white/90 transition-colors"
                       aria-label="Copy reference"
                     >
                       {copied ? (
@@ -259,7 +259,7 @@ const MarketplaceOrderConfirmation = () => {
               <div className="p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 min-w-0 space-y-6">
                   <section>
-                    <h2 className="font-heading font-bold text-primary-dark text-lg inline-flex items-center gap-2">
+                    <h2 className="font-heading font-bold text-ink text-lg inline-flex items-center gap-2">
                       <Package className="h-4 w-4" />
                       Items in your order
                     </h2>
@@ -267,10 +267,10 @@ const MarketplaceOrderConfirmation = () => {
                       {groups.map((group) => (
                         <div
                           key={group.storeId}
-                          className="rounded-2xl border border-border-light overflow-hidden"
+                          className="rounded-2xl border border-line overflow-hidden"
                         >
-                          <div className="px-5 py-3 border-b border-border-light flex items-center justify-between flex-wrap gap-2">
-                            <span className="inline-flex items-center gap-2 font-heading font-bold text-primary-dark text-sm">
+                          <div className="px-5 py-3 border-b border-line flex items-center justify-between flex-wrap gap-2">
+                            <span className="inline-flex items-center gap-2 font-heading font-bold text-ink text-sm">
                               <StoreIcon className="h-3.5 w-3.5" />
                               {group.storeName}
                               {group.items.every((it) => it.deliveredAt) && (
@@ -280,21 +280,21 @@ const MarketplaceOrderConfirmation = () => {
                                 </span>
                               )}
                             </span>
-                            <p className="text-text-secondary text-xs">
+                            <p className="text-ink-2 text-xs">
                               {group.items.length}{" "}
                               {group.items.length === 1 ? "item" : "items"} ·{" "}
-                              <span className="font-bold text-primary-dark">
+                              <span className="font-bold text-ink">
                                 {naira(group.subtotal)}
                               </span>
                             </p>
                           </div>
-                          <ul className="divide-y divide-border-light">
+                          <ul className="divide-y divide-line">
                             {group.items.map((it) => (
                               <li
                                 key={it.productId}
                                 className="px-5 py-4 flex gap-3 items-start"
                               >
-                                <div className="h-14 w-14 shrink-0 rounded-xl overflow-hidden border border-border-light">
+                                <div className="h-14 w-14 shrink-0 rounded-xl overflow-hidden border border-line">
                                   <img
                                     src={it.image}
                                     alt={it.name}
@@ -302,10 +302,10 @@ const MarketplaceOrderConfirmation = () => {
                                   />
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                  <p className="font-heading font-bold text-primary-dark text-sm line-clamp-2">
+                                  <p className="font-heading font-bold text-ink text-sm line-clamp-2">
                                     {it.name}
                                   </p>
-                                  <p className="text-text-subtle text-[11px]">
+                                  <p className="text-ink-3 text-[11px]">
                                     Qty {it.quantity} · {naira(it.unitPrice)} each
                                   </p>
                                   {it.deliveredAt && (
@@ -317,7 +317,7 @@ const MarketplaceOrderConfirmation = () => {
                                     />
                                   )}
                                 </div>
-                                <p className="shrink-0 font-heading font-bold text-primary-dark text-sm">
+                                <p className="shrink-0 font-heading font-bold text-ink text-sm">
                                   {naira(it.lineTotal)}
                                 </p>
                               </li>
@@ -329,31 +329,31 @@ const MarketplaceOrderConfirmation = () => {
                   </section>
 
                   <section>
-                    <h2 className="font-heading font-bold text-primary-dark text-lg inline-flex items-center gap-2">
+                    <h2 className="font-heading font-bold text-ink text-lg inline-flex items-center gap-2">
                       <Truck className="h-4 w-4" />
                       Delivery
                     </h2>
-                    <div className="mt-4 rounded-2xl border border-border-light p-5 text-sm space-y-2 text-text-secondary">
+                    <div className="mt-4 rounded-2xl border border-line p-5 text-sm space-y-2 text-ink-2">
                       <p className="flex items-center gap-2 break-words">
                         <MapPin className="h-3.5 w-3.5 text-primary" />
-                        <span className="text-primary-dark font-medium">
+                        <span className="text-ink font-medium">
                           {order.address}, {order.city}, {order.state}
                         </span>
                       </p>
                       <p className="flex items-center gap-2 break-words">
                         <Phone className="h-3.5 w-3.5 text-primary" />
-                        <span className="text-primary-dark font-medium">
+                        <span className="text-ink font-medium">
                           {order.buyerPhone}
                         </span>
                       </p>
                       <p className="flex items-center gap-2 break-words">
                         <Mail className="h-3.5 w-3.5 text-primary" />
-                        <span className="text-primary-dark font-medium">
+                        <span className="text-ink font-medium">
                           {order.buyerEmail}
                         </span>
                       </p>
                       {order.notes && (
-                        <p className="text-xs italic text-text-subtle mt-2">
+                        <p className="text-xs italic text-ink-3 mt-2">
                           Notes: {order.notes}
                         </p>
                       )}
@@ -362,15 +362,15 @@ const MarketplaceOrderConfirmation = () => {
                 </div>
 
                 <aside>
-                  <div className="rounded-2xl border border-border-light bg-white p-5 lg:sticky lg:top-24">
-                    <h3 className="font-heading font-bold text-primary-dark text-sm inline-flex items-center gap-1.5">
+                  <div className="rounded-2xl border border-line bg-white p-5 lg:sticky lg:top-24">
+                    <h3 className="font-heading font-bold text-ink text-sm inline-flex items-center gap-1.5">
                       <Receipt className="h-3.5 w-3.5" />
                       Payment summary
                     </h3>
                     <dl className="mt-4 space-y-2 text-sm">
-                      <div className="flex items-center justify-between text-text-secondary">
+                      <div className="flex items-center justify-between text-ink-2">
                         <dt>Subtotal</dt>
-                        <dd className="font-semibold text-primary-dark">
+                        <dd className="font-semibold text-ink">
                           {naira(order.subtotal)}
                         </dd>
                       </div>
@@ -380,33 +380,33 @@ const MarketplaceOrderConfirmation = () => {
                           <dd className="font-semibold">−{naira(order.discountNaira)}</dd>
                         </div>
                       )}
-                      <div className="flex items-center justify-between text-text-secondary">
+                      <div className="flex items-center justify-between text-ink-2">
                         <dt>Delivery</dt>
-                        <dd className="font-semibold text-primary-dark">
+                        <dd className="font-semibold text-ink">
                           {order.deliveryFee === 0
                             ? "Free"
                             : naira(order.deliveryFee)}
                         </dd>
                       </div>
-                      <div className="flex items-center justify-between text-text-secondary">
+                      <div className="flex items-center justify-between text-ink-2">
                         <dt>Platform fee</dt>
-                        <dd className="font-semibold text-primary-dark">
+                        <dd className="font-semibold text-ink">
                           {naira(order.platformFee)}
                         </dd>
                       </div>
-                      <div className="h-px bg-border-light my-1" />
+                      <div className="h-px bg-line my-1" />
                       <div className="flex items-center justify-between">
-                        <dt className="font-heading font-bold text-primary-dark">
+                        <dt className="font-heading font-bold text-ink">
                           Total paid
                         </dt>
-                        <dd className="font-heading font-bold text-primary-dark text-xl">
+                        <dd className="font-heading font-bold text-ink text-xl">
                           {naira(order.total)}
                         </dd>
                       </div>
                     </dl>
                     <div className="mt-4 flex items-center gap-2 rounded-xl bg-primary/5 border border-primary/15 p-3">
                       <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-                      <p className="text-[11px] text-text-secondary leading-relaxed">
+                      <p className="text-[11px] text-ink-2 leading-relaxed">
                         Keep your order number. If something goes wrong, you can
                         report it on this page.
                       </p>
@@ -419,14 +419,14 @@ const MarketplaceOrderConfirmation = () => {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <Link
                 to="/marketplace"
-                className="h-11 px-6 rounded-full bg-primary-dark text-white text-sm font-bold inline-flex items-center gap-2 hover:bg-black transition-colors"
+                className="h-11 px-6 rounded-full bg-stage text-white text-sm font-bold inline-flex items-center gap-2 hover:bg-black transition-colors"
               >
                 <ShoppingBag className="h-4 w-4" />
                 Continue shopping
               </Link>
               <Link
                 to="/marketplace/products"
-                className="inline-flex items-center h-11 px-6 rounded-full border border-border-light bg-white text-primary-dark text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
+                className="inline-flex items-center h-11 px-6 rounded-full border border-line bg-white text-ink text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
               >
                 All products
               </Link>
@@ -440,13 +440,13 @@ const MarketplaceOrderConfirmation = () => {
                   Our team is reviewing your report. We'll be in touch.
                 </p>
               ) : order.status === "REFUNDED" ? (
-                <p className="text-[13px] font-medium text-text-secondary">
+                <p className="text-[13px] font-medium text-ink-2">
                   This order has been refunded.
                 </p>
               ) : (
                 <button
                   onClick={() => setDisputeOpen(true)}
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-text-secondary underline-offset-2 hover:text-primary-dark hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-ink-2 underline-offset-2 hover:text-ink hover:underline"
                 >
                   <AlertTriangle className="h-3.5 w-3.5" />
                   Something wrong with this order? Report a problem
@@ -524,13 +524,13 @@ function DisputeModal({
         onClick={onClose}
         className="absolute inset-0 bg-black/40"
       />
-      <div className="relative z-10 w-full max-w-lg rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl">
+      <div className="relative z-10 w-full max-w-lg rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-[28px]">
         <div className="flex items-start justify-between">
           <div>
-            <h3 className="font-heading text-xl font-bold text-primary-dark">
+            <h3 className="font-heading text-xl font-bold text-ink">
               Report a problem
             </h3>
-            <p className="mt-1 text-[13px] text-text-secondary">
+            <p className="mt-1 text-[13px] text-ink-2">
               Order {orderNumber}. Our team reviews every report and will
               refund you if it's warranted.
             </p>
@@ -538,7 +538,7 @@ function DisputeModal({
           <button
             onClick={onClose}
             aria-label="Close"
-            className="rounded-full p-1.5 text-text-subtle hover:bg-gray-100"
+            className="rounded-full p-1.5 text-ink-3 hover:bg-tile"
           >
             <X className="h-5 w-5" />
           </button>
@@ -546,13 +546,13 @@ function DisputeModal({
 
         <div className="mt-5 space-y-4">
           <label className="block">
-            <span className="mb-1.5 block text-[12px] font-semibold text-primary-dark">
+            <span className="mb-1.5 block text-[12px] font-semibold text-ink">
               What went wrong?
             </span>
             <select
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="w-full rounded-xl border border-border-light bg-white px-3.5 py-2.5 text-sm text-[#0f1111] outline-none focus:border-primary"
+              className="w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-[#0f1111] outline-none focus:border-primary"
             >
               {DISPUTE_REASONS.map((r) => (
                 <option key={r} value={r}>
@@ -563,7 +563,7 @@ function DisputeModal({
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-[12px] font-semibold text-primary-dark">
+            <span className="mb-1.5 block text-[12px] font-semibold text-ink">
               Tell us more
             </span>
             <textarea
@@ -571,7 +571,7 @@ function DisputeModal({
               onChange={(e) => setDetails(e.target.value)}
               rows={4}
               placeholder="Describe what happened so we can look into it."
-              className="w-full resize-y rounded-xl border border-border-light bg-white px-3.5 py-2.5 text-sm text-[#0f1111] outline-none focus:border-primary"
+              className="w-full resize-y rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-[#0f1111] outline-none focus:border-primary"
             />
           </label>
 
@@ -581,14 +581,14 @@ function DisputeModal({
         <div className="mt-6 flex justify-end gap-2">
           <button
             onClick={onClose}
-            className="h-11 rounded-full px-5 text-sm font-semibold text-text-secondary hover:text-primary-dark"
+            className="h-11 rounded-full px-5 text-sm font-semibold text-ink-2 hover:text-ink"
           >
             Cancel
           </button>
           <button
             onClick={submit}
             disabled={busy}
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-primary-dark px-6 text-sm font-bold text-white hover:bg-black disabled:opacity-60"
+            className="inline-flex h-11 items-center gap-2 rounded-full bg-stage px-6 text-sm font-bold text-white hover:bg-black disabled:opacity-60"
           >
             {busy ? "Submitting…" : "Submit report"}
           </button>

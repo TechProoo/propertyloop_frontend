@@ -50,7 +50,7 @@ export default function SaveSearchButton({
         type="button"
         onClick={save}
         disabled={saving || saved || !narrowed}
-        className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white px-4 py-2.5 text-sm font-semibold text-primary-dark transition-colors hover:bg-primary/5 disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-primary/5 disabled:opacity-60"
       >
         {saving ? (
           <Loader2 className="h-4 w-4 animate-spin" />

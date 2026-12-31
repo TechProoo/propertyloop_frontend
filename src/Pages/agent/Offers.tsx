@@ -25,8 +25,8 @@ const OFFER_STATUS: Record<string, { label: string; bg: string; fg: string }> = 
   COUNTERED: { label: "Countered", bg: "#e4ecfb", fg: "#3b5bdb" },
   ACCEPTED: { label: "Accepted", bg: "#e3efe7", fg: "#134a2d" },
   DECLINED: { label: "Declined", bg: "#f7e4dc", fg: "#8a3b1d" },
-  WITHDRAWN: { label: "Withdrawn", bg: "#ece6df", fg: "#7f857f" },
-  EXPIRED: { label: "Expired", bg: "#ece6df", fg: "#7f857f" },
+  WITHDRAWN: { label: "Withdrawn", bg: "#e3e7df", fg: "#7f857f" },
+  EXPIRED: { label: "Expired", bg: "#e3e7df", fg: "#7f857f" },
 };
 
 function pctVsAsking(offer: Offer): string {
@@ -420,7 +420,7 @@ export default function AgentOffers() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-[20px] p-6"
+            className="w-full max-w-md rounded-[24px] p-6"
             style={{ background: C.card }}
           >
             <h3 className="font-heading font-bold" style={{ color: C.ink, fontSize: 18 }}>

@@ -36,7 +36,7 @@ export default function SubscriptionCallback() {
   }, [reference, refreshUser]);
 
   return (
-    <main className="grid min-h-screen place-items-center bg-[#f6f4ef] px-5">
+    <main className="grid min-h-screen place-items-center bg-white px-5">
       <Card className="w-full max-w-md p-8 text-center">
         {reference && !result ? (
           <BouncyLoader label="Confirming your payment…" />
@@ -58,7 +58,7 @@ export default function SubscriptionCallback() {
                   ? "/agent-dashboard"
                   : "/agent-dashboard/subscription"
               }
-              className="font-semibold text-[#1f6f43]"
+              className="font-semibold text-primary"
             >
               {result === "active" ? "Go to dashboard" : "Open billing"}
             </Link>

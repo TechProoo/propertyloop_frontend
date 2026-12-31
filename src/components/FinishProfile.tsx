@@ -32,8 +32,8 @@ export default function FinishProfile() {
   return (
     <section className="mb-8 rounded-[24px] bg-white p-5 shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
       <div className="mb-3 flex items-center justify-between">
-        <h2 className="font-heading text-base font-bold text-primary-dark">Finish your profile</h2>
-        <span className="rounded-full bg-[#0b1d13] px-3 py-1 font-heading text-xs font-bold text-[#a3e635]">
+        <h2 className="font-heading text-base font-bold text-ink">Finish your profile</h2>
+        <span className="rounded-full bg-stage px-3 py-1 font-heading text-xs font-bold text-lime">
           {gaps.length} left
         </span>
       </div>
@@ -42,13 +42,13 @@ export default function FinishProfile() {
           <Link
             key={title}
             to="/settings"
-            className="flex items-center gap-3 rounded-2xl bg-[#f1f4ee] p-3.5 transition-all hover:-translate-y-0.5 hover:bg-[#e3efe7]"
+            className="flex items-center gap-3 rounded-2xl bg-tile p-3.5 transition-all hover:-translate-y-0.5 hover:bg-[#e3efe7]"
           >
             <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white text-primary">
               <Icon className="h-[18px] w-[18px]" />
             </span>
             <span className="min-w-0">
-              <span className="block font-heading text-sm font-bold text-primary-dark">{title}</span>
+              <span className="block font-heading text-sm font-bold text-ink">{title}</span>
               <span className="block font-heading text-xs text-[#6b726c]">{detail}</span>
             </span>
           </Link>

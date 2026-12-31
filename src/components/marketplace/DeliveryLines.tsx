@@ -7,9 +7,9 @@ const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 export default function DeliveryLines({ quote, waiting }: { quote: CartQuote | null; waiting: ReactNode }) {
   const row = (label: string, value: ReactNode, key: string, note?: string) => (
     <div key={key}>
-      <div className="flex items-center justify-between gap-3 text-text-secondary">
+      <div className="flex items-center justify-between gap-3 text-ink-2">
         <dt className="min-w-0 break-words">{label}</dt>
-        <dd className="shrink-0 font-semibold text-primary-dark">{value}</dd>
+        <dd className="shrink-0 font-semibold text-ink">{value}</dd>
       </div>
       {note && <p className="text-xs text-primary">{note}</p>}
     </div>

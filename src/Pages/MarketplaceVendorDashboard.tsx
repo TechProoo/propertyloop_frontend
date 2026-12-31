@@ -124,7 +124,7 @@ const MarketplaceVendorDashboard = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <div className="flex items-center justify-center py-40">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -136,7 +136,7 @@ const MarketplaceVendorDashboard = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Seo
         title="Vendor dashboard · PropertyLoop Marketplace"
         description="Manage your storefront, products, orders and earnings."
@@ -147,7 +147,7 @@ const MarketplaceVendorDashboard = () => {
       <main className="mx-auto max-w-5xl px-6 lg:px-10 py-10">
         <Link
           to="/marketplace"
-          className="inline-flex items-center gap-1.5 text-text-secondary text-xs hover:text-primary transition-colors mb-5"
+          className="inline-flex items-center gap-1.5 text-ink-2 text-xs hover:text-primary transition-colors mb-5"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           Marketplace
@@ -158,7 +158,7 @@ const MarketplaceVendorDashboard = () => {
             <img
               src={store.logo}
               alt=""
-              className="h-14 w-14 rounded-2xl object-cover border border-border-light"
+              className="h-14 w-14 rounded-2xl object-cover border border-line"
             />
           ) : (
             <span className="h-14 w-14 rounded-2xl bg-primary/10 text-primary inline-flex items-center justify-center">
@@ -166,23 +166,23 @@ const MarketplaceVendorDashboard = () => {
             </span>
           )}
           <div className="min-w-0">
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-primary-dark tracking-tight truncate">
+            <h1 className="font-display text-2xl sm:text-3xl text-ink tracking-tight truncate">
               {store?.name || `${user?.name ?? "Your"}'s store`}
             </h1>
-            <p className="text-text-secondary text-sm">
+            <p className="text-ink-2 text-sm">
               {store ? store.category : "Set up your storefront to start selling"}
             </p>
           </div>
         </header>
 
         {store && needsBank && tab !== "earnings" && (
-          <div className="mb-6 rounded-[24px] bg-[#0b1d13] text-white p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="mb-6 rounded-[24px] bg-stage text-white p-5 flex flex-col sm:flex-row sm:items-center gap-4">
             <p className="flex-1 text-[15px]">
               <b className="font-heading">Add your bank details.</b> We need them to pay you when you sell.
             </p>
             <button
               onClick={() => setTab("earnings")}
-              className="h-11 px-6 rounded-full bg-[#a3e635] text-[#12301c] text-[15px] font-heading font-bold hover:brightness-110 transition"
+              className="h-11 px-6 rounded-full bg-lime text-[#12301c] text-[15px] font-heading font-bold hover:brightness-110 transition"
             >
               Add bank details
             </button>
@@ -190,16 +190,16 @@ const MarketplaceVendorDashboard = () => {
         )}
 
         {store && store.productsCount === 0 && tab !== "products" && (
-          <div className="mb-6 rounded-[24px] bg-white border border-border-light p-5 flex flex-col sm:flex-row sm:items-center gap-4">
-            <p className="flex-1 text-[15px] text-text-secondary">
-              <b className="font-heading text-primary-dark">Your store is empty.</b> Buyers see “Opening soon” until you add a product.
+          <div className="mb-6 rounded-[24px] bg-white border border-line p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+            <p className="flex-1 text-[15px] text-ink-2">
+              <b className="font-heading text-ink">Your store is empty.</b> Buyers see “Opening soon” until you add a product.
             </p>
             <button
               onClick={() => {
                 setTab("products");
                 setAdding(true);
               }}
-              className="h-11 px-6 rounded-full bg-primary text-white text-[15px] font-heading font-bold hover:bg-primary-dark transition"
+              className="h-11 px-6 rounded-full bg-primary text-white text-[15px] font-heading font-bold hover:bg-stage transition"
             >
               Add a product
             </button>
@@ -207,7 +207,7 @@ const MarketplaceVendorDashboard = () => {
         )}
 
         {/* Tabs */}
-        <div className="flex gap-1 overflow-x-auto mb-6 border-b border-border-light">
+        <div className="flex gap-1 overflow-x-auto mb-6 border-b border-line">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -215,7 +215,7 @@ const MarketplaceVendorDashboard = () => {
               className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold border-b-2 transition-colors ${
                 tab === t.id
                   ? "border-primary text-primary"
-                  : "border-transparent text-text-secondary hover:text-primary-dark"
+                  : "border-transparent text-ink-2 hover:text-ink"
               }`}
             >
               {t.icon}
@@ -237,17 +237,17 @@ const MarketplaceVendorDashboard = () => {
             ) : (
               <>
                 <div className="flex items-center justify-between mb-4">
-                  <p className="text-text-secondary text-sm">
+                  <p className="text-ink-2 text-sm">
                     {productsLoaded
                       ? `${products.length} ${products.length === 1 ? "product" : "products"}`
                       : "Loading…"}
                   </p>
                   <button
                     onClick={() => setAdding(true)}
-                    className="group h-12 pl-5 pr-2 rounded-full bg-primary text-white text-[15px] font-heading font-bold inline-flex items-center gap-3 hover:bg-primary-dark active:scale-95 transition-all"
+                    className="group h-12 pl-5 pr-2 rounded-full bg-primary text-white text-[15px] font-heading font-bold inline-flex items-center gap-3 hover:bg-stage active:scale-95 transition-all"
                   >
                     Add product
-                    <span className="w-9 h-9 rounded-full bg-[#a3e635] text-[#12301c] grid place-items-center transition-transform duration-300 group-hover:rotate-90">
+                    <span className="w-9 h-9 rounded-full bg-lime text-[#12301c] grid place-items-center transition-transform duration-300 group-hover:rotate-90">
                       <Plus className="h-5 w-5" />
                     </span>
                   </button>
@@ -258,12 +258,12 @@ const MarketplaceVendorDashboard = () => {
                     <Loader2 className="h-6 w-6 animate-spin text-primary" />
                   </div>
                 ) : products.length === 0 ? (
-                  <div className="text-center py-16 bg-white/60 rounded-3xl border border-border-light">
-                    <Package className="h-8 w-8 text-text-subtle mx-auto mb-2" />
-                    <p className="font-heading font-bold text-primary-dark">
+                  <div className="text-center py-16 bg-white rounded-[28px] border border-line">
+                    <Package className="h-8 w-8 text-ink-3 mx-auto mb-2" />
+                    <p className="font-heading font-bold text-ink">
                       No products yet
                     </p>
-                    <p className="text-text-secondary text-sm mt-1">
+                    <p className="text-ink-2 text-sm mt-1">
                       Add your first product to appear in the marketplace.
                     </p>
                   </div>
@@ -279,7 +279,7 @@ const MarketplaceVendorDashboard = () => {
                         exit={{ opacity: 0, scale: 0.8 }}
                         transition={{ ...SPRING, delay: Math.min(i, 8) * 0.04 }}
                         className={`flex gap-3 rounded-[24px] bg-white p-3 transition-shadow duration-700 ${
-                          p.id === fresh ? "ring-2 ring-[#a3e635] shadow-[0_14px_34px_rgba(31,111,67,0.18)]" : ""
+                          p.id === fresh ? "ring-2 ring-lime shadow-[0_14px_34px_rgba(31,111,67,0.18)]" : ""
                         }`}
                       >
                         <img
@@ -288,11 +288,11 @@ const MarketplaceVendorDashboard = () => {
                           className="h-20 w-20 rounded-xl object-cover shrink-0"
                         />
                         <div className="flex-1 min-w-0">
-                          <p className="font-heading font-bold text-primary-dark text-sm line-clamp-1">
+                          <p className="font-heading font-bold text-ink text-sm line-clamp-1">
                             {p.name}
                           </p>
-                          <p className="text-text-subtle text-xs">{p.category}</p>
-                          <p className="font-heading font-bold text-primary-dark text-sm mt-1">
+                          <p className="text-ink-3 text-xs">{p.category}</p>
+                          <p className="font-heading font-bold text-ink text-sm mt-1">
                             {naira(p.priceNaira)}
                           </p>
                           <div className="mt-2 flex items-center gap-2">
@@ -321,7 +321,7 @@ const MarketplaceVendorDashboard = () => {
                                   toast.error("Couldn't remove.");
                                 }
                               }}
-                              className="inline-flex items-center gap-1 text-xs font-semibold text-text-secondary hover:text-red-600"
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-ink-2 hover:text-red-600"
                             >
                               <Trash2 className="h-3 w-3" /> Delete
                             </button>
@@ -345,12 +345,12 @@ const MarketplaceVendorDashboard = () => {
                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
               </div>
             ) : orders.length === 0 ? (
-              <div className="text-center py-16 bg-white/60 rounded-3xl border border-border-light">
-                <ShoppingBag className="h-8 w-8 text-text-subtle mx-auto mb-2" />
-                <p className="font-heading font-bold text-primary-dark">
+              <div className="text-center py-16 bg-white rounded-[28px] border border-line">
+                <ShoppingBag className="h-8 w-8 text-ink-3 mx-auto mb-2" />
+                <p className="font-heading font-bold text-ink">
                   No orders yet
                 </p>
-                <p className="text-text-secondary text-sm mt-1">
+                <p className="text-ink-2 text-sm mt-1">
                   Paid orders containing your products will show up here.
                 </p>
               </div>
@@ -359,14 +359,14 @@ const MarketplaceVendorDashboard = () => {
                 {orders.map((o) => (
                   <div
                     key={o.id}
-                    className="rounded-2xl border border-border-light bg-white p-4"
+                    className="rounded-2xl border border-line bg-white p-4"
                   >
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div>
-                        <p className="font-heading font-bold text-primary-dark text-sm">
+                        <p className="font-heading font-bold text-ink text-sm">
                           {o.orderNumber}
                         </p>
-                        <p className="text-text-subtle text-xs">
+                        <p className="text-ink-3 text-xs">
                           {o.buyerName} · {o.city}, {o.state} ·{" "}
                           {new Date(o.placedAt).toLocaleDateString()}
                         </p>
@@ -384,31 +384,31 @@ const MarketplaceVendorDashboard = () => {
                       {o.items.map((it) => (
                         <li
                           key={it.productId}
-                          className="flex items-center gap-2 text-xs text-text-secondary"
+                          className="flex items-center gap-2 text-xs text-ink-2"
                         >
                           <img
                             src={it.image}
                             alt=""
                             className="h-7 w-7 rounded-md object-cover"
                           />
-                          <span className="text-primary-dark font-medium">
+                          <span className="text-ink font-medium">
                             {it.name}
                           </span>
                           <span>× {it.quantity}</span>
-                          <span className="ml-auto font-semibold text-primary-dark">
+                          <span className="ml-auto font-semibold text-ink">
                             {naira(it.lineTotal)}
                           </span>
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-3 text-xs text-text-secondary">
+                    <p className="mt-3 text-xs text-ink-2">
                       {[...new Set(o.items.map((it) => it.recommendedBy).filter(Boolean))].map((agent) => (
                         <span key={agent} className="block mb-1">
-                          Sent by agent <span className="text-primary-dark font-medium">{agent}</span>
+                          Sent by agent <span className="text-ink font-medium">{agent}</span>
                         </span>
                       ))}
                       Deliver to:{" "}
-                      <span className="text-primary-dark font-medium">
+                      <span className="text-ink font-medium">
                         {o.address}, {o.city}
                       </span>{" "}
                       · {o.buyerPhone}
@@ -427,9 +427,9 @@ const MarketplaceVendorDashboard = () => {
                       </p>
                     )}
                     {o.yourShareNaira !== undefined && o.status !== "REFUNDED" && (
-                      <p className="mt-1 text-xs text-text-secondary">
+                      <p className="mt-1 text-xs text-ink-2">
                         You get{" "}
-                        <span className="text-primary-dark font-semibold">{naira(o.yourShareNaira)}</span>
+                        <span className="text-ink font-semibold">{naira(o.yourShareNaira)}</span>
                         {!!o.yourDeliveryNaira && `, with ${naira(o.yourDeliveryNaira)} for delivery`}
                       </p>
                     )}
@@ -489,18 +489,18 @@ const MarketplaceVendorDashboard = () => {
                   ].map((c) => (
                     <div
                       key={c.label}
-                      className="rounded-2xl border border-border-light bg-white p-5"
+                      className="rounded-2xl border border-line bg-white p-5"
                     >
                       <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary mb-3">
                         {c.icon}
                       </span>
-                      <p className="font-heading font-bold text-primary-dark text-xl">
+                      <p className="font-heading font-bold text-ink text-xl">
                         {c.value}
                       </p>
-                      <p className="text-text-secondary text-xs mt-0.5">
+                      <p className="text-ink-2 text-xs mt-0.5">
                         {c.label}
                       </p>
-                      <p className="text-text-subtle text-[11px] mt-1 flex items-center gap-1">
+                      <p className="text-ink-3 text-[11px] mt-1 flex items-center gap-1">
                         <Star className="h-3 w-3" />
                         {c.hint}
                       </p>
@@ -543,17 +543,17 @@ const MarketplaceVendorDashboard = () => {
 
 function EmptyNeedsStore({ onGo }: { onGo: () => void }) {
   return (
-    <div className="text-center py-16 bg-white/60 rounded-3xl border border-border-light">
-      <StoreIcon className="h-8 w-8 text-text-subtle mx-auto mb-2" />
-      <p className="font-heading font-bold text-primary-dark">
+    <div className="text-center py-16 bg-white rounded-[28px] border border-line">
+      <StoreIcon className="h-8 w-8 text-ink-3 mx-auto mb-2" />
+      <p className="font-heading font-bold text-ink">
         Set up your storefront first
       </p>
-      <p className="text-text-secondary text-sm mt-1">
+      <p className="text-ink-2 text-sm mt-1">
         You need a storefront before you can add products.
       </p>
       <button
         onClick={onGo}
-        className="mt-4 h-10 px-5 rounded-full bg-primary-dark text-white text-xs font-bold hover:bg-black transition-colors"
+        className="mt-4 h-10 px-5 rounded-full bg-stage text-white text-xs font-bold hover:bg-black transition-colors"
       >
         Go to storefront setup
       </button>
@@ -583,7 +583,7 @@ function DeliveredButton({ orderId, onDone }: { orderId: string; onDone: () => v
     return (
       <button
         onClick={() => setSure(true)}
-        className="mt-3 h-11 px-5 rounded-full bg-primary text-white text-sm font-heading font-bold hover:bg-primary-dark transition-colors"
+        className="mt-3 h-11 px-5 rounded-full bg-primary text-white text-sm font-heading font-bold hover:bg-stage transition-colors"
       >
         Mark as delivered
       </button>
@@ -591,11 +591,11 @@ function DeliveredButton({ orderId, onDone }: { orderId: string; onDone: () => v
   }
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2">
-      <p className="w-full text-sm text-primary-dark">Has the buyer received it? We will tell them it was delivered.</p>
+      <p className="w-full text-sm text-ink">Has the buyer received it? We will tell them it was delivered.</p>
       <button onClick={send} disabled={busy} className="h-11 px-5 rounded-full bg-primary text-white text-sm font-heading font-bold disabled:opacity-60">
         {busy ? "Saving…" : "Yes, delivered"}
       </button>
-      <button onClick={() => setSure(false)} disabled={busy} className="h-11 px-5 rounded-full border border-border-light text-primary-dark text-sm font-semibold">
+      <button onClick={() => setSure(false)} disabled={busy} className="h-11 px-5 rounded-full border border-line text-ink text-sm font-semibold">
         Not yet
       </button>
     </div>

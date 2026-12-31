@@ -1,7 +1,8 @@
 /* The Villa Nova invitation: a pair of doors that open onto the house. */
 .invite {
-  --deep: #10291c;
-  --gold: #e9bf74;
+  --deep: #0b1d13;
+  --gold: #a3e635;
+  border-radius: 32px;
   width: min(54rem, calc(100vw - 2rem));
   max-width: none;
   max-height: calc(100dvh - 2rem);
@@ -16,7 +17,7 @@
 .invite::backdrop { background: rgb(8 22 15 / 0.78); animation: invite-fade 0.45s; }
 .invite-card { position: relative; }
 .invite-scene { position: relative; overflow: hidden; background: linear-gradient(#17639f, #4d9fdd 60%); perspective: 80rem; }
-.invite h2 { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 0; font: 600 clamp(3.25rem, 15vw, 8.5rem) / 0.9 var(--font-heading); letter-spacing: -0.065em; white-space: nowrap; }
+.invite h2 { padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 0; font: 400 clamp(3.25rem, 14vw, 8rem) / 1 var(--font-display); letter-spacing: -0.03em; white-space: nowrap; }
 .invite-scene img { display: block; width: 100%; height: clamp(12rem, 38vw, 19rem); margin-top: -0.75rem; object-fit: cover; object-position: 78% 100%; mask-image: linear-gradient(transparent, #000 26%); }
 .invite-doors i { position: absolute; top: 0; bottom: 0; width: 50.1%; background: #1f6f43; animation: invite-left 1.5s 0.55s cubic-bezier(0.65, 0, 0.2, 1) both; transform-origin: left; }
 .invite-doors i:first-child { left: 0; }
@@ -28,10 +29,10 @@
 .invite-words { display: grid; gap: 1.25rem 2.5rem; align-items: center; padding: 1.5rem clamp(1.25rem, 4vw, 2.5rem) 1.75rem; }
 .invite-words b { display: block; margin-bottom: 0.25rem; font-size: 1.25rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
 .invite-words > div { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
-.invite-words a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.6rem 1.5rem; background: var(--gold); color: var(--deep); font-weight: 600; transition: background 0.2s; }
-.invite-words a:hover { background: #f6d79c; }
+.invite-words a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.6rem 1.5rem; border-radius: 99px; background: var(--gold); color: var(--deep); font-weight: 700; transition: filter 0.2s; }
+.invite-words a:hover { filter: brightness(1.07); }
 .invite-words button { min-height: 3rem; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; }
-.invite-close { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 3rem; height: 3rem; background: var(--deep); color: #fff; }
+.invite-close { position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--deep); color: #fff; }
 .invite :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 @media (min-width: 48rem) { .invite-words { grid-template-columns: 1fr auto; } }
 @keyframes invite-in { from { opacity: 0; transform: translateY(1.25rem); } }

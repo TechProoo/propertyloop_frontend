@@ -18,7 +18,7 @@ export default function PartnerJoinCard({
 }) {
   return (
     <div
-      className="rounded-[20px] p-7 sm:p-9"
+      className="rounded-[24px] p-7 sm:p-9"
       style={{ background: C.primaryInk }}
     >
       <p

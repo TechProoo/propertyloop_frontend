@@ -351,40 +351,6 @@ export default function AgentOverview() {
       {/* Two columns */}
       <div className="mt-4 grid gap-4 items-start grid-cols-1 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4 min-w-0">
-          {/* Views chart (illustrative trend) */}
-          <Card>
-            <div className="flex items-center justify-between mb-1">
-              <h3 className="m-0 text-base font-extrabold" style={{ color: C.ink }}>
-                Listing views
-              </h3>
-              <span className="text-xs font-semibold" style={{ color: C.ink3 }}>
-                Last 14 days
-              </span>
-            </div>
-            <div className="h-[168px] mt-3.5 relative">
-              <svg viewBox="0 0 600 168" preserveAspectRatio="none" className="w-full h-full block">
-                <defs>
-                  <linearGradient id="ov-g" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stopColor={C.primary} stopOpacity="0.22" />
-                    <stop offset="1" stopColor={C.primary} stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path d="M0 130 L46 120 L92 126 L138 100 L184 110 L230 88 L276 74 L322 82 L368 58 L414 66 L460 44 L506 52 L552 30 L600 38 L600 168 L0 168 Z" fill="url(#ov-g)" />
-                <path d="M0 130 L46 120 L92 126 L138 100 L184 110 L230 88 L276 74 L322 82 L368 58 L414 66 L460 44 L506 52 L552 30 L600 38" fill="none" stroke={C.primary} strokeWidth="2.5" />
-                <circle cx="552" cy="30" r="5" fill={C.primary} stroke="#fff" strokeWidth="2.5" />
-              </svg>
-            </div>
-            <div className="flex gap-4 mt-2.5 text-xs font-semibold" style={{ color: C.ink2 }}>
-              <span>
-                <i className="inline-block w-[9px] h-[9px] rounded-[3px] mr-1.5 align-middle" style={{ background: C.primary }} />
-                Views
-              </span>
-              <span style={{ color: C.ink3 }}>
-                {(stats?.listings.totalViews ?? 0).toLocaleString()} total this period
-              </span>
-            </div>
-          </Card>
-
           {/* My listings preview / empty */}
           <Card>
             <div className="flex items-center justify-between mb-1">

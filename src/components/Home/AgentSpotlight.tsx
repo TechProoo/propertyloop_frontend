@@ -80,7 +80,7 @@ const AgentSpotlight = () => {
   }, [loading, agents.length]);
 
   return (
-    <section ref={sectionRef} className="bg-[#f5f0eb]">
+    <section ref={sectionRef} className="bg-tile">
       <div className="mx-auto max-w-360 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -88,17 +88,17 @@ const AgentSpotlight = () => {
               <Users className="h-3 w-3" />
               Agent-first model
             </span>
-            <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-primary-dark sm:text-[34px]">
+            <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-ink sm:text-[34px]">
               Meet our top agents
             </h2>
-            <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-text-secondary">
+            <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-ink-2">
               Every listing on PropertyLoop is managed by a KYC-verified agent.
               No individual landlord posts — just professionals you can trust.
             </p>
           </div>
           <Link
             to="/find-agent"
-            className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-primary-dark transition-colors hover:bg-primary hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-ink transition-colors hover:bg-primary hover:text-white"
           >
             View all agents
             <ArrowRight className="h-3.5 w-3.5" />
@@ -126,8 +126,8 @@ const AgentSpotlight = () => {
           </div>
         ) : error ? (
           <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
-            <WifiOff className="h-6 w-6 text-text-subtle" />
-            <p className="text-sm text-text-secondary">
+            <WifiOff className="h-6 w-6 text-ink-3" />
+            <p className="text-sm text-ink-2">
               Agents could not be loaded.
             </p>
             <button
@@ -145,10 +145,10 @@ const AgentSpotlight = () => {
                 key={i}
                 href={`/agent/${agent.id}`}
                 data-as-card
-                className="group block rounded-2xl border border-border-light bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_28px_rgba(0,0,0,0.08)]"
+                className="group block rounded-2xl border border-line bg-white p-5 shadow-[0_2px_12px_rgba(0,0,0,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_28px_rgba(0,0,0,0.08)]"
               >
                 <div className="flex items-center gap-4">
-                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-[#f5f0eb]">
+                  <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full bg-tile">
                     <img
                       src={agent.avatarUrl || FallbackImg}
                       alt={agent.name}
@@ -160,21 +160,21 @@ const AgentSpotlight = () => {
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <h3 className="truncate text-[15px] font-bold leading-tight text-primary-dark">
+                      <h3 className="truncate text-[15px] font-bold leading-tight text-ink">
                         {agent.name}
                       </h3>
                       {agent.verified && (
                         <CheckCircle className="h-4 w-4 shrink-0 text-primary" />
                       )}
                     </div>
-                    <p className="mt-0.5 truncate text-xs text-text-subtle">
+                    <p className="mt-0.5 truncate text-xs text-ink-3">
                       {agent.agency} · {agent.location}
                     </p>
                   </div>
                 </div>
 
                 {agent.verified && (
-                  <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[10.5px] font-semibold text-primary-dark">
+                  <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-[10.5px] font-semibold text-ink">
                     <CheckCircle className="h-3 w-3 text-primary" />
                     KYC Verified
                   </span>
@@ -190,29 +190,29 @@ const AgentSpotlight = () => {
                     </span>
                   </div>
                 ) : (
-                  <div className="my-4 grid grid-cols-3 gap-2 border-t border-b border-border-light py-3 text-center">
+                  <div className="my-4 grid grid-cols-3 gap-2 border-t border-b border-line py-3 text-center">
                     <div>
-                      <b className="block text-[18px] font-bold tracking-tight text-primary-dark">
+                      <b className="block text-[18px] font-bold tracking-tight text-ink">
                         {agent.listingsCount}
                       </b>
-                      <span className="text-[11px] text-text-subtle">Active</span>
+                      <span className="text-[11px] text-ink-3">Active</span>
                     </div>
                     <div>
-                      <b className="block text-[18px] font-bold tracking-tight text-primary-dark">
+                      <b className="block text-[18px] font-bold tracking-tight text-ink">
                         {agent.soldRentedCount}
                       </b>
-                      <span className="text-[11px] text-text-subtle">Closed</span>
+                      <span className="text-[11px] text-ink-3">Closed</span>
                     </div>
                     <div>
-                      <b className="block text-[18px] font-bold tracking-tight text-primary-dark">
+                      <b className="block text-[18px] font-bold tracking-tight text-ink">
                         {agent.rating > 0 ? agent.rating.toFixed(1) : "-"}
                       </b>
-                      <span className="text-[11px] text-text-subtle">Rating</span>
+                      <span className="text-[11px] text-ink-3">Rating</span>
                     </div>
                   </div>
                 )}
 
-                <div className="mt-4 w-full rounded-xl bg-[#f5f0eb] py-3 text-center text-[13px] font-semibold text-primary-dark transition-colors group-hover:bg-primary group-hover:text-white">
+                <div className="mt-4 w-full rounded-xl bg-tile py-3 text-center text-[13px] font-semibold text-ink transition-colors group-hover:bg-primary group-hover:text-white">
                   View profile
                 </div>
               </AuthGate>
@@ -221,15 +221,15 @@ const AgentSpotlight = () => {
         )}
 
         {/* Trust strip */}
-        <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-border-light bg-white px-6 py-5 shadow-sm sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-center gap-4 rounded-2xl border border-line bg-white px-6 py-5 shadow-sm sm:flex-row sm:items-center">
           <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <CheckCircle className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1 text-center sm:text-left">
-            <p className="text-[15px] font-bold text-primary-dark">
+            <p className="text-[15px] font-bold text-ink">
               All agents are KYC-verified
             </p>
-            <p className="mt-0.5 text-[13px] text-text-secondary">
+            <p className="mt-0.5 text-[13px] text-ink-2">
               Every agent passes identity verification before they can list
               properties — keeping listings trustworthy and protecting buyers
               and tenants.
@@ -237,7 +237,7 @@ const AgentSpotlight = () => {
           </div>
           <a
             href="/find-agent"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-primary-dark"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-[13px] font-bold text-white transition-colors hover:bg-stage"
           >
             <Phone className="h-3.5 w-3.5" />
             Contact an agent

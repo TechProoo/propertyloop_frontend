@@ -20,6 +20,7 @@ import Footer from "../components/Home/Footer";
 import productsService from "../api/services/products";
 import ordersService from "../api/services/orders";
 import type { Product } from "../api/types";
+import { Stage } from "../components/ui/stage";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -129,7 +130,7 @@ const Checkout = () => {
 
   if (loadingProducts) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb] flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -137,22 +138,22 @@ const Checkout = () => {
 
   if (cartProducts.length === 0) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
-        <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-20">
+        <main className="w-full gutter pt-8 lg:pt-12 pb-20">
           <div className="max-w-3xl mx-auto text-center py-20">
-            <div className="w-16 h-16 rounded-full bg-bg-accent border border-border-light flex items-center justify-center mx-auto mb-4">
-              <Package className="w-7 h-7 text-text-subtle" />
+            <div className="w-16 h-16 rounded-full bg-primary-soft border border-line flex items-center justify-center mx-auto mb-4">
+              <Package className="w-7 h-7 text-ink-3" />
             </div>
-            <h1 className="font-heading font-bold text-primary-dark text-2xl">
+            <h1 className="font-display text-ink text-2xl">
               Your cart is empty
             </h1>
-            <p className="text-text-secondary text-sm mt-2">
+            <p className="text-ink-2 text-sm mt-2">
               Add some materials before heading to checkout.
             </p>
             <Link
               to="/marketplace"
-              className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors"
+              className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors"
             >
               Browse Marketplace <ArrowRight className="w-4 h-4" />
             </Link>
@@ -168,32 +169,14 @@ const Checkout = () => {
     payMethod !== "card" || (cardNumber && cardExpiry && cardCvv);
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+<Stage back={{ to: "/cart", label: "Cart" }} title="*Checkout*" body="Check your order, then pay securely." />
+      <main className="w-full gutter pt-5 pb-0">
         <div className="max-w-6xl mx-auto">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-6">
-            <Link to="/" className="hover:text-primary transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link to="/cart" className="hover:text-primary transition-colors">
-              Cart
-            </Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">Checkout</span>
-          </div>
+                    
 
-          {/* Header */}
-          <div className="mb-8">
-            <h1 className="font-heading text-[1.8rem] sm:text-[2.4rem] font-bold text-primary-dark leading-tight tracking-tight">
-              Checkout
-            </h1>
-            <p className="text-text-secondary text-sm mt-2">
-              Review your order and complete payment securely.
-            </p>
-          </div>
+                    
 
           {/* Stage indicator */}
           <div className="flex items-center gap-2 mb-8">
@@ -203,7 +186,7 @@ const Checkout = () => {
                   className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-heading font-semibold transition-all ${
                     (["delivery", "payment"] as const).indexOf(stage) >= i
                       ? "bg-primary text-white shadow-lg shadow-glow/40"
-                      : "bg-white/60 text-text-secondary border border-border-light"
+                      : "bg-white text-ink-2 border border-line"
                   }`}
                 >
                   {(["delivery", "payment"] as const).indexOf(stage) > i ? (
@@ -213,12 +196,12 @@ const Checkout = () => {
                   )}
                 </div>
                 <span
-                  className={`text-xs sm:text-sm font-medium ${(["delivery", "payment"] as const).indexOf(stage) >= i ? "text-primary-dark" : "text-text-subtle"}`}
+                  className={`text-xs sm:text-sm font-medium ${(["delivery", "payment"] as const).indexOf(stage) >= i ? "text-ink" : "text-ink-3"}`}
                 >
                   {s === "delivery" ? "Delivery" : "Payment"}
                 </span>
                 {i < 1 && (
-                  <div className="flex-1 h-0.5 bg-border-light rounded-full" />
+                  <div className="flex-1 h-0.5 bg-line rounded-full" />
                 )}
               </div>
             ))}
@@ -233,15 +216,15 @@ const Checkout = () => {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, ease }}
-                  className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8"
+                  className="bg-tile rounded-[28px] p-6 sm:p-8"
                 >
-                  <h2 className="font-heading font-bold text-primary-dark text-lg mb-5 flex items-center gap-2">
+                  <h2 className="font-heading font-bold text-ink text-lg mb-5 flex items-center gap-2">
                     <Truck className="w-5 h-5" /> Delivery Details
                   </h2>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="sm:col-span-2">
-                      <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                      <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                         Recipient's Full Name
                       </label>
                       <input
@@ -249,11 +232,11 @@ const Checkout = () => {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Full name"
-                        className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                        className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                      <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                         Phone Number
                       </label>
                       <input
@@ -261,17 +244,17 @@ const Checkout = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+234 800 000 0000"
-                        className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                        className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                      <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                         City
                       </label>
                       <select
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors"
+                        className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors"
                       >
                         <option>Lagos</option>
                         <option>Abuja</option>
@@ -280,22 +263,22 @@ const Checkout = () => {
                       </select>
                     </div>
                     <div className="sm:col-span-2">
-                      <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                      <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                         Delivery Address
                       </label>
                       <div className="relative">
-                        <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                        <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                         <input
                           type="text"
                           value={address}
                           onChange={(e) => setAddress(e.target.value)}
                           placeholder="Street, area, landmark"
-                          className="w-full h-11 pl-11 pr-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                          className="w-full h-11 pl-11 pr-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                         />
                       </div>
                     </div>
                     <div className="sm:col-span-2">
-                      <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                      <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                         Delivery Notes (optional)
                       </label>
                       <textarea
@@ -303,35 +286,35 @@ const Checkout = () => {
                         onChange={(e) => setNotes(e.target.value)}
                         rows={2}
                         placeholder="Gate code, building, anything that helps the driver..."
-                        className="w-full px-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                        className="w-full px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                       />
                     </div>
                   </div>
 
-                  <div className="mt-5 bg-bg-accent rounded-2xl border border-border-light p-4 flex items-center gap-3">
+                  <div className="mt-5 bg-primary-soft rounded-2xl border border-line p-4 flex items-center gap-3">
                     <Truck className="w-4 h-4 text-primary shrink-0" />
                     <div>
-                      <p className="text-sm font-medium text-primary-dark">
+                      <p className="text-sm font-medium text-ink">
                         Estimated delivery: 2–5 business days
                       </p>
-                      <p className="text-text-secondary text-xs mt-0.5">
+                      <p className="text-ink-2 text-xs mt-0.5">
                         Available within Lagos. Contact suppliers for other
                         cities.
                       </p>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between mt-6 pt-6 border-t border-border-light">
+                  <div className="flex items-center justify-between mt-6 pt-6 border-t border-line">
                     <Link
                       to="/cart"
-                      className="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-primary transition-colors"
+                      className="flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-primary transition-colors"
                     >
                       <ArrowLeft className="w-4 h-4" /> Back to cart
                     </Link>
                     <button
                       onClick={() => setStage("payment")}
                       disabled={!canContinueDelivery}
-                      className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)] disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)] disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       Continue to Payment <ArrowRight className="w-4 h-4" />
                     </button>
@@ -345,15 +328,15 @@ const Checkout = () => {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, ease }}
-                  className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8"
+                  className="bg-tile rounded-[28px] p-6 sm:p-8"
                 >
-                  <h2 className="font-heading font-bold text-primary-dark text-lg mb-5 flex items-center gap-2">
+                  <h2 className="font-heading font-bold text-ink text-lg mb-5 flex items-center gap-2">
                     <CreditCard className="w-5 h-5" /> Payment Method
                   </h2>
 
                   <div className="flex items-center gap-3 mb-5 px-4 py-3 rounded-2xl bg-primary/5 border border-primary/20">
                     <Lock className="w-5 h-5 text-primary" />
-                    <p className="text-primary-dark text-sm">
+                    <p className="text-ink text-sm">
                       Your payment of{" "}
                       <span className="font-bold">
                         ₦{total.toLocaleString()}
@@ -386,11 +369,11 @@ const Checkout = () => {
                         className={`flex flex-col items-center gap-2 py-4 rounded-2xl border transition-all ${
                           payMethod === m.key
                             ? "bg-primary/10 border-primary text-primary shadow-sm"
-                            : "bg-white/60 border-border-light text-text-secondary hover:border-primary/40"
+                            : "bg-white border-line text-ink-2 hover:border-primary/40"
                         }`}
                       >
                         <div
-                          className={`w-9 h-9 rounded-xl flex items-center justify-center ${payMethod === m.key ? "bg-primary text-white" : "bg-white text-text-secondary"}`}
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center ${payMethod === m.key ? "bg-primary text-white" : "bg-white text-ink-2"}`}
                         >
                           {m.icon}
                         </div>
@@ -402,7 +385,7 @@ const Checkout = () => {
                   {payMethod === "card" && (
                     <div className="flex flex-col gap-4">
                       <div>
-                        <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                        <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                           Card Number
                         </label>
                         <input
@@ -410,12 +393,12 @@ const Checkout = () => {
                           value={cardNumber}
                           onChange={(e) => setCardNumber(e.target.value)}
                           placeholder="4084 0840 8408 4081"
-                          className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                          className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                         />
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Expiry
                           </label>
                           <input
@@ -423,11 +406,11 @@ const Checkout = () => {
                             value={cardExpiry}
                             onChange={(e) => setCardExpiry(e.target.value)}
                             placeholder="MM/YY"
-                            className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                            className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                           />
                         </div>
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             CVV
                           </label>
                           <input
@@ -435,7 +418,7 @@ const Checkout = () => {
                             value={cardCvv}
                             onChange={(e) => setCardCvv(e.target.value)}
                             placeholder="123"
-                            className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                            className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                           />
                         </div>
                       </div>
@@ -443,7 +426,7 @@ const Checkout = () => {
                   )}
 
                   {payMethod === "transfer" && (
-                    <div className="bg-bg-accent rounded-2xl border border-border-light p-5 text-sm text-primary-dark">
+                    <div className="bg-primary-soft rounded-2xl border border-line p-5 text-sm text-ink">
                       You'll receive a one-time bank transfer reference once you
                       place your order. Order processing begins as soon as your
                       transfer is confirmed.
@@ -451,7 +434,7 @@ const Checkout = () => {
                   )}
 
                   {payMethod === "wallet" && (
-                    <div className="bg-bg-accent rounded-2xl border border-border-light p-5 text-sm text-primary-dark">
+                    <div className="bg-primary-soft rounded-2xl border border-line p-5 text-sm text-ink">
                       Your PropertyLoop wallet balance:{" "}
                       <span className="font-bold">₦0</span>. Please top up
                       before continuing or pick another method.
@@ -464,17 +447,17 @@ const Checkout = () => {
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between mt-6 pt-6 border-t border-border-light">
+                  <div className="flex items-center justify-between mt-6 pt-6 border-t border-line">
                     <button
                       onClick={() => setStage("delivery")}
-                      className="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-primary transition-colors"
+                      className="flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-primary transition-colors"
                     >
                       <ArrowLeft className="w-4 h-4" /> Back
                     </button>
                     <button
                       onClick={handlePlaceOrder}
                       disabled={processing || !canPlaceOrder}
-                      className="h-12 px-8 rounded-full bg-primary text-white font-bold text-sm hover:bg-primary-dark transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)] disabled:opacity-60"
+                      className="h-12 px-8 rounded-full bg-primary text-white font-bold text-sm hover:bg-stage transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)] disabled:opacity-60"
                     >
                       {processing ? (
                         <>
@@ -495,8 +478,8 @@ const Checkout = () => {
 
             {/* Order summary */}
             <aside className="lg:w-90 shrink-0">
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sticky top-[calc(2rem+var(--dl-bar-h))]">
-                <h3 className="font-heading font-bold text-primary-dark text-sm mb-4">
+              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[28px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sticky top-[calc(2rem+var(--dl-bar-h))]">
+                <h3 className="font-heading font-bold text-ink text-sm mb-4">
                   Order Summary
                 </h3>
 
@@ -514,56 +497,56 @@ const Checkout = () => {
                         </span>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="font-heading font-medium text-primary-dark text-xs truncate">
+                        <p className="font-heading font-medium text-ink text-xs truncate">
                           {p!.name}
                         </p>
-                        <p className="text-text-secondary text-[11px] truncate">
+                        <p className="text-ink-2 text-[11px] truncate">
                           {p!.supplier}
                         </p>
                       </div>
-                      <p className="font-heading font-bold text-primary-dark text-xs">
+                      <p className="font-heading font-bold text-ink text-xs">
                         ₦{(p!.price * p!.cartQty).toLocaleString()}
                       </p>
                     </div>
                   ))}
                 </div>
 
-                <div className="h-px bg-border-light my-4" />
+                <div className="h-px bg-line my-4" />
 
                 <div className="flex flex-col gap-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-text-secondary">Subtotal</span>
-                    <span className="font-heading font-medium text-primary-dark">
+                    <span className="text-ink-2">Subtotal</span>
+                    <span className="font-heading font-medium text-ink">
                       ₦{subtotal.toLocaleString()}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-text-secondary">Delivery</span>
-                    <span className="font-heading font-medium text-primary-dark">
+                    <span className="text-ink-2">Delivery</span>
+                    <span className="font-heading font-medium text-ink">
                       ₦{deliveryFee.toLocaleString()}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-text-secondary">
+                    <span className="text-ink-2">
                       Service fee (3%)
                     </span>
-                    <span className="font-heading font-medium text-primary-dark">
+                    <span className="font-heading font-medium text-ink">
                       ₦{serviceFee.toLocaleString()}
                     </span>
                   </div>
-                  <div className="h-px bg-border-light" />
+                  <div className="h-px bg-line" />
                   <div className="flex justify-between">
-                    <span className="font-heading font-bold text-primary-dark">
+                    <span className="font-heading font-bold text-ink">
                       Total
                     </span>
-                    <span className="font-heading font-bold text-primary-dark text-lg">
+                    <span className="font-heading font-bold text-ink text-lg">
                       ₦{total.toLocaleString()}
                     </span>
                   </div>
                 </div>
 
-                <div className="h-px bg-border-light my-4" />
-                <div className="flex flex-col gap-2 text-xs text-text-secondary">
+                <div className="h-px bg-line my-4" />
+                <div className="flex flex-col gap-2 text-xs text-ink-2">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-primary" /> Verified
                     suppliers

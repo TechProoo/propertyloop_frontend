@@ -3,7 +3,7 @@ import { ArrowRight, Megaphone, Sparkles } from "lucide-react";
 
 export default function AdvertiseSpotlight() {
   return (
-    <section className="bg-[#f5f0eb]">
+    <section className="bg-tile">
       <div className="mx-auto max-w-360 px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-2xl bg-[#0f2e1b] px-6 py-8 shadow-[0_6px_24px_rgba(15,46,27,0.18)] sm:px-10 sm:py-10">
           <div
@@ -16,7 +16,7 @@ export default function AdvertiseSpotlight() {
           />
           <div className="relative grid items-center gap-6 md:grid-cols-[1fr_auto]">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.15em] text-[#a3e635]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.15em] text-lime">
                 <Sparkles className="h-3 w-3" />
                 For brands &amp; developers
               </span>

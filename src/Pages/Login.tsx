@@ -14,6 +14,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import Logo from "../assets/logo.png";
+import { StageLight } from "../components/ui/stage";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -73,17 +74,17 @@ const Login = () => {
   };
 
   const wrapperClass = (field: string) =>
-    `relative flex items-center backdrop-blur-sm border rounded-2xl transition-all ${
+    `relative flex items-center border rounded-full transition-all ${
       errors[field]
         ? "bg-red-50/50 border-red-300"
-        : "bg-white/50 border-border-light focus-within:border-primary focus-within:bg-white/70 focus-within:shadow-[0_4px_20px_rgba(31,111,67,0.08)]"
+        : "bg-tile border-transparent focus-within:border-primary focus-within:bg-white"
     }`;
 
   const inputClass =
-    "w-full bg-transparent text-sm text-primary-dark placeholder-text-subtle outline-none py-3 pl-10 pr-4";
+    "w-full bg-transparent text-[15px] text-ink placeholder-ink-3 outline-none py-3.5 pl-11 pr-4";
 
   return (
-    <div className="min-h-screen bg-bg relative overflow-hidden flex flex-col">
+    <div className="min-h-screen bg-tile relative overflow-hidden flex flex-col">
       {/* Decorative background */}
       <div
         className="absolute top-0 right-0 w-150 h-150 rounded-full opacity-30 pointer-events-none"
@@ -101,13 +102,13 @@ const Login = () => {
       />
 
       {/* Top bar */}
-      <div className="w-full px-6 md:px-12 lg:px-20 py-4 flex items-center justify-between relative z-10">
+      <div className="w-full gutter py-4 flex items-center justify-between relative z-10">
         <Link to="/">
           <img className="w-30" src={Logo} alt="PropertyLoop" />
         </Link>
         <Link
           to="/"
-          className="text-sm font-medium text-text-secondary hover:text-primary transition-colors"
+          className="text-sm font-medium text-ink-2 hover:text-primary transition-colors"
         >
           Back to Home
         </Link>
@@ -123,20 +124,20 @@ const Login = () => {
         >
           {isLoggedIn && user && !submitted ? (
             /* ─── Already signed in ─── */
-            <div className="backdrop-blur-md bg-white/60 rounded-[28px] border border-border-light shadow-[0_8px_32px_rgba(0,0,0,0.06)] p-8 sm:p-10 text-center">
+            <div className=" bg-tile rounded-[28px] p-8 sm:p-10 text-center">
               <div className="w-16 h-16 rounded-full bg-amber-100 border border-amber-200 flex items-center justify-center mx-auto mb-5">
                 <AlertCircle className="w-8 h-8 text-amber-600" />
               </div>
-              <h2 className="font-heading font-bold text-primary-dark text-xl">
+              <h2 className="font-heading font-bold text-ink text-xl">
                 You're already signed in
               </h2>
-              <p className="text-text-secondary text-sm mt-2">
+              <p className="text-ink-2 text-sm mt-2">
                 Logged in as
               </p>
-              <p className="font-heading font-semibold text-primary-dark text-base mt-1 break-all">
+              <p className="font-heading font-semibold text-ink text-base mt-1 break-all">
                 {user.email}
               </p>
-              <p className="text-text-subtle text-xs mt-4">
+              <p className="text-ink-3 text-xs mt-4">
                 To sign in with a different account, log out first.
               </p>
               <div className="flex flex-col gap-2 mt-6">
@@ -148,7 +149,7 @@ const Login = () => {
                     }
                     navigate(redirectTo || roleDashboard[user.role] || "/dashboard");
                   }}
-                  className="w-full h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2"
+                  className="w-full h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-press transition-colors inline-flex items-center justify-center gap-2"
                 >
                   <ArrowRight className="w-4 h-4" />
                   {user.emailVerifiedAt ? (redirectTo ? "Continue" : "Go to dashboard") : "Continue setup"}
@@ -158,7 +159,7 @@ const Login = () => {
                     await logout();
                     // Stay on /login so they can sign in fresh
                   }}
-                  className="w-full h-11 px-6 rounded-full border border-border-light bg-white/70 text-text-secondary text-sm font-medium hover:border-red-300 hover:text-red-600 transition-colors inline-flex items-center justify-center gap-2"
+                  className="w-full h-11 px-6 rounded-full border border-line bg-white text-ink-2 text-sm font-medium hover:border-red-300 hover:text-red-600 transition-colors inline-flex items-center justify-center gap-2"
                 >
                   <LogOut className="w-4 h-4" />
                   Sign out and use a different account
@@ -167,19 +168,19 @@ const Login = () => {
             </div>
           ) : submitted ? (
             /* ─── Success State ─── */
-            <div className="backdrop-blur-md bg-white/60 rounded-[28px] border border-border-light shadow-[0_8px_32px_rgba(0,0,0,0.06)] p-8 sm:p-10 text-center">
+            <div className=" bg-tile rounded-[28px] p-8 sm:p-10 text-center">
               <div className="w-16 h-16 rounded-full bg-primary/15 backdrop-blur-sm border border-primary/20 flex items-center justify-center mx-auto mb-5">
                 <CheckCircle className="w-8 h-8 text-primary" />
               </div>
-              <h2 className="font-heading font-bold text-primary-dark text-xl">
+              <h2 className="font-heading font-bold text-ink text-xl">
                 Welcome back!
               </h2>
-              <p className="text-text-secondary text-sm mt-2">
+              <p className="text-ink-2 text-sm mt-2">
                 You've signed in successfully. Redirecting{redirectTo ? "" : " to your dashboard"}...
               </p>
               <Link
                 to={redirectTo || roleDashboard[user?.role || "BUYER"] || "/dashboard"}
-                className="mt-6 inline-flex items-center gap-2 h-11 px-8 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors shadow-lg shadow-glow/40"
+                className="mt-6 inline-flex items-center gap-2 h-11 px-8 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-press transition-colors shadow-lg shadow-glow/40"
               >
                 {redirectTo ? "Continue" : "Go to Dashboard"}
                 <ArrowRight className="w-4 h-4" />
@@ -188,25 +189,21 @@ const Login = () => {
           ) : (
             <>
               {/* Header */}
-              <div className="text-center mb-8">
-                <h1 className="font-heading text-[1.8rem] sm:text-[2.2rem] font-bold text-primary-dark leading-tight">
-                  Welcome back
-                </h1>
-                <p className="text-text-secondary font-body text-sm mt-2">
-                  Sign in to your PropertyLoop account
-                </p>
-              </div>
-
-              {/* Form Card */}
-              <div className="backdrop-blur-md bg-white/60 rounded-[28px] border border-border-light shadow-[0_8px_32px_rgba(0,0,0,0.06)] p-6 sm:p-8">
+              <div className="overflow-hidden rounded-[32px] bg-white shadow-[0_24px_70px_rgba(11,29,19,0.14)]">
+<div className="stage rounded-b-[28px]! px-6 pb-8 pt-9 sm:px-8">
+<StageLight />
+<h1 className="font-display text-[2.25rem] leading-[1.1] text-white sm:text-[2.5rem]">Welcome <em className="text-lime">back</em></h1>
+<p className="mt-2.5 text-[15px] leading-relaxed text-white/75">Sign in to your PropertyLoop account</p>
+</div>
+<div className="p-6 sm:p-8">
                 <div className="flex flex-col gap-4">
                   {/* Email */}
                   <div>
-                    <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                    <label className="text-sm font-semibold text-ink mb-1.5 block">
                       Email Address
                     </label>
                     <div className={wrapperClass("email")}>
-                      <Mail className="absolute left-3.5 w-4 h-4 text-text-subtle" />
+                      <Mail className="absolute left-4 w-4 h-4 text-ink-3" />
                       <input
                         type="email"
                         placeholder="you@example.com"
@@ -229,7 +226,7 @@ const Login = () => {
                   {/* Password */}
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
-                      <label className="text-xs font-heading font-semibold text-primary-dark">
+                      <label className="text-xs font-heading font-semibold text-ink">
                         Password
                       </label>
                       <Link
@@ -240,7 +237,7 @@ const Login = () => {
                       </Link>
                     </div>
                     <div className={wrapperClass("password")}>
-                      <Lock className="absolute left-3.5 w-4 h-4 text-text-subtle" />
+                      <Lock className="absolute left-4 w-4 h-4 text-ink-3" />
                       <input
                         type={showPassword ? "text" : "password"}
                         placeholder="Enter your password"
@@ -255,7 +252,7 @@ const Login = () => {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3.5 text-text-subtle hover:text-primary transition-colors"
+                        className="absolute right-3.5 text-ink-3 hover:text-primary transition-colors"
                       >
                         {showPassword ? (
                           <EyeOff className="w-4 h-4" />
@@ -278,15 +275,15 @@ const Login = () => {
                   disabled={loading}
                   whileHover={{ scale: loading ? 1 : 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="mt-6 w-full h-12 rounded-full bg-primary text-white font-heading font-bold text-sm hover:bg-primary-dark transition-colors duration-300 inline-flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)] disabled:opacity-60"
+                  className="mt-6 w-full h-12 rounded-full bg-primary text-white font-heading font-bold text-sm hover:bg-primary-press transition-colors duration-300 inline-flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   {loading ? "Signing in..." : "Sign In"}
                   {!loading && <ArrowRight className="w-4 h-4" />}
                 </motion.button>
-              </div>
+              </div></div>
 
               {/* Sign up link */}
-              <p className="text-center text-text-secondary text-sm mt-6">
+              <p className="text-center text-ink-2 text-sm mt-6">
                 Don't have an account?{" "}
                 <Link
                   to="/onboarding"

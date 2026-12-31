@@ -41,21 +41,21 @@ const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
 function ProductNotFound() {
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
       <main className="mx-auto max-w-3xl px-6 py-20 text-center">
-        <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/70 border border-border-light text-text-subtle">
+        <div className="mx-auto mb-5 inline-flex h-14 w-14 items-center justify-center rounded-[24px] bg-tile text-ink-3">
           <Package className="h-7 w-7" />
         </div>
-        <h1 className="font-heading font-bold text-primary-dark text-2xl">
+        <h1 className="font-display text-ink text-2xl">
           Product unavailable
         </h1>
-        <p className="text-text-secondary text-sm mt-2">
+        <p className="text-ink-2 text-sm mt-2">
           This product has been removed or the store is no longer listed.
         </p>
         <Link
           to="/marketplace/products"
-          className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-semibold hover:bg-primary-dark transition-colors"
+          className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-semibold hover:bg-stage transition-colors"
         >
           Browse all products
           <ArrowRight className="h-4 w-4" />
@@ -123,7 +123,7 @@ const StoreProductPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <div className="flex items-center justify-center py-40">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -208,7 +208,7 @@ const StoreProductPage = () => {
   } as const;
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Seo
         title={`${product.name} · ${store.name}`}
         description={
@@ -219,11 +219,11 @@ const StoreProductPage = () => {
       />
       <Navbar />
 
-      <main className="mx-auto max-w-7xl px-6 lg:px-10 py-8">
+      <main className="page py-8">
         {/* ─── Breadcrumbs ───────────────────────────────────────────── */}
         <nav
           aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-text-secondary text-xs mb-6 flex-wrap"
+          className="flex items-center gap-1.5 text-ink-2 text-xs mb-6 flex-wrap"
         >
           <Link
             to="/"
@@ -232,19 +232,19 @@ const StoreProductPage = () => {
             <Home className="h-3 w-3" />
             Home
           </Link>
-          <ChevronRight className="h-3 w-3 text-text-subtle" />
+          <ChevronRight className="h-3 w-3 text-ink-3" />
           <Link to="/marketplace" className="hover:text-primary transition-colors">
             Marketplace
           </Link>
-          <ChevronRight className="h-3 w-3 text-text-subtle" />
+          <ChevronRight className="h-3 w-3 text-ink-3" />
           <Link
             to={`/store/${store.slug}`}
             className="hover:text-primary transition-colors"
           >
             {store.name}
           </Link>
-          <ChevronRight className="h-3 w-3 text-text-subtle" />
-          <span className="text-primary-dark font-semibold truncate max-w-[200px]">
+          <ChevronRight className="h-3 w-3 text-ink-3" />
+          <span className="text-ink font-semibold truncate max-w-[200px]">
             {product.name}
           </span>
         </nav>
@@ -253,7 +253,7 @@ const StoreProductPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
           {/* ─── Gallery ─────────────────────────────────────────── */}
           <div className="lg:col-span-3">
-            <div className="relative aspect-square rounded-3xl overflow-hidden border border-border-light bg-white">
+            <div className="relative aspect-square rounded-[28px] overflow-hidden bg-tile">
               <img
                 src={gallery[activeImage]}
                 alt={product.name}
@@ -280,8 +280,8 @@ const StoreProductPage = () => {
                     aria-label={`View image ${i + 1}`}
                     className={`relative aspect-square rounded-2xl overflow-hidden border-2 transition-all ${
                       activeImage === i
-                        ? "border-primary-dark"
-                        : "border-border-light hover:border-primary/40"
+                        ? "border-stage"
+                        : "border-line hover:border-primary/40"
                     }`}
                   >
                     <img
@@ -295,11 +295,11 @@ const StoreProductPage = () => {
             )}
 
             {/* ─── Description + specs ───────────────────────────── */}
-            <section className="mt-10 rounded-3xl bg-white/80 border border-border-light p-6 lg:p-8">
-              <h2 className="font-heading font-bold text-primary-dark text-xl">
+            <section className="mt-10 rounded-[28px] bg-tile p-6 lg:p-8">
+              <h2 className="font-heading font-bold text-ink text-xl">
                 About this product
               </h2>
-              <p className="text-text-secondary text-sm leading-relaxed mt-3">
+              <p className="text-ink-2 text-sm leading-relaxed mt-3">
                 {product.description ??
                   `${product.name} from ${store.name}. Add to cart to continue to secure PropertyLoop checkout.`}
               </p>
@@ -309,12 +309,12 @@ const StoreProductPage = () => {
                   {product.specs.map((s) => (
                     <div
                       key={s.label}
-                      className="flex items-start justify-between rounded-2xl bg-white border border-border-light px-4 py-3"
+                      className="flex items-start justify-between rounded-2xl bg-white border border-line px-4 py-3"
                     >
-                      <span className="text-text-subtle text-xs">
+                      <span className="text-ink-3 text-xs">
                         {s.label}
                       </span>
-                      <span className="text-primary-dark text-xs font-semibold text-right">
+                      <span className="text-ink text-xs font-semibold text-right">
                         {s.value}
                       </span>
                     </div>
@@ -324,17 +324,17 @@ const StoreProductPage = () => {
             </section>
 
             {/* ─── Reviews ───────────────────────────────────────── */}
-            <section className="mt-6 rounded-3xl bg-white/80 border border-border-light p-6 lg:p-8">
+            <section className="mt-6 rounded-[28px] bg-tile p-6 lg:p-8">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <h2 className="font-heading font-bold text-primary-dark text-xl">
+                <h2 className="font-heading font-bold text-ink text-xl">
                   Reviews
                 </h2>
                 <div className="flex items-center gap-2">
-                  <Star className="h-4 w-4 text-[#F5A623] fill-[#F5A623]" />
-                  <span className="font-heading font-bold text-primary-dark text-lg">
+                  <Star className="h-4 w-4 text-accent fill-accent" />
+                  <span className="font-heading font-bold text-ink text-lg">
                     {ratingText(product.rating)}
                   </span>
-                  <span className="text-text-secondary text-sm">
+                  <span className="text-ink-2 text-sm">
                     {product.reviews > 0 && `· ${product.reviews} ${product.reviews === 1 ? "review" : "reviews"}`}
                   </span>
                 </div>
@@ -345,32 +345,32 @@ const StoreProductPage = () => {
                   {product.reviewsList.map((r) => (
                     <li
                       key={r.author + r.when}
-                      className="rounded-2xl bg-white border border-border-light p-4"
+                      className="rounded-2xl bg-white border border-line p-4"
                     >
                       <div className="flex items-center justify-between">
-                        <p className="font-heading font-bold text-primary-dark text-sm">
+                        <p className="font-heading font-bold text-ink text-sm">
                           {r.author}
                         </p>
                         <div className="flex items-center gap-0.5">
                           {Array.from({ length: r.rating }).map((_, i) => (
                             <Star
                               key={i}
-                              className="h-3 w-3 text-[#F5A623] fill-[#F5A623]"
+                              className="h-3 w-3 text-accent fill-accent"
                             />
                           ))}
                         </div>
                       </div>
-                      <p className="text-text-secondary text-xs mt-2 leading-relaxed">
+                      <p className="text-ink-2 text-xs mt-2 leading-relaxed">
                         {r.comment}
                       </p>
-                      <p className="text-text-subtle text-[11px] mt-2">
+                      <p className="text-ink-3 text-[11px] mt-2">
                         {r.when}
                       </p>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className="mt-4 text-text-secondary text-sm">
+                <p className="mt-4 text-ink-2 text-sm">
                   No reviews yet. Buyers can rate this once their order is delivered.
                 </p>
               )}
@@ -383,38 +383,38 @@ const StoreProductPage = () => {
               {/* Vendor banner */}
               <Link
                 to={`/store/${store.slug}`}
-                className="group flex items-center gap-3 rounded-2xl bg-white border border-border-light p-3 hover:border-primary transition-colors"
+                className="group flex items-center gap-3 rounded-[24px] bg-tile p-3 hover:bg-primary-soft transition-colors"
               >
-                <div className="h-12 w-12 rounded-xl overflow-hidden shrink-0 border border-border-light">
+                <div className="h-12 w-12 rounded-xl overflow-hidden shrink-0 border border-line">
                   <StoreLogo logo={store.logo} name={store.name} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="font-heading font-bold text-primary-dark text-sm flex items-center gap-1 truncate">
+                  <p className="font-heading font-bold text-ink text-sm flex items-center gap-1 truncate">
                     {store.name}
                     {store.verified && (
                       <BadgeCheck className="h-3.5 w-3.5 text-primary shrink-0" />
                     )}
                   </p>
-                  <p className="text-text-secondary text-xs">
+                  <p className="text-ink-2 text-xs">
                     {store.category} · {store.ordersFulfilled.toLocaleString()}{" "}
                     orders
                   </p>
                 </div>
-                <ChevronRight className="h-4 w-4 text-text-subtle group-hover:text-primary transition-colors" />
+                <ChevronRight className="h-4 w-4 text-ink-3 group-hover:text-primary transition-colors" />
               </Link>
 
               {/* Main buy card */}
-              <div className="rounded-3xl bg-white border border-border-light p-6 shadow-sm">
-                <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold">
+              <div className="rounded-[28px] bg-tile p-6">
+                <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold">
                   {product.category}
                 </p>
-                <h1 className="mt-1 font-display font-bold text-primary-dark text-2xl leading-tight">
+                <h1 className="font-display mt-1 text-ink text-2xl leading-tight">
                   {product.name}
                 </h1>
 
-                <div className="mt-3 flex items-center gap-2 text-xs text-text-secondary">
-                  <Star className="h-3.5 w-3.5 text-[#F5A623] fill-[#F5A623]" />
-                  <span className="font-semibold text-primary-dark">
+                <div className="mt-3 flex items-center gap-2 text-xs text-ink-2">
+                  <Star className="h-3.5 w-3.5 text-accent fill-accent" />
+                  <span className="font-semibold text-ink">
                     {ratingText(product.rating)}
                   </span>
                   {product.reviews > 0 && (
@@ -424,11 +424,11 @@ const StoreProductPage = () => {
 
                 {/* Price */}
                 <div className="mt-5 flex items-end gap-3">
-                  <p className="font-heading font-bold text-primary-dark text-3xl leading-none">
+                  <p className="font-heading font-bold text-ink text-3xl leading-none">
                     {naira(product.priceNaira)}
                   </p>
                   {product.compareAtNaira && (
-                    <p className="text-text-subtle text-sm line-through pb-1">
+                    <p className="text-ink-3 text-sm line-through pb-1">
                       {naira(product.compareAtNaira)}
                     </p>
                   )}
@@ -449,7 +449,7 @@ const StoreProductPage = () => {
                   <div className="mt-5 space-y-4">
                     {product.options.map((opt) => (
                       <div key={opt.label}>
-                        <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold mb-2">
+                        <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold mb-2">
                           {opt.label}
                         </p>
                         <div className="flex flex-wrap gap-2">
@@ -466,8 +466,8 @@ const StoreProductPage = () => {
                                 }
                                 className={`h-9 px-3.5 rounded-full border text-xs font-semibold transition-colors ${
                                   active
-                                    ? "bg-primary-dark border-primary-dark text-white"
-                                    : "bg-white border-border-light text-primary-dark hover:border-primary"
+                                    ? "bg-stage border-stage text-white"
+                                    : "bg-white border-line text-ink hover:border-primary"
                                 }`}
                               >
                                 {v}
@@ -482,24 +482,24 @@ const StoreProductPage = () => {
 
                 {/* Quantity */}
                 <div className="mt-5">
-                  <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold mb-2">
+                  <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold mb-2">
                     Quantity
                   </p>
-                  <div className="inline-flex items-center rounded-full border border-border-light bg-white overflow-hidden">
+                  <div className="inline-flex items-center rounded-full border border-line bg-white overflow-hidden">
                     <button
                       aria-label="Decrease quantity"
                       onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="h-10 w-10 inline-flex items-center justify-center text-primary-dark hover:bg-black/5"
+                      className="h-10 w-10 inline-flex items-center justify-center text-ink hover:bg-black/5"
                     >
                       <Minus className="h-3.5 w-3.5" />
                     </button>
-                    <span className="w-10 text-center text-sm font-bold text-primary-dark">
+                    <span className="w-10 text-center text-sm font-bold text-ink">
                       {quantity}
                     </span>
                     <button
                       aria-label="Increase quantity"
                       onClick={() => setQuantity((q) => q + 1)}
-                      className="h-10 w-10 inline-flex items-center justify-center text-primary-dark hover:bg-black/5"
+                      className="h-10 w-10 inline-flex items-center justify-center text-ink hover:bg-black/5"
                     >
                       <Plus className="h-3.5 w-3.5" />
                     </button>
@@ -511,7 +511,7 @@ const StoreProductPage = () => {
                   <button
                     disabled={!product.inStock}
                     onClick={handleBuyNow}
-                    className="h-12 rounded-full bg-primary-dark text-white text-sm font-bold inline-flex items-center justify-center gap-2 hover:bg-black transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="h-12 rounded-full bg-stage text-white text-sm font-bold inline-flex items-center justify-center gap-2 hover:bg-black transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     Buy now
                     <ArrowRight className="h-4 w-4" />
@@ -519,7 +519,7 @@ const StoreProductPage = () => {
                   <button
                     disabled={!product.inStock}
                     onClick={handleAdd}
-                    className="h-12 rounded-full border border-primary-dark text-primary-dark text-sm font-bold inline-flex items-center justify-center gap-2 hover:bg-primary-dark hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="h-12 rounded-full border border-stage text-ink text-sm font-bold inline-flex items-center justify-center gap-2 hover:bg-stage hover:text-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {addedFlash ? (
                       <>
@@ -540,7 +540,7 @@ const StoreProductPage = () => {
                       className={`flex-1 h-10 rounded-full border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors ${
                         saved
                           ? "bg-red-50 border-red-200 text-red-600"
-                          : "bg-white border-border-light text-text-secondary hover:border-primary hover:text-primary"
+                          : "bg-white border-line text-ink-2 hover:border-primary hover:text-primary"
                       }`}
                     >
                       <Heart className={`h-3.5 w-3.5 ${saved ? "fill-current" : ""}`} />
@@ -548,7 +548,7 @@ const StoreProductPage = () => {
                     </button>
                     <button
                       onClick={handleShareProduct}
-                      className="flex-1 h-10 rounded-full border border-border-light bg-white text-text-secondary text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:border-primary hover:text-primary transition-colors"
+                      className="flex-1 h-10 rounded-full border border-line bg-white text-ink-2 text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:border-primary hover:text-primary transition-colors"
                     >
                       <Share2 className="h-3.5 w-3.5" />
                       Share
@@ -581,8 +581,8 @@ const StoreProductPage = () => {
               </div>
 
               {/* Delivery + policies */}
-              <div className="rounded-3xl bg-white border border-border-light p-5">
-                <h3 className="font-heading font-bold text-primary-dark text-sm mb-3">
+              <div className="rounded-[28px] bg-tile p-5">
+                <h3 className="font-heading font-bold text-ink text-sm mb-3">
                   Delivery &amp; buyer protection
                 </h3>
                 <ul className="space-y-3">
@@ -590,11 +590,11 @@ const StoreProductPage = () => {
                     <li className="flex items-start gap-3 text-xs">
                       <Truck className="h-4 w-4 shrink-0 text-primary mt-0.5" />
                       <div>
-                        <p className="font-heading font-bold text-primary-dark">
+                        <p className="font-heading font-bold text-ink">
                           {store.deliveryFeeNaira ? `Delivery ${naira(store.deliveryFeeNaira)} per order` : "Free delivery"}
                         </p>
                         {!!store.deliveryFeeNaira && !!store.freeDeliveryFrom && (
-                          <p className="text-text-secondary leading-relaxed">
+                          <p className="text-ink-2 leading-relaxed">
                             Free when you spend {naira(store.freeDeliveryFrom)} or more at {store.name}
                           </p>
                         )}
@@ -604,8 +604,8 @@ const StoreProductPage = () => {
                   <li className="flex items-start gap-3 text-xs">
                     <ShieldCheck className="h-4 w-4 shrink-0 text-primary mt-0.5" />
                     <div>
-                      <p className="font-heading font-bold text-primary-dark">Pay with Paystack</p>
-                      <p className="text-text-secondary leading-relaxed">
+                      <p className="font-heading font-bold text-ink">Pay with Paystack</p>
+                      <p className="text-ink-2 leading-relaxed">
                         If something goes wrong, report it from your order page.
                       </p>
                     </div>
@@ -619,10 +619,10 @@ const StoreProductPage = () => {
                       >
                         <Icon className="h-4 w-4 shrink-0 text-primary mt-0.5" />
                         <div>
-                          <p className="font-heading font-bold text-primary-dark">
+                          <p className="font-heading font-bold text-ink">
                             {p.label}
                           </p>
-                          <p className="text-text-secondary leading-relaxed">
+                          <p className="text-ink-2 leading-relaxed">
                             {p.detail}
                           </p>
                         </div>
@@ -637,7 +637,7 @@ const StoreProductPage = () => {
                 <button
                   onClick={handleMessageVendor}
                   disabled={messagingVendor}
-                  className="flex-1 h-11 rounded-full bg-primary-dark text-white text-xs font-semibold inline-flex items-center justify-center gap-2 hover:bg-black transition-colors disabled:opacity-60"
+                  className="flex-1 h-11 rounded-full bg-stage text-white text-xs font-semibold inline-flex items-center justify-center gap-2 hover:bg-black transition-colors disabled:opacity-60"
                 >
                   {messagingVendor ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -648,7 +648,7 @@ const StoreProductPage = () => {
                 </button>
                 <Link
                   to={`/store/${store.slug}`}
-                  className="flex-1 h-11 rounded-full border border-border-light bg-white text-primary-dark text-xs font-semibold inline-flex items-center justify-center gap-2 hover:border-primary hover:text-primary transition-colors"
+                  className="flex-1 h-11 rounded-full border border-line bg-white text-ink text-xs font-semibold inline-flex items-center justify-center gap-2 hover:border-primary hover:text-primary transition-colors"
                 >
                   <StoreIcon className="h-3.5 w-3.5" />
                   Visit store
@@ -663,10 +663,10 @@ const StoreProductPage = () => {
           <section className="mt-16">
             <div className="flex items-end justify-between mb-5">
               <div>
-                <h2 className="font-heading font-bold text-primary-dark text-2xl">
+                <h2 className="font-display text-ink text-2xl">
                   More from {store.name}
                 </h2>
-                <p className="text-text-secondary text-sm mt-1">
+                <p className="text-ink-2 text-sm mt-1">
                   Hand-picked by the vendor.
                 </p>
               </div>
@@ -683,7 +683,7 @@ const StoreProductPage = () => {
                 <Link
                   key={p.id}
                   to={`/store/${store.slug}/product/${p.id}`}
-                  className="group rounded-3xl overflow-hidden bg-white border border-border-light shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
+                  className="group rounded-[28px] overflow-hidden bg-tile hover: hover:-translate-y-0.5 transition-all duration-300"
                 >
                   <div className="aspect-square overflow-hidden">
                     <img
@@ -693,15 +693,15 @@ const StoreProductPage = () => {
                     />
                   </div>
                   <div className="p-4">
-                    <h3 className="font-heading font-bold text-primary-dark text-sm line-clamp-2">
+                    <h3 className="font-heading font-bold text-ink text-sm line-clamp-2">
                       {p.name}
                     </h3>
                     <div className="mt-3 flex items-center justify-between">
-                      <p className="font-heading font-bold text-primary-dark text-base">
+                      <p className="font-heading font-bold text-ink text-base">
                         {naira(p.priceNaira)}
                       </p>
-                      <span className="inline-flex items-center gap-1 text-xs text-text-secondary">
-                        <Star className="h-3 w-3 text-[#F5A623] fill-[#F5A623]" />
+                      <span className="inline-flex items-center gap-1 text-xs text-ink-2">
+                        <Star className="h-3 w-3 text-accent fill-accent" />
                         {ratingText(p.rating)}
                       </span>
                     </div>
@@ -718,7 +718,7 @@ const StoreProductPage = () => {
       {/* Toast notification */}
       {toast && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-[fadeInUp_0.25s_ease-out]">
-          <div className="flex items-center gap-2 px-5 py-3 rounded-full bg-primary-dark text-white text-sm font-medium shadow-lg shadow-black/20">
+          <div className="flex items-center gap-2 px-5 py-3 rounded-full bg-stage text-white text-sm font-medium shadow-lg shadow-black/20">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             {toast}
           </div>

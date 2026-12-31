@@ -108,7 +108,7 @@ const ShortletBooking = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb] flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -123,17 +123,17 @@ const ShortletBooking = () => {
         <div
           className={`${CARD} max-w-lg mx-auto mb-20 p-8 sm:p-10 text-center`}
         >
-          <h1 className="font-heading font-bold text-primary-dark text-xl">
+          <h1 className="font-heading font-bold text-ink text-xl">
             {listing ? "Not taking bookings" : "Pick a shortlet first"}
           </h1>
-          <p className="text-text-secondary text-sm mt-2">
+          <p className="text-ink-2 text-sm mt-2">
             {listing
               ? "This home isn't open for shortlet bookings right now."
               : "Choose the home you want to stay in, then ask for your dates."}
           </p>
           <Link
             to="/shortlet"
-            className="mt-6 h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+            className="mt-6 h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center gap-2"
           >
             Browse shortlets <ArrowRight className="w-4 h-4" />
           </Link>
@@ -217,19 +217,19 @@ const ShortletBooking = () => {
                 className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-heading font-semibold transition-all ${
                   i <= stepIndex
                     ? "bg-primary text-white shadow-lg shadow-glow/40"
-                    : "bg-white/60 text-text-secondary border border-border-light"
+                    : "bg-white text-ink-2 border border-line"
                 }`}
               >
                 {i < stepIndex ? <CheckCircle className="w-4 h-4" /> : i + 1}
               </div>
               <span
-                className={`hidden sm:inline text-xs font-medium ${i <= stepIndex ? "text-primary-dark" : "text-text-subtle"}`}
+                className={`hidden sm:inline text-xs font-medium ${i <= stepIndex ? "text-ink" : "text-ink-3"}`}
               >
                 {stepLabels[s]}
               </span>
               {i < steps.length - 1 && (
                 <div
-                  className={`w-8 sm:w-12 h-0.5 rounded-full ${i < stepIndex ? "bg-primary" : "bg-border-light"}`}
+                  className={`w-8 sm:w-12 h-0.5 rounded-full ${i < stepIndex ? "bg-primary" : "bg-line"}`}
                 />
               )}
             </div>
@@ -285,11 +285,11 @@ const ShortletBooking = () => {
                   {dateProblem ? (
                     <Problem>{dateProblem}</Problem>
                   ) : (
-                    <div className="mt-5 bg-bg-accent rounded-2xl p-4">
-                      <p className="text-primary-dark text-sm font-medium">
+                    <div className="mt-5 bg-primary-soft rounded-2xl p-4">
+                      <p className="text-ink text-sm font-medium">
                         {dayLabel(checkIn)} to {dayLabel(checkOut)}
                       </p>
-                      <p className="text-text-secondary text-xs mt-1">
+                      <p className="text-ink-2 text-xs mt-1">
                         {count(nights, "night")} at {naira(listing.priceNaira)}{" "}
                         a night
                       </p>
@@ -303,7 +303,7 @@ const ShortletBooking = () => {
                         {taken.map((t) => (
                           <span
                             key={t.checkIn}
-                            className="px-3 py-1.5 rounded-full bg-white/80 border border-border-light text-text-secondary text-xs"
+                            className="px-3 py-1.5 rounded-full bg-white border border-line text-ink-2 text-xs"
                           >
                             {stayLabel(t)}
                           </span>
@@ -323,8 +323,8 @@ const ShortletBooking = () => {
               {step === "details" && (
                 <>
                   <Heading>Who's staying?</Heading>
-                  <div className="flex items-center justify-between rounded-2xl bg-white/80 border border-border-light px-4 py-3">
-                    <span className="text-sm font-medium text-primary-dark">
+                  <div className="flex items-center justify-between rounded-[24px] bg-tile px-4 py-3">
+                    <span className="text-sm font-medium text-ink">
                       Guests
                     </span>
                     <div className="flex items-center gap-2">
@@ -335,7 +335,7 @@ const ShortletBooking = () => {
                       >
                         <Minus className="w-4 h-4" />
                       </Round>
-                      <span className="w-8 text-center font-heading font-bold text-primary-dark text-lg">
+                      <span className="w-8 text-center font-heading font-bold text-ink text-lg">
                         {guests}
                       </span>
                       <Round
@@ -382,7 +382,7 @@ const ShortletBooking = () => {
                         placeholder="you@example.com"
                         className={FIELD}
                       />
-                      <span className="mt-1.5 block text-xs text-text-secondary">
+                      <span className="mt-1.5 block text-xs text-ink-2">
                         We'll send the host's answer here.
                       </span>
                     </label>
@@ -410,29 +410,29 @@ const ShortletBooking = () => {
                     ].map(([label, value]) => (
                       <div
                         key={label}
-                        className="flex items-center justify-between gap-6 py-2.5 border-b border-border-light last:border-0"
+                        className="flex items-center justify-between gap-6 py-2.5 border-b border-line last:border-0"
                       >
-                        <dt className="text-text-secondary">{label}</dt>
-                        <dd className="font-medium text-primary-dark text-right break-words min-w-0">
+                        <dt className="text-ink-2">{label}</dt>
+                        <dd className="font-medium text-ink text-right break-words min-w-0">
                           {value}
                         </dd>
                       </div>
                     ))}
                   </dl>
-                  <div className="mt-4 bg-bg-accent rounded-2xl p-4">
-                    <p className="text-sm text-text-secondary mb-1">
+                  <div className="mt-4 bg-primary-soft rounded-2xl p-4">
+                    <p className="text-sm text-ink-2 mb-1">
                       {naira(listing.priceNaira)} × {count(nights, "night")}
                     </p>
                     <div className="flex justify-between items-baseline">
-                      <span className="font-heading font-bold text-primary-dark">
+                      <span className="font-heading font-bold text-ink">
                         Total
                       </span>
-                      <span className="font-heading font-bold text-primary-dark text-xl">
+                      <span className="font-heading font-bold text-ink text-xl">
                         {naira(total)}
                       </span>
                     </div>
                   </div>
-                  <p className="mt-4 text-xs text-text-secondary leading-relaxed">
+                  <p className="mt-4 text-xs text-ink-2 leading-relaxed">
                     {PAYMENT_NOTE}
                   </p>
                   {(error || clash) && (
@@ -457,10 +457,10 @@ const ShortletBooking = () => {
               {step === "sent" && (
                 <div className="text-center py-3">
                   <SentTick />
-                  <h2 className="font-heading font-bold text-primary-dark text-xl">
+                  <h2 className="font-heading font-bold text-ink text-xl">
                     Request sent
                   </h2>
-                  <p className="text-text-secondary text-sm mt-2 max-w-sm mx-auto">
+                  <p className="text-ink-2 text-sm mt-2 max-w-sm mx-auto">
                     The host has your request for {dayLabel(checkIn)} to{" "}
                     {dayLabel(checkOut)}. Your stay isn't booked until they
                     accept. We'll email {email} with their answer.
@@ -469,14 +469,14 @@ const ShortletBooking = () => {
                     {user?.role === "BUYER" && (
                       <Link
                         to="/dashboard?tab=viewings"
-                        className="h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+                        className="h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center gap-2"
                       >
                         See your stays <ArrowRight className="w-4 h-4" />
                       </Link>
                     )}
                     <Link
                       to="/shortlet"
-                      className="h-11 px-6 rounded-full border border-border-light bg-white/80 text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center"
+                      className="h-11 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center"
                     >
                       Browse more shortlets
                     </Link>

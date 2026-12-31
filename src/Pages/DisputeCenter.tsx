@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Shield,
@@ -22,6 +21,7 @@ import Footer from "../components/Home/Footer";
 import vendorJobsService from "../api/services/vendorJobs";
 import api from "../api/client";
 import type { VendorJob } from "../api/types";
+import { Stage } from "../components/ui/stage";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -41,7 +41,7 @@ const statusConfig: Record<string, { color: string; bg: string; label: string }>
   DISPUTED:  { color: "text-amber-600",  bg: "bg-amber-50 border-amber-100",   label: "Under Review" },
   REFUNDED:  { color: "text-blue-600",   bg: "bg-blue-50 border-blue-100",     label: "Refunded"     },
   RELEASED:  { color: "text-green-600",  bg: "bg-green-50 border-green-100",   label: "Released"     },
-  NONE:      { color: "text-gray-500",   bg: "bg-gray-50 border-gray-100",     label: "No Escrow"    },
+  NONE:      { color: "text-ink-2",   bg: "bg-tile border-line",     label: "No Escrow"    },
   LOCKED:    { color: "text-primary",    bg: "bg-primary/5 border-primary/10", label: "In Escrow"    },
 };
 
@@ -49,7 +49,7 @@ const reportStatusConfig: Record<string, { color: string; bg: string; label: str
   PENDING:   { color: "text-amber-600",  bg: "bg-amber-50 border-amber-200",   label: "Pending Review" },
   REVIEWED:  { color: "text-blue-600",   bg: "bg-blue-50 border-blue-200",     label: "Being Reviewed" },
   RESOLVED:  { color: "text-green-600",  bg: "bg-green-50 border-green-200",   label: "Resolved"       },
-  DISMISSED: { color: "text-gray-500",   bg: "bg-gray-50 border-gray-200",     label: "Dismissed"      },
+  DISMISSED: { color: "text-ink-2",   bg: "bg-tile border-line",     label: "Dismissed"      },
 };
 
 const targetTypeConfig: Record<string, { icon: React.ReactNode; label: string; color: string }> = {
@@ -145,59 +145,41 @@ const DisputeCenter = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb] flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="w-full px-4 sm:px-6 md:px-12 lg:px-20 pt-5 pb-0">
+<Stage back={{ to: "/dashboard", label: "Dashboard" }} title="Dispute *center*" body="Raise a problem with a payment, or report an agent, seller or listing. We review every case within 48 hours." />
+      <main className="w-full gutter pt-8 lg:pt-12 pb-0">
         <div className="max-w-5xl mx-auto">
 
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-6">
-            <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-            <span>/</span>
-            <Link to="/dashboard" className="hover:text-primary transition-colors">Dashboard</Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">Dispute Center</span>
-          </div>
+                    
 
           {/* Header */}
           <motion.div
             initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease }}
-            className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+            className="bg-tile rounded-[28px] p-6 sm:p-8 mb-6"
           >
-            <div className="flex items-start gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                <Shield className="w-7 h-7" />
-              </div>
-              <div>
-                <h1 className="font-heading font-bold text-primary-dark text-2xl sm:text-3xl tracking-tight">
-                  Dispute Center
-                </h1>
-                <p className="text-text-secondary text-sm mt-1 max-w-lg">
-                  Manage escrow disputes and reports against agents, vendors, or listings. All cases are reviewed within 48 hours.
-                </p>
-              </div>
-            </div>
+            
 
             {/* Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
                 { label: "Active Disputes", value: disputedJobs.length, icon: <AlertTriangle className="w-4 h-4" />, color: "text-amber-600", bg: "bg-amber-50" },
                 { label: "Resolved",        value: resolvedJobs.length, icon: <CheckCircle  className="w-4 h-4" />, color: "text-green-600",  bg: "bg-green-50"  },
                 { label: "In Escrow",       value: eligibleJobs.length, icon: <Shield       className="w-4 h-4" />, color: "text-primary",    bg: "bg-primary/10"},
                 { label: "Reports Filed",   value: reports.length,      icon: <Flag         className="w-4 h-4" />, color: "text-purple-600", bg: "bg-purple-50" },
               ].map((s) => (
-                <div key={s.label} className="bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl p-4 text-center">
+                <div key={s.label} className="bg-white border border-line rounded-2xl p-4 text-center">
                   <div className={`w-9 h-9 rounded-xl ${s.bg} flex items-center justify-center ${s.color} mx-auto mb-2`}>{s.icon}</div>
-                  <p className="font-heading font-bold text-primary-dark text-xl">{s.value}</p>
-                  <p className="text-text-secondary text-xs">{s.label}</p>
+                  <p className="font-heading font-bold text-ink text-xl">{s.value}</p>
+                  <p className="text-ink-2 text-xs">{s.label}</p>
                 </div>
               ))}
             </div>
@@ -217,7 +199,7 @@ const DisputeCenter = () => {
                 className={`h-10 px-5 rounded-full text-sm font-medium transition-all ${
                   tab === t.key
                     ? "bg-primary text-white shadow-lg shadow-glow/30"
-                    : "bg-white/60 backdrop-blur-sm border border-white/40 text-text-secondary hover:bg-white/80"
+                    : "bg-white border border-line text-ink-2 hover:bg-white/80"
                 }`}
               >
                 {t.label}{t.count !== null ? ` (${t.count})` : ""}
@@ -238,14 +220,14 @@ const DisputeCenter = () => {
               {(tab === "active" || tab === "resolved") && (
                 <div className="flex flex-col gap-4">
                   {activeList.length === 0 ? (
-                    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-16 text-center">
-                      <div className="w-14 h-14 rounded-full bg-bg-accent border border-border-light flex items-center justify-center mx-auto mb-4">
-                        {tab === "active" ? <Shield className="w-7 h-7 text-text-subtle" /> : <CheckCircle className="w-7 h-7 text-text-subtle" />}
+                    <div className="bg-tile rounded-[28px] py-16 text-center">
+                      <div className="w-14 h-14 rounded-full bg-primary-soft border border-line flex items-center justify-center mx-auto mb-4">
+                        {tab === "active" ? <Shield className="w-7 h-7 text-ink-3" /> : <CheckCircle className="w-7 h-7 text-ink-3" />}
                       </div>
-                      <h3 className="font-heading font-bold text-primary-dark text-lg">
+                      <h3 className="font-heading font-bold text-ink text-lg">
                         {tab === "active" ? "No active disputes" : "No resolved disputes yet"}
                       </h3>
-                      <p className="text-text-secondary text-sm mt-1 max-w-sm mx-auto">
+                      <p className="text-ink-2 text-sm mt-1 max-w-sm mx-auto">
                         {tab === "active" ? "Great news - you have no ongoing disputes." : "Resolved disputes will appear here for your records."}
                       </p>
                     </div>
@@ -254,7 +236,7 @@ const DisputeCenter = () => {
                       const config = statusConfig[job.escrowStatus] ?? statusConfig.NONE;
                       const isExpanded = expandedId === job.id;
                       return (
-                        <div key={job.id} className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                        <div key={job.id} className="bg-tile rounded-[24px] overflow-hidden">
                           <button
                             onClick={() => setExpandedId(isExpanded ? null : job.id)}
                             className="w-full px-6 py-5 flex items-center gap-4 text-left hover:bg-white/30 transition-colors"
@@ -264,7 +246,7 @@ const DisputeCenter = () => {
                             </div>
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
-                                <p className="font-heading font-bold text-primary-dark text-sm">{job.title}</p>
+                                <p className="font-heading font-bold text-ink text-sm">{job.title}</p>
                                 <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium border ${config.bg} ${config.color}`}>
                                   {config.label}
                                 </span>
@@ -272,14 +254,14 @@ const DisputeCenter = () => {
                                   Escrow Dispute
                                 </span>
                               </div>
-                              <p className="text-text-secondary text-xs mt-0.5">
+                              <p className="text-ink-2 text-xs mt-0.5">
                                 {job.vendor?.name ?? "Vendor"} · ₦{(job.escrowAmount ?? 0).toLocaleString()} in escrow
                               </p>
                             </div>
-                            <span className="text-text-subtle text-xs shrink-0 hidden sm:block">
+                            <span className="text-ink-3 text-xs shrink-0 hidden sm:block">
                               {job.disputedAt ? new Date(job.disputedAt).toLocaleDateString() : ""}
                             </span>
-                            {isExpanded ? <ChevronUp className="w-4 h-4 text-text-subtle" /> : <ChevronDown className="w-4 h-4 text-text-subtle" />}
+                            {isExpanded ? <ChevronUp className="w-4 h-4 text-ink-3" /> : <ChevronDown className="w-4 h-4 text-ink-3" />}
                           </button>
 
                           <AnimatePresence>
@@ -290,8 +272,8 @@ const DisputeCenter = () => {
                               >
                                 <div className="px-6 pb-6 pt-0 border-t border-white/30">
                                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                                    <div className="bg-white/50 rounded-2xl border border-border-light p-4">
-                                      <p className="text-xs font-heading font-semibold text-primary-dark mb-2">Dispute Details</p>
+                                    <div className="bg-white rounded-2xl border border-line p-4">
+                                      <p className="text-xs font-heading font-semibold text-ink mb-2">Dispute Details</p>
                                       <div className="flex flex-col gap-2 text-xs">
                                         {[
                                           ["Filed", job.disputedAt ? new Date(job.disputedAt).toLocaleDateString("en-NG", { month: "long", day: "numeric", year: "numeric" }) : "-"],
@@ -300,18 +282,18 @@ const DisputeCenter = () => {
                                           ["Status", config.label],
                                         ].map(([k, v]) => (
                                           <div key={k} className="flex justify-between">
-                                            <span className="text-text-secondary">{k}</span>
-                                            <span className={`font-medium ${k === "Status" ? config.color : "text-primary-dark"}`}>{v}</span>
+                                            <span className="text-ink-2">{k}</span>
+                                            <span className={`font-medium ${k === "Status" ? config.color : "text-ink"}`}>{v}</span>
                                           </div>
                                         ))}
                                       </div>
                                     </div>
-                                    <div className="bg-white/50 rounded-2xl border border-border-light p-4">
-                                      <p className="text-xs font-heading font-semibold text-primary-dark mb-2">Reason</p>
-                                      <p className="text-text-secondary text-xs leading-relaxed">{job.disputeReason ?? "No reason provided."}</p>
-                                      <div className="h-px bg-border-light my-3" />
-                                      <p className="text-xs font-heading font-semibold text-primary-dark mb-2">Resolution</p>
-                                      <p className="text-text-secondary text-xs leading-relaxed">
+                                    <div className="bg-white rounded-2xl border border-line p-4">
+                                      <p className="text-xs font-heading font-semibold text-ink mb-2">Reason</p>
+                                      <p className="text-ink-2 text-xs leading-relaxed">{job.disputeReason ?? "No reason provided."}</p>
+                                      <div className="h-px bg-line my-3" />
+                                      <p className="text-xs font-heading font-semibold text-ink mb-2">Resolution</p>
+                                      <p className="text-ink-2 text-xs leading-relaxed">
                                         {job.escrowStatus === "REFUNDED"
                                           ? "Escrow amount has been refunded to your account."
                                           : job.escrowStatus === "RELEASED"
@@ -321,10 +303,10 @@ const DisputeCenter = () => {
                                     </div>
                                   </div>
 
-                                  <div className="mt-4 bg-white/50 rounded-2xl border border-border-light p-4">
-                                    <p className="text-xs font-heading font-semibold text-primary-dark mb-3">Timeline</p>
+                                  <div className="mt-4 bg-white rounded-2xl border border-line p-4">
+                                    <p className="text-xs font-heading font-semibold text-ink mb-3">Timeline</p>
                                     <div className="flex flex-col gap-3 relative pl-6">
-                                      <div className="absolute left-2 top-1 bottom-1 w-px bg-border-light" />
+                                      <div className="absolute left-2 top-1 bottom-1 w-px bg-line" />
                                       {[
                                         { icon: <FileText className="w-3 h-3" />, text: "Job created", date: new Date(job.createdAt).toLocaleDateString() },
                                         ...(job.disputedAt ? [{ icon: <AlertTriangle className="w-3 h-3" />, text: "Dispute filed", date: new Date(job.disputedAt).toLocaleDateString() }] : []),
@@ -332,9 +314,9 @@ const DisputeCenter = () => {
                                         ...(job.escrowStatus === "RELEASED" ? [{ icon: <CheckCircle className="w-3 h-3" />, text: "Escrow released to vendor", date: "Resolved" }] : []),
                                       ].map((evt, i) => (
                                         <div key={i} className="flex items-center gap-3 relative">
-                                          <div className="absolute -left-6 w-4 h-4 rounded-full bg-white border border-border-light flex items-center justify-center text-primary">{evt.icon}</div>
-                                          <p className="text-text-secondary text-xs">{evt.text}</p>
-                                          <span className="text-text-subtle text-[11px] ml-auto">{evt.date}</span>
+                                          <div className="absolute -left-6 w-4 h-4 rounded-full bg-white border border-line flex items-center justify-center text-primary">{evt.icon}</div>
+                                          <p className="text-ink-2 text-xs">{evt.text}</p>
+                                          <span className="text-ink-3 text-[11px] ml-auto">{evt.date}</span>
                                         </div>
                                       ))}
                                     </div>
@@ -357,7 +339,7 @@ const DisputeCenter = () => {
                   <div className="flex justify-end">
                     <button
                       onClick={() => { setShowReportForm((v) => !v); setReportSubmitted(false); setReportError(""); }}
-                      className="flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-white text-sm font-medium shadow-lg shadow-glow/30 hover:bg-primary-dark transition-colors"
+                      className="flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-white text-sm font-medium shadow-lg shadow-glow/30 hover:bg-stage transition-colors"
                     >
                       <Plus size={15} /> Report an Agent / Vendor / Listing
                     </button>
@@ -370,24 +352,24 @@ const DisputeCenter = () => {
                         initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.3, ease }} className="overflow-hidden"
                       >
-                        <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
+                        <div className="bg-tile rounded-[28px] p-6">
                           {reportSubmitted ? (
                             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-8">
                               <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center mx-auto mb-4 shadow-lg shadow-glow/40">
                                 <CheckCircle className="w-7 h-7 text-white" />
                               </div>
-                              <h3 className="font-heading font-bold text-primary-dark text-lg">Report Submitted</h3>
-                              <p className="text-text-secondary text-sm mt-1 max-w-sm mx-auto">
+                              <h3 className="font-heading font-bold text-ink text-lg">Report Submitted</h3>
+                              <p className="text-ink-2 text-sm mt-1 max-w-sm mx-auto">
                                 Our team will review your report within 24–48 hours.
                               </p>
                             </motion.div>
                           ) : (
                             <>
-                              <h2 className="font-heading font-bold text-primary-dark text-base mb-4">Submit a Report</h2>
+                              <h2 className="font-heading font-bold text-ink text-base mb-4">Submit a Report</h2>
                               <div className="flex flex-col gap-4">
                                 {/* Target type */}
                                 <div>
-                                  <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">Who are you reporting?</label>
+                                  <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">Who are you reporting?</label>
                                   <div className="grid grid-cols-3 gap-2">
                                     {(["AGENT", "VENDOR", "LISTING"] as const).map((t) => {
                                       const cfg = targetTypeConfig[t];
@@ -398,7 +380,7 @@ const DisputeCenter = () => {
                                           className={`h-10 rounded-2xl border text-xs font-medium flex items-center justify-center gap-1.5 transition-all ${
                                             reportTargetType === t
                                               ? "bg-primary text-white border-primary shadow-lg shadow-glow/30"
-                                              : "bg-white/60 border-border-light text-primary-dark hover:border-primary/40"
+                                              : "bg-white border-line text-ink hover:border-primary/40"
                                           }`}
                                         >
                                           {cfg.icon} {cfg.label.replace(" Report", "")}
@@ -410,26 +392,26 @@ const DisputeCenter = () => {
 
                                 {/* Target ID */}
                                 <div>
-                                  <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                                  <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                                     {reportTargetType === "AGENT" ? "Agent name or profile URL" : reportTargetType === "VENDOR" ? "Vendor name or profile URL" : "Property title or URL"}
                                   </label>
                                   <input
                                     value={reportTargetId}
                                     onChange={(e) => setReportTargetId(e.target.value)}
                                     placeholder={`Enter ${reportTargetType.toLowerCase()} ID or name…`}
-                                    className="w-full h-10 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                                    className="w-full h-10 px-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                                   />
                                 </div>
 
                                 {/* Reason */}
                                 <div>
-                                  <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">Describe the issue</label>
+                                  <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">Describe the issue</label>
                                   <textarea
                                     value={reportReason}
                                     onChange={(e) => setReportReason(e.target.value)}
                                     placeholder="Explain what happened in detail. Include dates, what was agreed, and what went wrong…"
                                     rows={4}
-                                    className="w-full px-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                                    className="w-full px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                                   />
                                 </div>
 
@@ -440,7 +422,7 @@ const DisputeCenter = () => {
                                 <button
                                   onClick={handleSubmitReport}
                                   disabled={submittingReport || !reportTargetId.trim() || !reportReason.trim()}
-                                  className="h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 shadow-lg shadow-glow/30"
+                                  className="h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 shadow-lg shadow-glow/30"
                                 >
                                   {submittingReport ? <><Clock className="w-4 h-4 animate-spin" /> Submitting…</> : <><Flag className="w-4 h-4" /> Submit Report</>}
                                 </button>
@@ -454,12 +436,12 @@ const DisputeCenter = () => {
 
                   {/* Reports list */}
                   {reports.length === 0 ? (
-                    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-16 text-center">
-                      <div className="w-14 h-14 rounded-full bg-bg-accent border border-border-light flex items-center justify-center mx-auto mb-4">
-                        <Flag className="w-7 h-7 text-text-subtle" />
+                    <div className="bg-tile rounded-[28px] py-16 text-center">
+                      <div className="w-14 h-14 rounded-full bg-primary-soft border border-line flex items-center justify-center mx-auto mb-4">
+                        <Flag className="w-7 h-7 text-ink-3" />
                       </div>
-                      <h3 className="font-heading font-bold text-primary-dark text-lg">No reports yet</h3>
-                      <p className="text-text-secondary text-sm mt-1 max-w-sm mx-auto">
+                      <h3 className="font-heading font-bold text-ink text-lg">No reports yet</h3>
+                      <p className="text-ink-2 text-sm mt-1 max-w-sm mx-auto">
                         Reports you submit against agents, vendors, or listings will appear here.
                       </p>
                     </div>
@@ -469,7 +451,7 @@ const DisputeCenter = () => {
                       const sCfg  = reportStatusConfig[r.status]    ?? reportStatusConfig.PENDING;
                       const isExp = expandedId === r.id;
                       return (
-                        <div key={r.id} className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                        <div key={r.id} className="bg-tile rounded-[24px] overflow-hidden">
                           <button
                             onClick={() => setExpandedId(isExp ? null : r.id)}
                             className="w-full px-6 py-5 flex items-center gap-4 text-left hover:bg-white/30 transition-colors"
@@ -486,12 +468,12 @@ const DisputeCenter = () => {
                                   {sCfg.label}
                                 </span>
                               </div>
-                              <p className="text-text-secondary text-xs mt-1 line-clamp-1">{r.reason}</p>
+                              <p className="text-ink-2 text-xs mt-1 line-clamp-1">{r.reason}</p>
                             </div>
-                            <span className="text-text-subtle text-xs shrink-0 hidden sm:block">
+                            <span className="text-ink-3 text-xs shrink-0 hidden sm:block">
                               {new Date(r.createdAt).toLocaleDateString()}
                             </span>
-                            {isExp ? <ChevronUp className="w-4 h-4 text-text-subtle" /> : <ChevronDown className="w-4 h-4 text-text-subtle" />}
+                            {isExp ? <ChevronUp className="w-4 h-4 text-ink-3" /> : <ChevronDown className="w-4 h-4 text-ink-3" />}
                           </button>
 
                           <AnimatePresence>
@@ -502,8 +484,8 @@ const DisputeCenter = () => {
                               >
                                 <div className="px-6 pb-6 pt-0 border-t border-white/30">
                                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                                    <div className="bg-white/50 rounded-2xl border border-border-light p-4">
-                                      <p className="text-xs font-heading font-semibold text-primary-dark mb-2">Report Details</p>
+                                    <div className="bg-white rounded-2xl border border-line p-4">
+                                      <p className="text-xs font-heading font-semibold text-ink mb-2">Report Details</p>
                                       <div className="flex flex-col gap-2 text-xs">
                                         {[
                                           ["Type",       tCfg.label],
@@ -512,26 +494,26 @@ const DisputeCenter = () => {
                                           ["Status",     sCfg.label],
                                         ].map(([k, v]) => (
                                           <div key={k} className="flex justify-between gap-2">
-                                            <span className="text-text-secondary shrink-0">{k}</span>
-                                            <span className={`font-medium text-right truncate ${k === "Status" ? sCfg.color : "text-primary-dark"}`}>{v}</span>
+                                            <span className="text-ink-2 shrink-0">{k}</span>
+                                            <span className={`font-medium text-right truncate ${k === "Status" ? sCfg.color : "text-ink"}`}>{v}</span>
                                           </div>
                                         ))}
                                       </div>
                                     </div>
-                                    <div className="bg-white/50 rounded-2xl border border-border-light p-4">
-                                      <p className="text-xs font-heading font-semibold text-primary-dark mb-2">Reason</p>
-                                      <p className="text-text-secondary text-xs leading-relaxed">{r.reason}</p>
+                                    <div className="bg-white rounded-2xl border border-line p-4">
+                                      <p className="text-xs font-heading font-semibold text-ink mb-2">Reason</p>
+                                      <p className="text-ink-2 text-xs leading-relaxed">{r.reason}</p>
                                       {r.adminNote && (
                                         <>
-                                          <div className="h-px bg-border-light my-3" />
-                                          <p className="text-xs font-heading font-semibold text-primary-dark mb-1">Admin Note</p>
-                                          <p className="text-text-secondary text-xs leading-relaxed">{r.adminNote}</p>
+                                          <div className="h-px bg-line my-3" />
+                                          <p className="text-xs font-heading font-semibold text-ink mb-1">Admin Note</p>
+                                          <p className="text-ink-2 text-xs leading-relaxed">{r.adminNote}</p>
                                         </>
                                       )}
                                       {!r.adminNote && r.status === "PENDING" && (
                                         <>
-                                          <div className="h-px bg-border-light my-3" />
-                                          <p className="text-text-secondary text-xs">Our team will review and respond within 24–48 hours.</p>
+                                          <div className="h-px bg-line my-3" />
+                                          <p className="text-ink-2 text-xs">Our team will review and respond within 24–48 hours.</p>
                                         </>
                                       )}
                                     </div>
@@ -549,35 +531,35 @@ const DisputeCenter = () => {
 
               {/* ── File new escrow dispute ──────────────────────── */}
               {tab === "file" && (
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
+                <div className="bg-tile rounded-[28px] p-6 sm:p-8">
                   {filed ? (
                     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-10">
                       <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center mx-auto mb-5 shadow-lg shadow-glow/40">
                         <CheckCircle className="w-8 h-8 text-white" />
                       </div>
-                      <h3 className="font-heading font-bold text-primary-dark text-xl">Dispute Filed</h3>
-                      <p className="text-text-secondary text-sm mt-2 max-w-sm mx-auto">
+                      <h3 className="font-heading font-bold text-ink text-xl">Dispute Filed</h3>
+                      <p className="text-ink-2 text-sm mt-2 max-w-sm mx-auto">
                         Your dispute has been submitted. Our team will review it and respond within 48 hours.
                       </p>
                     </motion.div>
                   ) : (
                     <>
-                      <h2 className="font-heading font-bold text-primary-dark text-lg mb-1">File an Escrow Dispute</h2>
-                      <p className="text-text-secondary text-sm mb-6">Select the job and describe the issue with the vendor's work.</p>
+                      <h2 className="font-heading font-bold text-ink text-lg mb-1">File an Escrow Dispute</h2>
+                      <p className="text-ink-2 text-sm mb-6">Select the job and describe the issue with the vendor's work.</p>
 
                       <div className="flex flex-col gap-5">
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">Select Job</label>
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">Select Job</label>
                           {eligibleJobs.length === 0 ? (
-                            <div className="bg-bg-accent rounded-2xl border border-border-light p-5 text-center">
-                              <p className="text-text-secondary text-sm">No jobs eligible for dispute right now.</p>
-                              <p className="text-text-subtle text-xs mt-1">Only active jobs with locked escrow can be disputed.</p>
+                            <div className="bg-primary-soft rounded-2xl border border-line p-5 text-center">
+                              <p className="text-ink-2 text-sm">No jobs eligible for dispute right now.</p>
+                              <p className="text-ink-3 text-xs mt-1">Only active jobs with locked escrow can be disputed.</p>
                             </div>
                           ) : (
                             <select
                               value={disputeJobId}
                               onChange={(e) => setDisputeJobId(e.target.value)}
-                              className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors appearance-none"
+                              className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors appearance-none"
                             >
                               <option value="">Choose a job…</option>
                               {eligibleJobs.map((j) => (
@@ -588,7 +570,7 @@ const DisputeCenter = () => {
                         </div>
 
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">Category</label>
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">Category</label>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                             {[
                               { value: "incomplete", label: "Incomplete Work" },
@@ -602,7 +584,7 @@ const DisputeCenter = () => {
                                 className={`h-10 rounded-2xl border text-xs font-medium transition-all ${
                                   disputeCategory === opt.value
                                     ? "bg-primary text-white border-primary shadow-lg shadow-glow/30"
-                                    : "bg-white/60 border-border-light text-primary-dark hover:border-primary/40"
+                                    : "bg-white border-line text-ink hover:border-primary/40"
                                 }`}
                               >
                                 {opt.label}
@@ -612,21 +594,21 @@ const DisputeCenter = () => {
                         </div>
 
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">Describe the Issue</label>
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">Describe the Issue</label>
                           <textarea
                             value={disputeReason}
                             onChange={(e) => setDisputeReason(e.target.value)}
                             placeholder="Explain what went wrong in detail. Include dates, what was agreed, and what actually happened…"
                             rows={5}
-                            className="w-full px-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                            className="w-full px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                           />
                         </div>
 
-                        <div className="bg-bg-accent rounded-2xl border border-border-light p-4 flex items-start gap-3">
+                        <div className="bg-primary-soft rounded-2xl border border-line p-4 flex items-start gap-3">
                           <Shield className="w-5 h-5 text-primary shrink-0 mt-0.5" />
                           <div>
-                            <p className="font-heading font-bold text-primary-dark text-xs">Escrow Protection</p>
-                            <p className="text-text-secondary text-xs mt-0.5 leading-relaxed">
+                            <p className="font-heading font-bold text-ink text-xs">Escrow Protection</p>
+                            <p className="text-ink-2 text-xs mt-0.5 leading-relaxed">
                               When you file a dispute, the escrow funds are frozen until our team resolves it. You'll be contacted within 48 hours.
                             </p>
                           </div>
@@ -635,7 +617,7 @@ const DisputeCenter = () => {
                         <button
                           onClick={handleFileDispute}
                           disabled={filing || !disputeJobId || !disputeReason.trim()}
-                          className="h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 shadow-lg shadow-glow/30"
+                          className="h-11 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 shadow-lg shadow-glow/30"
                         >
                           {filing ? <><Clock className="w-4 h-4 animate-spin" /> Submitting…</> : <><Send className="w-4 h-4" /> File Dispute</>}
                         </button>

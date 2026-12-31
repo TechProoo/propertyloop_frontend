@@ -23,7 +23,7 @@ function Meta({ data }: { data: TileData }) {
   if (data.sqft) bits.push({ icon: Maximize, text: `${data.sqft} m²` });
   if (bits.length === 0) return null;
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-text-subtle">
+    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-ink-3">
       {bits.map(({ icon: Icon, text }) => (
         <span key={text} className="inline-flex items-center gap-1">
           <Icon className="h-3.5 w-3.5" />
@@ -69,13 +69,13 @@ function Photo({
             {badge}
           </span>
         )}
-        <span className="rounded-full bg-white/95 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-primary-dark backdrop-blur-sm">
+        <span className="rounded-full bg-white px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wider text-ink">
           {data.typeLabel}
         </span>
       </div>
 
       {data.verified && (
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10.5px] font-bold text-primary-dark backdrop-blur-sm">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[10.5px] font-bold text-ink backdrop-blur-sm">
           <BadgeCheck className="h-3.5 w-3.5 text-primary" />
           Verified
         </span>
@@ -94,10 +94,10 @@ export default function PropertyTile({
   badge?: string;
 }) {
   const price = (
-    <p className="font-heading truncate text-[17px] font-bold leading-none text-primary-dark sm:text-[19px]">
+    <p className="font-heading truncate text-[17px] font-bold leading-none text-ink sm:text-[19px]">
       {data.priceLabel}
       {data.period && (
-        <span className="ml-1 text-[12px] font-semibold text-text-subtle">
+        <span className="ml-1 text-[12px] font-semibold text-ink-3">
           /{data.period.toLowerCase()}
         </span>
       )}
@@ -105,15 +105,15 @@ export default function PropertyTile({
   );
 
   const shell =
-    "property-glass-card group flex h-full flex-col rounded-3xl bg-white shadow-[0_2px_14px_rgba(16,36,25,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(16,36,25,0.12)]";
+    "property-glass-card group flex h-full flex-col rounded-[28px] bg-white shadow-[0_2px_14px_rgba(16,36,25,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(16,36,25,0.12)]";
 
   if (variant === "panel") {
     return (
       <Link to={data.href} className={`${shell} p-4`}>
-        <h3 className="font-heading line-clamp-2 text-[20px] font-bold leading-[1.15] tracking-tight text-primary-dark sm:text-[22px]">
+        <h3 className="font-heading line-clamp-2 text-[20px] font-bold leading-[1.15] tracking-tight text-ink sm:text-[22px]">
           {data.title}
         </h3>
-        <p className="mt-1.5 line-clamp-1 text-[13px] text-text-secondary">
+        <p className="mt-1.5 line-clamp-1 text-[13px] text-ink-2">
           {data.location}
         </p>
 
@@ -137,10 +137,10 @@ export default function PropertyTile({
     <Link to={data.href} className={`${shell} p-3`}>
       <Photo data={data} badge={badge} width={640} className="aspect-[4/3] w-full" />
       <div className="flex flex-1 flex-col px-1.5 pb-1 pt-3">
-        <h3 className="font-heading line-clamp-2 text-[15px] font-bold leading-snug text-primary-dark">
+        <h3 className="font-heading line-clamp-2 text-[15px] font-bold leading-snug text-ink">
           {data.title}
         </h3>
-        <p className="mt-1 line-clamp-1 text-[12.5px] text-text-subtle">
+        <p className="mt-1 line-clamp-1 text-[12.5px] text-ink-3">
           {data.location}
         </p>
         <Meta data={data} />

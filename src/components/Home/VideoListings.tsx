@@ -52,7 +52,7 @@ const VideoListings = () => {
   }, [loading, listings.length]);
 
   return (
-    <section ref={sectionRef} className="bg-[#f5f0eb]">
+    <section ref={sectionRef} className="bg-tile">
       <div className="mx-auto max-w-360 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -60,17 +60,17 @@ const VideoListings = () => {
               <Play className="h-3 w-3" />
               Video tours
             </span>
-            <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-primary-dark sm:text-[34px]">
+            <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-ink sm:text-[34px]">
               Walk through before you visit
             </h2>
-            <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-text-secondary">
+            <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-ink-2">
               Watch video tours filmed by verified agents before you visit in
               person.
             </p>
           </div>
           <Link
             to="/video-tours"
-            className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-primary-dark transition-colors hover:bg-primary hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-ink transition-colors hover:bg-primary hover:text-white"
           >
             View all
             <ArrowRight className="h-3.5 w-3.5" />
@@ -89,11 +89,11 @@ const VideoListings = () => {
           </div>
         ) : listings.length === 0 ? (
           <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
-            <Play className="h-6 w-6 text-text-subtle" />
-            <p className="text-sm font-semibold text-primary-dark">
+            <Play className="h-6 w-6 text-ink-3" />
+            <p className="text-sm font-semibold text-ink">
               No video tours yet
             </p>
-            <p className="max-w-sm text-[13px] text-text-secondary">
+            <p className="max-w-sm text-[13px] text-ink-2">
               Video tours are coming soon. Check back later to explore
               properties with verified agent walkthroughs.
             </p>
@@ -116,7 +116,7 @@ const VideoListings = () => {
                 home.type === "SALE"
                   ? "bg-primary text-white"
                   : home.type === "RENT"
-                    ? "bg-primary-light text-white"
+                    ? "bg-primary-press text-white"
                     : "bg-[#b9842c] text-white";
 
               return (
@@ -170,7 +170,7 @@ const VideoListings = () => {
                           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                        <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#1a1a1a] text-white transition-colors group-hover:bg-primary">
+                        <div className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-stage text-white transition-colors group-hover:bg-primary">
                           <ArrowUpRight className="h-3.5 w-3.5" />
                         </div>
                         <button
@@ -180,8 +180,8 @@ const VideoListings = () => {
                           }}
                           className="absolute inset-0 flex items-center justify-center"
                         >
-                          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/90 shadow-[0_6px_20px_rgba(0,0,0,0.2)] backdrop-blur-sm transition-all duration-300 hover:scale-110 hover:bg-white">
-                            <Play className="ml-0.5 h-6 w-6 fill-primary-dark text-primary-dark" />
+                          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_6px_20px_rgba(0,0,0,0.2)] transition-all duration-300 hover:scale-110 hover:bg-white">
+                            <Play className="ml-0.5 h-6 w-6 fill-stage text-ink" />
                           </div>
                         </button>
                       </>
@@ -190,21 +190,21 @@ const VideoListings = () => {
 
                   {/* Info */}
                   <Link to={`/property/${home.id}`} className="block p-4">
-                    <p className="text-[16px] font-bold text-primary-dark">
+                    <p className="text-[16px] font-bold text-ink">
                       {fullPrice}
                       {period && (
-                        <span className="ml-1 text-[13px] font-normal text-text-subtle">
+                        <span className="ml-1 text-[13px] font-normal text-ink-3">
                           /{period}
                         </span>
                       )}
                     </p>
-                    <h3 className="mt-1 truncate text-[14px] font-bold leading-snug text-primary-dark">
+                    <h3 className="mt-1 truncate text-[14px] font-bold leading-snug text-ink">
                       {home.title}
                     </h3>
-                    <p className="mt-0.5 truncate text-xs text-text-subtle">
+                    <p className="mt-0.5 truncate text-xs text-ink-3">
                       {home.address}
                     </p>
-                    <div className="mt-3 flex gap-4 border-t border-border-light pt-3 text-xs text-text-secondary">
+                    <div className="mt-3 flex gap-4 border-t border-line pt-3 text-xs text-ink-2">
                       <span className="inline-flex items-center gap-1">
                         <Bed className="h-3.5 w-3.5" /> {home.beds} Beds
                       </span>

@@ -91,7 +91,7 @@ const VerifyEmail = () => {
   }, [token, navigate, refreshUser]);
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb] flex flex-col">
+    <div className="min-h-screen bg-white flex flex-col">
       <Navbar />
       <main className="flex-1 flex items-center justify-center px-6 py-20">
         <motion.div
@@ -100,14 +100,14 @@ const VerifyEmail = () => {
           transition={{ duration: 0.5, ease }}
           className="w-full max-w-md"
         >
-          <div className="bg-white/80 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] p-8 sm:p-12 text-center">
+          <div className="bg-tile rounded-[28px] p-8 sm:p-12 text-center">
             {status === "verifying" && (
               <>
                 <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6 animate-pulse">
                   <Mail className="w-8 h-8 text-primary" />
                 </div>
-                <h1 className="font-heading font-bold text-primary-dark text-2xl mb-2">Verifying Email</h1>
-                <p className="text-text-secondary text-sm mb-8">Please wait while we verify your email address...</p>
+                <h1 className="font-display text-ink text-2xl mb-2">Verifying Email</h1>
+                <p className="text-ink-2 text-sm mb-8">Please wait while we verify your email address...</p>
                 <div className="flex gap-1 justify-center">
                   {[0, 1, 2].map((i) => (
                     <div key={i} className="w-2 h-2 rounded-full bg-primary"
@@ -125,8 +125,8 @@ const VerifyEmail = () => {
                 >
                   <CheckCircle className="w-8 h-8 text-green-600" />
                 </motion.div>
-                <h1 className="font-heading font-bold text-primary-dark text-2xl mb-2">Email Verified!</h1>
-                <p className="text-text-secondary text-sm mb-8">
+                <h1 className="font-display text-ink text-2xl mb-2">Email Verified!</h1>
+                <p className="text-ink-2 text-sm mb-8">
                   {isMobileSignup
                     ? "Your email has been successfully verified. Return to the PropertyLoop app to log in."
                     : "Your email has been successfully verified. You can now log in to your account."}
@@ -144,7 +144,7 @@ const VerifyEmail = () => {
                       ? (window.location.href = APP_LOGIN_DEEP_LINK)
                       : navigate("/login")
                   }
-                  className="w-full h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2"
+                  className="w-full h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2"
                 >
                   <ArrowRight className="w-4 h-4" />
                   {isMobileSignup ? "Open PropertyLoop app" : "Go to Login"}
@@ -168,15 +168,15 @@ const VerifyEmail = () => {
                     }`}
                   />
                 </motion.div>
-                <h1 className="font-heading font-bold text-primary-dark text-2xl mb-2">
+                <h1 className="font-display text-ink text-2xl mb-2">
                   {status === "error" ? "Verification Failed" : "Invalid Link"}
                 </h1>
-                <p className="text-text-secondary text-sm mb-2">
+                <p className="text-ink-2 text-sm mb-2">
                   {status === "error"
                     ? errorMessage
                     : "The verification link is missing or invalid."}
                 </p>
-                <p className="text-text-secondary text-xs mb-6">
+                <p className="text-ink-2 text-xs mb-6">
                   Enter the email you signed up with and we'll send a fresh
                   verification link.
                 </p>
@@ -201,7 +201,7 @@ const VerifyEmail = () => {
                       }}
                       placeholder="you@example.com"
                       disabled={resending}
-                      className="w-full h-11 px-4 rounded-full bg-white border border-border-light text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary disabled:opacity-60"
+                      className="w-full h-11 px-4 rounded-full bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary disabled:opacity-60"
                     />
                     {resendError && (
                       <p className="text-red-500 text-xs ml-1 text-left">
@@ -211,7 +211,7 @@ const VerifyEmail = () => {
                     <button
                       onClick={handleResend}
                       disabled={resending}
-                      className="w-full h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       <Mail className="w-4 h-4" />
                       {resending ? "Sending…" : "Send me a new link"}
@@ -222,13 +222,13 @@ const VerifyEmail = () => {
                 <div className="space-y-2">
                   <button
                     onClick={() => navigate("/login")}
-                    className="w-full h-11 px-6 rounded-full border border-border-light text-primary-dark text-sm font-medium hover:border-primary hover:text-primary transition-colors inline-flex items-center justify-center gap-2"
+                    className="w-full h-11 px-6 rounded-full border border-line text-ink text-sm font-medium hover:border-primary hover:text-primary transition-colors inline-flex items-center justify-center gap-2"
                   >
                     <ArrowRight className="w-4 h-4" /> Go to Login
                   </button>
                   <button
                     onClick={() => navigate("/")}
-                    className="w-full h-11 px-6 rounded-full text-text-secondary text-sm font-medium hover:text-primary transition-colors"
+                    className="w-full h-11 px-6 rounded-full text-ink-2 text-sm font-medium hover:text-primary transition-colors"
                   >
                     Go Home
                   </button>
@@ -237,7 +237,7 @@ const VerifyEmail = () => {
             )}
           </div>
           <div className="mt-8 text-center">
-            <p className="text-text-secondary text-xs">
+            <p className="text-ink-2 text-xs">
               Questions? <a href="/help" className="text-primary hover:underline">Contact support</a>
             </p>
           </div>

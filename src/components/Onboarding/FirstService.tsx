@@ -10,6 +10,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowLeft, ShieldCheck, Tag, FileText } from "lucide-react";
+import { StageLight } from "../ui/stage";
 
 const DURATIONS = ["1-2 hrs", "2-3 hrs", "4-6 hrs", "Full day"] as const;
 const FEE_RATE = 0.1;
@@ -76,32 +77,29 @@ const FirstService = ({
   };
 
   const wrapperClass = (field: string) =>
-    `relative flex items-center backdrop-blur-sm border rounded-2xl transition-all ${
+    `relative flex items-center border rounded-full transition-all ${
       errors[field]
         ? "bg-red-50/50 border-red-300"
-        : "bg-white/50 border-border-light focus-within:border-primary focus-within:bg-white/70 focus-within:shadow-[0_4px_20px_rgba(31,111,67,0.08)]"
+        : "bg-tile border-transparent focus-within:border-primary focus-within:bg-white"
     }`;
 
   return (
     <div className="max-w-md mx-auto pt-8 lg:pt-12">
       {/* Header */}
-      <div className="text-center mb-8">
-        <h1 className="font-heading text-[1.8rem] sm:text-[2.2rem] font-bold text-primary-dark leading-tight">
-          Your first service
-        </h1>
-        <p className="text-text-secondary font-body text-sm mt-2">
-          Customers book a service, not a profile. Post one now and you're
-          hireable straight away - you can add more any time.
-        </p>
-      </div>
-
-      <div className="backdrop-blur-md bg-white/60 rounded-[28px] border border-border-light shadow-[0_8px_32px_rgba(0,0,0,0.06)] p-6 sm:p-8">
+      <div className="overflow-hidden rounded-[32px] bg-white shadow-[0_24px_70px_rgba(11,29,19,0.14)]">
+<div className="stage rounded-b-[28px]! px-6 pb-8 pt-9 sm:px-8">
+<StageLight />
+<h1 className="font-display text-[2.25rem] leading-[1.1] text-white sm:text-[2.5rem]">Your first <em className="text-lime">service</em></h1>
+<p className="mt-2.5 text-[15px] leading-relaxed text-white/75">Customers book a service, not a profile. Post one now and you're
+          hireable straight away - you can add more any time.</p>
+</div>
+<div className="p-6 sm:p-8">
         {/* Name */}
-        <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+        <label className="text-sm font-semibold text-ink mb-1.5 block">
           Service name
         </label>
         <div className={wrapperClass("name")}>
-          <Tag className="w-4 h-4 text-text-subtle absolute left-3.5" />
+          <Tag className="w-4 h-4 text-ink-3 absolute left-3.5" />
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -111,7 +109,7 @@ const FirstService = ({
                 ? `e.g. Standard ${vendorCategory.toLowerCase()} callout`
                 : "e.g. Standard home clean"
             }
-            className="w-full bg-transparent text-sm text-primary-dark placeholder-text-subtle outline-none py-3 pl-10 pr-4"
+            className="w-full bg-transparent text-[15px] text-ink placeholder-ink-3 outline-none py-3.5 pl-11 pr-4"
           />
         </div>
         {errors.name && (
@@ -119,18 +117,18 @@ const FirstService = ({
         )}
 
         {/* Description */}
-        <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block mt-5">
+        <label className="text-sm font-semibold text-ink mb-1.5 block mt-5">
           What's included
         </label>
         <div className={`${wrapperClass("description")} items-start`}>
-          <FileText className="w-4 h-4 text-text-subtle absolute left-3.5 top-3.5" />
+          <FileText className="w-4 h-4 text-ink-3 absolute left-3.5 top-3.5" />
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             maxLength={400}
             rows={3}
             placeholder="What does the customer get for this price?"
-            className="w-full bg-transparent text-sm text-primary-dark placeholder-text-subtle outline-none py-3 pl-10 pr-4 resize-none"
+            className="w-full bg-transparent text-[15px] text-ink placeholder-ink-3 outline-none py-3.5 pl-11 pr-4 resize-none"
           />
         </div>
         {errors.description && (
@@ -138,7 +136,7 @@ const FirstService = ({
         )}
 
         {/* Price mode */}
-        <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block mt-5">
+        <label className="text-sm font-semibold text-ink mb-1.5 block mt-5">
           Pricing
         </label>
         <div className="flex gap-2">
@@ -158,7 +156,7 @@ const FirstService = ({
                 className={`flex-1 h-10 rounded-full text-xs font-bold transition-all ${
                   on
                     ? "bg-primary text-white shadow-lg shadow-glow/30"
-                    : "bg-white/60 border border-border-light text-text-secondary hover:border-primary/40"
+                    : "bg-white border border-line text-ink-2 hover:border-primary/40"
                 }`}
               >
                 {m.label}
@@ -169,7 +167,7 @@ const FirstService = ({
 
         {/* Price */}
         <div className={`${wrapperClass("price")} mt-3`}>
-          <span className="absolute left-3.5 text-base font-bold text-text-subtle">
+          <span className="absolute left-3.5 text-base font-bold text-ink-3">
             ₦
           </span>
           <input
@@ -177,21 +175,21 @@ const FirstService = ({
             onChange={(e) => setPrice(e.target.value.replace(/[^\d]/g, ""))}
             inputMode="numeric"
             placeholder="0"
-            className="w-full bg-transparent text-sm text-primary-dark placeholder-text-subtle outline-none py-3 pl-10 pr-4"
+            className="w-full bg-transparent text-[15px] text-ink placeholder-ink-3 outline-none py-3.5 pl-11 pr-4"
           />
         </div>
         {errors.price ? (
           <p className="text-red-500 text-xs mt-1.5">{errors.price}</p>
         ) : (
           priceNum > 0 && (
-            <p className="text-text-subtle text-xs mt-1.5">
+            <p className="text-ink-3 text-xs mt-1.5">
               You keep ₦{net.toLocaleString()} after the 10% fee
             </p>
           )
         )}
 
         {/* Duration */}
-        <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block mt-5">
+        <label className="text-sm font-semibold text-ink mb-1.5 block mt-5">
           Typical duration
         </label>
         <div className="grid grid-cols-4 gap-2">
@@ -206,7 +204,7 @@ const FirstService = ({
                 className={`h-10 rounded-full text-[11px] font-bold transition-all ${
                   on
                     ? "bg-primary text-white shadow-lg shadow-glow/30"
-                    : "bg-white/60 border border-border-light text-text-secondary hover:border-primary/40"
+                    : "bg-white border border-line text-ink-2 hover:border-primary/40"
                 }`}
               >
                 {d}
@@ -237,7 +235,7 @@ const FirstService = ({
             disabled={isLoading}
             whileHover={{ scale: isLoading ? 1 : 1.03 }}
             whileTap={{ scale: isLoading ? 1 : 0.98 }}
-            className="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-primary transition-colors disabled:opacity-50"
+            className="flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-primary transition-colors disabled:opacity-50"
           >
             <ArrowLeft className="w-4 h-4" />
             Back
@@ -248,7 +246,7 @@ const FirstService = ({
             disabled={isLoading}
             whileHover={{ scale: isLoading ? 1 : 1.03 }}
             whileTap={{ scale: isLoading ? 1 : 0.98 }}
-            className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-primary-dark transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-primary-press transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <>
@@ -271,11 +269,11 @@ const FirstService = ({
         <button
           onClick={onSkip}
           disabled={isLoading}
-          className="w-full text-center text-xs text-text-secondary hover:text-primary transition-colors mt-4 disabled:opacity-50"
+          className="w-full text-center text-xs text-ink-2 hover:text-primary transition-colors mt-4 disabled:opacity-50"
         >
           I'll add this later
         </button>
-      </div>
+      </div></div>
     </div>
   );
 };

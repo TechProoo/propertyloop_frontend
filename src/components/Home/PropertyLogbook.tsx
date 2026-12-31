@@ -87,7 +87,7 @@ const PropertyLogbook = () => {
   }, [loading, logbookListings.length]);
 
   return (
-    <section ref={sectionRef} className="bg-[#f5f0eb]">
+    <section ref={sectionRef} className="bg-tile">
       <div className="mx-auto max-w-360 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="flex flex-col gap-10 lg:flex-row lg:gap-16">
           {/* Left — intro */}
@@ -96,10 +96,10 @@ const PropertyLogbook = () => {
               <ShieldCheck className="h-3 w-3" />
               Property logbook
             </span>
-            <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-primary-dark sm:text-[34px]">
+            <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-ink sm:text-[34px]">
               Every repair. Every record.
             </h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-text-secondary">
+            <p className="mt-2 text-[14px] leading-relaxed text-ink-2">
               Every property on PropertyLoop gets a permanent digital logbook.
               All maintenance, repairs, and services are recorded with verified
               vendor details — building trust and transparency for buyers,
@@ -107,22 +107,22 @@ const PropertyLogbook = () => {
             </p>
 
             {/* Sample property card */}
-            <div className="mt-6 relative overflow-hidden rounded-2xl border border-border-light bg-white p-5 shadow-sm">
+            <div className="mt-6 relative overflow-hidden rounded-2xl border border-line bg-white p-5 shadow-sm">
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                   <Home className="h-6 w-6" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-[14px] font-bold text-primary-dark">
+                  <h3 className="text-[14px] font-bold text-ink">
                     4-Bed Villa, Lekki Phase 1
                   </h3>
-                  <p className="text-xs text-text-secondary">
+                  <p className="text-xs text-ink-2">
                     Property ID: PL-00482
                   </p>
                 </div>
               </div>
-              <div className="my-3 h-px bg-border-light" />
-              <div className="flex items-center justify-between text-xs text-text-secondary">
+              <div className="my-3 h-px bg-line" />
+              <div className="flex items-center justify-between text-xs text-ink-2">
                 <span>6 service records</span>
                 <span>Last updated: Mar 2026</span>
               </div>
@@ -134,14 +134,14 @@ const PropertyLogbook = () => {
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
                 to="/logbook/about"
-                className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-primary-dark transition-colors hover:bg-primary hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-ink transition-colors hover:bg-primary hover:text-white"
               >
                 Learn about logbooks
               </Link>
               {logbookListings.length >= 5 && (
                 <Link
                   to="/logbook"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-[13px] font-bold text-white shadow-lg shadow-primary/25 transition-colors hover:bg-primary-dark"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-primary px-5 py-2.5 text-[13px] font-bold text-white shadow-lg shadow-primary/25 transition-colors hover:bg-stage"
                 >
                   View more
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -157,7 +157,7 @@ const PropertyLogbook = () => {
                 <div className="mb-4 flex h-14 w-14 animate-pulse items-center justify-center rounded-full bg-primary/10">
                   <ShieldCheck className="h-6 w-6 text-primary/50" />
                 </div>
-                <p className="text-sm text-text-secondary">
+                <p className="text-sm text-ink-2">
                   Loading logbooks...
                 </p>
               </div>
@@ -194,7 +194,7 @@ const PropertyLogbook = () => {
                         <div className="absolute -left-14 top-1.5 flex h-6 w-6 items-center justify-center rounded-full border-4 border-white bg-primary shadow-lg">
                           <div className="h-2 w-2 rounded-full bg-white" />
                         </div>
-                        <div className="rounded-2xl border border-border-light bg-white p-4 shadow-sm transition-shadow hover:shadow-[0_6px_20px_rgba(31,111,67,0.1)]">
+                        <div className="rounded-2xl border border-line bg-white p-4 shadow-sm transition-shadow hover:shadow-[0_6px_20px_rgba(31,111,67,0.1)]">
                           <div className="mb-3 flex items-start gap-3">
                             <img
                               src={
@@ -206,22 +206,22 @@ const PropertyLogbook = () => {
                               className="h-12 w-12 rounded-lg object-cover"
                             />
                             <div className="min-w-0 flex-1">
-                              <h4 className="truncate text-[13px] font-bold text-primary-dark">
+                              <h4 className="truncate text-[13px] font-bold text-ink">
                                 {property.title}
                               </h4>
-                              <p className="text-xs text-text-secondary">
+                              <p className="text-xs text-ink-2">
                                 {property.location}
                               </p>
                             </div>
                           </div>
-                          <div className="mb-2 flex items-center gap-2 text-xs text-text-secondary">
+                          <div className="mb-2 flex items-center gap-2 text-xs text-ink-2">
                             <Clock className="h-3.5 w-3.5" />
                             <span>
                               {label} · {eventDate}
                             </span>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-primary-dark">
+                            <span className="text-xs font-medium text-ink">
                               {property.beds} bed
                               {property.beds !== 1 ? "s" : ""} ·{" "}
                               {property.baths} bath
@@ -244,10 +244,10 @@ const PropertyLogbook = () => {
                 <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
                   <ShieldCheck className="h-6 w-6 text-primary/50" />
                 </div>
-                <p className="text-sm font-semibold text-primary-dark">
+                <p className="text-sm font-semibold text-ink">
                   Property logbooks coming soon
                 </p>
-                <p className="mt-1 max-w-sm text-[13px] text-text-secondary">
+                <p className="mt-1 max-w-sm text-[13px] text-ink-2">
                   Mark properties as sold or rented to see them in the logbook.
                 </p>
               </div>

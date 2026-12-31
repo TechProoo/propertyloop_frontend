@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import {  useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   User,
@@ -36,6 +36,7 @@ import type { Session } from "../api/types";
 import PayoutBank from "../components/marketplace/PayoutBank";
 import ProfilePictureUpload from "../components/Settings/ProfilePictureUpload";
 import FallbackImg from "../assets/fallback.png";
+import { Stage } from "../components/ui/stage";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -72,7 +73,7 @@ function Choices({
           aria-pressed={value === o}
           onClick={() => onChange(value === o ? "" : o)}
           className={`h-10 px-4 rounded-full text-sm font-heading font-semibold transition-colors ${
-            value === o ? "bg-primary text-white" : "bg-[#f1f4ee] text-primary-dark hover:bg-[#e3efe7]"
+            value === o ? "bg-primary text-white" : "bg-tile text-ink hover:bg-[#e3efe7]"
           }`}
         >
           {o}
@@ -289,7 +290,7 @@ const Settings = () => {
   const Toggle = ({ on, onClick }: { on: boolean; onClick: () => void }) => (
     <button
       onClick={onClick}
-      className={`relative w-11 h-6 rounded-full transition-colors ${on ? "bg-primary" : "bg-border-light"}`}
+      className={`relative w-11 h-6 rounded-full transition-colors ${on ? "bg-primary" : "bg-line"}`}
     >
       <span
         className={`absolute top-0.5 ${on ? "left-5.5" : "left-0.5"} w-5 h-5 rounded-full bg-white shadow transition-all`}
@@ -298,30 +299,15 @@ const Settings = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+<Stage title="Account *settings*" body="Your profile, preferences and security." />
+      <main className="w-full gutter pt-8 lg:pt-12 pb-0">
         <div className="max-w-6xl mx-auto">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-6">
-            <Link to="/" className="hover:text-primary transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">Settings</span>
-          </div>
+                    
 
           {/* Header */}
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
-            <div>
-              <h1 className="font-heading text-[1.8rem] sm:text-[2.4rem] font-bold text-primary-dark leading-tight tracking-tight">
-                Account Settings
-              </h1>
-              <p className="text-text-secondary text-sm mt-2">
-                Manage your profile, preferences, and account security.
-              </p>
-            </div>
-            <AnimatePresence>
+          <div className="mb-4 flex justify-end empty:hidden"><AnimatePresence>
               {saved && (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -332,22 +318,21 @@ const Settings = () => {
                   <CheckCircle className="w-4 h-4" /> Changes saved
                 </motion.div>
               )}
-            </AnimatePresence>
-          </div>
+            </AnimatePresence></div>
 
           <div className="flex flex-col lg:flex-row gap-8 mb-20">
             {/* Sidebar */}
             <aside className="lg:w-65 shrink-0">
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5 sticky top-8">
-                <div className="flex items-center gap-3 pb-4 border-b border-border-light">
+              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[28px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5 sticky top-8">
+                <div className="flex items-center gap-3 pb-4 border-b border-line">
                   <img
                     src={avatar}
                     alt={name}
                     onError={(e) => { e.currentTarget.src = FallbackImg; }}
-                    className="w-12 h-12 rounded-full object-cover border border-border-light"
+                    className="w-12 h-12 rounded-full object-cover border border-line"
                   />
                   <div className="min-w-0">
-                    <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                    <p className="font-heading font-bold text-ink text-sm truncate">
                       {name || "Your account"}
                     </p>
                     <span
@@ -366,7 +351,7 @@ const Settings = () => {
                       className={`flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${
                         tab === t.key
                           ? "bg-primary text-white shadow-[0_4px_12px_rgba(31,111,67,0.25)]"
-                          : "text-text-secondary hover:bg-bg-accent hover:text-primary-dark"
+                          : "text-ink-2 hover:bg-primary-soft hover:text-ink"
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
@@ -374,14 +359,14 @@ const Settings = () => {
                         {t.label}
                       </span>
                       <ChevronRight
-                        className={`w-3.5 h-3.5 ${tab === t.key ? "text-white" : "text-text-subtle"}`}
+                        className={`w-3.5 h-3.5 ${tab === t.key ? "text-white" : "text-ink-3"}`}
                       />
                     </button>
                   ))}
-                  <div className="h-px bg-border-light my-2" />
+                  <div className="h-px bg-line my-2" />
                   <button
                     onClick={handleLogout}
-                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-text-secondary hover:bg-red-50 hover:text-red-500 transition-all"
+                    className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-ink-2 hover:bg-red-50 hover:text-red-500 transition-all"
                   >
                     <LogOut className="w-4 h-4" /> Sign out
                   </button>
@@ -398,20 +383,20 @@ const Settings = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3, ease }}
-                  className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8"
+                  className="bg-tile rounded-[28px] p-6 sm:p-8"
                 >
                   {/* PROFILE */}
                   {tab === "profile" && (
                     <>
-                      <h2 className="font-heading font-bold text-primary-dark text-xl mb-1">
+                      <h2 className="font-heading font-bold text-ink text-xl mb-1">
                         Profile Information
                       </h2>
-                      <p className="text-text-secondary text-sm mb-6">
+                      <p className="text-ink-2 text-sm mb-6">
                         This information is visible to other users on the
                         platform.
                       </p>
 
-                      <div className="mb-6 pb-6 border-b border-border-light">
+                      <div className="mb-6 pb-6 border-b border-line">
                         <ProfilePictureUpload
                           currentImage={avatar}
                           onUpload={handleProfilePictureUpload}
@@ -421,63 +406,63 @@ const Settings = () => {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Full Name
                           </label>
                           <div className="relative">
-                            <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                            <User className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                             <input
                               type="text"
                               value={name}
                               onChange={(e) => setName(e.target.value)}
-                              className="w-full h-11 pl-10 pr-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                              className="w-full h-11 pl-10 pr-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                             />
                           </div>
                         </div>
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Email Address
                           </label>
                           <div className="relative">
-                            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                            <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                             <input
                               type="email"
                               value={email}
                               onChange={(e) => setEmail(e.target.value)}
-                              className="w-full h-11 pl-10 pr-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors"
+                              className="w-full h-11 pl-10 pr-4 rounded-2xl bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors"
                             />
                           </div>
                         </div>
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Phone Number
                           </label>
                           <div className="relative">
-                            <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                            <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                             <input
                               type="tel"
                               value={phone}
                               onChange={(e) => setPhone(e.target.value)}
-                              className="w-full h-11 pl-10 pr-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors"
+                              className="w-full h-11 pl-10 pr-4 rounded-2xl bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors"
                             />
                           </div>
                         </div>
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Location
                           </label>
                           <div className="relative">
-                            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                            <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                             <input
                               type="text"
                               value={location}
                               onChange={(e) => setLocation(e.target.value)}
-                              className="w-full h-11 pl-10 pr-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors"
+                              className="w-full h-11 pl-10 pr-4 rounded-2xl bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors"
                             />
                           </div>
                         </div>
                         <div className="sm:col-span-2">
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Bio
                           </label>
                           <textarea
@@ -485,25 +470,25 @@ const Settings = () => {
                             onChange={(e) => setBio(e.target.value)}
                             rows={3}
                             placeholder="Tell others a bit about yourself..."
-                            className="w-full px-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                            className="w-full px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                           />
                         </div>
                       </div>
 
                       {user?.role === "BUYER" && (
-                        <div id="looking-for" className="mt-6 pt-6 border-t border-border-light">
-                          <h3 className="font-heading font-bold text-primary-dark text-base mb-4">
+                        <div id="looking-for" className="mt-6 pt-6 border-t border-line">
+                          <h3 className="font-heading font-bold text-ink text-base mb-4">
                             What you’re looking for
                           </h3>
-                          <Choices
+                          <div className="[&_button:not([aria-pressed=true]):not([aria-checked=true])]:bg-white"><Choices
                             options={["Buy a home", "Rent a home", "Shortlet stay", "Just browsing"]}
                             value={lookingFor}
                             onChange={(v) => {
                               setLookingFor(v);
                               setBudget("");
                             }}
-                          />
-                          <label className="block mt-4 text-xs font-heading font-semibold text-primary-dark">
+                          /></div>
+                          <label className="block mt-4 text-xs font-heading font-semibold text-ink">
                             Areas you like
                             <input
                               type="text"
@@ -511,24 +496,24 @@ const Settings = () => {
                               maxLength={300}
                               onChange={(e) => setAreas(e.target.value)}
                               placeholder="e.g. Lekki, Ikoyi, Victoria Island"
-                              className="mt-1.5 w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-sm font-normal focus:outline-none focus:border-primary"
+                              className="mt-1.5 w-full h-11 px-4 rounded-2xl bg-white border border-line text-sm font-normal focus:outline-none focus:border-primary"
                             />
                           </label>
                           {BUDGETS[lookingFor] && (
                             <>
-                              <p className="mt-4 mb-2 text-xs font-heading font-semibold text-primary-dark">
+                              <p className="mt-4 mb-2 text-xs font-heading font-semibold text-ink">
                                 {lookingFor === "Rent a home" ? "Yearly budget" : "Budget"}
                               </p>
-                              <Choices options={BUDGETS[lookingFor]} value={budget} onChange={setBudget} />
+                              <div className="[&_button:not([aria-pressed=true]):not([aria-checked=true])]:bg-white"><Choices options={BUDGETS[lookingFor]} value={budget} onChange={setBudget} /></div>
                             </>
                           )}
                         </div>
                       )}
 
-                      <div className="flex justify-end mt-6 pt-6 border-t border-border-light">
+                      <div className="flex justify-end mt-6 pt-6 border-t border-line">
                         <button
                           onClick={handleSave}
-                          className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]"
+                          className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]"
                         >
                           <Save className="w-4 h-4" /> Save changes
                         </button>
@@ -539,10 +524,10 @@ const Settings = () => {
                   {/* SECURITY */}
                   {tab === "security" && (
                     <>
-                      <h2 className="font-heading font-bold text-primary-dark text-xl mb-1">
+                      <h2 className="font-heading font-bold text-ink text-xl mb-1">
                         Security
                       </h2>
-                      <p className="text-text-secondary text-sm mb-6">
+                      <p className="text-ink-2 text-sm mb-6">
                         Keep your account safe with a strong password and
                         two-factor authentication.
                       </p>
@@ -561,11 +546,11 @@ const Settings = () => {
                           </div>
                         )}
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Current Password
                           </label>
                           <div className="relative">
-                            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                            <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                             <input
                               type={showPassword ? "text" : "password"}
                               value={currentPassword}
@@ -573,12 +558,12 @@ const Settings = () => {
                                 setCurrentPassword(e.target.value)
                               }
                               placeholder="Enter current password"
-                              className="w-full h-11 pl-10 pr-11 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                              className="w-full h-11 pl-10 pr-11 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                             />
                             <button
                               type="button"
                               onClick={() => setShowPassword(!showPassword)}
-                              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-text-subtle hover:text-primary"
+                              className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ink-3 hover:text-primary"
                             >
                               {showPassword ? (
                                 <EyeOff className="w-4 h-4" />
@@ -590,7 +575,7 @@ const Settings = () => {
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                           <div>
-                            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                            <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                               New Password
                             </label>
                             <input
@@ -598,11 +583,11 @@ const Settings = () => {
                               value={newPassword}
                               onChange={(e) => setNewPassword(e.target.value)}
                               placeholder="At least 8 characters"
-                              className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                              className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                             />
                           </div>
                           <div>
-                            <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                            <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                               Confirm Password
                             </label>
                             <input
@@ -612,17 +597,17 @@ const Settings = () => {
                                 setConfirmPassword(e.target.value)
                               }
                               placeholder="Re-enter new password"
-                              className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                              className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                             />
                           </div>
                         </div>
 
-                        <div className="bg-bg-accent rounded-2xl border border-border-light p-5 flex items-center justify-between">
+                        <div className="bg-primary-soft rounded-2xl border border-line p-5 flex items-center justify-between">
                           <div>
-                            <p className="font-heading font-bold text-primary-dark text-sm">
+                            <p className="font-heading font-bold text-ink text-sm">
                               Two-factor authentication
                             </p>
-                            <p className="text-text-secondary text-xs mt-1">
+                            <p className="text-ink-2 text-xs mt-1">
                               Add an extra layer of security to your account.
                             </p>
                           </div>
@@ -632,7 +617,7 @@ const Settings = () => {
                           />
                         </div>
 
-                        <div className="flex justify-end pt-6 border-t border-border-light">
+                        <div className="flex justify-end pt-6 border-t border-line">
                           <button
                             onClick={async () => {
                               setPasswordError("");
@@ -676,7 +661,7 @@ const Settings = () => {
                               setChangingPassword(false);
                             }}
                             disabled={changingPassword}
-                            className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)] disabled:opacity-50"
+                            className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)] disabled:opacity-50"
                           >
                             <Save className="w-4 h-4" />{" "}
                             {changingPassword ? "Updating…" : "Update password"}
@@ -684,13 +669,13 @@ const Settings = () => {
                         </div>
 
                         {/* Active Sessions */}
-                        <div className="mt-2 border-t border-border-light pt-6">
+                        <div className="mt-2 border-t border-line pt-6">
                           <div className="flex items-center justify-between mb-4">
                             <div>
-                              <h3 className="font-heading font-bold text-primary-dark text-sm">
+                              <h3 className="font-heading font-bold text-ink text-sm">
                                 Active Sessions
                               </h3>
-                              <p className="text-text-secondary text-xs mt-0.5">
+                              <p className="text-ink-2 text-xs mt-0.5">
                                 Devices currently signed into your account.
                               </p>
                             </div>
@@ -712,25 +697,25 @@ const Settings = () => {
                           {sessionsLoaded && (
                             <div className="flex flex-col gap-2">
                               {sessions.length === 0 ? (
-                                <p className="text-text-secondary text-xs text-center py-4">
+                                <p className="text-ink-2 text-xs text-center py-4">
                                   No active sessions found.
                                 </p>
                               ) : (
                                 sessions.map((s) => (
                                   <div
                                     key={s.id}
-                                    className="flex items-center gap-3 bg-bg-accent rounded-2xl border border-border-light px-4 py-3"
+                                    className="flex items-center gap-3 bg-primary-soft rounded-2xl border border-line px-4 py-3"
                                   >
                                     <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
                                       <Shield className="w-4 h-4" />
                                     </div>
                                     <div className="flex-1 min-w-0">
-                                      <p className="text-primary-dark text-xs font-medium truncate">
+                                      <p className="text-ink text-xs font-medium truncate">
                                         {s.deviceLabel ||
                                           s.userAgent ||
                                           "Unknown device"}
                                       </p>
-                                      <p className="text-text-subtle text-[11px]">
+                                      <p className="text-ink-3 text-[11px]">
                                         {s.ipAddress ?? ""} · Last seen{" "}
                                         {new Date(
                                           s.lastSeenAt,
@@ -778,10 +763,10 @@ const Settings = () => {
                   {/* NOTIFICATIONS */}
                   {tab === "notifications" && (
                     <>
-                      <h2 className="font-heading font-bold text-primary-dark text-xl mb-1">
+                      <h2 className="font-heading font-bold text-ink text-xl mb-1">
                         Notifications
                       </h2>
-                      <p className="text-text-secondary text-sm mb-6">
+                      <p className="text-ink-2 text-sm mb-6">
                         Choose what you want to hear about and how.
                       </p>
 
@@ -820,13 +805,13 @@ const Settings = () => {
                         ].map((n) => (
                           <div
                             key={n.label}
-                            className="flex items-center justify-between gap-4 px-5 py-4 rounded-2xl bg-bg-accent border border-border-light"
+                            className="flex items-center justify-between gap-4 px-5 py-4 rounded-2xl bg-primary-soft border border-line"
                           >
                             <div className="min-w-0">
-                              <p className="font-heading font-bold text-primary-dark text-sm">
+                              <p className="font-heading font-bold text-ink text-sm">
                                 {n.label}
                               </p>
-                              <p className="text-text-secondary text-xs mt-1 leading-relaxed">
+                              <p className="text-ink-2 text-xs mt-1 leading-relaxed">
                                 {n.desc}
                               </p>
                             </div>
@@ -835,10 +820,10 @@ const Settings = () => {
                         ))}
                       </div>
 
-                      <div className="flex justify-end mt-6 pt-6 border-t border-border-light">
+                      <div className="flex justify-end mt-6 pt-6 border-t border-line">
                         <button
                           onClick={handleSave}
-                          className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]"
+                          className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]"
                         >
                           <Save className="w-4 h-4" /> Save preferences
                         </button>
@@ -852,20 +837,20 @@ const Settings = () => {
                   {/* PRIVACY */}
                   {tab === "privacy" && (
                     <>
-                      <h2 className="font-heading font-bold text-primary-dark text-xl mb-1">
+                      <h2 className="font-heading font-bold text-ink text-xl mb-1">
                         Privacy
                       </h2>
-                      <p className="text-text-secondary text-sm mb-6">
+                      <p className="text-ink-2 text-sm mb-6">
                         Control what other users can see about you.
                       </p>
 
                       <div className="flex flex-col gap-3">
-                        <div className="flex items-center justify-between gap-4 px-5 py-4 rounded-2xl bg-bg-accent border border-border-light">
+                        <div className="flex items-center justify-between gap-4 px-5 py-4 rounded-2xl bg-primary-soft border border-line">
                           <div className="min-w-0">
-                            <p className="font-heading font-bold text-primary-dark text-sm">
+                            <p className="font-heading font-bold text-ink text-sm">
                               Public profile
                             </p>
-                            <p className="text-text-secondary text-xs mt-1 leading-relaxed">
+                            <p className="text-ink-2 text-xs mt-1 leading-relaxed">
                               Allow agents and vendors to view your basic
                               profile when you contact them.
                             </p>
@@ -875,12 +860,12 @@ const Settings = () => {
                             onClick={() => setProfileVisible(!profileVisible)}
                           />
                         </div>
-                        <div className="flex items-center justify-between gap-4 px-5 py-4 rounded-2xl bg-bg-accent border border-border-light">
+                        <div className="flex items-center justify-between gap-4 px-5 py-4 rounded-2xl bg-primary-soft border border-line">
                           <div className="min-w-0">
-                            <p className="font-heading font-bold text-primary-dark text-sm">
+                            <p className="font-heading font-bold text-ink text-sm">
                               Share activity
                             </p>
-                            <p className="text-text-secondary text-xs mt-1 leading-relaxed">
+                            <p className="text-ink-2 text-xs mt-1 leading-relaxed">
                               Help us improve recommendations by sharing
                               anonymised browsing activity.
                             </p>
@@ -892,11 +877,11 @@ const Settings = () => {
                         </div>
                       </div>
 
-                      <div className="mt-8 pt-6 border-t border-border-light">
-                        <h3 className="font-heading font-bold text-primary-dark text-sm mb-2">
+                      <div className="mt-8 pt-6 border-t border-line">
+                        <h3 className="font-heading font-bold text-ink text-sm mb-2">
                           Danger Zone
                         </h3>
-                        <p className="text-text-secondary text-xs mb-4">
+                        <p className="text-ink-2 text-xs mb-4">
                           Permanently delete your account and all associated
                           data. This cannot be undone.
                         </p>
@@ -913,10 +898,10 @@ const Settings = () => {
                   {/* REFERRALS */}
                   {tab === "referrals" && (
                     <>
-                      <h2 className="font-heading font-bold text-primary-dark text-xl mb-1">
+                      <h2 className="font-heading font-bold text-ink text-xl mb-1">
                         Refer & Earn
                       </h2>
-                      <p className="text-text-secondary text-sm mb-6">
+                      <p className="text-ink-2 text-sm mb-6">
                         Share your personal link with friends. Every signup
                         through it is tracked to your account for rewards.
                       </p>
@@ -927,12 +912,12 @@ const Settings = () => {
                           and try again.
                         </p>
                       ) : !referralInfo ? (
-                        <p className="text-text-secondary text-sm">Loading…</p>
+                        <p className="text-ink-2 text-sm">Loading…</p>
                       ) : (
                         <>
                           {/* Link + copy */}
-                          <div className="px-5 py-4 rounded-2xl bg-bg-accent border border-border-light mb-4">
-                            <p className="text-xs font-heading font-semibold text-primary-dark mb-2">
+                          <div className="px-5 py-4 rounded-2xl bg-primary-soft border border-line mb-4">
+                            <p className="text-xs font-heading font-semibold text-ink mb-2">
                               Your referral link
                             </p>
                             <div className="flex flex-col sm:flex-row gap-2">
@@ -940,11 +925,11 @@ const Settings = () => {
                                 readOnly
                                 value={referralInfo.referralLink}
                                 onFocus={(e) => e.currentTarget.select()}
-                                className="flex-1 h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors"
+                                className="flex-1 h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors"
                               />
                               <button
                                 onClick={copyReferralLink}
-                                className="h-11 px-5 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2 shrink-0"
+                                className="h-11 px-5 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2 shrink-0"
                               >
                                 {linkCopied ? (
                                   <>
@@ -958,9 +943,9 @@ const Settings = () => {
                               </button>
                             </div>
                             <div className="flex flex-wrap items-center gap-3 mt-3">
-                              <span className="text-xs text-text-secondary">
+                              <span className="text-xs text-ink-2">
                                 Code:{" "}
-                                <span className="font-mono font-bold text-primary-dark tracking-widest">
+                                <span className="font-mono font-bold text-ink tracking-widest">
                                   {referralInfo.referralCode}
                                 </span>
                               </span>
@@ -970,7 +955,7 @@ const Settings = () => {
                                 )}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-xs font-bold text-primary hover:text-primary-dark transition-colors"
+                                className="text-xs font-bold text-primary hover:text-ink transition-colors"
                               >
                                 Share on WhatsApp →
                               </a>
@@ -978,10 +963,10 @@ const Settings = () => {
                           </div>
 
                           {/* Stats + referred users */}
-                          <div className="px-5 py-4 rounded-2xl bg-bg-accent border border-border-light">
+                          <div className="px-5 py-4 rounded-2xl bg-primary-soft border border-line">
                             <div className="flex items-center gap-2 mb-3">
                               <Users className="w-4 h-4 text-primary" />
-                              <p className="text-sm font-heading font-bold text-primary-dark">
+                              <p className="text-sm font-heading font-bold text-ink">
                                 {referralInfo.totalReferrals}{" "}
                                 {referralInfo.totalReferrals === 1
                                   ? "person has"
@@ -990,12 +975,12 @@ const Settings = () => {
                               </p>
                             </div>
                             {referralInfo.referrals.length === 0 ? (
-                              <p className="text-text-secondary text-xs">
+                              <p className="text-ink-2 text-xs">
                                 No referrals yet - share your link to start
                                 earning rewards.
                               </p>
                             ) : (
-                              <div className="flex flex-col divide-y divide-border-light">
+                              <div className="flex flex-col divide-y divide-line">
                                 {referralInfo.referrals.map((r) => (
                                   <div
                                     key={r.id}
@@ -1007,13 +992,13 @@ const Settings = () => {
                                       onError={(e) => {
                                         e.currentTarget.src = FallbackImg;
                                       }}
-                                      className="w-8 h-8 rounded-full object-cover border border-border-light"
+                                      className="w-8 h-8 rounded-full object-cover border border-line"
                                     />
                                     <div className="min-w-0 flex-1">
-                                      <p className="text-sm font-medium text-primary-dark truncate">
+                                      <p className="text-sm font-medium text-ink truncate">
                                         {r.name}
                                       </p>
-                                      <p className="text-[11px] text-text-secondary">
+                                      <p className="text-[11px] text-ink-2">
                                         {r.role.charAt(0) +
                                           r.role.slice(1).toLowerCase()}{" "}
                                         · joined{" "}
@@ -1035,22 +1020,22 @@ const Settings = () => {
                   {/* PREFERENCES */}
                   {tab === "preferences" && (
                     <>
-                      <h2 className="font-heading font-bold text-primary-dark text-xl mb-1">
+                      <h2 className="font-heading font-bold text-ink text-xl mb-1">
                         Preferences
                       </h2>
-                      <p className="text-text-secondary text-sm mb-6">
+                      <p className="text-ink-2 text-sm mb-6">
                         Set your language, currency, and regional defaults.
                       </p>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Language
                           </label>
                           <select
                             value={language}
                             onChange={(e) => setLanguage(e.target.value)}
-                            className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors"
+                            className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors"
                           >
                             <option>English</option>
                             <option>Yoruba</option>
@@ -1060,13 +1045,13 @@ const Settings = () => {
                           </select>
                         </div>
                         <div>
-                          <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                          <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                             Currency
                           </label>
                           <select
                             value={currency}
                             onChange={(e) => setCurrency(e.target.value)}
-                            className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors"
+                            className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors"
                           >
                             <option>NGN (₦)</option>
                             <option>USD ($)</option>
@@ -1076,10 +1061,10 @@ const Settings = () => {
                         </div>
                       </div>
 
-                      <div className="flex justify-end mt-6 pt-6 border-t border-border-light">
+                      <div className="flex justify-end mt-6 pt-6 border-t border-line">
                         <button
                           onClick={handleSave}
-                          className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]"
+                          className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]"
                         >
                           <Save className="w-4 h-4" /> Save preferences
                         </button>

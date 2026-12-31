@@ -19,11 +19,11 @@ import { count, naira } from "../../lib/stay";
 import type { Listing } from "../../api/types";
 
 export const CARD =
-  "bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)]";
+  "bg-tile rounded-[24px]";
 export const FIELD =
-  "w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors";
+  "w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors";
 export const LABEL =
-  "text-xs font-heading font-semibold text-primary-dark mb-1.5 block";
+  "text-xs font-heading font-semibold text-ink mb-1.5 block";
 
 
 export function BookingShell({
@@ -36,11 +36,11 @@ export function BookingShell({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+      <main className="w-full gutter pt-5 pb-0">
         <div className="max-w-5xl mx-auto">
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
+          <div className="flex items-center gap-2 text-ink-2 text-sm mb-8">
             <Link to="/" className="hover:text-primary transition-colors">
               Home
             </Link>
@@ -49,7 +49,7 @@ export function BookingShell({
               {back.label}
             </Link>
             <span>/</span>
-            <span className="text-primary-dark font-medium">{here}</span>
+            <span className="text-ink font-medium">{here}</span>
           </div>
           {children}
         </div>
@@ -60,7 +60,7 @@ export function BookingShell({
 }
 
 export const Heading = ({ children }: { children: ReactNode }) => (
-  <h2 className="font-heading font-bold text-primary-dark text-lg mb-5">
+  <h2 className="font-heading font-bold text-ink text-lg mb-5">
     {children}
   </h2>
 );
@@ -94,23 +94,23 @@ export function HomeSummary({
           className="w-full h-44 object-cover"
         />
         <div className="p-5">
-          <p className="font-heading font-bold text-primary-dark text-xl">
+          <p className="font-heading font-bold text-ink text-xl">
             {naira(listing.priceNaira)}{" "}
-            <span className="text-text-secondary text-sm font-normal">
+            <span className="text-ink-2 text-sm font-normal">
               {per}
             </span>
           </p>
-          <h3 className="font-medium text-primary-dark text-sm mt-1.5">
+          <h3 className="font-medium text-ink text-sm mt-1.5">
             {listing.title}
           </h3>
-          <p className="text-text-secondary text-xs flex items-center gap-1 mt-1">
+          <p className="text-ink-2 text-xs flex items-center gap-1 mt-1">
             <MapPin className="w-3 h-3 shrink-0" />{" "}
             {listing.address || listing.location}
           </p>
-          <div className="flex items-center gap-3 text-text-secondary text-xs mt-3">
+          <div className="flex items-center gap-3 text-ink-2 text-xs mt-3">
             {listing.rating > 0 && (
               <span className="flex items-center gap-1">
-                <Star className="w-3 h-3 text-[#F5A623] fill-[#F5A623]" />{" "}
+                <Star className="w-3 h-3 text-accent fill-accent" />{" "}
                 {listing.rating}
               </span>
             )}
@@ -159,7 +159,7 @@ export function Round({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="w-10 h-10 rounded-full bg-bg-accent flex items-center justify-center text-primary-dark hover:bg-primary hover:text-white transition-all disabled:opacity-40 disabled:pointer-events-none"
+      className="w-10 h-10 rounded-full bg-primary-soft flex items-center justify-center text-ink hover:bg-primary hover:text-white transition-all disabled:opacity-40 disabled:pointer-events-none"
     >
       {children}
     </button>
@@ -186,7 +186,7 @@ export function Actions({
           type="button"
           onClick={onBack}
           disabled={busy}
-          className="h-11 flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-primary transition-colors"
+          className="h-11 flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-primary transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back
         </button>
@@ -197,7 +197,7 @@ export function Actions({
         type="button"
         onClick={onNext}
         disabled={disabled || busy}
-        className="h-11 flex items-center gap-2 px-8 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:pointer-events-none"
+        className="h-11 flex items-center gap-2 px-8 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-stage transition-colors disabled:opacity-50 disabled:pointer-events-none"
       >
         {label}
         {busy ? (

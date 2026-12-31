@@ -62,7 +62,7 @@ const RentalApplication = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb] flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -74,17 +74,17 @@ const RentalApplication = () => {
         <div
           className={`${CARD} max-w-lg mx-auto mb-20 p-8 sm:p-10 text-center`}
         >
-          <h1 className="font-heading font-bold text-primary-dark text-xl">
+          <h1 className="font-heading font-bold text-ink text-xl">
             {listing ? "Not taking applications" : "Pick a home first"}
           </h1>
-          <p className="text-text-secondary text-sm mt-2">
+          <p className="text-ink-2 text-sm mt-2">
             {listing
               ? "This home isn't open for rental applications right now."
               : "Choose the home you want to rent, then apply from its page."}
           </p>
           <Link
             to="/rent"
-            className="mt-6 h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+            className="mt-6 h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center gap-2"
           >
             Browse homes to rent <ArrowRight className="w-4 h-4" />
           </Link>
@@ -137,10 +137,10 @@ const RentalApplication = () => {
           {sent ? (
             <div className="text-center py-3">
               <SentTick />
-              <h2 className="font-heading font-bold text-primary-dark text-xl">
+              <h2 className="font-heading font-bold text-ink text-xl">
                 Application sent
               </h2>
-              <p className="text-text-secondary text-sm mt-2 max-w-sm mx-auto">
+              <p className="text-ink-2 text-sm mt-2 max-w-sm mx-auto">
                 The agent has your application to move in on {fullDay(moveIn)}.
                 We'll email {email} with their answer. Don't pay anyone before
                 you've seen the home.
@@ -149,14 +149,14 @@ const RentalApplication = () => {
                 {user?.role === "BUYER" && (
                   <Link
                     to="/dashboard?tab=viewings"
-                    className="h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+                    className="h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center gap-2"
                   >
                     See your applications <ArrowRight className="w-4 h-4" />
                   </Link>
                 )}
                 <Link
                   to="/rent"
-                  className="h-11 px-6 rounded-full border border-border-light bg-white/80 text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center"
+                  className="h-11 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center"
                 >
                   Browse more homes
                 </Link>
@@ -176,8 +176,8 @@ const RentalApplication = () => {
                       onClick={() => setLease(l)}
                       className={`h-11 px-5 rounded-full text-sm font-medium transition-colors ${
                         lease === l
-                          ? "bg-primary-dark text-white"
-                          : "bg-bg-accent text-primary-dark hover:bg-border-light"
+                          ? "bg-stage text-white"
+                          : "bg-primary-soft text-ink hover:bg-line"
                       }`}
                     >
                       {l}
@@ -235,7 +235,7 @@ const RentalApplication = () => {
                   />
                 </label>
               </div>
-              <p className="mt-5 text-xs text-text-secondary leading-relaxed">
+              <p className="mt-5 text-xs text-ink-2 leading-relaxed">
                 You won't be charged here. If the agent accepts, you agree the
                 lease and any agency, legal or caution fees with them directly.
               </p>

@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,7 +13,7 @@ import {
   ImagePlus,
   Loader2,
   Lock,
-  Megaphone,
+  
   MousePointerClick,
   PauseCircle,
   ShieldCheck,
@@ -29,6 +28,7 @@ import adsService, {
   type AdStatus,
   type MyAd,
 } from "../api/services/ads";
+import { Stage } from "../components/ui/stage";
 
 // ─── Static config ───────────────────────────────────────────────────────────
 
@@ -56,16 +56,16 @@ const PLACEMENTS: { key: AdPlacement; name: string; blurb: string }[] = [
 ];
 
 const STATUS_META: Record<AdStatus, { label: string; cls: string; icon: React.ReactNode }> = {
-  DRAFT: { label: "Awaiting payment", cls: "bg-gray-100 text-gray-600", icon: <Banknote className="w-3.5 h-3.5" /> },
+  DRAFT: { label: "Awaiting payment", cls: "bg-tile text-ink-2", icon: <Banknote className="w-3.5 h-3.5" /> },
   PENDING_REVIEW: { label: "In review", cls: "bg-amber-100 text-amber-700", icon: <Clock className="w-3.5 h-3.5" /> },
   ACTIVE: { label: "Live", cls: "bg-green-100 text-green-700", icon: <BadgeCheck className="w-3.5 h-3.5" /> },
   PAUSED: { label: "Paused", cls: "bg-blue-100 text-blue-700", icon: <PauseCircle className="w-3.5 h-3.5" /> },
   REJECTED: { label: "Not approved", cls: "bg-rose-100 text-rose-700", icon: <XCircle className="w-3.5 h-3.5" /> },
-  EXPIRED: { label: "Finished", cls: "bg-gray-100 text-gray-500", icon: <CheckCircle className="w-3.5 h-3.5" /> },
+  EXPIRED: { label: "Finished", cls: "bg-tile text-ink-2", icon: <CheckCircle className="w-3.5 h-3.5" /> },
 };
 
 const INPUT_CLS =
-  "w-full text-sm border border-gray-200 rounded-xl px-3.5 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 placeholder:text-gray-300";
+  "w-full text-sm border border-line rounded-xl px-3.5 py-2.5 bg-white focus:outline-none focus:ring-2 focus:ring-primary/30 placeholder:text-ink-3";
 
 const DRAFT_KEY = "pl_ad_draft_v1";
 
@@ -303,29 +303,15 @@ export default function Advertise() {
   const placementName = PLACEMENTS.find((p) => p.key === placement)?.name ?? "";
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-28">
+    <div className="min-h-screen bg-white pb-28">
       <Navbar />
+<Stage center title="Launch your campaign in *three steps*" body="Pick a spot, add your ad, then pay. It goes live after a quick review, and you only need an account at the last step." />
 
-      {/* Hero - tighter than before; the wizard is the star. */}
-      <section className="bg-gradient-to-br from-primary-dark via-primary to-emerald-700 text-white pt-24 pb-14">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <span className="inline-flex items-center gap-2 bg-white/15 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
-              <Megaphone className="w-3.5 h-3.5" /> Advertise on PropertyLoop
-            </span>
-            <h1 className="text-3xl sm:text-4xl font-bold mt-4 leading-tight">
-              Launch your campaign in 3 quick steps
-            </h1>
-            <p className="text-white/85 mt-2 text-sm sm:text-base">
-              Pick a spot → add your ad → pay. Live after a quick review - no account needed until the last step.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+            
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 -mt-6 space-y-8">
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 mt-8 space-y-8">
         {/* Wizard card */}
-        <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        <div className="bg-tile rounded-[28px] overflow-hidden">
           {/* Stepper */}
           <div className="px-6 pt-5">
             <div className="flex items-center gap-2">
@@ -341,20 +327,20 @@ export default function Advertise() {
                           ? "bg-primary border-primary text-white"
                           : s === step
                             ? "border-primary text-primary bg-primary/5"
-                            : "border-gray-200 text-gray-400"
+                            : "border-line text-ink-3"
                       }`}
                     >
                       {s < step ? <Check className="w-3.5 h-3.5" /> : s}
                     </span>
                     <span
                       className={`text-xs font-semibold hidden sm:block ${
-                        s === step ? "text-primary-dark" : s < step ? "text-gray-600" : "text-gray-400"
+                        s === step ? "text-ink" : s < step ? "text-ink-2" : "text-ink-3"
                       }`}
                     >
                       {s === 1 ? "Spot & dates" : s === 2 ? "Your ad" : "Contact & pay"}
                     </span>
                   </button>
-                  {s < 3 && <div className={`h-0.5 flex-1 rounded ${s < step ? "bg-primary" : "bg-gray-200"}`} />}
+                  {s < 3 && <div className={`h-0.5 flex-1 rounded ${s < step ? "bg-primary" : "bg-surface-2"}`} />}
                 </div>
               ))}
             </div>
@@ -365,8 +351,8 @@ export default function Advertise() {
             {step === 1 && (
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-lg font-bold text-gray-800">Where should your brand show?</h2>
-                  <p className="text-sm text-gray-500 mt-0.5">Flat weekly rate - the price you see is the price you pay.</p>
+                  <h2 className="text-lg font-bold text-ink">Where should your brand show?</h2>
+                  <p className="text-sm text-ink-2 mt-0.5">Flat weekly rate - the price you see is the price you pay.</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {PLACEMENTS.map((p) => (
@@ -376,7 +362,7 @@ export default function Advertise() {
                       className={`relative text-left rounded-xl border p-4 transition-all ${
                         placement === p.key
                           ? "border-primary ring-2 ring-primary/20 bg-primary/[0.03]"
-                          : "border-gray-200 hover:border-gray-300"
+                          : "border-line hover:border-line"
                       }`}
                     >
                       {placement === p.key && (
@@ -384,8 +370,8 @@ export default function Advertise() {
                           <Check className="w-3 h-3 text-white" />
                         </span>
                       )}
-                      <p className="font-semibold text-gray-800 pr-6">{p.name}</p>
-                      <p className="text-xs text-gray-500 mt-1 leading-relaxed">{p.blurb}</p>
+                      <p className="font-semibold text-ink pr-6">{p.name}</p>
+                      <p className="text-xs text-ink-2 mt-1 leading-relaxed">{p.blurb}</p>
                       <p className="text-primary font-bold mt-2 text-sm">
                         {rates ? `${naira(rates[p.key])}/week` : "…"}
                       </p>
@@ -414,19 +400,19 @@ export default function Advertise() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div className="space-y-4">
                   <div>
-                    <h2 className="text-lg font-bold text-gray-800">Build your ad</h2>
-                    <p className="text-sm text-gray-500 mt-0.5">Watch the preview update as you type.</p>
+                    <h2 className="text-lg font-bold text-ink">Build your ad</h2>
+                    <p className="text-sm text-ink-2 mt-0.5">Watch the preview update as you type.</p>
                   </div>
                   <Field label="Creative image * (landscape works best)">
                     <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
                     <button
                       onClick={() => fileRef.current?.click()}
-                      className="w-full rounded-xl border-2 border-dashed border-gray-200 hover:border-primary/40 transition-colors overflow-hidden"
+                      className="w-full rounded-xl border-2 border-dashed border-line hover:border-primary/40 transition-colors overflow-hidden"
                     >
                       {previewUrl ? (
                         <img src={previewUrl} alt="creative" className="w-full h-36 object-cover" />
                       ) : (
-                        <div className="h-36 flex flex-col items-center justify-center text-gray-400">
+                        <div className="h-36 flex flex-col items-center justify-center text-ink-3">
                           <ImagePlus className="w-7 h-7" />
                           <span className="text-xs mt-2 font-medium">Click to add your image (JPG/PNG, max 10MB)</span>
                         </div>
@@ -451,7 +437,7 @@ export default function Advertise() {
 
                 {/* Live preview */}
                 <div>
-                  <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+                  <p className="text-xs font-semibold text-ink-2 uppercase tracking-wide mb-2">
                     Live preview · {placementName}
                   </p>
                   <AdPreview
@@ -462,7 +448,7 @@ export default function Advertise() {
                     ctaLabel={ctaLabel || "Learn more"}
                     variant={placement === "HOME_FEED" || placement === "SEARCH_INLINE" ? "card" : "banner"}
                   />
-                  <p className="text-[11px] text-gray-400 mt-3 flex items-center gap-1.5">
+                  <p className="text-[11px] text-ink-3 mt-3 flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                     This is how it will look on the app and website.
                   </p>
@@ -475,8 +461,8 @@ export default function Advertise() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <div className="space-y-4">
                   <div>
-                    <h2 className="text-lg font-bold text-gray-800">Almost there</h2>
-                    <p className="text-sm text-gray-500 mt-0.5">
+                    <h2 className="text-lg font-bold text-ink">Almost there</h2>
+                    <p className="text-sm text-ink-2 mt-0.5">
                       {isLoggedIn
                         ? "Confirm your details and pay - your ad goes straight to review."
                         : "Your details below double as your PropertyLoop account, so you can track views and clicks."}
@@ -496,9 +482,9 @@ export default function Advertise() {
 
                   {/* Inline auth - no page hop, no losing the draft. */}
                   {!isLoggedIn && (
-                    <div className="rounded-xl border border-gray-200 bg-gray-50/70 p-4 space-y-3">
+                    <div className="rounded-xl border border-line bg-tile/70 p-4 space-y-3">
                       <div className="flex items-center justify-between">
-                        <p className="text-xs font-semibold text-gray-600 flex items-center gap-1.5">
+                        <p className="text-xs font-semibold text-ink-2 flex items-center gap-1.5">
                           <Lock className="w-3.5 h-3.5" />
                           {authMode === "signup" ? "Choose a password for your account" : "Sign in to your account"}
                         </p>
@@ -519,7 +505,7 @@ export default function Advertise() {
                     </div>
                   )}
                   {isLoggedIn && (
-                    <p className="text-xs text-gray-400 flex items-center gap-1.5">
+                    <p className="text-xs text-ink-3 flex items-center gap-1.5">
                       <CheckCircle className="w-3.5 h-3.5 text-green-600" />
                       Signed in as {user?.email}
                     </p>
@@ -536,14 +522,14 @@ export default function Advertise() {
                     ctaLabel={ctaLabel || "Learn more"}
                     variant={placement === "HOME_FEED" || placement === "SEARCH_INLINE" ? "card" : "banner"}
                   />
-                  <div className="rounded-xl bg-gray-50 border border-gray-100 p-5 space-y-2">
+                  <div className="rounded-xl bg-tile border border-line p-5 space-y-2">
                     <Row k="Placement" v={placementName} />
                     <Row k="Run" v={`${weeks} week${weeks > 1 ? "s" : ""} from ${shortDate(`${startAt}T09:00:00`)}`} />
-                    <div className="flex justify-between text-base pt-2 border-t border-gray-200">
-                      <span className="font-semibold text-gray-700">Total</span>
+                    <div className="flex justify-between text-base pt-2 border-t border-line">
+                      <span className="font-semibold text-ink">Total</span>
                       <span className="font-bold text-primary">{quote != null ? naira(quote) : "…"}</span>
                     </div>
-                    <p className="text-[11px] text-gray-400 flex items-center gap-1 pt-1">
+                    <p className="text-[11px] text-ink-3 flex items-center gap-1 pt-1">
                       <ShieldCheck className="w-3.5 h-3.5" /> Secure Paystack checkout · reviewed and live the same business day.
                     </p>
                   </div>
@@ -560,13 +546,13 @@ export default function Advertise() {
         {/* Your campaigns */}
         {isLoggedIn && (
           <div>
-            <h2 className="text-xl font-bold text-gray-800 mb-4">Your campaigns</h2>
+            <h2 className="text-xl font-bold text-ink mb-4">Your campaigns</h2>
             {loadingMine ? (
-              <div className="flex items-center gap-2 text-gray-400 text-sm py-8">
+              <div className="flex items-center gap-2 text-ink-3 text-sm py-8">
                 <Loader2 className="w-4 h-4 animate-spin" /> Loading…
               </div>
             ) : myAds.length === 0 ? (
-              <p className="text-sm text-gray-400 bg-white border border-gray-100 rounded-2xl p-6">
+              <p className="text-sm text-ink-3 bg-white border border-line rounded-2xl p-6">
                 No campaigns yet - your first one will show up here with live view and click counts.
               </p>
             ) : (
@@ -574,19 +560,19 @@ export default function Advertise() {
                 {myAds.map((ad) => {
                   const meta = STATUS_META[ad.status];
                   return (
-                    <div key={ad.id} className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 flex flex-col sm:flex-row sm:items-center gap-4">
-                      <img src={ad.imageUrl} alt={ad.brandName} className="w-full sm:w-28 h-20 rounded-lg object-cover border border-gray-100" />
+                    <div key={ad.id} className="bg-tile rounded-[24px] p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+                      <img src={ad.imageUrl} alt={ad.brandName} className="w-full sm:w-28 h-20 rounded-lg object-cover border border-line" />
                       <div className="flex-1 min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium ${meta.cls}`}>
                             {meta.icon} {meta.label}
                           </span>
-                          <span className="text-xs text-gray-400">
+                          <span className="text-xs text-ink-3">
                             {PLACEMENTS.find((p) => p.key === ad.placement)?.name} · {shortDate(ad.startAt)} → {shortDate(ad.endAt)}
                           </span>
                         </div>
-                        <p className="text-sm font-semibold text-gray-800 mt-1 truncate">{ad.headline}</p>
-                        <p className="text-xs text-gray-400 mt-0.5 flex items-center gap-3">
+                        <p className="text-sm font-semibold text-ink mt-1 truncate">{ad.headline}</p>
+                        <p className="text-xs text-ink-3 mt-0.5 flex items-center gap-3">
                           <span className="inline-flex items-center gap-1"><Eye className="w-3 h-3" /> {ad.impressions.toLocaleString()} views</span>
                           <span className="inline-flex items-center gap-1"><MousePointerClick className="w-3 h-3" /> {ad.clicks.toLocaleString()} clicks</span>
                           <span className="inline-flex items-center gap-1"><CalendarDays className="w-3 h-3" /> {naira(ad.amountNaira)}</span>
@@ -615,21 +601,21 @@ export default function Advertise() {
       </main>
 
       {/* Sticky action bar - the next step is always one tap away. */}
-      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-gray-200">
+      <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-line">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-3 flex items-center gap-3">
           {step > 1 && (
             <button
               onClick={() => { setError(null); setStep((s) => (s - 1) as 1 | 2 | 3); }}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium border border-gray-200 text-gray-600 hover:bg-gray-50"
+              className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-sm font-medium border border-line text-ink-2 hover:bg-tile"
             >
               <ArrowLeft className="w-4 h-4" /> Back
             </button>
           )}
           <div className="flex-1 min-w-0">
-            <p className="text-[11px] text-gray-400 leading-tight">
+            <p className="text-[11px] text-ink-3 leading-tight">
               {placementName} · {weeks}wk
             </p>
-            <p className="text-base font-bold text-primary-dark leading-tight">{quote != null ? naira(quote) : "…"}</p>
+            <p className="text-base font-bold text-ink leading-tight">{quote != null ? naira(quote) : "…"}</p>
           </div>
           {step < 3 ? (
             <button
@@ -667,7 +653,7 @@ export default function Advertise() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="text-xs font-semibold text-gray-500 uppercase tracking-wide block mb-1.5">{label}</span>
+      <span className="text-xs font-semibold text-ink-2 uppercase tracking-wide block mb-1.5">{label}</span>
       {children}
     </label>
   );
@@ -676,8 +662,8 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function Row({ k, v }: { k: string; v: string }) {
   return (
     <div className="flex justify-between text-sm">
-      <span className="text-gray-500">{k}</span>
-      <span className="font-medium text-gray-800 text-right">{v}</span>
+      <span className="text-ink-2">{k}</span>
+      <span className="font-medium text-ink text-right">{v}</span>
     </div>
   );
 }
@@ -700,12 +686,12 @@ function AdPreview({
 }) {
   if (variant === "card") {
     return (
-      <div className="max-w-xs rounded-2xl overflow-hidden border border-gray-100 bg-white shadow-sm">
-        <div className="relative h-40 overflow-hidden bg-gray-100">
+      <div className="max-w-xs rounded-[24px] overflow-hidden bg-tile">
+        <div className="relative h-40 overflow-hidden bg-tile">
           {imageUrl ? (
             <img src={imageUrl} alt="preview" className="w-full h-full object-cover" />
           ) : (
-            <div className="w-full h-full flex items-center justify-center text-gray-300">
+            <div className="w-full h-full flex items-center justify-center text-ink-3">
               <ImagePlus className="w-8 h-8" />
             </div>
           )}
@@ -714,8 +700,8 @@ function AdPreview({
           </span>
         </div>
         <div className="p-4">
-          <p className="text-xs text-gray-400 font-medium">{brandName}</p>
-          <p className="text-sm font-semibold text-gray-800 mt-0.5 line-clamp-2">{headline}</p>
+          <p className="text-xs text-ink-3 font-medium">{brandName}</p>
+          <p className="text-sm font-semibold text-ink mt-0.5 line-clamp-2">{headline}</p>
           <span className="inline-flex items-center gap-1 text-sm font-medium text-primary mt-2">
             {ctaLabel} <ExternalLink className="w-3.5 h-3.5" />
           </span>

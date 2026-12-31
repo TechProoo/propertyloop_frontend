@@ -80,7 +80,7 @@ export function Toaster() {
             ? "bg-primary text-white border-primary/30"
             : t.variant === "error"
               ? "bg-red-600 text-white border-red-700"
-              : "bg-primary-dark text-white border-white/15";
+              : "bg-stage text-white border-white/15";
         const Icon =
           t.variant === "error" ? AlertCircle : CheckCircle;
         return (

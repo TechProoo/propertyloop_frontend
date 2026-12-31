@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ShieldCheck, FileText, Handshake, Scale, Download } from "lucide-react";
 import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
+import { Stage, stageButton } from "../components/ui/stage";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -171,11 +172,11 @@ const Legal = () => {
 
   if (!page) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <div className="flex flex-col items-center justify-center py-32 px-6">
-          <h1 className="font-heading font-bold text-primary-dark text-2xl mb-2">Page not found</h1>
-          <Link to="/" className="mt-4 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors">Back to Home</Link>
+          <h1 className="font-display text-ink text-2xl mb-2">Page not found</h1>
+          <Link to="/" className="mt-4 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors">Back to Home</Link>
         </div>
         <Footer />
       </div>
@@ -183,31 +184,28 @@ const Legal = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+<Stage title={page.title} body={`Last updated ${page.updated}`}>{page.download && <a href={page.download.href} download className={stageButton}><Download className="h-4 w-4" aria-hidden="true" /> {page.download.label}</a>}</Stage>
+      <main className="w-full gutter pt-8 lg:pt-12 pb-0">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
-            <Link to="/" className="hover:text-primary transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">{page.title}</span>
-          </div>
+          
 
           <div className="flex flex-col lg:flex-row gap-8 mb-20">
             {/* Sidebar TOC */}
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease }} className="lg:w-65 shrink-0 lg:sticky lg:top-[calc(2rem+var(--dl-bar-h))] lg:self-start">
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
+              <div className="bg-tile rounded-[24px] p-6">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">{page.icon}</div>
                   <div>
-                    <h2 className="font-heading font-bold text-primary-dark text-sm">{page.title}</h2>
-                    <p className="text-text-subtle text-[11px]">Updated {page.updated}</p>
+                    <h2 className="font-heading font-bold text-ink text-sm">{page.title}</h2>
+                    <p className="text-ink-3 text-[11px]">Updated {page.updated}</p>
                   </div>
                 </div>
-                <div className="h-px bg-border-light mb-3" />
+                <div className="h-px bg-line mb-3" />
                 <nav className="flex flex-col gap-1.5">
                   {page.sections.map((s) => (
-                    <a key={s.id} href={`#${s.id}`} className="text-text-secondary text-xs hover:text-primary transition-colors py-1 truncate">{s.title}</a>
+                    <a key={s.id} href={`#${s.id}`} className="text-ink-2 text-xs hover:text-primary transition-colors py-1 truncate">{s.title}</a>
                   ))}
                 </nav>
               </div>
@@ -215,44 +213,33 @@ const Legal = () => {
 
             {/* Content */}
             <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.4, ease }} className="flex-1">
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 lg:p-10">
-                <div className="flex flex-wrap items-start justify-between gap-4 mb-2">
-                  <h1 className="font-heading font-bold text-primary-dark text-2xl">{page.title}</h1>
-                  {page.download && (
-                    <a
-                      href={page.download.href}
-                      download
-                      className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors"
-                    >
-                      <Download className="w-4 h-4" /> {page.download.label}
-                    </a>
-                  )}
-                </div>
-                <p className="text-text-subtle text-xs mb-8">Last updated: {page.updated} · PropertyLoop Ltd.</p>
+              <div className="bg-tile rounded-[24px] p-6 sm:p-8 lg:p-10">
+                
+                <p className="text-ink-3 text-xs mb-8">Last updated: {page.updated} · PropertyLoop Ltd.</p>
 
                 <div className="flex flex-col gap-8">
                   {page.sections.map((section) => (
                     <div key={section.id} id={section.id}>
-                      <h2 className="font-heading font-bold text-primary-dark text-base mb-3">{section.title}</h2>
+                      <h2 className="font-heading font-bold text-ink text-base mb-3">{section.title}</h2>
                       {section.content.map((para, i) => (
-                        <p key={i} className="text-text-secondary text-sm leading-relaxed mb-3 last:mb-0">{para}</p>
+                        <p key={i} className="text-ink-2 text-sm leading-relaxed mb-3 last:mb-0">{para}</p>
                       ))}
                       {section.list && (
                         <ul className="list-disc pl-5 mt-1 mb-3 flex flex-col gap-1.5">
                           {section.list.map((item, i) => (
-                            <li key={i} className="text-text-secondary text-sm leading-relaxed marker:text-primary">{item}</li>
+                            <li key={i} className="text-ink-2 text-sm leading-relaxed marker:text-primary">{item}</li>
                           ))}
                         </ul>
                       )}
                       {section.after?.map((para, i) => (
-                        <p key={i} className="text-text-secondary text-sm leading-relaxed mb-3 last:mb-0">{para}</p>
+                        <p key={i} className="text-ink-2 text-sm leading-relaxed mb-3 last:mb-0">{para}</p>
                       ))}
                     </div>
                   ))}
                 </div>
 
-                <div className="h-px bg-border-light my-8" />
-                <p className="text-text-subtle text-xs">
+                <div className="h-px bg-line my-8" />
+                <p className="text-ink-3 text-xs">
                   If you have questions about this policy, contact us at{" "}
                   <Link to="/contact" className="text-primary hover:underline">support.propertyloop@propertyloop.ng</Link>.
                 </p>

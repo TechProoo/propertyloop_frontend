@@ -67,7 +67,7 @@ const PropertyMap = ({
 
   return (
     <div
-      className={`rounded-[20px] overflow-hidden border border-border-light shadow-[0_4px_16px_rgba(0,0,0,0.06)] ${className}`}
+      className={`rounded-[24px] overflow-hidden border border-line shadow-[0_4px_16px_rgba(0,0,0,0.06)] ${className}`}
     >
       <MapContainer
         center={center}

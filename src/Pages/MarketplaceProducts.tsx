@@ -8,8 +8,8 @@ import {
   Heart,
   ArrowRight,
   Package,
-  Home,
-  ChevronRight,
+  
+  
   Grid3x3,
   BadgeCheck,
   Store,
@@ -24,6 +24,7 @@ import marketplaceService from "../api/services/marketplace";
 import { useStoreCart } from "../context/StoreCartContext";
 import { matchesSearch, sameCategory } from "../lib/storeCategories";
 import { ratingText } from "../lib/rating";
+import { Stage, stageGhost } from "../components/ui/stage";
 
 const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
 
@@ -156,80 +157,35 @@ const MarketplaceProducts = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Seo
         title="All products · PropertyLoop Marketplace"
         description="Browse every product listed by vendors on PropertyLoop. Furniture, materials, lighting, smart home — all in one place."
         path="/marketplace/products"
       />
       <Navbar />
+<Stage back={{ to: "/marketplace", label: "Marketplace" }} title="All *products*" body="Everything from every store, in one place."><div className="flex flex-wrap gap-2"><Link to="/marketplace/cart" className={stageGhost}>Cart{count > 0 && <span className="grid h-6 min-w-6 place-items-center rounded-full bg-lime px-1.5 text-xs font-bold text-stage">{count}</span>}</Link><button type="button" onClick={() => setFiltersOpen((v) => !v)} className={`${stageGhost} lg:hidden`}><SlidersHorizontal className="h-4 w-4" aria-hidden="true" /> Filters</button></div></Stage>
 
-      <main className="mx-auto max-w-7xl px-6 lg:px-10 py-10">
-        {/* ─── Breadcrumbs ───────────────────────────────────────────── */}
-        <nav
-          aria-label="Breadcrumb"
-          className="flex items-center gap-1.5 text-text-secondary text-xs mb-6"
-        >
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1 hover:text-primary transition-colors"
-          >
-            <Home className="h-3 w-3" />
-            Home
-          </Link>
-          <ChevronRight className="h-3 w-3 text-text-subtle" />
-          <Link to="/marketplace" className="hover:text-primary transition-colors">
-            Marketplace
-          </Link>
-          <ChevronRight className="h-3 w-3 text-text-subtle" />
-          <span className="text-primary-dark font-semibold">All products</span>
-        </nav>
+      <main className="page py-8 lg:py-12">
+                
 
-        {/* ─── Header ────────────────────────────────────────────────── */}
-        <header className="flex flex-col lg:flex-row lg:items-end gap-4 lg:justify-between mb-8">
-          <div>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-primary-dark tracking-tight">
-              All products
-            </h1>
-            <p className="mt-2 text-text-secondary text-sm sm:text-base max-w-xl">
-              Browse every item from every storefront in one place.
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Link
-              to="/marketplace/cart"
-              className="h-10 px-4 rounded-full border border-border bg-white text-primary-dark text-xs font-semibold inline-flex items-center gap-1.5 hover:border-primary hover:text-primary transition-colors"
-            >
-              Cart
-              <span className="h-5 min-w-[20px] px-1.5 rounded-full bg-primary-dark text-white text-[10px] font-bold inline-flex items-center justify-center">
-                {count}
-              </span>
-            </Link>
-            <button
-              onClick={() => setFiltersOpen((v) => !v)}
-              className="lg:hidden h-10 px-4 rounded-full border border-border bg-white text-primary-dark text-xs font-semibold inline-flex items-center gap-1.5 hover:border-primary hover:text-primary transition-colors"
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              Filters
-            </button>
-          </div>
-        </header>
+                
 
         {/* ─── Search bar ────────────────────────────────────────────── */}
-        <div className="rounded-full bg-white/80 backdrop-blur-sm border border-border-light p-1.5 flex items-center gap-2 mb-6">
+        <div className="rounded-full bg-white border border-line p-1.5 flex items-center gap-2 mb-6">
           <div className="flex-1 relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-text-subtle" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-ink-3" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search for products, stores or categories"
-              className="w-full h-10 pl-11 pr-4 bg-transparent text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none"
+              className="w-full h-10 pl-11 pr-4 bg-transparent text-sm text-ink placeholder:text-ink-3 focus:outline-none"
             />
           </div>
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="h-10 px-4 pr-8 rounded-full bg-primary-dark text-white text-xs font-semibold focus:outline-none"
+            className="h-10 px-4 pr-8 rounded-full bg-stage text-white text-xs font-semibold focus:outline-none"
           >
             {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
               <option key={k} value={k}>
@@ -246,9 +202,9 @@ const MarketplaceProducts = () => {
               filtersOpen ? "block" : "hidden"
             } lg:block lg:w-64 shrink-0`}
           >
-            <div className="rounded-3xl bg-white/80 backdrop-blur-sm border border-border-light p-5 lg:sticky lg:top-24">
+            <div className="rounded-[28px] bg-tile/80 backdrop-blur-sm p-5 lg:sticky lg:top-24">
               <div className="flex items-center justify-between mb-4">
-                <h2 className="font-heading font-bold text-primary-dark text-sm">
+                <h2 className="font-heading font-bold text-ink text-sm">
                   Filters
                 </h2>
                 <button
@@ -260,7 +216,7 @@ const MarketplaceProducts = () => {
               </div>
 
               <section className="mb-5">
-                <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold mb-2">
+                <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold mb-2">
                   Category
                 </p>
                 <div className="flex flex-col gap-1">
@@ -271,7 +227,7 @@ const MarketplaceProducts = () => {
                       className={`text-left px-3 py-1.5 rounded-lg text-xs transition-colors ${
                         category === c
                           ? "bg-primary/10 text-primary font-semibold"
-                          : "text-text-body hover:bg-black/5"
+                          : "text-ink-2 hover:bg-black/5"
                       }`}
                     >
                       {c}
@@ -281,7 +237,7 @@ const MarketplaceProducts = () => {
               </section>
 
               <section className="mb-5">
-                <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold mb-2">
+                <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold mb-2">
                   Store
                 </p>
                 <div className="flex flex-col gap-1">
@@ -292,7 +248,7 @@ const MarketplaceProducts = () => {
                       className={`text-left px-3 py-1.5 rounded-lg text-xs transition-colors ${
                         storeSlug === s
                           ? "bg-primary/10 text-primary font-semibold"
-                          : "text-text-body hover:bg-black/5"
+                          : "text-ink-2 hover:bg-black/5"
                       }`}
                     >
                       {s === "All" ? "All stores" : storeNameBySlug.get(s) ?? s}
@@ -302,7 +258,7 @@ const MarketplaceProducts = () => {
               </section>
 
               <section>
-                <p className="text-text-subtle text-[11px] uppercase tracking-wide font-semibold mb-2">
+                <p className="text-ink-3 text-[11px] uppercase tracking-wide font-semibold mb-2">
                   Price
                 </p>
                 <div className="flex flex-col gap-1">
@@ -313,7 +269,7 @@ const MarketplaceProducts = () => {
                       className={`text-left px-3 py-1.5 rounded-lg text-xs transition-colors ${
                         priceIdx === i
                           ? "bg-primary/10 text-primary font-semibold"
-                          : "text-text-body hover:bg-black/5"
+                          : "text-ink-2 hover:bg-black/5"
                       }`}
                     >
                       {b.label}
@@ -327,14 +283,14 @@ const MarketplaceProducts = () => {
           {/* ─── Grid ──────────────────────────────────────────────── */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between mb-4">
-              <p className="text-text-secondary text-sm">
+              <p className="text-ink-2 text-sm">
                 Showing{" "}
-                <span className="font-bold text-primary-dark">
+                <span className="font-bold text-ink">
                   {products.length}
                 </span>{" "}
                 {products.length === 1 ? "product" : "products"}
               </p>
-              <div className="hidden sm:flex items-center gap-1.5 text-text-subtle text-xs">
+              <div className="hidden sm:flex items-center gap-1.5 text-ink-3 text-xs">
                 <Grid3x3 className="h-3.5 w-3.5" />
                 Grid view
               </div>
@@ -345,19 +301,19 @@ const MarketplaceProducts = () => {
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />
               </div>
             ) : products.length === 0 ? (
-              <div className="text-center py-20 bg-white/60 rounded-3xl border border-border-light">
-                <div className="w-14 h-14 mx-auto rounded-full bg-white border border-border-light flex items-center justify-center mb-3">
-                  <Package className="w-6 h-6 text-text-subtle" />
+              <div className="text-center py-20 bg-tile rounded-[28px]">
+                <div className="w-14 h-14 mx-auto rounded-full bg-white border border-line flex items-center justify-center mb-3">
+                  <Package className="w-6 h-6 text-ink-3" />
                 </div>
-                <h3 className="font-heading font-bold text-primary-dark text-lg">
+                <h3 className="font-heading font-bold text-ink text-lg">
                   No products match
                 </h3>
-                <p className="text-text-secondary text-sm mt-1">
+                <p className="text-ink-2 text-sm mt-1">
                   Try clearing a filter or adjusting your search.
                 </p>
                 <button
                   onClick={clearFilters}
-                  className="mt-4 inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-primary-dark text-white text-xs font-bold hover:bg-black transition-colors"
+                  className="mt-4 inline-flex items-center gap-1.5 h-10 px-5 rounded-full bg-stage text-white text-xs font-bold hover:bg-black transition-colors"
                 >
                   <X className="h-3.5 w-3.5" />
                   Clear filters
@@ -370,7 +326,7 @@ const MarketplaceProducts = () => {
                   return (
                     <article
                       key={`${p.storeSlug}-${p.id}`}
-                      className="group relative overflow-hidden rounded-3xl bg-white border border-border-light shadow-[0_4px_20px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col"
+                      className="group relative overflow-hidden rounded-[28px] bg-tile hover: hover:-translate-y-0.5 transition-all duration-300 flex flex-col"
                     >
                       <Link
                         to={`/store/${p.storeSlug}/product/${p.id}`}
@@ -412,7 +368,7 @@ const MarketplaceProducts = () => {
                         className={`absolute top-3 right-3 h-9 w-9 rounded-full inline-flex items-center justify-center border transition-all ${
                           saved
                             ? "bg-red-500 text-white border-red-500"
-                            : "bg-white/90 text-primary-dark border-white hover:bg-white"
+                            : "bg-white text-ink border-white hover:bg-white"
                         }`}
                       >
                         <Heart className={`h-4 w-4 ${saved ? "fill-current" : ""}`} />
@@ -421,21 +377,21 @@ const MarketplaceProducts = () => {
                       <div className="p-4 flex-1 flex flex-col">
                         <Link
                           to={`/store/${p.storeSlug}`}
-                          className="flex items-center gap-1 text-text-subtle text-[11px] uppercase tracking-wide font-semibold hover:text-primary transition-colors"
+                          className="flex items-center gap-1 text-ink-3 text-[11px] uppercase tracking-wide font-semibold hover:text-primary transition-colors"
                         >
                           <Store className="h-3 w-3" />
                           {p.storeName}
                         </Link>
                         <Link
                           to={`/store/${p.storeSlug}/product/${p.id}`}
-                          className="mt-1 font-heading font-bold text-primary-dark text-sm leading-snug line-clamp-2 hover:text-primary transition-colors"
+                          className="mt-1 font-heading font-bold text-ink text-sm leading-snug line-clamp-2 hover:text-primary transition-colors"
                         >
                           {p.name}
                         </Link>
 
-                        <div className="mt-2 flex items-center gap-1.5 text-xs text-text-secondary">
-                          <Star className="h-3 w-3 text-[#F5A623] fill-[#F5A623]" />
-                          <span className="font-semibold text-primary-dark">
+                        <div className="mt-2 flex items-center gap-1.5 text-xs text-ink-2">
+                          <Star className="h-3 w-3 text-accent fill-accent" />
+                          <span className="font-semibold text-ink">
                             {ratingText(p.rating)}
                           </span>
                           {p.reviews > 0 && <span>({p.reviews})</span>}
@@ -443,11 +399,11 @@ const MarketplaceProducts = () => {
 
                         <div className="mt-auto pt-3 flex items-end justify-between gap-2">
                           <div>
-                            <p className="font-heading font-bold text-primary-dark text-base leading-none">
+                            <p className="font-heading font-bold text-ink text-base leading-none">
                               {naira(p.priceNaira)}
                             </p>
                             {p.compareAtNaira && (
-                              <p className="text-text-subtle text-xs line-through mt-1">
+                              <p className="text-ink-3 text-xs line-through mt-1">
                                 {naira(p.compareAtNaira)}
                               </p>
                             )}
@@ -464,7 +420,7 @@ const MarketplaceProducts = () => {
                                 image: p.image,
                               })
                             }
-                            className="h-9 px-3 rounded-full bg-primary-dark text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-black transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                            className="h-9 px-3 rounded-full bg-stage text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-black transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                           >
                             Add
                             <ArrowRight className="h-3 w-3" />
@@ -478,10 +434,10 @@ const MarketplaceProducts = () => {
             )}
 
             {/* ─── Vendor spotlight below grid ──────────────────────── */}
-            <section className="mt-14 rounded-3xl bg-white/80 border border-border-light p-6 lg:p-8">
+            <section className="mt-14 rounded-[28px] bg-tile p-6 lg:p-8">
               <div className="flex items-center gap-2 mb-5">
                 <BadgeCheck className="h-4 w-4 text-primary" />
-                <h2 className="font-heading font-bold text-primary-dark text-lg">
+                <h2 className="font-heading font-bold text-ink text-lg">
                   Shop by store
                 </h2>
               </div>
@@ -490,20 +446,20 @@ const MarketplaceProducts = () => {
                   <Link
                     key={s.slug}
                     to={`/store/${s.slug}`}
-                    className="group flex items-center gap-4 rounded-2xl border border-border-light bg-white p-4 hover:border-primary transition-colors"
+                    className="group flex items-center gap-4 rounded-2xl border border-line bg-white p-4 hover:border-primary transition-colors"
                   >
-                    <div className="h-14 w-14 rounded-2xl overflow-hidden shrink-0 border border-border-light">
+                    <div className="h-14 w-14 rounded-2xl overflow-hidden shrink-0 border border-line">
                       <StoreLogo logo={s.logo} name={s.name} />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                      <p className="font-heading font-bold text-ink text-sm truncate">
                         {s.name}
                       </p>
-                      <p className="text-text-secondary text-xs">
+                      <p className="text-ink-2 text-xs">
                         {s.category} · {s.productsCount} products
                       </p>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-text-subtle group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                    <ArrowRight className="h-4 w-4 text-ink-3 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
                   </Link>
                 ))}
               </div>

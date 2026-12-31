@@ -23,7 +23,7 @@ html:has(.intro-dialog[open]) {
   inset: 0;
   display: grid;
   place-items: center;
-  background: #112b23;
+  background: #0b1d13;
   isolation: isolate;
 }
 .intro-frame {
@@ -31,6 +31,7 @@ html:has(.intro-dialog[open]) {
   inset: clamp(2rem, 8vh, 6rem) clamp(1rem, 5vw, 5rem);
   z-index: -1;
   overflow: hidden;
+  border-radius: 40px;
   background: #264338;
 }
 .intro-frame::after {
@@ -54,15 +55,15 @@ html:has(.intro-dialog[open]) {
 .intro-word {
   display: block;
   padding: 0 0.09em 0.13em;
-  font: 600 clamp(3rem, 14vw, 15rem)/1.1 var(--font-heading, sans-serif);
-  letter-spacing: -0.06em;
+  font: 400 clamp(3rem, 13vw, 13rem)/1.1 var(--font-display, serif);
+  letter-spacing: -0.03em;
 }
 .intro-rule {
   display: block;
   width: 30%;
   height: 1px;
   margin: 0.5rem auto;
-  background: #e8ca90;
+  background: #a3e635;
 }
 .intro-skip,
 .intro-status {
@@ -79,7 +80,7 @@ html:has(.intro-dialog[open]) {
   padding: 0.25rem 0.6rem;
 }
 .intro-skip:focus-visible {
-  outline: 2px solid #e8ca90;
+  outline: 2px solid #a3e635;
   outline-offset: 2px;
 }
 .intro-status {

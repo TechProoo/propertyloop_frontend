@@ -54,7 +54,7 @@ const ShortletSpotlight = () => {
   }, [loading, shortlets.length]);
 
   return (
-    <section ref={sectionRef} className="bg-[#f5f0eb]">
+    <section ref={sectionRef} className="bg-tile">
       <div className="mx-auto max-w-360 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -62,17 +62,17 @@ const ShortletSpotlight = () => {
               <Palmtree className="h-3 w-3" />
               Short-term stays
             </span>
-            <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-primary-dark sm:text-[34px]">
+            <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-ink sm:text-[34px]">
               Shortlet spotlight
             </h2>
-            <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-text-secondary">
+            <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-ink-2">
               Verified short-term apartments by the night. Transparent pricing
               and direct contact with the host.
             </p>
           </div>
           <Link
             to="/shortlet"
-            className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-primary-dark transition-colors hover:bg-primary hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-ink transition-colors hover:bg-primary hover:text-white"
           >
             View all shortlets
             <ArrowRight className="h-3.5 w-3.5" />
@@ -80,44 +80,44 @@ const ShortletSpotlight = () => {
         </div>
 
         {/* Date picker bar */}
-        <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-border-light bg-white px-5 py-5 shadow-sm sm:flex-row sm:items-end sm:px-6">
+        <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-line bg-white px-5 py-5 shadow-sm sm:flex-row sm:items-end sm:px-6">
           <div className="flex shrink-0 items-center gap-2 text-primary sm:pb-1">
             <CalendarDays className="h-4 w-4" />
-            <span className="text-[13px] font-bold text-primary-dark">
+            <span className="text-[13px] font-bold text-ink">
               Pick your dates
             </span>
           </div>
 
           <div className="grid w-full flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="min-w-0">
-              <label className="mb-1 block text-[11px] font-medium text-text-secondary">
+              <label className="mb-1 block text-[11px] font-medium text-ink-2">
                 Check in
               </label>
               <input
                 type="date"
                 value={checkIn}
                 onChange={(e) => setCheckIn(e.target.value)}
-                className="h-10 w-full rounded-full border border-border-light bg-[#f5f0eb]/60 px-4 text-sm text-primary-dark transition-colors focus:border-primary focus:outline-none"
+                className="h-10 w-full rounded-full border border-line bg-tile px-4 text-sm text-ink transition-colors focus:border-primary focus:outline-none"
               />
             </div>
             <div className="min-w-0">
-              <label className="mb-1 block text-[11px] font-medium text-text-secondary">
+              <label className="mb-1 block text-[11px] font-medium text-ink-2">
                 Check out
               </label>
               <input
                 type="date"
                 value={checkOut}
                 onChange={(e) => setCheckOut(e.target.value)}
-                className="h-10 w-full rounded-full border border-border-light bg-[#f5f0eb]/60 px-4 text-sm text-primary-dark transition-colors focus:border-primary focus:outline-none"
+                className="h-10 w-full rounded-full border border-line bg-tile px-4 text-sm text-ink transition-colors focus:border-primary focus:outline-none"
               />
             </div>
             <div className="min-w-0">
-              <label className="mb-1 block text-[11px] font-medium text-text-secondary">
+              <label className="mb-1 block text-[11px] font-medium text-ink-2">
                 Location
               </label>
               <div className="relative">
-                <MapPin className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-text-subtle" />
-                <select className="h-10 w-full appearance-none truncate rounded-full border border-border-light bg-[#f5f0eb]/60 pl-9 pr-4 text-sm text-primary-dark transition-colors focus:border-primary focus:outline-none">
+                <MapPin className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-3" />
+                <select className="h-10 w-full appearance-none truncate rounded-full border border-line bg-tile pl-9 pr-4 text-sm text-ink transition-colors focus:border-primary focus:outline-none">
                   <option>All Lagos</option>
                   <option>Victoria Island</option>
                   <option>Lekki</option>
@@ -129,7 +129,7 @@ const ShortletSpotlight = () => {
             </div>
           </div>
 
-          <button className="h-10 shrink-0 self-center rounded-full bg-primary px-6 text-[13px] font-bold text-white transition-colors hover:bg-primary-dark sm:self-auto">
+          <button className="h-10 shrink-0 self-center rounded-full bg-primary px-6 text-[13px] font-bold text-white transition-colors hover:bg-stage sm:self-auto">
             Search
           </button>
         </div>
@@ -149,11 +149,11 @@ const ShortletSpotlight = () => {
           </div>
         ) : shortlets.length === 0 ? (
           <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
-            <CalendarDays className="h-6 w-6 text-text-subtle" />
-            <p className="text-sm font-semibold text-primary-dark">
+            <CalendarDays className="h-6 w-6 text-ink-3" />
+            <p className="text-sm font-semibold text-ink">
               Shortlets coming soon
             </p>
-            <p className="max-w-sm text-[13px] text-text-secondary">
+            <p className="max-w-sm text-[13px] text-ink-2">
               Browse verified short-term apartments by the night and message
               hosts directly.
             </p>

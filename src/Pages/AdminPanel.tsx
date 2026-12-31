@@ -1,12 +1,11 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Users,
   Home,
   ShoppingCart,
   Shield,
-  Settings,
+  
   BarChart3,
   LogOut,
   MailQuestion,
@@ -24,6 +23,7 @@ import {
   type PartialSignup,
   type PartialSignupPage,
 } from "../api/services/partialSignups";
+import { Stage } from "../components/ui/stage";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -37,7 +37,7 @@ type AdminTab =
 
 const statusBadge: Record<string, string> = {
   ACTIVE: "bg-green-50 text-green-600",
-  DRAFT: "bg-[#FFF8ED] text-[#F5A623]",
+  DRAFT: "bg-[#FFF8ED] text-accent",
   SOLD: "bg-blue-50 text-blue-600",
   RENTED: "bg-primary/10 text-primary",
 };
@@ -217,41 +217,14 @@ const AdminPanel = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+<Stage title="Admin *panel*" body="Users, listings, orders and disputes." />
+      <main className="w-full gutter pt-8 lg:pt-12 pb-0">
         <div className="max-w-7xl mx-auto">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-6">
-            <Link to="/" className="hover:text-primary transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">Admin Panel</span>
-          </div>
+                    
 
-          {/* Header */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease }}
-            className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-8 sm:p-10 mb-6"
-          >
-            <div className="flex items-start gap-4">
-              <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
-                <Settings className="w-7 h-7" />
-              </div>
-              <div>
-                <h1 className="font-heading font-bold text-primary-dark text-2xl sm:text-3xl tracking-tight">
-                  Admin Panel
-                </h1>
-                <p className="text-text-secondary text-sm mt-1">
-                  Manage users, listings, orders, and disputes across the
-                  platform.
-                </p>
-              </div>
-            </div>
-          </motion.div>
+                    
 
           {/* Tabs */}
           <div className="flex items-center gap-2 mb-6 overflow-x-auto pb-1">
@@ -262,7 +235,7 @@ const AdminPanel = () => {
                 className={`h-10 px-5 rounded-full text-sm font-medium transition-all shrink-0 flex items-center gap-2 ${
                   activeTab === t.key
                     ? "bg-primary text-white shadow-lg shadow-glow/30"
-                    : "bg-white/60 backdrop-blur-sm border border-white/40 text-text-secondary hover:bg-white/80"
+                    : "bg-white border border-line text-ink-2 hover:bg-white/80"
                 }`}
               >
                 {t.icon} {t.label} {t.count !== undefined && `(${t.count})`}
@@ -322,20 +295,20 @@ const AdminPanel = () => {
                       ].map((s, i) => (
                         <div
                           key={i}
-                          className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5"
+                          className="bg-tile rounded-[24px] p-5"
                         >
                           <div
                             className={`w-10 h-10 rounded-2xl ${s.bg} flex items-center justify-center ${s.color} mb-3`}
                           >
                             {s.icon}
                           </div>
-                          <p className="font-heading font-bold text-primary-dark text-xl">
+                          <p className="font-heading font-bold text-ink text-xl">
                             {s.value}
                           </p>
-                          <p className="text-text-secondary text-xs mt-0.5">
+                          <p className="text-ink-2 text-xs mt-0.5">
                             {s.label}
                           </p>
-                          <p className="text-text-subtle text-[11px] mt-1">
+                          <p className="text-ink-3 text-[11px] mt-1">
                             {s.sub}
                           </p>
                         </div>
@@ -347,9 +320,9 @@ const AdminPanel = () => {
 
               {/* USERS */}
               {activeTab === "users" && (
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                <div className="bg-tile rounded-[24px] overflow-hidden">
                   <div className="px-6 py-5 border-b border-white/30 flex items-center justify-between gap-4">
-                    <h3 className="font-heading font-bold text-primary-dark text-base">
+                    <h3 className="font-heading font-bold text-ink text-base">
                       All Users
                     </h3>
                     <button
@@ -377,10 +350,10 @@ const AdminPanel = () => {
                             <Users className="w-5 h-5" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-heading font-semibold text-primary-dark text-sm truncate">
+                            <p className="font-heading font-semibold text-ink text-sm truncate">
                               {u.name}
                             </p>
-                            <p className="text-text-secondary text-xs">
+                            <p className="text-ink-2 text-xs">
                               {u.email}
                             </p>
                           </div>
@@ -391,7 +364,7 @@ const AdminPanel = () => {
                             className={`px-2 py-1 rounded-full text-[11px] font-medium shrink-0 ${
                               u.isActive
                                 ? "bg-green-50 text-green-600"
-                                : "bg-gray-50 text-gray-600"
+                                : "bg-tile text-ink-2"
                             }`}
                           >
                             {u.isActive ? "Active" : "Inactive"}
@@ -399,7 +372,7 @@ const AdminPanel = () => {
                           <button
                             onClick={() => handleForceLogout(u)}
                             disabled={loggingOutId !== null}
-                            className="flex items-center gap-1 text-[11px] font-medium text-text-secondary hover:text-red-600 hover:bg-red-50 disabled:opacity-50 px-2 py-1.5 rounded-lg transition-colors shrink-0"
+                            className="flex items-center gap-1 text-[11px] font-medium text-ink-2 hover:text-red-600 hover:bg-red-50 disabled:opacity-50 px-2 py-1.5 rounded-lg transition-colors shrink-0"
                             title="Log this user out of all their devices"
                           >
                             <LogOut className="w-3.5 h-3.5" />
@@ -410,7 +383,7 @@ const AdminPanel = () => {
                     </div>
                   ) : (
                     <div className="p-12 text-center">
-                      <p className="text-text-secondary text-sm">
+                      <p className="text-ink-2 text-sm">
                         No users found.
                       </p>
                     </div>
@@ -420,9 +393,9 @@ const AdminPanel = () => {
 
               {/* LISTINGS */}
               {activeTab === "listings" && (
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                <div className="bg-tile rounded-[24px] overflow-hidden">
                   <div className="px-6 py-5 border-b border-white/30">
-                    <h3 className="font-heading font-bold text-primary-dark text-base">
+                    <h3 className="font-heading font-bold text-ink text-base">
                       All Listings
                     </h3>
                   </div>
@@ -434,7 +407,7 @@ const AdminPanel = () => {
                     </div>
                   ) : listings.length === 0 ? (
                     <div className="p-12 text-center">
-                      <p className="text-text-secondary text-sm">
+                      <p className="text-ink-2 text-sm">
                         No listings found.
                       </p>
                     </div>
@@ -449,10 +422,10 @@ const AdminPanel = () => {
                             <Home className="w-5 h-5" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-heading font-semibold text-primary-dark text-sm truncate">
+                            <p className="font-heading font-semibold text-ink text-sm truncate">
                               {l.title}
                             </p>
-                            <p className="text-text-secondary text-xs">
+                            <p className="text-ink-2 text-xs">
                               {l.agent?.name || "-"} · {l.type}
                             </p>
                           </div>
@@ -460,7 +433,7 @@ const AdminPanel = () => {
                             {l.priceLabel}
                           </span>
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium shrink-0 ${statusBadge[l.status] || "bg-gray-50 text-gray-600"}`}
+                            className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium shrink-0 ${statusBadge[l.status] || "bg-tile text-ink-2"}`}
                           >
                             {l.status}
                           </span>
@@ -473,9 +446,9 @@ const AdminPanel = () => {
 
               {/* ORDERS */}
               {activeTab === "orders" && (
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                <div className="bg-tile rounded-[24px] overflow-hidden">
                   <div className="px-6 py-5 border-b border-white/30">
-                    <h3 className="font-heading font-bold text-primary-dark text-base">
+                    <h3 className="font-heading font-bold text-ink text-base">
                       All Orders
                     </h3>
                   </div>
@@ -492,10 +465,10 @@ const AdminPanel = () => {
                             <ShoppingCart className="w-5 h-5" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-heading font-semibold text-primary-dark text-sm truncate">
+                            <p className="font-heading font-semibold text-ink text-sm truncate">
                               {o.buyer?.name}
                             </p>
-                            <p className="text-text-secondary text-xs">
+                            <p className="text-ink-2 text-xs">
                               {o.items?.length || 0} items
                             </p>
                           </div>
@@ -516,7 +489,7 @@ const AdminPanel = () => {
                     </div>
                   ) : (
                     <div className="p-12 text-center">
-                      <p className="text-text-secondary text-sm">
+                      <p className="text-ink-2 text-sm">
                         No orders found.
                       </p>
                     </div>
@@ -526,9 +499,9 @@ const AdminPanel = () => {
 
               {/* DISPUTES */}
               {activeTab === "disputes" && (
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                <div className="bg-tile rounded-[24px] overflow-hidden">
                   <div className="px-6 py-5 border-b border-white/30">
-                    <h3 className="font-heading font-bold text-primary-dark text-base">
+                    <h3 className="font-heading font-bold text-ink text-base">
                       All Disputes
                     </h3>
                   </div>
@@ -545,10 +518,10 @@ const AdminPanel = () => {
                             <Shield className="w-5 h-5" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-heading font-semibold text-primary-dark text-sm truncate">
+                            <p className="font-heading font-semibold text-ink text-sm truncate">
                               {d.title}
                             </p>
-                            <p className="text-text-secondary text-xs">
+                            <p className="text-ink-2 text-xs">
                               {d.reportedBy?.name}
                             </p>
                           </div>
@@ -575,7 +548,7 @@ const AdminPanel = () => {
                     </div>
                   ) : (
                     <div className="p-12 text-center">
-                      <p className="text-text-secondary text-sm">
+                      <p className="text-ink-2 text-sm">
                         No disputes found.
                       </p>
                     </div>
@@ -587,13 +560,13 @@ const AdminPanel = () => {
                   either they abandoned the signup form, or they left details
                   in the guest prompt while browsing the app. */}
               {activeTab === "signups" && (
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                <div className="bg-tile rounded-[24px] overflow-hidden">
                   <div className="px-6 py-5 border-b border-white/30 flex items-center justify-between gap-4">
                     <div>
-                      <h3 className="font-heading font-bold text-primary-dark text-base">
+                      <h3 className="font-heading font-bold text-ink text-base">
                         Unfinished Signups
                       </h3>
-                      <p className="text-text-secondary text-xs mt-0.5">
+                      <p className="text-ink-2 text-xs mt-0.5">
                         Captured before an account existed. Anyone who later
                         registered is filtered out.
                       </p>
@@ -620,10 +593,10 @@ const AdminPanel = () => {
                             <MailQuestion className="w-5 h-5" />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-heading font-semibold text-primary-dark text-sm truncate">
+                            <p className="font-heading font-semibold text-ink text-sm truncate">
                               {entry.name || "No name given"}
                             </p>
-                            <p className="text-text-secondary text-xs truncate">
+                            <p className="text-ink-2 text-xs truncate">
                               {entry.email}
                               {entry.phone ? ` · ${entry.phone}` : ""}
                             </p>
@@ -633,12 +606,12 @@ const AdminPanel = () => {
                               ? "Guest prompt"
                               : "Left the form"}
                           </span>
-                          <span className="text-[11px] text-text-secondary shrink-0 hidden sm:block">
+                          <span className="text-[11px] text-ink-2 shrink-0 hidden sm:block">
                             {new Date(entry.createdAt).toLocaleDateString()}
                           </span>
                           <button
                             onClick={() => handleDeleteSignup(entry)}
-                            className="text-text-secondary hover:text-red-600 hover:bg-red-50 p-1.5 rounded-lg transition-colors shrink-0"
+                            className="text-ink-2 hover:text-red-600 hover:bg-red-50 p-1.5 rounded-lg transition-colors shrink-0"
                             title="Delete this entry"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -648,7 +621,7 @@ const AdminPanel = () => {
                     </div>
                   ) : (
                     <div className="p-12 text-center">
-                      <p className="text-text-secondary text-sm">
+                      <p className="text-ink-2 text-sm">
                         No unfinished signups yet.
                       </p>
                     </div>

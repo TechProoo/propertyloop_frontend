@@ -9,6 +9,7 @@ import savedSearchesService, {
   savedSearchQuery,
   type SavedSearch,
 } from "../api/services/savedSearches";
+import { Stage } from "../components/ui/stage";
 
 export default function SavedSearches() {
   const [items, setItems] = useState<SavedSearch[]>([]);
@@ -53,24 +54,16 @@ export default function SavedSearches() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Seo
         title="Saved searches"
         description="Reopen your saved PropertyLoop property searches."
         path="/saved-searches"
       />
       <Navbar />
-      <main className="mx-auto max-w-4xl px-5 py-10 sm:py-16">
-        <span className="text-xs font-bold uppercase tracking-widest text-primary">
-          Your property search
-        </span>
-        <h1 className="mt-3 font-heading text-3xl font-bold text-primary-dark sm:text-4xl">
-          Saved searches
-        </h1>
-        <p className="mt-3 text-sm text-text-secondary">
-          Keep your location, budget and preferences, then pick up where you
-          left off on any device.
-        </p>
+<Stage title="Saved *searches*" body="Keep your area, budget and preferences, then pick up where you left off on any device." />
+      <main className="mx-auto max-w-4xl px-5 py-8 lg:py-12">
+        
         {error && (
           <div
             role="alert"
@@ -90,16 +83,16 @@ export default function SavedSearches() {
           </div>
         )}
         {loading ? (
-          <p role="status" className="py-12 text-sm text-text-secondary">
+          <p role="status" className="py-12 text-sm text-ink-2">
             Loading your searches…
           </p>
         ) : items.length === 0 && !error ? (
-          <div className="mt-8 rounded-3xl border border-border-light bg-white p-8 text-center">
+          <div className="mt-8 rounded-[28px] bg-tile p-8 text-center">
             <Search className="mx-auto h-8 w-8 text-primary" />
-            <h2 className="mt-4 font-heading text-xl font-bold text-primary-dark">
+            <h2 className="mt-4 font-heading text-xl font-bold text-ink">
               Your next home starts with a search
             </h2>
-            <p className="mt-2 text-sm text-text-secondary">
+            <p className="mt-2 text-sm text-ink-2">
               Choose an area and your filters, then tap “Save this search”.
             </p>
             <div className="mt-5 flex justify-center gap-3">
@@ -122,12 +115,12 @@ export default function SavedSearches() {
             {items.map((item) => (
               <article
                 key={item.id}
-                className="rounded-3xl border border-border-light bg-white p-5 sm:p-6"
+                className="rounded-[28px] bg-tile p-5 sm:p-6"
               >
-                <h2 className="font-heading text-xl font-bold text-primary-dark">
+                <h2 className="font-heading text-xl font-bold text-ink">
                   {item.location || item.search || "All locations"}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                <p className="mt-2 text-sm leading-relaxed text-ink-2">
                   {describeSavedSearch(item)}
                 </p>
                 <div className="mt-5 flex items-center justify-between gap-3">
@@ -142,7 +135,7 @@ export default function SavedSearches() {
                     onClick={() => remove(item)}
                     disabled={removing === item.id}
                     aria-label={`Remove saved search: ${item.location || item.search || "All locations"}`}
-                    className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-text-secondary hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
+                    className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-ink-2 hover:bg-red-50 hover:text-red-700 disabled:opacity-50"
                   >
                     <Trash2 className="h-4 w-4" />
                     {removing === item.id ? "Removing…" : "Remove"}

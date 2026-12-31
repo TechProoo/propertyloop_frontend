@@ -104,14 +104,14 @@ const VendorReviewSection = ({ vendorName }: { vendorName: string }) => {
   };
 
   return (
-    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5 mt-4">
+    <div className="bg-tile rounded-[24px] p-5 mt-4">
       <div className="flex gap-2">
         <button
           onClick={() => {
             setShowReviewForm(!showReviewForm);
             setShowDisputeForm(false);
           }}
-          className="flex-1 h-9 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-1.5"
+          className="flex-1 h-9 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-1.5"
         >
           <Star className="w-3.5 h-3.5" /> Review
         </button>
@@ -120,7 +120,7 @@ const VendorReviewSection = ({ vendorName }: { vendorName: string }) => {
             setShowDisputeForm(!showDisputeForm);
             setShowReviewForm(false);
           }}
-          className="flex-1 h-9 rounded-full bg-white/60 border border-border-light text-text-secondary text-xs font-medium hover:border-red-300 hover:text-red-500 transition-all inline-flex items-center justify-center gap-1.5"
+          className="flex-1 h-9 rounded-full bg-white border border-line text-ink-2 text-xs font-medium hover:border-red-300 hover:text-red-500 transition-all inline-flex items-center justify-center gap-1.5"
         >
           <Flag className="w-3.5 h-3.5" /> Report
         </button>
@@ -138,19 +138,19 @@ const VendorReviewSection = ({ vendorName }: { vendorName: string }) => {
             {reviewSubmitted ? (
               <div className="text-center py-4">
                 <CheckCircle className="w-8 h-8 text-primary mx-auto mb-1" />
-                <p className="font-heading font-bold text-primary-dark text-sm">
+                <p className="font-heading font-bold text-ink text-sm">
                   Review submitted!
                 </p>
               </div>
             ) : (
               <>
                 <div className="flex items-center justify-between mb-2">
-                  <p className="font-heading font-semibold text-primary-dark text-xs">
+                  <p className="font-heading font-semibold text-ink text-xs">
                     Rate {vendorName}
                   </p>
                   <button
                     onClick={() => setShowReviewForm(false)}
-                    className="text-text-subtle hover:text-primary-dark"
+                    className="text-ink-3 hover:text-ink"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -159,7 +159,7 @@ const VendorReviewSection = ({ vendorName }: { vendorName: string }) => {
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button key={star} onClick={() => setReviewRating(star)}>
                       <Star
-                        className={`w-5 h-5 ${star <= reviewRating ? "text-[#F5A623] fill-[#F5A623]" : "text-border-light"}`}
+                        className={`w-5 h-5 ${star <= reviewRating ? "text-accent fill-accent" : "text-line"}`}
                       />
                     </button>
                   ))}
@@ -169,12 +169,12 @@ const VendorReviewSection = ({ vendorName }: { vendorName: string }) => {
                   onChange={(e) => setReviewText(e.target.value)}
                   placeholder="Share your experience..."
                   rows={2}
-                  className="w-full px-3 py-2 rounded-xl bg-white/80 border border-border-light text-primary-dark text-xs placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                 />
                 <button
                   onClick={handleReviewSubmit}
                   disabled={reviewRating === 0 || !reviewText.trim()}
-                  className="mt-2 h-8 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="mt-2 h-8 px-4 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors inline-flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Send className="w-3 h-3" /> Submit
                 </button>
@@ -193,19 +193,19 @@ const VendorReviewSection = ({ vendorName }: { vendorName: string }) => {
             {disputeSubmitted ? (
               <div className="text-center py-4">
                 <CheckCircle className="w-8 h-8 text-primary mx-auto mb-1" />
-                <p className="font-heading font-bold text-primary-dark text-sm">
+                <p className="font-heading font-bold text-ink text-sm">
                   Report submitted!
                 </p>
               </div>
             ) : (
               <>
                 <div className="flex items-center justify-between mb-2">
-                  <p className="font-heading font-semibold text-primary-dark text-xs">
+                  <p className="font-heading font-semibold text-ink text-xs">
                     Report {vendorName}
                   </p>
                   <button
                     onClick={() => setShowDisputeForm(false)}
-                    className="text-text-subtle hover:text-primary-dark"
+                    className="text-ink-3 hover:text-ink"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -215,7 +215,7 @@ const VendorReviewSection = ({ vendorName }: { vendorName: string }) => {
                   onChange={(e) => setDisputeText(e.target.value)}
                   placeholder="Describe the issue..."
                   rows={2}
-                  className="w-full px-3 py-2 rounded-xl bg-white/80 border border-border-light text-primary-dark text-xs placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                  className="w-full px-3 py-2 rounded-xl bg-white border border-line text-ink text-xs placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                 />
                 <button
                   onClick={handleDisputeSubmit}
@@ -546,7 +546,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
 
   if (loadingVendor) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb] flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -554,18 +554,18 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
 
   if (!vendor) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <div className="flex flex-col items-center justify-center py-32 px-6">
-          <div className="w-20 h-20 rounded-full bg-bg-accent border border-border-light flex items-center justify-center mb-6">
-            <Wrench className="w-8 h-8 text-text-subtle" />
+          <div className="w-20 h-20 rounded-full bg-primary-soft border border-line flex items-center justify-center mb-6">
+            <Wrench className="w-8 h-8 text-ink-3" />
           </div>
-          <h1 className="font-heading font-bold text-primary-dark text-2xl mb-2">
+          <h1 className="font-display text-ink text-2xl mb-2">
             Vendor not found
           </h1>
           <Link
             to="/services"
-            className="mt-4 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+            className="mt-4 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Artisan Corner
           </Link>
@@ -576,11 +576,11 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+      <main className="w-full gutter pt-5 pb-0">
         <div className="max-w-5xl mx-auto">
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
+          <div className="flex items-center gap-2 text-ink-2 text-sm mb-8">
             <Link to="/" className="hover:text-primary transition-colors">
               Home
             </Link>
@@ -592,7 +592,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
               Artisan Corner
             </Link>
             <span>/</span>
-            <span className="text-primary-dark font-medium">
+            <span className="text-ink font-medium">
               Book {vendor.name}
             </span>
           </div>
@@ -601,15 +601,15 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
             {/* Left - step content */}
             <div className="flex-1">
               <div>
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
-                  <h2 className="font-heading font-bold text-primary-dark text-lg mb-5">
+                <div className="bg-tile rounded-[24px] p-6 sm:p-8">
+                  <h2 className="font-heading font-bold text-ink text-lg mb-5">
                     Describe Your Job
                   </h2>
 
                   {/* Vendor mini card */}
                   <Link
                     to={`/vendor/${vendor.id}`}
-                    className="flex items-center gap-4 bg-white/60 border border-border-light rounded-2xl p-4 mb-6 hover:shadow-md hover:border-primary/30 transition-all"
+                    className="flex items-center gap-4 bg-white border border-line rounded-2xl p-4 mb-6 hover:shadow-md hover:border-primary/30 transition-all"
                   >
                     <img
                       src={vendor.avatarUrl ?? FallbackImg}
@@ -621,20 +621,20 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                     />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <p className="font-heading font-bold text-primary-dark text-sm hover:text-primary transition-colors">
+                        <p className="font-heading font-bold text-ink text-sm hover:text-primary transition-colors">
                           {vendor.name}
                         </p>
                         {vendor.verified && (
                           <CheckCircle className="w-3.5 h-3.5 text-primary" />
                         )}
                       </div>
-                      <p className="text-text-secondary text-xs">
+                      <p className="text-ink-2 text-xs">
                         {vendor.category} · {vendor.location}
                       </p>
                     </div>
                     {/* Rating hidden until platform has enough reviews
-                    <div className="flex items-center gap-1 text-xs text-text-secondary">
-                      <Star className="w-3.5 h-3.5 text-[#F5A623] fill-[#F5A623]" />{" "}
+                    <div className="flex items-center gap-1 text-xs text-ink-2">
+                      <Star className="w-3.5 h-3.5 text-accent fill-accent" />{" "}
                       {vendor.rating}
                     </div>
                     */}
@@ -644,7 +644,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                       the buyer is billed, so this has to be an explicit pick. */}
                   {services.length > 0 ? (
                     <div className="mb-6">
-                      <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                      <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                         Which service?
                       </label>
                       <div className="flex flex-col gap-2.5">
@@ -659,7 +659,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                               className={`w-full text-left rounded-2xl border px-4 py-3.5 transition-all ${
                                 picked
                                   ? "border-primary bg-primary/[0.06] shadow-[0_2px_10px_rgba(31,111,67,0.10)]"
-                                  : "border-border-light bg-white/70 hover:border-primary/40"
+                                  : "border-line bg-white hover:border-primary/40"
                               }`}
                             >
                               <div className="flex items-start gap-3">
@@ -667,7 +667,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                                   className={`mt-0.5 w-4 h-4 rounded-full border-2 shrink-0 flex items-center justify-center ${
                                     picked
                                       ? "border-primary"
-                                      : "border-border"
+                                      : "border-line"
                                   }`}
                                 >
                                   {picked && (
@@ -675,21 +675,21 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                                   )}
                                 </span>
                                 <span className="min-w-0 flex-1">
-                                  <span className="block font-heading font-bold text-primary-dark text-sm">
+                                  <span className="block font-heading font-bold text-ink text-sm">
                                     {s.name}
                                   </span>
                                   {s.description && (
-                                    <span className="block text-text-secondary text-xs leading-relaxed mt-0.5">
+                                    <span className="block text-ink-2 text-xs leading-relaxed mt-0.5">
                                       {s.description}
                                     </span>
                                   )}
                                   {s.duration && (
-                                    <span className="block text-text-subtle text-[11px] mt-1">
+                                    <span className="block text-ink-3 text-[11px] mt-1">
                                       {s.duration}
                                     </span>
                                   )}
                                 </span>
-                                <span className="font-heading font-bold text-primary-dark text-sm whitespace-nowrap shrink-0">
+                                <span className="font-heading font-bold text-ink text-sm whitespace-nowrap shrink-0">
                                   {s.priceLabel}
                                 </span>
                               </div>
@@ -699,11 +699,11 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                       </div>
                     </div>
                   ) : (
-                    <div className="mb-6 rounded-2xl border border-border-light bg-white/70 px-4 py-4">
-                      <p className="font-heading font-bold text-primary-dark text-sm">
+                    <div className="mb-6 rounded-2xl border border-line bg-white px-4 py-4">
+                      <p className="font-heading font-bold text-ink text-sm">
                         No bookable services yet
                       </p>
-                      <p className="text-text-secondary text-xs leading-relaxed mt-1">
+                      <p className="text-ink-2 text-xs leading-relaxed mt-1">
                         {vendor.name.split(" ")[0]} hasn't published a service
                         menu, so there's no price to book against. Send an
                         enquiry below or call them to agree the work first.
@@ -713,39 +713,39 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
 
                   <div className="flex flex-col gap-4">
                     <div>
-                      <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                      <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                         What do you need done?
                       </label>
                       <textarea
                         value={jobDescription}
                         onChange={(e) => setJobDescription(e.target.value)}
                         placeholder="Describe the job in detail - what needs to be fixed, installed, or repaired..."
-                        className="w-full h-28 px-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                        className="w-full h-28 px-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                        <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                           Preferred Date
                         </label>
                         <div className="relative">
-                          <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                          <Calendar className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                           <input
                             type="date"
                             value={preferredDate}
                             onChange={(e) => setPreferredDate(e.target.value)}
-                            className="w-full h-11 pl-11 pr-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors"
+                            className="w-full h-11 pl-11 pr-4 rounded-2xl bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors"
                           />
                         </div>
                       </div>
                       <div>
-                        <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                        <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                           Preferred Time
                         </label>
                         <select
                           value={preferredTime}
                           onChange={(e) => setPreferredTime(e.target.value)}
-                          className="w-full h-11 px-4 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors appearance-none"
+                          className="w-full h-11 px-4 rounded-2xl bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors appearance-none"
                         >
                           <option>08:00</option>
                           <option>09:00</option>
@@ -761,19 +761,19 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                       </div>
                     </div>
                     <div>
-                      <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                      <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                         Negotiation Notes
                       </label>
                       <div className="relative">
-                        <MessageCircle className="absolute left-4 top-3.5 w-4 h-4 text-text-subtle" />
+                        <MessageCircle className="absolute left-4 top-3.5 w-4 h-4 text-ink-3" />
                         <textarea
                           value={propertyAddress}
                           onChange={(e) => setPropertyAddress(e.target.value)}
                           placeholder="State your negotiation - chat with vendor to agree on scope and pricing before confirming."
-                          className="w-full h-20 pl-11 pr-4 py-3 rounded-2xl bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                          className="w-full h-20 pl-11 pr-4 py-3 rounded-2xl bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                         />
                       </div>
-                      <p className="text-[11px] text-text-subtle mt-1 ml-1">
+                      <p className="text-[11px] text-ink-3 mt-1 ml-1">
                         Property address will be shared after negotiation is
                         concluded.
                       </p>
@@ -781,9 +781,9 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
 
                     {/* Attachments - let the buyer share photos/videos of the job */}
                     <div>
-                      <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+                      <label className="text-xs font-heading font-semibold text-ink mb-1.5 block">
                         Photos / Videos{" "}
-                        <span className="text-text-subtle font-normal">
+                        <span className="text-ink-3 font-normal">
                           (optional)
                         </span>
                       </label>
@@ -801,7 +801,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
                         disabled={attachments.length >= MAX_ATTACHMENTS}
-                        className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl border-2 border-dashed border-border-light bg-white/50 text-primary-dark text-sm font-medium hover:border-primary hover:bg-primary/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl border-2 border-dashed border-line bg-white text-ink text-sm font-medium hover:border-primary hover:bg-primary/5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         <Paperclip className="w-4 h-4" />
                         {attachments.length === 0
@@ -809,7 +809,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                           : `Add more (${attachments.length}/${MAX_ATTACHMENTS})`}
                       </button>
 
-                      <p className="text-[11px] text-text-subtle mt-1 ml-1">
+                      <p className="text-[11px] text-ink-3 mt-1 ml-1">
                         Up to {MAX_ATTACHMENTS} files. Images or videos, max
                         50MB each.
                       </p>
@@ -825,7 +825,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                           {attachments.map((a) => (
                             <div
                               key={a.id}
-                              className="relative aspect-square rounded-xl overflow-hidden border border-border-light bg-black/5"
+                              className="relative aspect-square rounded-xl overflow-hidden border border-line bg-black/5"
                             >
                               {a.kind === "image" ? (
                                 <img
@@ -883,7 +883,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                     <button
                       onClick={handleSendNegotiationRequest}
                       disabled={!jobDescription.trim() || !canBook || sending}
-                      className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-primary-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-stage transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {sending ? (
                         <>
@@ -911,7 +911,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                       className="fixed inset-0 flex items-center justify-center z-50 p-4"
                     >
                       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
-                      <div className="relative bg-white/95 backdrop-blur-md border border-white/40 rounded-[20px] shadow-2xl p-8 sm:p-10 text-center max-w-sm">
+                      <div className="relative bg-white border border-line rounded-[24px] shadow-2xl p-8 sm:p-10 text-center max-w-sm">
                         <motion.div
                           initial={{ scale: 0 }}
                           animate={{ scale: 1 }}
@@ -924,14 +924,14 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                         >
                           <MessageCircle className="w-8 h-8 text-white" />
                         </motion.div>
-                        <h2 className="font-heading font-bold text-primary-dark text-xl">
+                        <h2 className="font-heading font-bold text-ink text-xl">
                           Request Sent!
                         </h2>
-                        <p className="text-text-secondary text-sm mt-2">
+                        <p className="text-ink-2 text-sm mt-2">
                           Your service request has been sent to {vendor.name}.
                           Continue negotiating details on your dashboard.
                         </p>
-                        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-text-secondary">
+                        <div className="mt-6 flex items-center justify-center gap-2 text-xs text-ink-2">
                           <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                           Redirecting to dashboard...
                         </div>
@@ -945,7 +945,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
             {/* Right - Vendor summary */}
             <div className="lg:w-85 shrink-0">
               <div className="sticky top-[calc(2rem+var(--dl-bar-h))] flex flex-col gap-4">
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                <div className="bg-tile rounded-[24px] overflow-hidden">
                   <Link to={`/vendor/${vendor.id}`}>
                     <img
                       src={
@@ -973,22 +973,22 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                       />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5">
-                          <p className="font-heading font-bold text-primary-dark text-sm truncate group-hover:text-primary transition-colors">
+                          <p className="font-heading font-bold text-ink text-sm truncate group-hover:text-primary transition-colors">
                             {vendor.name}
                           </p>
                           {vendor.verified && (
                             <CheckCircle className="w-3.5 h-3.5 text-primary shrink-0" />
                           )}
                         </div>
-                        <p className="text-text-secondary text-xs">
+                        <p className="text-ink-2 text-xs">
                           {vendor.category}
                         </p>
                       </div>
                     </Link>
-                    <div className="flex items-center gap-3 text-xs text-text-secondary mb-3">
+                    <div className="flex items-center gap-3 text-xs text-ink-2 mb-3">
                       {/* Rating hidden until platform has enough reviews
                       <span className="flex items-center gap-1">
-                        <Star className="w-3.5 h-3.5 text-[#F5A623] fill-[#F5A623]" />{" "}
+                        <Star className="w-3.5 h-3.5 text-accent fill-accent" />{" "}
                         {vendor.rating}
                       </span>
                       */}
@@ -997,30 +997,30 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                         <MapPin className="w-3 h-3" /> {vendor.location}
                       </span>
                     </div>
-                    <div className="h-px bg-border-light mb-3" />
+                    <div className="h-px bg-line mb-3" />
                     {selectedService ? (
                       <>
-                        <p className="text-text-subtle text-[11px] font-semibold uppercase tracking-wide">
+                        <p className="text-ink-3 text-[11px] font-semibold uppercase tracking-wide">
                           {selectedService.name}
                         </p>
-                        <p className="font-heading font-bold text-primary-dark text-lg mt-0.5">
+                        <p className="font-heading font-bold text-ink text-lg mt-0.5">
                           {selectedService.priceLabel}
                         </p>
-                        <p className="text-text-subtle text-[11px] mt-1">
+                        <p className="text-ink-3 text-[11px] mt-1">
                           You pay the vendor's listed price - PropertyLoop's
                           commission comes out of their cut, not on top.
                         </p>
                       </>
                     ) : (
-                      <p className="font-heading font-bold text-primary-dark text-lg">
+                      <p className="font-heading font-bold text-ink text-lg">
                         Contact for pricing
                       </p>
                     )}
-                    <p className="text-text-secondary text-xs mt-2 leading-relaxed">
+                    <p className="text-ink-2 text-xs mt-2 leading-relaxed">
                       {vendor.bio}
                     </p>
-                    <div className="h-px bg-border-light my-3" />
-                    <div className="flex flex-col gap-2 text-xs text-text-secondary">
+                    <div className="h-px bg-line my-3" />
+                    <div className="flex flex-col gap-2 text-xs text-ink-2">
                       <div className="flex items-center gap-2">
                         <ShieldCheck className="w-4 h-4 text-primary" /> KYC
                         verified vendor
@@ -1030,11 +1030,11 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                         Auto-logged to Property Logbook
                       </div>
                     </div>
-                    <div className="h-px bg-border-light my-3" />
+                    <div className="h-px bg-line my-3" />
                     <div className="flex gap-2">
                       <a
                         href={formatTel(vendor.phone)}
-                        className="flex-1 h-9 rounded-full bg-white/80 border border-white/40 text-primary-dark text-xs font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-1"
+                        className="flex-1 h-9 rounded-full bg-white border border-line text-ink text-xs font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-1"
                       >
                         <Phone className="w-3 h-3" /> Call
                       </a>
@@ -1046,7 +1046,7 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                 <VendorReviewSection vendorName={vendor.name} />
 
                 {/* ─── Mini Chat Widget ─── */}
-                <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
+                <div className="bg-tile rounded-[24px] overflow-hidden">
                   {/* Chat Header - Toggle */}
                   <button
                     onClick={() => setChatOpen(!chatOpen)}
@@ -1057,10 +1057,10 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                         <MessageCircle className="w-4 h-4" />
                       </div>
                       <div className="text-left">
-                        <p className="font-heading font-bold text-primary-dark text-sm">
+                        <p className="font-heading font-bold text-ink text-sm">
                           Chat with {vendor.name.split(" ")[0]}
                         </p>
-                        <p className="text-text-subtle text-[10px]">
+                        <p className="text-ink-3 text-[10px]">
                           Ask questions before booking
                         </p>
                       </div>
@@ -1072,9 +1072,9 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                         </span>
                       )}
                       {chatOpen ? (
-                        <ChevronDown className="w-4 h-4 text-text-subtle" />
+                        <ChevronDown className="w-4 h-4 text-ink-3" />
                       ) : (
-                        <ChevronUp className="w-4 h-4 text-text-subtle" />
+                        <ChevronUp className="w-4 h-4 text-ink-3" />
                       )}
                     </div>
                   </button>
@@ -1101,12 +1101,12 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                                   className={`max-w-[85%] px-3 py-2 rounded-2xl text-xs leading-relaxed ${
                                     msg.sender === "you"
                                       ? "bg-primary text-white rounded-br-md"
-                                      : "bg-white/70 backdrop-blur-sm border border-white/40 text-primary-dark rounded-bl-md"
+                                      : "bg-white border border-line text-ink rounded-bl-md"
                                   }`}
                                 >
                                   {msg.text}
                                   <p
-                                    className={`text-[9px] mt-0.5 ${msg.sender === "you" ? "text-white/50" : "text-text-subtle"}`}
+                                    className={`text-[9px] mt-0.5 ${msg.sender === "you" ? "text-white/50" : "text-ink-3"}`}
                                   >
                                     {msg.time}
                                   </p>
@@ -1127,12 +1127,12 @@ Let's negotiate the scope and pricing. Looking forward to your response!`;
                                   e.key === "Enter" && handleChatSend()
                                 }
                                 placeholder="Type a message..."
-                                className="flex-1 h-8 px-3 rounded-full bg-white/60 backdrop-blur-sm border border-white/40 text-xs text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
+                                className="flex-1 h-8 px-3 rounded-full bg-white border border-line text-xs text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/20 transition-all"
                               />
                               <button
                                 onClick={handleChatSend}
                                 disabled={!chatInput.trim()}
-                                className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary-dark transition-colors disabled:opacity-40 shrink-0"
+                                className="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:bg-stage transition-colors disabled:opacity-40 shrink-0"
                               >
                                 <Send className="w-3.5 h-3.5" />
                               </button>

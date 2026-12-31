@@ -85,7 +85,7 @@ const VideoTestimonials = () => {
   return (
     <section
       ref={sectionRef}
-      className="w-full px-6 md:px-12 lg:px-20 py-10 sm:py-14 lg:py-28 bg-bg"
+      className="w-full gutter py-10 sm:py-14 lg:py-28 bg-tile"
     >
       <div className="max-w-7xl mx-auto">
         {/* Heading */}
@@ -98,13 +98,13 @@ const VideoTestimonials = () => {
           </p>
           <h2
             data-vt-heading
-            className="font-heading text-[2rem] sm:text-[2.5rem] lg:text-[3rem] leading-[1.1] font-bold text-primary-dark tracking-tight"
+            className="font-display text-[2rem] sm:text-[2.5rem] lg:text-[3rem] leading-[1.1] text-ink tracking-tight"
           >
-            Hear from <span className="text-primary">real people</span>
+            Hear from <em className="text-primary">real people</em>
           </h2>
           <p
             data-vt-subtitle
-            className="text-text-secondary text-sm leading-relaxed mt-4 max-w-lg mx-auto"
+            className="text-ink-2 text-sm leading-relaxed mt-4 max-w-lg mx-auto"
           >
             Thousands of buyers, agents, and vendors trust PropertyLoop every
             day. Here's what they have to say.
@@ -112,17 +112,17 @@ const VideoTestimonials = () => {
         </div>
 
         {/* Testimonials coming soon */}
-        <div className="flex flex-col items-center justify-center py-24 text-center rounded-[28px] bg-white/30 border border-border-light">
+        <div className="flex flex-col items-center justify-center py-24 text-center rounded-[28px] bg-white/30 border border-line">
           <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-4">
             <Quote className="w-8 h-8 text-primary/50" />
           </div>
-          <h3 className="font-heading font-bold text-primary-dark text-lg">
+          <h3 className="font-heading font-bold text-ink text-lg">
             Community Testimonials Coming Soon
           </h3>
-          <p className="text-text-secondary text-sm mt-2 max-w-sm">
+          <p className="text-ink-2 text-sm mt-2 max-w-sm">
             Video testimonials from buyers, agents, and vendors will be featured here. Join thousands of happy PropertyLoop users.
           </p>
-          <button className="mt-6 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors">
+          <button className="mt-6 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors">
             Share Your Story
           </button>
         </div>

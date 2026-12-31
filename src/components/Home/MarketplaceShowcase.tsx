@@ -124,7 +124,7 @@ export default function MarketplaceShowcase() {
           </div>
           <Link
             to="/marketplace"
-            className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-[13px] font-bold text-primary-dark transition-transform hover:-translate-y-0.5"
+            className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-[13px] font-bold text-ink transition-transform hover:-translate-y-0.5"
           >
             Visit marketplace
             <ArrowRight className="h-3.5 w-3.5" />
@@ -152,7 +152,7 @@ export default function MarketplaceShowcase() {
             type="button"
             aria-label="Previous products"
             onClick={() => nudge(-1)}
-            className="absolute -left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-primary-dark shadow-lg transition-transform hover:scale-105 lg:flex"
+            className="absolute -left-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-lg transition-transform hover:scale-105 lg:flex"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -160,7 +160,7 @@ export default function MarketplaceShowcase() {
             type="button"
             aria-label="Next products"
             onClick={() => nudge(1)}
-            className="absolute -right-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-primary-dark shadow-lg transition-transform hover:scale-105 lg:flex"
+            className="absolute -right-3 top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white text-ink shadow-lg transition-transform hover:scale-105 lg:flex"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -214,23 +214,23 @@ export default function MarketplaceShowcase() {
                           </p>
                         </Link>
                         <Link to={href}>
-                          <h3 className="mt-1 line-clamp-2 text-[14px] font-bold leading-snug text-primary-dark">
+                          <h3 className="mt-1 line-clamp-2 text-[14px] font-bold leading-snug text-ink">
                             {p.name}
                           </h3>
                         </Link>
 
                         <div className="mt-2.5 flex items-end justify-between gap-2">
                           <div className="min-w-0">
-                            <p className="text-[16px] font-bold text-primary-dark">
+                            <p className="text-[16px] font-bold text-ink">
                               {naira(p.priceNaira)}
                             </p>
                             {onSale && (
-                              <p className="text-[11px] text-text-subtle line-through">
+                              <p className="text-[11px] text-ink-3 line-through">
                                 {naira(p.compareAtNaira!)}
                               </p>
                             )}
                             {p.rating > 0 && (
-                              <p className="mt-0.5 inline-flex items-center gap-0.5 text-[11px] text-text-subtle">
+                              <p className="mt-0.5 inline-flex items-center gap-0.5 text-[11px] text-ink-3">
                                 <Star className="h-3 w-3 fill-accent text-accent" />
                                 {p.rating.toFixed(1)}
                               </p>
@@ -254,7 +254,7 @@ export default function MarketplaceShowcase() {
                                 1400,
                               );
                             }}
-                            className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-primary-dark px-3.5 text-[12px] font-bold text-white transition-colors hover:bg-black disabled:opacity-40"
+                            className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full bg-stage px-3.5 text-[12px] font-bold text-white transition-colors hover:bg-black disabled:opacity-40"
                           >
                             {added === p.id ? (
                               "Added"

@@ -11,7 +11,7 @@ const SplashLoader = ({
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5, ease: "easeInOut" }}
-      className="fixed inset-0 bg-[#f5f0eb] z-[9999] flex items-center justify-center"
+      className="fixed inset-0 bg-tile z-[9999] flex items-center justify-center"
     >
       <div className="flex flex-col items-center gap-8">
         {/* Logo */}
@@ -42,7 +42,7 @@ const SplashLoader = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.4 }}
-          className="text-text-secondary text-sm font-medium"
+          className="text-ink-2 text-sm font-medium"
         >
           {message}
         </motion.p>

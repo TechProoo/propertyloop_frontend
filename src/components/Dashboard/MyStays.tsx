@@ -47,11 +47,11 @@ export default function MyStays() {
 
   const today = dayFromNow();
   return (
-    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
-      <h3 className="px-5 pt-5 font-heading font-bold text-primary-dark text-base">
+    <div className="bg-tile rounded-[24px] overflow-hidden">
+      <h3 className="px-5 pt-5 font-heading font-bold text-ink text-base">
         Shortlet stays
       </h3>
-      <div className="divide-y divide-border-light">
+      <div className="divide-y divide-line">
         {items.map((b) => {
           const past = b.checkOut.slice(0, 10) <= today;
           const canCancel =
@@ -74,16 +74,16 @@ export default function MyStays() {
                 </Link>
               )}
               <div className="flex-1 min-w-0">
-                <p className="font-heading font-bold text-primary-dark text-sm">
+                <p className="font-heading font-bold text-ink text-sm">
                   {stayLabel(b)}
                 </p>
                 <Link
                   to={`/property/${b.listingId}`}
-                  className="mt-0.5 block text-sm text-primary-dark hover:text-primary transition-colors"
+                  className="mt-0.5 block text-sm text-ink hover:text-primary transition-colors"
                 >
                   {b.listing?.title ?? "Shortlet"}
                 </Link>
-                <p className="text-text-secondary text-xs mt-1">
+                <p className="text-ink-2 text-xs mt-1">
                   {count(b.nights, "night")} · {count(b.guests, "guest")} ·{" "}
                   {naira(b.total)}
                 </p>
@@ -93,7 +93,7 @@ export default function MyStays() {
                       ? "text-primary"
                       : b.status === "PENDING"
                         ? "text-amber-700"
-                        : "text-text-secondary"
+                        : "text-ink-2"
                   }`}
                 >
                   {past && b.status === "PENDING"
@@ -105,7 +105,7 @@ export default function MyStays() {
                 <button
                   disabled={busyId === b.id}
                   onClick={() => cancel(b)}
-                  className="self-start sm:self-center h-9 px-4 rounded-full bg-white/80 border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50 transition-colors disabled:opacity-50"
+                  className="self-start sm:self-center h-9 px-4 rounded-full bg-white border border-red-200 text-red-600 text-xs font-medium hover:bg-red-50 transition-colors disabled:opacity-50"
                 >
                   {busyId === b.id ? "Cancelling…" : "Cancel"}
                 </button>

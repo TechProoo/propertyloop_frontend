@@ -53,9 +53,9 @@ const ProductDetail = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
-        <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+        <main className="w-full gutter pt-5 pb-0">
           <div className="max-w-7xl mx-auto py-8">
             <DetailSkeleton />
           </div>
@@ -67,18 +67,18 @@ const ProductDetail = () => {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
         <div className="flex flex-col items-center justify-center py-32 px-6">
-          <div className="w-20 h-20 rounded-full bg-bg-accent border border-border-light flex items-center justify-center mb-6">
-            <Package className="w-8 h-8 text-text-subtle" />
+          <div className="w-20 h-20 rounded-full bg-primary-soft border border-line flex items-center justify-center mb-6">
+            <Package className="w-8 h-8 text-ink-3" />
           </div>
-          <h1 className="font-heading font-bold text-primary-dark text-2xl mb-2">
+          <h1 className="font-display text-ink text-2xl mb-2">
             Product not found
           </h1>
           <Link
             to="/marketplace"
-            className="mt-4 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center gap-2"
+            className="mt-4 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Marketplace
           </Link>
@@ -105,11 +105,11 @@ const ProductDetail = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+      <main className="w-full gutter pt-5 pb-0">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-6">
+          <div className="flex items-center gap-2 text-ink-2 text-sm mb-6">
             <Link to="/" className="hover:text-primary transition-colors">
               Home
             </Link>
@@ -121,7 +121,7 @@ const ProductDetail = () => {
               Materials
             </Link>
             <span>/</span>
-            <span className="text-primary-dark font-medium truncate max-w-50">
+            <span className="text-ink font-medium truncate max-w-50">
               {product.name}
             </span>
           </div>
@@ -134,7 +134,7 @@ const ProductDetail = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden mb-6"
+                className="bg-tile rounded-[24px] overflow-hidden mb-6"
               >
                 <div className="h-75 sm:h-100 overflow-hidden">
                   <img
@@ -167,12 +167,12 @@ const ProductDetail = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
               >
-                <h2 className="font-heading font-bold text-primary-dark text-lg mb-4">
+                <h2 className="font-heading font-bold text-ink text-lg mb-4">
                   Product Description
                 </h2>
-                <p className="text-text-secondary text-sm leading-relaxed">
+                <p className="text-ink-2 text-sm leading-relaxed">
                   {product.description}
                 </p>
               </motion.div>
@@ -182,21 +182,21 @@ const ProductDetail = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+                className="bg-tile rounded-[24px] p-6 sm:p-8 mb-6"
               >
-                <h2 className="font-heading font-bold text-primary-dark text-lg mb-4">
+                <h2 className="font-heading font-bold text-ink text-lg mb-4">
                   Specifications
                 </h2>
                 <div className="grid grid-cols-2 gap-3">
                   {product.specs.map((s) => (
                     <div
                       key={s.label}
-                      className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/60 border border-border-light"
+                      className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white border border-line"
                     >
-                      <span className="text-text-secondary text-sm">
+                      <span className="text-ink-2 text-sm">
                         {s.label}
                       </span>
-                      <span className="ml-auto font-heading font-medium text-primary-dark text-sm">
+                      <span className="ml-auto font-heading font-medium text-ink text-sm">
                         {s.value}
                       </span>
                     </div>
@@ -212,29 +212,29 @@ const ProductDetail = () => {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1, duration: 0.4, ease }}
-                className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 mb-6 sticky top-[calc(2rem+var(--dl-bar-h))]"
+                className="bg-tile rounded-[24px] p-6 mb-6 sticky top-[calc(2rem+var(--dl-bar-h))]"
               >
                 <span className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium">
                   {product.category}
                 </span>
-                <h1 className="font-heading font-bold text-primary-dark text-xl mt-3">
+                <h1 className="font-heading font-bold text-ink text-xl mt-3">
                   {product.name}
                 </h1>
                 <div className="flex items-center gap-1.5 mt-2">
-                  <span className="text-text-secondary text-sm">
+                  <span className="text-ink-2 text-sm">
                     {product.supplier}
                   </span>
                   {product.verified && (
                     <CheckCircle className="w-4 h-4 text-primary" />
                   )}
                 </div>
-                <p className="text-text-secondary text-sm mt-1 flex items-center gap-1">
+                <p className="text-ink-2 text-sm mt-1 flex items-center gap-1">
                   <MapPin className="w-4 h-4" /> {product.location}
                 </p>
 
-                <div className="flex items-center gap-3 mt-3 text-sm text-text-secondary">
+                <div className="flex items-center gap-3 mt-3 text-sm text-ink-2">
                   <span className="flex items-center gap-1">
-                    <Star className="w-4 h-4 text-[#F5A623] fill-[#F5A623]" />{" "}
+                    <Star className="w-4 h-4 text-accent fill-accent" />{" "}
                     {product.rating}
                   </span>
                   <span>{product.reviewsCount} reviews</span>
@@ -245,33 +245,33 @@ const ProductDetail = () => {
                   </span>
                 </div>
 
-                <div className="h-px bg-border-light my-4" />
+                <div className="h-px bg-line my-4" />
 
                 {/* Price */}
                 <div className="flex items-baseline gap-2">
-                  <p className="font-heading font-bold text-primary-dark text-2xl">
+                  <p className="font-heading font-bold text-ink text-2xl">
                     {product.priceLabel}
                   </p>
-                  <span className="text-text-secondary text-sm">
+                  <span className="text-ink-2 text-sm">
                     / {product.unit}
                   </span>
                 </div>
-                <p className="text-text-subtle text-xs mt-1">
+                <p className="text-ink-3 text-xs mt-1">
                   {product.minOrder}
                 </p>
 
-                <div className="h-px bg-border-light my-4" />
+                <div className="h-px bg-line my-4" />
 
                 {/* Quantity */}
                 <div>
-                  <label className="text-xs font-heading font-semibold text-primary-dark mb-2 block">
+                  <label className="text-xs font-heading font-semibold text-ink mb-2 block">
                     Quantity ({product.unit}s)
                   </label>
                   <div className="flex items-center gap-3">
-                    <div className="flex items-center gap-0 bg-white/80 border border-border-light rounded-2xl overflow-hidden">
+                    <div className="flex items-center gap-0 bg-white border border-line rounded-2xl overflow-hidden">
                       <button
                         onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                        className="w-11 h-11 flex items-center justify-center text-primary-dark hover:bg-bg-accent transition-colors"
+                        className="w-11 h-11 flex items-center justify-center text-ink hover:bg-primary-soft transition-colors"
                       >
                         <Minus className="w-4 h-4" />
                       </button>
@@ -283,18 +283,18 @@ const ProductDetail = () => {
                             Math.max(1, parseInt(e.target.value) || 1),
                           )
                         }
-                        className="w-16 h-11 text-center font-heading font-bold text-primary-dark text-sm bg-transparent outline-none border-x border-border-light"
+                        className="w-16 h-11 text-center font-heading font-bold text-ink text-sm bg-transparent outline-none border-x border-line"
                       />
                       <button
                         onClick={() => setQuantity(quantity + 1)}
-                        className="w-11 h-11 flex items-center justify-center text-primary-dark hover:bg-bg-accent transition-colors"
+                        className="w-11 h-11 flex items-center justify-center text-ink hover:bg-primary-soft transition-colors"
                       >
                         <Plus className="w-4 h-4" />
                       </button>
                     </div>
                     <div className="flex-1 text-right">
-                      <p className="text-text-subtle text-xs">Subtotal</p>
-                      <p className="font-heading font-bold text-primary-dark text-lg">
+                      <p className="text-ink-3 text-xs">Subtotal</p>
+                      <p className="font-heading font-bold text-ink text-lg">
                         ₦{subtotal.toLocaleString()}
                       </p>
                     </div>
@@ -304,7 +304,7 @@ const ProductDetail = () => {
                 {/* Add to Cart */}
                 <button
                   onClick={handleAddToCart}
-                  className="mt-5 w-full h-12 rounded-full bg-primary text-white font-bold text-sm hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]"
+                  className="mt-5 w-full h-12 rounded-full bg-primary text-white font-bold text-sm hover:bg-stage transition-colors inline-flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]"
                 >
                   <ShoppingCart className="w-4 h-4" /> Add to Cart - ₦
                   {subtotal.toLocaleString()}
@@ -314,15 +314,15 @@ const ProductDetail = () => {
                 <div className="flex gap-2 mt-3">
                   <a
                     href={formatTel(product.phone)}
-                    className="flex-1 h-10 rounded-full bg-white/80 border border-border-light text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-1.5"
+                    className="flex-1 h-10 rounded-full bg-white border border-line text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center justify-center gap-1.5"
                   >
                     <Phone className="w-3.5 h-3.5" /> Call
                   </a>
                 </div>
 
-                <div className="h-px bg-border-light my-4" />
+                <div className="h-px bg-line my-4" />
 
-                <div className="flex flex-col gap-2 text-xs text-text-secondary">
+                <div className="flex flex-col gap-2 text-xs text-ink-2">
                   <div className="flex items-center gap-2">
                     <Truck className="w-4 h-4 text-primary" /> Delivery: 2–5
                     business days within Lagos
@@ -344,10 +344,10 @@ const ProductDetail = () => {
                   initial={{ opacity: 0, y: 15 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2, duration: 0.4, ease }}
-                  className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden"
+                  className="bg-tile rounded-[24px] overflow-hidden"
                 >
-                  <div className="px-6 py-5 border-b border-border-light">
-                    <h2 className="font-heading font-bold text-primary-dark text-lg">
+                  <div className="px-6 py-5 border-b border-line">
+                    <h2 className="font-heading font-bold text-ink text-lg">
                       Similar Products
                     </h2>
                   </div>
@@ -356,7 +356,7 @@ const ProductDetail = () => {
                       <Link
                         key={s.id}
                         to={`/product/${s.id}`}
-                        className="group flex gap-4 bg-white/60 border border-border-light rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                        className="group flex gap-4 bg-tile rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
                       >
                         <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0">
                           <img
@@ -366,13 +366,13 @@ const ProductDetail = () => {
                           />
                         </div>
                         <div className="flex-1 min-w-0 py-0.5">
-                          <p className="font-heading font-bold text-primary-dark text-sm">
+                          <p className="font-heading font-bold text-ink text-sm">
                             {s.priceLabel}/{s.unit}
                           </p>
-                          <p className="text-primary-dark text-xs leading-snug mt-0.5 truncate">
+                          <p className="text-ink text-xs leading-snug mt-0.5 truncate">
                             {s.name}
                           </p>
-                          <p className="text-text-secondary text-xs mt-0.5">
+                          <p className="text-ink-2 text-xs mt-0.5">
                             {s.supplier}
                           </p>
                         </div>
@@ -382,7 +382,7 @@ const ProductDetail = () => {
                   <div className="px-4 pb-4">
                     <Link
                       to="/marketplace"
-                      className="w-full h-10 rounded-full bg-white/80 border border-border-light text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 inline-flex items-center justify-center gap-2"
+                      className="w-full h-10 rounded-full bg-white border border-line text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 inline-flex items-center justify-center gap-2"
                     >
                       Browse all materials <ArrowRight className="w-4 h-4" />
                     </Link>

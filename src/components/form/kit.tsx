@@ -38,7 +38,7 @@ export function Note({ children, bad = false }: { children?: ReactNode; bad?: bo
           animate={{ height: "auto", opacity: 1, y: 0 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.22 }}
-          className={`overflow-hidden pl-4 text-[13px] font-heading font-medium ${bad ? "text-red-600" : "text-[#5d655e]"}`}
+          className={`overflow-hidden pl-4 text-[13px] font-heading font-medium ${bad ? "text-red-600" : "text-ink-3"}`}
         >
           <span className="flex items-center gap-1.5 pt-1.5">
             {bad && <AlertCircle className="w-3.5 h-3.5 shrink-0" />}
@@ -58,8 +58,8 @@ export function Group({ title, hint, at = 0, children }: { title: string; hint?:
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...SPRING, delay: 0.06 + at * 0.07 }}
     >
-      <h3 className="font-heading font-bold text-[17px] text-[#1a2120]">{title}</h3>
-      {hint && <p className="mt-0.5 text-[13.5px] text-[#5d655e]">{hint}</p>}
+      <h3 className="font-heading font-bold text-[17px] text-ink">{title}</h3>
+      {hint && <p className="mt-0.5 text-[13.5px] text-ink-3">{hint}</p>}
       <div className="mt-3.5 space-y-3">{children}</div>
     </motion.section>
   );
@@ -79,7 +79,7 @@ export function Segmented<T extends string>({
 }) {
   const id = useId();
   return (
-    <div role="radiogroup" aria-label={label} className="flex p-1.5 rounded-[22px] bg-[#f1f4ee]">
+    <div role="radiogroup" aria-label={label} className="flex p-1.5 rounded-[22px] bg-tile">
       {options.map(({ value: v, label: text, icon: Icon }) => {
         const on = v === value;
         return (
@@ -90,14 +90,14 @@ export function Segmented<T extends string>({
             aria-checked={on}
             onClick={() => onChange(v)}
             className={`relative flex-1 min-w-0 h-[52px] rounded-[18px] font-heading font-semibold text-[14px] sm:text-[15px] transition-colors duration-300 ${
-              on ? "text-white" : "text-[#4d524f] hover:text-primary"
+              on ? "text-white" : "text-ink-2 hover:text-primary"
             }`}
           >
             {on && (
               <motion.span
                 layoutId={id}
                 transition={SPRING}
-                className="absolute inset-0 rounded-[18px] bg-[#0b1d13] shadow-[0_8px_18px_rgba(11,29,19,0.22)]"
+                className="absolute inset-0 rounded-[18px] bg-stage shadow-[0_8px_18px_rgba(11,29,19,0.22)]"
               />
             )}
             <span className="relative flex items-center justify-center gap-2">
@@ -136,7 +136,7 @@ export function Chip({
       animate={{ scale: on ? [1, 1.08, 1] : 1 }}
       transition={{ duration: 0.28 }}
       className={`h-11 px-4 rounded-full inline-flex items-center font-heading font-semibold text-[14px] transition-colors duration-200 ${
-        on ? "bg-primary text-white" : "bg-[#f1f4ee] text-[#4d524f] hover:bg-[#e4ecdf] hover:text-primary"
+        on ? "bg-primary text-white" : "bg-tile text-ink-2 hover:bg-[#e4ecdf] hover:text-primary"
       }`}
     >
       {Icon && <Icon className="w-4 h-4 mr-2" />}
@@ -172,17 +172,17 @@ export function Stepper({
     onChange(Math.max(0, value + by));
   };
   return (
-    <div className="flex items-center h-[66px] rounded-[22px] bg-[#f1f4ee] pl-3 pr-2.5" role="group" aria-label={label}>
+    <div className="flex items-center h-[66px] rounded-[22px] bg-tile pl-3 pr-2.5" role="group" aria-label={label}>
       <span
         className={`w-10 h-10 shrink-0 rounded-full grid place-items-center transition-colors duration-300 ${value ? "bg-primary text-white" : "bg-white text-primary"}`}
       >
         <Icon className="w-[18px] h-[18px]" />
       </span>
-      <span className="ml-3 flex-1 min-w-0 truncate font-heading font-semibold text-[15px] text-[#4d524f]">{label}</span>
+      <span className="ml-3 flex-1 min-w-0 truncate font-heading font-semibold text-[15px] text-ink-2">{label}</span>
       <RoundButton label={`Fewer ${label.toLowerCase()}`} onClick={() => go(-1)} disabled={!value}>
         <Minus className="w-4 h-4" />
       </RoundButton>
-      <span aria-live="polite" className="relative w-9 h-8 overflow-hidden text-center font-heading font-bold text-[20px] leading-8 text-[#1a2120]">
+      <span aria-live="polite" className="relative w-9 h-8 overflow-hidden text-center font-heading font-bold text-[20px] leading-8 text-ink">
         <AnimatePresence initial={false} custom={way}>
           <motion.span
             key={value}
@@ -252,15 +252,15 @@ export function LiveArea({
       <div
         className={`rounded-[22px] p-3 ring-[1.5px] ring-inset transition-all duration-300 ${
           wrong
-            ? "bg-[#f1f4ee] ring-red-400"
+            ? "bg-tile ring-red-400"
             : focused
               ? "bg-white ring-primary shadow-[0_12px_28px_rgba(31,111,67,0.16)]"
-              : "bg-[#f1f4ee] ring-transparent hover:bg-[#eaf0e6]"
+              : "bg-tile ring-transparent hover:bg-[#eaf0e6]"
         }`}
       >
         <div className="flex items-center gap-3">
           <Badge icon={Icon} good={valid} focused={focused} />
-          <label htmlFor={id} className={`font-heading font-semibold text-[14px] transition-colors ${focused ? "text-primary" : "text-[#5d655e]"}`}>
+          <label htmlFor={id} className={`font-heading font-semibold text-[14px] transition-colors ${focused ? "text-primary" : "text-ink-3"}`}>
             {label}
           </label>
         </div>
@@ -274,7 +274,7 @@ export function LiveArea({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           onChange={(e) => onChange(e.target.value)}
-          className="mt-2 w-full px-2 bg-transparent outline-none resize-none font-heading font-medium text-base leading-relaxed text-[#1a2120] placeholder:text-[#a3aaa3]"
+          className="mt-2 w-full px-2 bg-transparent outline-none resize-none font-heading font-medium text-base leading-relaxed text-ink placeholder:text-[#a3aaa3]"
         />
       </div>
     </Shake>
@@ -287,7 +287,7 @@ export function Badge({ icon: Icon, good, focused = false }: { icon: LucideIcon;
     <span
       aria-hidden
       className={`w-10 h-10 shrink-0 rounded-full grid place-items-center overflow-hidden transition-colors duration-300 ${
-        good ? "bg-primary text-white" : focused ? "bg-[#0b1d13]" : "bg-white text-primary"
+        good ? "bg-primary text-white" : focused ? "bg-stage" : "bg-white text-primary"
       }`}
       style={!good && focused ? { color: LIME } : undefined}
     >
@@ -352,7 +352,7 @@ export function PhotoDrop({
         }}
         animate={{ scale: over ? 1.015 : 1 }}
         className={`rounded-[26px] p-3 border-2 border-dashed transition-colors duration-300 ${
-          over ? "border-primary bg-[#e3f3d3]" : nudge > 0 && !photos.length ? "border-red-400 bg-[#f1f4ee]" : "border-[#cfd8cb] bg-[#f1f4ee]"
+          over ? "border-primary bg-[#e3f3d3]" : nudge > 0 && !photos.length ? "border-red-400 bg-tile" : "border-[#cfd8cb] bg-tile"
         }`}
       >
         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
@@ -406,14 +406,14 @@ export function PhotoDrop({
                 <motion.span
                   animate={photos.length ? {} : { y: [0, -7, 0] }}
                   transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                  className={`rounded-full grid place-items-center bg-[#0b1d13] ${photos.length ? "w-10 h-10" : "w-16 h-16"}`}
+                  className={`rounded-full grid place-items-center bg-stage ${photos.length ? "w-10 h-10" : "w-16 h-16"}`}
                   style={{ color: LIME }}
                 >
                   {photos.length ? <Plus className="w-5 h-5" /> : <Camera className="w-7 h-7" />}
                 </motion.span>
                 {photos.length ? "Add more" : over ? "Drop them here" : "Add your photos"}
                 {!photos.length && (
-                  <span className="font-normal text-[13.5px] text-[#5d655e]">Tap to choose, or drop them here. Up to {max}.</span>
+                  <span className="font-normal text-[13.5px] text-ink-3">Tap to choose, or drop them here. Up to {max}.</span>
                 )}
               </motion.button>
             )}

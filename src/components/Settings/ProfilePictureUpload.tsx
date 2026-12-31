@@ -58,8 +58,8 @@ const ProfilePictureUpload = ({
   };
 
   return (
-    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
-      <h3 className="font-heading font-bold text-primary-dark text-base mb-6">
+    <div className="bg-tile rounded-[24px] p-6 sm:p-8">
+      <h3 className="font-heading font-bold text-ink text-base mb-6">
         {label}
       </h3>
 
@@ -75,7 +75,7 @@ const ProfilePictureUpload = ({
           }`}
         >
           <div
-            className={`overflow-hidden border-2 border-white/40 flex items-center justify-center bg-white/50 mb-3 ${
+            className={`overflow-hidden border-2 border-line flex items-center justify-center bg-white mb-3 ${
               variant === "banner"
                 ? "w-full aspect-3/1 rounded-2xl"
                 : "w-32 h-32 rounded-2xl"
@@ -88,7 +88,7 @@ const ProfilePictureUpload = ({
                 className="w-full h-full object-cover"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center text-text-subtle">
+              <div className="w-full h-full flex items-center justify-center text-ink-3">
                 <svg
                   className="w-12 h-12"
                   fill="none"
@@ -105,7 +105,7 @@ const ProfilePictureUpload = ({
               </div>
             )}
           </div>
-          <p className="text-xs text-text-secondary text-center">
+          <p className="text-xs text-ink-2 text-center">
             {preview ? "Preview" : "No image"}
             {variant === "banner" && !preview && " · Recommended size 1500×500"}
           </p>
@@ -129,10 +129,10 @@ const ProfilePictureUpload = ({
               }`}
             >
               <Upload className="w-8 h-8 text-primary mx-auto mb-2" />
-              <p className="text-sm font-medium text-primary-dark">
+              <p className="text-sm font-medium text-ink">
                 Click to upload or drag and drop
               </p>
-              <p className="text-xs text-text-secondary mt-1">
+              <p className="text-xs text-ink-2 mt-1">
                 PNG, JPG, GIF up to 5MB
               </p>
             </div>
@@ -151,7 +151,7 @@ const ProfilePictureUpload = ({
             </div>
           )}
 
-          {preview && !uploading && (
+          {preview && preview !== currentImage && !uploading && (
             <div className="mt-3 p-3 rounded-lg bg-green-50 border border-green-200 text-green-700 text-sm">
               ✓ Image uploaded successfully
             </div>

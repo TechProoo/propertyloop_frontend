@@ -51,7 +51,7 @@ const VerifyEmailRequired = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb] flex flex-col">
+    <div className="min-h-screen bg-white flex flex-col">
       <Navbar />
       <main className="flex-1 flex items-center justify-center px-6 py-20">
         <motion.div
@@ -60,20 +60,20 @@ const VerifyEmailRequired = () => {
           transition={{ duration: 0.5, ease }}
           className="w-full max-w-md"
         >
-          <div className="bg-white/80 backdrop-blur-sm border border-border-light rounded-3xl shadow-[0_8px_32px_rgba(0,0,0,0.08)] p-8 sm:p-12 text-center">
+          <div className="bg-tile rounded-[28px] p-8 sm:p-12 text-center">
             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
               <Mail className="w-8 h-8 text-primary" />
             </div>
-            <h1 className="font-heading font-bold text-primary-dark text-2xl mb-2">
+            <h1 className="font-display text-ink text-2xl mb-2">
               Verify Your Email
             </h1>
-            <p className="text-text-secondary text-sm mb-6">
+            <p className="text-ink-2 text-sm mb-6">
               We sent a verification link to
             </p>
-            <p className="font-heading font-bold text-primary-dark text-base mb-6 break-all">
+            <p className="font-heading font-bold text-ink text-base mb-6 break-all">
               {user?.email}
             </p>
-            <p className="text-text-secondary text-sm mb-8">
+            <p className="text-ink-2 text-sm mb-8">
               Please check your inbox and click the verification link to activate your account.
             </p>
 
@@ -98,7 +98,7 @@ const VerifyEmailRequired = () => {
               <button
                 onClick={handleResend}
                 disabled={sending}
-                className="w-full h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <Mail className="w-4 h-4" />
                 {sending ? "Sending..." : "Resend Verification Email"}
@@ -106,14 +106,14 @@ const VerifyEmailRequired = () => {
               <button
                 onClick={handleCheckVerification}
                 disabled={sending}
-                className="w-full h-11 px-6 rounded-full border border-border-light bg-white/80 text-primary-dark text-sm font-medium hover:border-primary hover:text-primary transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60"
+                className="w-full h-11 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:border-primary hover:text-primary transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 <RefreshCw className="w-4 h-4" />
                 I've Verified - Login
               </button>
               <button
                 onClick={handleLogout}
-                className="w-full h-11 px-6 rounded-full text-text-secondary text-sm font-medium hover:text-red-600 transition-colors inline-flex items-center justify-center gap-2"
+                className="w-full h-11 px-6 rounded-full text-ink-2 text-sm font-medium hover:text-red-600 transition-colors inline-flex items-center justify-center gap-2"
               >
                 <LogOut className="w-4 h-4" />
                 Sign Out
@@ -121,7 +121,7 @@ const VerifyEmailRequired = () => {
             </div>
           </div>
           <div className="mt-8 text-center">
-            <p className="text-text-secondary text-xs">
+            <p className="text-ink-2 text-xs">
               Didn't receive the email? Check your spam folder or{" "}
               <button
                 onClick={handleResend}

@@ -265,7 +265,7 @@ export default function AgentViewings() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-[20px] p-6"
+            className="w-full max-w-sm rounded-[24px] p-6"
             style={{ background: C.card }}
           >
             <h3 className="font-heading font-bold" style={{ color: C.ink, fontSize: 18 }}>

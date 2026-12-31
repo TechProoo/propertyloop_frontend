@@ -3,15 +3,17 @@ import { ArrowUpRight } from "lucide-react";
 import appStoreBadge from "../../assets/appstore.png";
 import playStoreBadge from "../../assets/playstore.png";
 import preview from "../../assets/app_ss1.jpg";
+import { StageLight } from "../ui/stage";
 import { APP_STORE_URL, PLAY_STORE_URL } from "../../lib/appLinks";
 
 export default function AppDownload() {
   return (
-    <section className="app" aria-labelledby="app-title">
+    <section className="app stage" aria-labelledby="app-title">
+      <StageLight />
       <div className="wrap app-in">
         <div className="app-words">
           <h2 id="app-title" className="display" data-lines>
-            Take the search with you
+            Take the search <em>with you</em>
           </h2>
           <p className="lede">
             Save homes, book viewings and answer agents from the PropertyLoop app.

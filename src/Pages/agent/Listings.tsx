@@ -193,7 +193,7 @@ export default function AgentListings() {
                           e.stopPropagation();
                           manage(l.id);
                         }}
-                        className="px-3.5 py-1.5 rounded-full text-[12.5px] font-bold whitespace-nowrap hover:bg-[#ece6df] transition-colors"
+                        className="px-3.5 py-1.5 rounded-full text-[12.5px] font-bold whitespace-nowrap hover:bg-line transition-colors"
                         style={{ background: C.card, border: `1px solid ${C.line}`, color: C.ink }}
                       >
                         Manage

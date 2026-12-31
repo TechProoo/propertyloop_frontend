@@ -11,6 +11,7 @@ import {
   Upload,
   Camera,
 } from "lucide-react";
+import { StageLight } from "../ui/stage";
 
 /** The vendor sign-up's second step. Buyers and agents have none. */
 interface Props {
@@ -86,29 +87,25 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
   };
 
   const wrapperClass = (field: string) =>
-    `relative flex items-center backdrop-blur-sm border rounded-2xl transition-all ${
+    `relative flex items-center border rounded-full transition-all ${
       errors[field]
         ? "bg-red-50/50 border-red-300"
-        : "bg-white/50 border-border-light focus-within:border-primary focus-within:bg-white/70 focus-within:shadow-[0_4px_20px_rgba(31,111,67,0.08)]"
+        : "bg-tile border-transparent focus-within:border-primary focus-within:bg-white"
     }`;
 
   const inputClass =
-    "w-full bg-transparent text-sm text-primary-dark placeholder-text-subtle outline-none py-3 pl-10 pr-4";
+    "w-full bg-transparent text-[15px] text-ink placeholder-ink-3 outline-none py-3.5 pl-11 pr-4";
 
   return (
     <div className="max-w-md mx-auto pt-8 lg:pt-12">
       {/* Header */}
-      <div className="text-center mb-8">
-        <h1 className="font-heading text-[1.8rem] sm:text-[2.2rem] font-bold text-primary-dark leading-tight">
-          Tell us about your business
-        </h1>
-        <p className="text-text-secondary font-body text-sm mt-2">
-          You'll open your store and add products right after this.
-        </p>
-      </div>
-
-      {/* Form Card */}
-      <div className="backdrop-blur-md bg-white/60 rounded-[28px] border border-border-light shadow-[0_8px_32px_rgba(0,0,0,0.06)] p-6 sm:p-8">
+      <div className="overflow-hidden rounded-[32px] bg-white shadow-[0_24px_70px_rgba(11,29,19,0.14)]">
+<div className="stage rounded-b-[28px]! px-6 pb-8 pt-9 sm:px-8">
+<StageLight />
+<h1 className="font-display text-[2.25rem] leading-[1.1] text-white sm:text-[2.5rem]">Tell us about <em className="text-lime">your business</em></h1>
+<p className="mt-2.5 text-[15px] leading-relaxed text-white/75">You'll open your store and add products right after this.</p>
+</div>
+<div className="p-6 sm:p-8">
         {/* Profile Photo Upload */}
         <div className="flex flex-col items-center mb-6">
           <div className="relative">
@@ -121,10 +118,10 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
             />
             <div
               onClick={() => fileInputRef.current?.click()}
-              className={`w-20 h-20 rounded-full bg-bg-accent border-2 border-dashed flex items-center justify-center cursor-pointer overflow-hidden transition-colors ${
+              className={`w-20 h-20 rounded-full bg-primary-soft border-2 border-dashed flex items-center justify-center cursor-pointer overflow-hidden transition-colors ${
                 photoError
                   ? "border-red-400 bg-red-50/40"
-                  : "border-border"
+                  : "border-line"
               }`}
             >
               {data.profilePhoto ? (
@@ -134,17 +131,17 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <Camera className="w-6 h-6 text-text-subtle" />
+                <Camera className="w-6 h-6 text-ink-3" />
               )}
             </div>
             <button
               onClick={() => fileInputRef.current?.click()}
-              className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-glow/40 hover:bg-primary-dark transition-colors"
+              className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-glow/40 hover:bg-primary-press transition-colors"
             >
               <Upload className="w-3.5 h-3.5" />
             </button>
           </div>
-          <p className="text-[11px] text-text-subtle mt-2">
+          <p className="text-[11px] text-ink-3 mt-2">
             Profile picture (optional)
           </p>
         </div>
@@ -159,11 +156,11 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
           <div className="flex flex-col gap-4">
             {/* What they sell */}
             <div>
-              <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+              <label className="text-sm font-semibold text-ink mb-1.5 block">
                 What do you sell?
               </label>
               <div className={wrapperClass("serviceCategory")}>
-                <Store className="absolute left-3.5 w-4 h-4 text-text-subtle" />
+                <Store className="absolute left-4 w-4 h-4 text-ink-3" />
                 <select
                   aria-label="What do you sell?"
                   value={
@@ -188,7 +185,7 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
                     if (errors.serviceCategory)
                       setErrors((p) => ({ ...p, serviceCategory: "" }));
                   }}
-                  className="w-full bg-transparent text-sm text-primary-dark outline-none py-3 pl-10 pr-4 appearance-none"
+                  className="w-full bg-transparent text-sm text-ink outline-none py-3.5 pl-11 pr-4 appearance-none"
                 >
                   <option value="" disabled>
                     Choose a category
@@ -213,7 +210,7 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
                   }}
                   placeholder="Type what you sell (e.g. Curtains, Art, Mattresses)"
                   maxLength={60}
-                  className="w-full mt-2 h-11 px-4 rounded-xl bg-white/60 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                  className="w-full mt-2 h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                 />
               )}
               {errors.serviceCategory && (
@@ -225,11 +222,11 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
 
             {/* Time in business */}
             <div>
-              <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+              <label className="text-sm font-semibold text-ink mb-1.5 block">
                 How long have you been selling?
               </label>
               <div className={wrapperClass("yearsExperience")}>
-                <Clock className="absolute left-3.5 w-4 h-4 text-text-subtle" />
+                <Clock className="absolute left-4 w-4 h-4 text-ink-3" />
                 <input
                   type="text"
                   aria-label="How long have you been selling?"
@@ -252,11 +249,11 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
 
             {/* Delivery area */}
             <div>
-              <label className="text-xs font-heading font-semibold text-primary-dark mb-1.5 block">
+              <label className="text-sm font-semibold text-ink mb-1.5 block">
                 Where do you deliver?
               </label>
               <div className={wrapperClass("serviceArea")}>
-                <MapPin className="absolute left-3.5 w-4 h-4 text-text-subtle" />
+                <MapPin className="absolute left-4 w-4 h-4 text-ink-3" />
                 <input
                   type="text"
                   aria-label="Where do you deliver?"
@@ -286,7 +283,7 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
             onClick={onBack}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
-            className="flex items-center gap-1.5 text-sm font-medium text-text-secondary hover:text-primary transition-colors"
+            className="flex items-center gap-1.5 text-sm font-medium text-ink-2 hover:text-primary transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Back
@@ -297,7 +294,7 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
             disabled={isLoading}
             whileHover={{ scale: isLoading ? 1 : 1.03 }}
             whileTap={{ scale: isLoading ? 1 : 0.98 }}
-            className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-primary-dark transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-8 py-2.5 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-primary-press transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <>
@@ -315,7 +312,7 @@ const ProfileSetup = ({ data, updateData, onBack, onContinue, error, isLoading }
         {error && (
           <p className="text-red-500 text-sm text-center mt-3">{error}</p>
         )}
-      </div>
+      </div></div>
     </div>
   );
 };

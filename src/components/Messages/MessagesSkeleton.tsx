@@ -25,18 +25,18 @@ const MessagesSkeleton = ({ count = 6 }: { count?: number }) => {
               className={`max-w-[75%] px-4 py-3 rounded-2xl animate-pulse ${
                 isYou
                   ? "bg-primary/30 rounded-br-md"
-                  : "bg-border-light/70 rounded-bl-md"
+                  : "bg-line rounded-bl-md"
               }`}
               style={{ width }}
             >
               <div
                 className={`h-2 rounded-full ${
-                  isYou ? "bg-primary/40" : "bg-border-light"
+                  isYou ? "bg-primary/40" : "bg-line"
                 }`}
               />
               <div
                 className={`h-2 rounded-full mt-2 w-3/4 ${
-                  isYou ? "bg-primary/40" : "bg-border-light"
+                  isYou ? "bg-primary/40" : "bg-line"
                 }`}
               />
             </div>
@@ -55,15 +55,15 @@ export const ConversationsSkeleton = ({ count = 6 }: { count?: number }) => (
     {Array.from({ length: count }).map((_, i) => (
       <div
         key={i}
-        className="flex items-start gap-3 px-4 py-3.5 border-b border-border-light/40 animate-pulse"
+        className="flex items-start gap-3 px-4 py-3.5 border-b border-line animate-pulse"
       >
-        <div className="w-11 h-11 rounded-full bg-border-light/60 shrink-0" />
+        <div className="w-11 h-11 rounded-full bg-line shrink-0" />
         <div className="flex-1 min-w-0 space-y-2 pt-1">
           <div className="flex items-center justify-between gap-2">
-            <div className="h-3 bg-border-light/60 rounded-full w-1/2" />
-            <div className="h-2 bg-border-light/60 rounded-full w-8" />
+            <div className="h-3 bg-line rounded-full w-1/2" />
+            <div className="h-2 bg-line rounded-full w-8" />
           </div>
-          <div className="h-2.5 bg-border-light/60 rounded-full w-3/4" />
+          <div className="h-2.5 bg-line rounded-full w-3/4" />
         </div>
       </div>
     ))}

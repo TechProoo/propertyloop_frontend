@@ -82,7 +82,7 @@ const FeaturedHomes = () => {
   }, [loading, homes]);
 
   return (
-    <section ref={sectionRef} className="bg-[#f5f0eb]">
+    <section ref={sectionRef} className="bg-tile">
       <div className="mx-auto max-w-360 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -90,17 +90,17 @@ const FeaturedHomes = () => {
               <Sparkles className="h-3 w-3" />
               Featured properties
             </span>
-            <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-primary-dark sm:text-[34px]">
+            <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-ink sm:text-[34px]">
               Hand-picked &amp; verified
             </h2>
-            <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-text-secondary">
+            <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-ink-2">
               Properties selected by our team with full logbook history and
               transparent pricing.
             </p>
           </div>
           <Link
             to="/featured"
-            className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-primary-dark transition-colors hover:bg-primary hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/25 px-5 py-2.5 text-[13px] font-bold text-ink transition-colors hover:bg-primary hover:text-white"
           >
             View all
             <ArrowRight className="h-3.5 w-3.5" />
@@ -113,8 +113,8 @@ const FeaturedHomes = () => {
           </div>
         ) : error ? (
           <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
-            <WifiOff className="h-6 w-6 text-text-subtle" />
-            <p className="text-sm text-text-secondary">
+            <WifiOff className="h-6 w-6 text-ink-3" />
+            <p className="text-sm text-ink-2">
               These properties could not be loaded.
             </p>
             <button
@@ -127,11 +127,11 @@ const FeaturedHomes = () => {
           </div>
         ) : homes.length === 0 ? (
           <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
-            <Bed className="h-6 w-6 text-text-subtle" />
-            <p className="text-sm font-semibold text-primary-dark">
+            <Bed className="h-6 w-6 text-ink-3" />
+            <p className="text-sm font-semibold text-ink">
               Featured homes coming soon
             </p>
-            <p className="max-w-sm text-[13px] text-text-secondary">
+            <p className="max-w-sm text-[13px] text-ink-2">
               Our agents are curating the best properties for you.
             </p>
           </div>

@@ -14,7 +14,7 @@ export default function StoreLogo({ logo, name }: { logo: string; name: string }
   ) : (
     <span
       aria-hidden="true"
-      className="h-full w-full flex items-center justify-center bg-primary-dark text-white font-heading font-bold"
+      className="h-full w-full flex items-center justify-center bg-stage text-white font-heading font-bold"
     >
       {initials(name)}
     </span>

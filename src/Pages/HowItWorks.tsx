@@ -7,13 +7,14 @@ import {
   CheckCircle,
   BookOpen,
   ArrowRight,
-  ArrowLeft,
+  
   Lock,
   Handshake,
 } from "lucide-react";
 import Navbar from "../components/Home/Navbar";
 import Footer from "@/components/Home/Footer";
 import { ARTISAN_CORNER } from "../config/features";
+import { Stage } from "../components/ui/stage";
 
 /** Buying and renting homes: what the page explains today. */
 const homes = {
@@ -22,7 +23,6 @@ const homes = {
   accent: "make it yours",
   intro:
     "Buy, rent or book a home by the night. You talk to the agent directly, and everything from the first message to the offer stays in one place.",
-  badges: ["Verified agents", "Message directly", "A logbook for every home"],
   flowNote: "From search to moving in",
   flow: [
     {
@@ -131,7 +131,6 @@ const artisans = {
   accent: "Verified",
   intro:
     "Every vendor on PropertyLoop is identity-verified before their profile goes live. Browse ratings, message directly, and book with confidence.",
-  badges: ["KYC-verified vendors", "Public ratings & reviews", "Auto-logged history"],
   flowNote: "A trusted network, end to end",
   flow: [
     {
@@ -234,66 +233,25 @@ const artisans = {
 };
 
 const page = ARTISAN_CORNER ? artisans : homes;
-const badgeIcons = [UserCheck, Shield, BookOpen];
 const HowItWorks = () => {
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
+<Stage title={`${page.title} *${page.accent}*`} body={page.intro} />
 
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-16 ">
+      <main className="w-full gutter pt-8 lg:pt-12 pb-16 ">
         <div className="max-w-7xl mx-auto">
-          {/* Back link */}
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-text-secondary text-sm hover:text-primary transition-colors mb-12"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to home
-          </Link>
+                    
 
-          {/* ─── Hero ─── */}
-          <div className="relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-8 sm:p-12 lg:p-16 mb-20">
-            {/* Decorative circles */}
-            <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-primary/5" />
-            <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-primary/5" />
-
-            <div className="relative z-10 max-w-2xl">
-              <p className="text-primary text-sm font-medium tracking-wide uppercase mb-3">
-                {page.label}
-              </p>
-              <h1 className="font-heading text-[2rem] sm:text-[2.5rem] lg:text-[3.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
-                {page.title}{" "}
-                <span className="text-primary">{page.accent}</span>
-              </h1>
-              <p className="text-text-secondary text-base leading-relaxed mt-5 max-w-xl">
-                {page.intro}
-              </p>
-              <div className="flex flex-wrap gap-3 mt-8">
-                {page.badges.map((text, i) => {
-                  const Icon = badgeIcons[i];
-                  return (
-                  <div
-                    key={i}
-                    className="flex items-center gap-2 text-sm text-text-secondary bg-white/50 backdrop-blur-sm border border-white/40 rounded-full px-4 py-2"
-                  >
-                    <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center">
-                      <Icon className="w-4 h-4 text-primary" />
-                    </div>
-                    {text}
-                  </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
+                    
 
           {/* ─── Trust Flow ─── */}
           <div className="mb-20">
-            <div className="text-center mb-10 bg-white/50 backdrop-blur-sm border border-white/40 rounded-[20px] py-6 px-8 mx-auto max-w-md shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="font-heading font-bold text-primary-dark text-2xl sm:text-3xl">
+            <div className="text-center mb-10 bg-tile rounded-[24px] py-6 px-8 mx-auto max-w-md">
+              <h2 className="font-display text-ink text-2xl sm:text-3xl">
                 {ARTISAN_CORNER ? "How It Works" : "In short"}
               </h2>
-              <p className="text-text-secondary text-sm mt-2">
+              <p className="text-ink-2 text-sm mt-2">
                 {page.flowNote}
               </p>
             </div>
@@ -302,7 +260,7 @@ const HowItWorks = () => {
               {page.flow.map((item, i) => (
                 <div
                   key={i}
-                  className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
+                  className="group relative overflow-hidden bg-tile rounded-[24px] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
                 >
                   {/* Step number - clipped circle top-right */}
                   <div className="w-16 h-16 bg-primary/10 rounded-full absolute -right-3 -top-3">
@@ -315,14 +273,14 @@ const HowItWorks = () => {
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-4">
                       {item.icon}
                     </div>
-                    <h3 className="font-heading font-bold text-primary-dark text-lg mb-1">
+                    <h3 className="font-heading font-bold text-ink text-lg mb-1">
                       {item.label}
                     </h3>
-                    <p className="text-text-secondary text-sm">{item.sub}</p>
+                    <p className="text-ink-2 text-sm">{item.sub}</p>
                   </div>
 
                   {i < 3 && (
-                    <ArrowRight className="hidden lg:block absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-5 h-5 text-border z-20" />
+                    <ArrowRight className="hidden lg:block absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-5 h-5 text-line z-20" />
                   )}
                 </div>
               ))}
@@ -331,11 +289,11 @@ const HowItWorks = () => {
 
           {/* ─── Step-by-Step Cards ─── */}
           <div className="mb-20">
-            <div className="text-center mb-10 bg-white/50 backdrop-blur-sm border border-white/40 rounded-[20px] py-6 px-8 mx-auto max-w-md shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="font-heading font-bold text-primary-dark text-2xl sm:text-3xl">
+            <div className="text-center mb-10 bg-tile rounded-[24px] py-6 px-8 mx-auto max-w-md">
+              <h2 className="font-display text-ink text-2xl sm:text-3xl">
                 Step by Step
               </h2>
-              <p className="text-text-secondary text-sm mt-2">
+              <p className="text-ink-2 text-sm mt-2">
                 {page.stepsNote}
               </p>
             </div>
@@ -344,7 +302,7 @@ const HowItWorks = () => {
               {page.steps.map((step, i) => (
                 <div
                   key={i}
-                  className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300"
+                  className="group relative overflow-hidden bg-tile rounded-[24px] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300"
                 >
                   {/* Image */}
                   <div className="h-44 overflow-hidden rounded-t-[20px]">
@@ -354,22 +312,22 @@ const HowItWorks = () => {
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     {/* Step badge */}
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-primary-dark text-xs font-medium">
+                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-ink text-xs font-medium">
                       Step {i + 1}
                     </span>
                   </div>
 
                   {/* Glass content panel */}
-                  <div className="mx-3 mb-3 -mt-6 relative z-10 bg-white/70 backdrop-blur-md border border-white/40 rounded-2xl px-5 pt-4 pb-5 shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
+                  <div className="relative z-10 px-5 pb-5 pt-4">
                     <div className="flex items-center gap-3 mb-2">
                       <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
                         {step.icon}
                       </div>
-                      <h3 className="font-heading font-bold text-primary-dark text-[15px] leading-snug">
+                      <h3 className="font-heading font-bold text-ink text-[15px] leading-snug">
                         {step.title}
                       </h3>
                     </div>
-                    <p className="text-text-secondary text-[13px] leading-relaxed">
+                    <p className="text-ink-2 text-[13px] leading-relaxed">
                       {step.description}
                     </p>
                   </div>
@@ -380,11 +338,11 @@ const HowItWorks = () => {
 
           {/* ─── FAQs ─── */}
           <div className="mb-20">
-            <div className="text-center mb-10 bg-white/50 backdrop-blur-sm border border-white/40 rounded-[20px] py-6 px-8 mx-auto max-w-md shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-              <h2 className="font-heading font-bold text-primary-dark text-2xl sm:text-3xl">
+            <div className="text-center mb-10 bg-tile rounded-[24px] py-6 px-8 mx-auto max-w-md">
+              <h2 className="font-display text-ink text-2xl sm:text-3xl">
                 Common Questions
               </h2>
-              <p className="text-text-secondary text-sm mt-2">
+              <p className="text-ink-2 text-sm mt-2">
                 {page.faqNote}
               </p>
             </div>
@@ -393,7 +351,7 @@ const HowItWorks = () => {
               {page.faqs.map((faq, i) => (
                 <div
                   key={i}
-                  className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
+                  className="group relative overflow-hidden bg-tile rounded-[24px] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
                 >
                   {/* Q number - clipped circle top-right */}
                   <div className="w-16 h-16 bg-primary/10 rounded-full absolute -right-3 -top-3">
@@ -402,10 +360,10 @@ const HowItWorks = () => {
                     </span>
                   </div>
 
-                  <h3 className="font-heading font-bold text-primary-dark text-[15px] pr-8 mb-3">
+                  <h3 className="font-heading font-bold text-ink text-[15px] pr-8 mb-3">
                     {faq.q}
                   </h3>
-                  <p className="text-text-secondary text-sm leading-relaxed">
+                  <p className="text-ink-2 text-sm leading-relaxed">
                     {faq.a}
                   </p>
                 </div>
@@ -414,7 +372,7 @@ const HowItWorks = () => {
           </div>
 
           {/* ─── Bottom CTA ─── */}
-          <div className="relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-8 sm:p-12">
+          <div className="relative overflow-hidden bg-tile rounded-[24px] p-8 sm:p-12">
             <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-primary/5" />
             <div className="absolute -bottom-12 -left-12 w-36 h-36 rounded-full bg-primary/5" />
 
@@ -423,16 +381,16 @@ const HowItWorks = () => {
                 <Shield className="w-8 h-8 text-primary" />
               </div>
               <div className="flex-1 text-center sm:text-left">
-                <h3 className="font-heading font-bold text-primary-dark text-xl sm:text-2xl">
+                <h3 className="font-heading font-bold text-ink text-xl sm:text-2xl">
                   {page.cta.title}
                 </h3>
-                <p className="text-text-secondary text-sm mt-2 max-w-lg">
+                <p className="text-ink-2 text-sm mt-2 max-w-lg">
                   {page.cta.text}
                 </p>
               </div>
               <Link
                 to={page.cta.href}
-                className="shrink-0 h-12 px-8 rounded-full bg-primary text-white font-medium hover:bg-primary-dark transition-colors duration-300 inline-flex items-center gap-2"
+                className="shrink-0 h-12 px-8 rounded-full bg-primary text-white font-medium hover:bg-stage transition-colors duration-300 inline-flex items-center gap-2"
               >
                 {page.cta.button}
                 <ArrowRight className="w-4 h-4" />

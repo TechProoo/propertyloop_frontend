@@ -568,7 +568,7 @@ const Dashboard = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb] flex">
+    <div className="min-h-screen bg-white flex">
       {/* ─── Desktop Sidebar ─── */}
       <motion.aside
         initial={false}
@@ -771,15 +771,15 @@ const Dashboard = () => {
           <div className="flex items-center gap-4">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden w-9 h-9 rounded-xl bg-white/60 backdrop-blur-sm border border-white/40 flex items-center justify-center text-primary-dark hover:bg-primary hover:text-white transition-all shadow-sm"
+              className="lg:hidden w-9 h-9 rounded-xl bg-white border border-line flex items-center justify-center text-ink hover:bg-primary hover:text-white transition-all shadow-sm"
             >
               <Menu className="w-4 h-4" />
             </button>
             <div>
-              <h1 className="font-heading font-bold text-primary-dark text-lg inline-block px-2 py-0.5 rounded-md bg-primary/10">
+              <h1 className="font-heading font-bold text-ink text-lg inline-block px-2 py-0.5 rounded-md bg-primary/10">
                 {navItems.find((n) => n.id === activeNav)?.label || "Overview"}
               </h1>
-              <p className="text-text-subtle text-xs">
+              <p className="text-ink-3 text-xs">
                 Welcome back, {displayName.split(" ")[0]}
               </p>
             </div>
@@ -787,7 +787,7 @@ const Dashboard = () => {
           <div className="flex items-center gap-3">
             <Link
               to="/buy"
-              className="h-9 px-4 rounded-xl bg-primary text-white flex items-center justify-center text-sm font-medium hover:bg-primary-dark transition-all shadow-sm"
+              className="h-9 px-4 rounded-xl bg-primary text-white flex items-center justify-center text-sm font-medium hover:bg-stage transition-all shadow-sm"
             >
               Explore
             </Link>
@@ -800,7 +800,7 @@ const Dashboard = () => {
             <div className="flex items-center justify-center py-32">
               <div className="flex flex-col items-center gap-4">
                 <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
-                <p className="text-text-secondary text-sm">
+                <p className="text-ink-2 text-sm">
                   Loading dashboard...
                 </p>
               </div>
@@ -822,17 +822,17 @@ const Dashboard = () => {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.05, duration: 0.3, ease }}
-                        className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
+                        className="bg-tile rounded-[24px] p-5 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300"
                       >
                         <div
                           className={`w-10 h-10 rounded-2xl ${s.bg} flex items-center justify-center ${s.color} mb-3`}
                         >
                           {s.icon}
                         </div>
-                        <p className="font-heading font-bold text-primary-dark text-xl">
+                        <p className="font-heading font-bold text-ink text-xl">
                           {s.value}
                         </p>
-                        <p className="text-text-secondary text-xs mt-0.5">
+                        <p className="text-ink-2 text-xs mt-0.5">
                           {s.label}
                         </p>
                       </motion.div>
@@ -848,16 +848,16 @@ const Dashboard = () => {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.35, ease }}
-                      className="mb-8 flex items-center gap-5 bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300 group"
+                      className="mb-8 flex items-center gap-5 bg-tile rounded-[24px] p-5 hover:shadow-[0_8px_32px_rgba(0,0,0,0.1)] hover:-translate-y-0.5 transition-all duration-300 group"
                     >
                       <div className="w-12 h-12 shrink-0 rounded-full bg-[#25D366]/10 flex items-center justify-center text-[#25D366]">
                         <MessageSquare className="w-6 h-6" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="font-heading font-bold text-primary-dark text-sm">
+                        <p className="font-heading font-bold text-ink text-sm">
                           Have a property to list?
                         </p>
-                        <p className="text-text-secondary text-xs mt-0.5">
+                        <p className="text-ink-2 text-xs mt-0.5">
                           Tap to chat with us on WhatsApp - we'll walk you through getting it listed.
                         </p>
                       </div>
@@ -874,9 +874,9 @@ const Dashboard = () => {
                     {/* Left */}
                     <div className="flex-1 flex flex-col gap-6">
                       {/* Bookmarked Properties */}
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
-                        <div className="px-6 py-5 border-b border-border-light flex items-center justify-between">
-                          <h2 className="font-heading font-bold text-primary-dark text-base">
+                      <div className="bg-tile rounded-[24px] overflow-hidden">
+                        <div className="px-6 py-5 border-b border-line flex items-center justify-between">
+                          <h2 className="font-heading font-bold text-ink text-base">
                             Bookmarked Properties ({savedProperties.length})
                           </h2>
                           <Link
@@ -892,7 +892,7 @@ const Dashboard = () => {
                               <Link
                                 key={listing.id}
                                 to={`/property/${listing.id}`}
-                                className="group flex gap-4 bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                                className="group flex gap-4 bg-tile rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
                               >
                                 <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0 relative">
                                   <img
@@ -905,13 +905,13 @@ const Dashboard = () => {
                                   </span>
                                 </div>
                                 <div className="flex-1 min-w-0 py-0.5">
-                                  <p className="font-heading font-bold text-primary-dark text-sm">
+                                  <p className="font-heading font-bold text-ink text-sm">
                                     {listing.priceLabel}
                                   </p>
-                                  <p className="text-primary-dark text-xs leading-snug mt-0.5 truncate">
+                                  <p className="text-ink text-xs leading-snug mt-0.5 truncate">
                                     {listing.title}
                                   </p>
-                                  <p className="text-text-secondary text-xs mt-0.5 flex items-center gap-1">
+                                  <p className="text-ink-2 text-xs mt-0.5 flex items-center gap-1">
                                     <MapPin className="w-3 h-3" />{" "}
                                     {listing.location}
                                   </p>
@@ -920,8 +920,8 @@ const Dashboard = () => {
                             ))
                           ) : (
                             <div className="text-center py-6">
-                              <Heart className="w-8 h-8 text-text-subtle mx-auto mb-2" />
-                              <p className="text-text-secondary text-xs">
+                              <Heart className="w-8 h-8 text-ink-3 mx-auto mb-2" />
+                              <p className="text-ink-2 text-xs">
                                 No bookmarked properties yet
                               </p>
                               <Link
@@ -937,9 +937,9 @@ const Dashboard = () => {
                       </div>
 
                       {/* Saved Products */}
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
-                        <div className="px-6 py-5 border-b border-border-light flex items-center justify-between">
-                          <h2 className="font-heading font-bold text-primary-dark text-base">
+                      <div className="bg-tile rounded-[24px] overflow-hidden">
+                        <div className="px-6 py-5 border-b border-line flex items-center justify-between">
+                          <h2 className="font-heading font-bold text-ink text-base">
                             Bookmarked Materials ({savedProducts.length})
                           </h2>
                           <Link
@@ -955,7 +955,7 @@ const Dashboard = () => {
                               <Link
                                 key={product!.id}
                                 to={`/product/${product!.id}`}
-                                className="group flex gap-4 bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                                className="group flex gap-4 bg-tile rounded-2xl p-3 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
                               >
                                 <div className="w-16 h-16 rounded-xl overflow-hidden shrink-0">
                                   <img
@@ -965,13 +965,13 @@ const Dashboard = () => {
                                   />
                                 </div>
                                 <div className="flex-1 min-w-0 py-0.5">
-                                  <p className="font-heading font-bold text-primary-dark text-sm">
+                                  <p className="font-heading font-bold text-ink text-sm">
                                     {product!.priceLabel}/{product!.unit}
                                   </p>
-                                  <p className="text-primary-dark text-xs leading-snug mt-0.5 truncate">
+                                  <p className="text-ink text-xs leading-snug mt-0.5 truncate">
                                     {product!.name}
                                   </p>
-                                  <p className="text-text-secondary text-xs mt-0.5">
+                                  <p className="text-ink-2 text-xs mt-0.5">
                                     {product!.supplier}
                                   </p>
                                 </div>
@@ -979,8 +979,8 @@ const Dashboard = () => {
                             ))
                           ) : (
                             <div className="text-center py-6">
-                              <Package className="w-8 h-8 text-text-subtle mx-auto mb-2" />
-                              <p className="text-text-secondary text-xs">
+                              <Package className="w-8 h-8 text-ink-3 mx-auto mb-2" />
+                              <p className="text-ink-2 text-xs">
                                 No bookmarked materials yet
                               </p>
                               <Link
@@ -997,9 +997,9 @@ const Dashboard = () => {
 
                       {/* Booked Services */}
                       {ARTISAN_CORNER && (
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
-                        <div className="px-6 py-5 border-b border-border-light flex items-center justify-between">
-                          <h2 className="font-heading font-bold text-primary-dark text-base">
+                      <div className="bg-tile rounded-[24px] overflow-hidden">
+                        <div className="px-6 py-5 border-b border-line flex items-center justify-between">
+                          <h2 className="font-heading font-bold text-ink text-base">
                             Booked Services ({jobs.length})
                           </h2>
                           {/* Artisan Corner is hidden — see src/config/features.ts */}
@@ -1040,21 +1040,21 @@ const Dashboard = () => {
                                 : released
                                   ? { label: "Released · paid", cls: "bg-primary/10 text-primary" }
                                   : awaitingConfirm
-                                    ? { label: "Done · confirm to release", cls: "bg-[#FFF8ED] text-[#F5A623]" }
+                                    ? { label: "Done · confirm to release", cls: "bg-[#FFF8ED] text-accent" }
                                     : needsPayment
-                                      ? { label: "Accepted · pay to start", cls: "bg-[#FFF8ED] text-[#F5A623]" }
+                                      ? { label: "Accepted · pay to start", cls: "bg-[#FFF8ED] text-accent" }
                                       : job.status === "IN_PROGRESS"
                                         ? { label: "In progress", cls: "bg-blue-50 text-blue-600" }
                                         : job.status === "ACCEPTED"
                                           ? { label: "In escrow · starting soon", cls: "bg-blue-50 text-blue-600" }
                                           : job.status === "COMPLETED"
                                             ? { label: "Completed", cls: "bg-primary/10 text-primary" }
-                                            : { label: "Awaiting vendor", cls: "bg-[#FFF8ED] text-[#F5A623]" };
+                                            : { label: "Awaiting vendor", cls: "bg-[#FFF8ED] text-accent" };
 
                               return (
                                 <div
                                   key={job.id}
-                                  className="bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl p-3"
+                                  className="bg-white border border-line rounded-2xl p-3"
                                 >
                                   <div className="flex gap-4">
                                     <img
@@ -1065,7 +1065,7 @@ const Dashboard = () => {
                                     />
                                     <div className="flex-1 min-w-0">
                                       <div className="flex items-center justify-between">
-                                        <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                                        <p className="font-heading font-bold text-ink text-sm truncate">
                                           {vendorName}
                                         </p>
                                         <span
@@ -1074,11 +1074,11 @@ const Dashboard = () => {
                                           {badge.label}
                                         </span>
                                       </div>
-                                      <p className="text-text-secondary text-xs mt-0.5">
+                                      <p className="text-ink-2 text-xs mt-0.5">
                                         {job.category} · ₦{price.toLocaleString()}
                                       </p>
                                       {scheduledDate && (
-                                        <p className="text-text-subtle text-[11px] mt-0.5">
+                                        <p className="text-ink-3 text-[11px] mt-0.5">
                                           {scheduledDate.toLocaleDateString(
                                             "en-NG",
                                             {
@@ -1090,7 +1090,7 @@ const Dashboard = () => {
                                         </p>
                                       )}
                                       {job.description && (
-                                        <p className="text-text-subtle text-[11px] mt-1 line-clamp-1">
+                                        <p className="text-ink-3 text-[11px] mt-1 line-clamp-1">
                                           {job.description}
                                         </p>
                                       )}
@@ -1103,7 +1103,7 @@ const Dashboard = () => {
                                       <button
                                         onClick={() => handlePayEscrow(job)}
                                         disabled={payingJobId === job.id}
-                                        className="w-full h-9 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
+                                        className="w-full h-9 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
                                       >
                                         {payingJobId === job.id ? (
                                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1112,7 +1112,7 @@ const Dashboard = () => {
                                         )}
                                         Pay ₦{price.toLocaleString()} into escrow
                                       </button>
-                                      <p className="text-text-subtle text-[10.5px] text-center mt-1.5">
+                                      <p className="text-ink-3 text-[10.5px] text-center mt-1.5">
                                         Held safely until you confirm the job is
                                         done · Paystack
                                       </p>
@@ -1130,7 +1130,7 @@ const Dashboard = () => {
                                             }
                                             rows={3}
                                             placeholder="Describe what went wrong…"
-                                            className="w-full px-3 py-2 rounded-xl bg-white/80 border border-border-light text-xs text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors resize-none"
+                                            className="w-full px-3 py-2 rounded-xl bg-white border border-line text-xs text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors resize-none"
                                           />
                                           <div className="flex gap-2 mt-2">
                                             <button
@@ -1138,7 +1138,7 @@ const Dashboard = () => {
                                                 setDisputeJobId(null);
                                                 setDisputeReason("");
                                               }}
-                                              className="flex-1 h-8 rounded-full bg-white border border-border-light text-text-secondary text-xs font-medium hover:bg-gray-50 transition-colors"
+                                              className="flex-1 h-8 rounded-full bg-white border border-line text-ink-2 text-xs font-medium hover:bg-tile transition-colors"
                                             >
                                               Cancel
                                             </button>
@@ -1158,7 +1158,7 @@ const Dashboard = () => {
                                           <button
                                             onClick={() => handleConfirmJob(job)}
                                             disabled={confirmingJobId === job.id}
-                                            className="flex-1 h-9 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
+                                            className="flex-1 h-9 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
                                           >
                                             {confirmingJobId === job.id ? (
                                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -1198,8 +1198,8 @@ const Dashboard = () => {
                             })
                           ) : (
                             <div className="text-center py-6">
-                              <Wrench className="w-8 h-8 text-text-subtle mx-auto mb-2" />
-                              <p className="text-text-secondary text-xs">
+                              <Wrench className="w-8 h-8 text-ink-3 mx-auto mb-2" />
+                              <p className="text-ink-2 text-xs">
                                 No booked services yet
                               </p>
                               {/* Artisan Corner is hidden — see src/config/features.ts */}
@@ -1213,31 +1213,31 @@ const Dashboard = () => {
                     {/* Right */}
                     <div className="xl:w-90 shrink-0 flex flex-col gap-6">
                       {/* My Profile */}
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
+                      <div className="bg-tile rounded-[24px] p-6">
                         <div className="flex items-center gap-4 mb-4">
                           <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white font-heading font-bold text-lg shadow-lg shadow-glow/30">
                             {initials}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-heading font-bold text-primary-dark text-sm">
+                            <p className="font-heading font-bold text-ink text-sm">
                               {displayName}
                             </p>
-                            <p className="text-text-secondary text-xs">
+                            <p className="text-ink-2 text-xs">
                               {authUser?.email || "olumide@email.com"}
                             </p>
-                            <p className="text-text-subtle text-[11px] mt-0.5">
+                            <p className="text-ink-3 text-[11px] mt-0.5">
                               Member since January 2026
                             </p>
                           </div>
                         </div>
-                        <button className="w-full h-10 rounded-full bg-white/60 backdrop-blur-sm border border-white/40 text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 shadow-sm">
+                        <button className="w-full h-10 rounded-full bg-white border border-line text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300 shadow-sm">
                           Edit Profile
                         </button>
                       </div>
 
                       {/* Quick Actions */}
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6">
-                        <h3 className="font-heading font-bold text-primary-dark text-sm mb-4">
+                      <div className="bg-tile rounded-[24px] p-6">
+                        <h3 className="font-heading font-bold text-ink text-sm mb-4">
                           Quick Actions
                         </h3>
                         <div className="flex flex-col gap-2.5">
@@ -1262,15 +1262,15 @@ const Dashboard = () => {
                             <Link
                               key={action.label}
                               to={action.href}
-                              className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 hover:border-primary hover:bg-white/70 hover:-translate-y-0.5 transition-all duration-200 shadow-sm"
+                              className="flex items-center gap-3 w-full px-3.5 py-2.5 rounded-xl bg-white border border-line hover:border-primary hover:bg-white/70 hover:-translate-y-0.5 transition-all duration-200 shadow-sm"
                             >
                               <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
                                 {action.icon}
                               </div>
-                              <span className="flex-1 font-heading font-medium text-primary-dark text-sm">
+                              <span className="flex-1 font-heading font-medium text-ink text-sm">
                                 {action.label}
                               </span>
-                              <ArrowUpRight className="w-3.5 h-3.5 text-text-subtle" />
+                              <ArrowUpRight className="w-3.5 h-3.5 text-ink-3" />
                             </Link>
                           ))}
                         </div>
@@ -1294,9 +1294,9 @@ const Dashboard = () => {
                       (l) => l.type === "SALE",
                     );
                     return (
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
-                        <div className="px-6 py-5 border-b border-border-light flex items-center justify-between">
-                          <h2 className="font-heading font-bold text-primary-dark text-base flex items-center gap-2">
+                      <div className="bg-tile rounded-[24px] overflow-hidden">
+                        <div className="px-6 py-5 border-b border-line flex items-center justify-between">
+                          <h2 className="font-heading font-bold text-ink text-base flex items-center gap-2">
                             <Home className="w-4 h-4 text-primary" /> For Sale (
                             {saleSaved.length})
                           </h2>
@@ -1313,7 +1313,7 @@ const Dashboard = () => {
                               <Link
                                 key={listing.id}
                                 to={`/property/${listing.id}`}
-                                className="group bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl overflow-hidden hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                                className="group bg-tile rounded-2xl overflow-hidden hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
                               >
                                 <div className="h-32 overflow-hidden relative">
                                   <img
@@ -1328,17 +1328,17 @@ const Dashboard = () => {
                                   />
                                 </div>
                                 <div className="p-3">
-                                  <p className="font-heading font-bold text-primary-dark text-sm">
+                                  <p className="font-heading font-bold text-ink text-sm">
                                     {listing.priceLabel}
                                   </p>
-                                  <p className="text-primary-dark text-xs leading-snug mt-0.5 truncate">
+                                  <p className="text-ink text-xs leading-snug mt-0.5 truncate">
                                     {listing.title}
                                   </p>
-                                  <p className="text-text-secondary text-xs mt-1 flex items-center gap-1">
+                                  <p className="text-ink-2 text-xs mt-1 flex items-center gap-1">
                                     <MapPin className="w-3 h-3" />{" "}
                                     {listing.location}
                                   </p>
-                                  <div className="flex items-center gap-3 text-text-secondary text-[11px] mt-1.5">
+                                  <div className="flex items-center gap-3 text-ink-2 text-[11px] mt-1.5">
                                     <span className="flex items-center gap-1">
                                       <Bed className="w-3 h-3" /> {listing.beds}{" "}
                                       Beds
@@ -1354,8 +1354,8 @@ const Dashboard = () => {
                           </div>
                         ) : (
                           <div className="text-center py-10">
-                            <Heart className="w-8 h-8 text-text-subtle mx-auto mb-2" />
-                            <p className="text-text-secondary text-sm">
+                            <Heart className="w-8 h-8 text-ink-3 mx-auto mb-2" />
+                            <p className="text-ink-2 text-sm">
                               No saved sale properties
                             </p>
                             <Link
@@ -1377,9 +1377,9 @@ const Dashboard = () => {
                       (l) => l.type === "RENT" || l.type === "SHORTLET",
                     );
                     return (
-                      <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
-                        <div className="px-6 py-5 border-b border-border-light flex items-center justify-between">
-                          <h2 className="font-heading font-bold text-primary-dark text-base flex items-center gap-2">
+                      <div className="bg-tile rounded-[24px] overflow-hidden">
+                        <div className="px-6 py-5 border-b border-line flex items-center justify-between">
+                          <h2 className="font-heading font-bold text-ink text-base flex items-center gap-2">
                             <Home className="w-4 h-4 text-blue-500" /> For Rent
                             ({rentSaved.length})
                           </h2>
@@ -1396,7 +1396,7 @@ const Dashboard = () => {
                               <Link
                                 key={listing.id}
                                 to={`/property/${listing.id}`}
-                                className="group bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl overflow-hidden hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                                className="group bg-tile rounded-2xl overflow-hidden hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
                               >
                                 <div className="h-32 overflow-hidden relative">
                                   <img
@@ -1411,22 +1411,22 @@ const Dashboard = () => {
                                   />
                                 </div>
                                 <div className="p-3">
-                                  <p className="font-heading font-bold text-primary-dark text-sm">
+                                  <p className="font-heading font-bold text-ink text-sm">
                                     {listing.priceLabel}
                                     {listing.period && (
-                                      <span className="text-text-secondary font-normal">
+                                      <span className="text-ink-2 font-normal">
                                         /{listing.period}
                                       </span>
                                     )}
                                   </p>
-                                  <p className="text-primary-dark text-xs leading-snug mt-0.5 truncate">
+                                  <p className="text-ink text-xs leading-snug mt-0.5 truncate">
                                     {listing.title}
                                   </p>
-                                  <p className="text-text-secondary text-xs mt-1 flex items-center gap-1">
+                                  <p className="text-ink-2 text-xs mt-1 flex items-center gap-1">
                                     <MapPin className="w-3 h-3" />{" "}
                                     {listing.location}
                                   </p>
-                                  <div className="flex items-center gap-3 text-text-secondary text-[11px] mt-1.5">
+                                  <div className="flex items-center gap-3 text-ink-2 text-[11px] mt-1.5">
                                     <span className="flex items-center gap-1">
                                       <Bed className="w-3 h-3" /> {listing.beds}{" "}
                                       Beds
@@ -1442,8 +1442,8 @@ const Dashboard = () => {
                           </div>
                         ) : (
                           <div className="text-center py-10">
-                            <Heart className="w-8 h-8 text-text-subtle mx-auto mb-2" />
-                            <p className="text-text-secondary text-sm">
+                            <Heart className="w-8 h-8 text-ink-3 mx-auto mb-2" />
+                            <p className="text-ink-2 text-sm">
                               No saved rental properties
                             </p>
                             <Link
@@ -1460,10 +1460,10 @@ const Dashboard = () => {
 
                   {/* Bookmarked Vendors */}
                   {ARTISAN_CORNER && (
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
-                    <div className="px-6 py-5 border-b border-border-light flex items-center justify-between">
-                      <h2 className="font-heading font-bold text-primary-dark text-base flex items-center gap-2">
-                        <Wrench className="w-4 h-4 text-[#F5A623]" /> Vendors (
+                  <div className="bg-tile rounded-[24px] overflow-hidden">
+                    <div className="px-6 py-5 border-b border-line flex items-center justify-between">
+                      <h2 className="font-heading font-bold text-ink text-base flex items-center gap-2">
+                        <Wrench className="w-4 h-4 text-accent" /> Vendors (
                         {savedVendors.length})
                       </h2>
                       {/* Artisan Corner is hidden — see src/config/features.ts */}
@@ -1474,7 +1474,7 @@ const Dashboard = () => {
                           <Link
                             key={vendor.id}
                             to={`/book-service/${vendor.id}`}
-                            className="group bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl p-4 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                            className="group bg-tile rounded-2xl p-4 hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
                           >
                             <div className="flex items-start gap-3">
                               <img
@@ -1485,23 +1485,23 @@ const Dashboard = () => {
                               />
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-1.5">
-                                  <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                                  <p className="font-heading font-bold text-ink text-sm truncate">
                                     {vendor.name}
                                   </p>
                                   {vendor.verified && (
                                     <CheckCircle className="w-3.5 h-3.5 text-primary shrink-0" />
                                   )}
                                 </div>
-                                <p className="text-text-secondary text-xs mt-0.5">
+                                <p className="text-ink-2 text-xs mt-0.5">
                                   {vendor.category}
                                 </p>
-                                <p className="text-text-secondary text-[11px] mt-1 flex items-center gap-1 truncate">
+                                <p className="text-ink-2 text-[11px] mt-1 flex items-center gap-1 truncate">
                                   <MapPin className="w-3 h-3" />{" "}
                                   {vendor.location}
                                 </p>
-                                <div className="flex items-center gap-2 text-text-secondary text-[11px] mt-1">
+                                <div className="flex items-center gap-2 text-ink-2 text-[11px] mt-1">
                                   <span className="flex items-center gap-1">
-                                    <Star className="w-3 h-3 text-[#F5A623] fill-[#F5A623]" />
+                                    <Star className="w-3 h-3 text-accent fill-accent" />
                                     {vendor.rating}
                                   </span>
                                   <span>{vendor.jobsCount} jobs</span>
@@ -1514,7 +1514,7 @@ const Dashboard = () => {
                                 className="shrink-0"
                               />
                             </div>
-                            <p className="font-heading font-bold text-primary-dark text-sm mt-3">
+                            <p className="font-heading font-bold text-ink text-sm mt-3">
                               {vendor.priceLabel || "From ₦15,000"}
                             </p>
                           </Link>
@@ -1522,8 +1522,8 @@ const Dashboard = () => {
                       </div>
                     ) : (
                       <div className="text-center py-10">
-                        <Wrench className="w-8 h-8 text-text-subtle mx-auto mb-2" />
-                        <p className="text-text-secondary text-sm">
+                        <Wrench className="w-8 h-8 text-ink-3 mx-auto mb-2" />
+                        <p className="text-ink-2 text-sm">
                           No bookmarked vendors
                         </p>
                         {/* Artisan Corner is hidden — see src/config/features.ts */}
@@ -1533,9 +1533,9 @@ const Dashboard = () => {
                   )}
 
                   {/* Bookmarked Materials */}
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
-                    <div className="px-6 py-5 border-b border-border-light flex items-center justify-between">
-                      <h2 className="font-heading font-bold text-primary-dark text-base flex items-center gap-2">
+                  <div className="bg-tile rounded-[24px] overflow-hidden">
+                    <div className="px-6 py-5 border-b border-line flex items-center justify-between">
+                      <h2 className="font-heading font-bold text-ink text-base flex items-center gap-2">
                         <Package className="w-4 h-4 text-blue-500" />{" "}
                         Marketplace ({savedProducts.length})
                       </h2>
@@ -1552,7 +1552,7 @@ const Dashboard = () => {
                           <Link
                             key={product!.id}
                             to={`/product/${product!.id}`}
-                            className="group bg-white/50 backdrop-blur-sm border border-white/40 rounded-2xl overflow-hidden hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                            className="group bg-tile rounded-2xl overflow-hidden hover:shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
                           >
                             <div className="h-28 overflow-hidden">
                               <img
@@ -1562,17 +1562,17 @@ const Dashboard = () => {
                               />
                             </div>
                             <div className="p-3">
-                              <p className="font-heading font-bold text-primary-dark text-sm">
+                              <p className="font-heading font-bold text-ink text-sm">
                                 {product!.priceLabel}/{product!.unit}
                               </p>
-                              <p className="text-primary-dark text-xs leading-snug mt-0.5 truncate">
+                              <p className="text-ink text-xs leading-snug mt-0.5 truncate">
                                 {product!.name}
                               </p>
-                              <p className="text-text-secondary text-xs mt-0.5">
+                              <p className="text-ink-2 text-xs mt-0.5">
                                 {product!.supplier}
                               </p>
-                              <div className="flex items-center gap-1 text-text-secondary text-[11px] mt-1">
-                                <Star className="w-3 h-3 text-[#F5A623] fill-[#F5A623]" />{" "}
+                              <div className="flex items-center gap-1 text-ink-2 text-[11px] mt-1">
+                                <Star className="w-3 h-3 text-accent fill-accent" />{" "}
                                 {product!.rating} ({product!.reviewsCount}{" "}
                                 reviews)
                               </div>
@@ -1582,8 +1582,8 @@ const Dashboard = () => {
                       </div>
                     ) : (
                       <div className="text-center py-10">
-                        <Package className="w-8 h-8 text-text-subtle mx-auto mb-2" />
-                        <p className="text-text-secondary text-sm">
+                        <Package className="w-8 h-8 text-ink-3 mx-auto mb-2" />
+                        <p className="text-ink-2 text-sm">
                           No saved materials
                         </p>
                         <Link
@@ -1606,13 +1606,13 @@ const Dashboard = () => {
                   transition={{ duration: 0.4, ease }}
                   className="flex flex-col gap-6"
                 >
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-7">
+                  <div className="bg-tile rounded-[24px] p-6 sm:p-7">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
                       <div>
-                        <h2 className="font-heading font-bold text-primary-dark text-lg">
+                        <h2 className="font-heading font-bold text-ink text-lg">
                           Service Vendors
                         </h2>
-                        <p className="text-text-secondary text-xs mt-0.5">
+                        <p className="text-ink-2 text-xs mt-0.5">
                           {filteredVendors.length} vendor
                           {filteredVendors.length === 1 ? "" : "s"} found
                         </p>
@@ -1622,19 +1622,19 @@ const Dashboard = () => {
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                       <div className="md:col-span-2 relative">
-                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-subtle" />
+                        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-3" />
                         <input
                           type="text"
                           value={vendorSearch}
                           onChange={(e) => setVendorSearch(e.target.value)}
                           placeholder="Search vendors by name, category, or location"
-                          className="w-full h-11 pl-11 pr-4 rounded-full bg-white/80 border border-border-light text-primary-dark text-sm placeholder:text-text-subtle focus:outline-none focus:border-primary transition-colors"
+                          className="w-full h-11 pl-11 pr-4 rounded-full bg-white border border-line text-ink text-sm placeholder:text-ink-3 focus:outline-none focus:border-primary transition-colors"
                         />
                       </div>
                       <select
                         value={vendorCategory}
                         onChange={(e) => setVendorCategory(e.target.value)}
-                        className="h-11 px-4 rounded-full bg-white/80 border border-border-light text-primary-dark text-sm focus:outline-none focus:border-primary transition-colors appearance-none"
+                        className="h-11 px-4 rounded-full bg-white border border-line text-ink text-sm focus:outline-none focus:border-primary transition-colors appearance-none"
                       >
                         {vendorCategories.map((category) => (
                           <option key={category} value={category ?? ""}>
@@ -1651,7 +1651,7 @@ const Dashboard = () => {
                           setVendorSearch("");
                           setVendorCategory("All Categories");
                         }}
-                        className="mt-3 h-8 px-4 rounded-full bg-white border border-border-light text-text-secondary text-xs font-medium hover:text-primary hover:border-primary transition-colors"
+                        className="mt-3 h-8 px-4 rounded-full bg-white border border-line text-ink-2 text-xs font-medium hover:text-primary hover:border-primary transition-colors"
                       >
                         Clear Filters
                       </button>
@@ -1663,7 +1663,7 @@ const Dashboard = () => {
                       {filteredVendors.map((vendor) => (
                         <div
                           key={vendor.id}
-                          className="group bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
+                          className="group bg-tile rounded-[24px] p-5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300"
                         >
                           <div className="flex gap-4">
                             <img
@@ -1674,19 +1674,19 @@ const Dashboard = () => {
                             />
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-1.5">
-                                <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                                <p className="font-heading font-bold text-ink text-sm truncate">
                                   {vendor.name}
                                 </p>
                                 {vendor.verified && (
                                   <CheckCircle className="w-3.5 h-3.5 text-primary shrink-0" />
                                 )}
                               </div>
-                              <p className="text-text-secondary text-xs mt-0.5">
+                              <p className="text-ink-2 text-xs mt-0.5">
                                 {vendor.category}
                               </p>
-                              <div className="flex items-center gap-3 text-text-secondary text-xs mt-1">
+                              <div className="flex items-center gap-3 text-ink-2 text-xs mt-1">
                                 <span className="flex items-center gap-1">
-                                  <Star className="w-3 h-3 text-[#F5A623] fill-[#F5A623]" />
+                                  <Star className="w-3 h-3 text-accent fill-accent" />
                                   {vendor.rating}
                                 </span>
                                 <span>{vendor.jobsCount} jobs</span>
@@ -1704,17 +1704,17 @@ const Dashboard = () => {
                             />
                           </div>
 
-                          <p className="font-heading font-bold text-primary-dark text-base mt-4">
+                          <p className="font-heading font-bold text-ink text-base mt-4">
                             {vendor.priceLabel || "From ₦15,000"}
                           </p>
-                          <p className="text-text-secondary text-xs mt-1 line-clamp-2">
+                          <p className="text-ink-2 text-xs mt-1 line-clamp-2">
                             {vendor.bio}
                           </p>
 
                           <div className="flex items-center gap-2 mt-4">
                             <Link
                               to={`/book-service/${vendor.id}`}
-                              className="flex-1 h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-1.5"
+                              className="flex-1 h-10 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-1.5"
                             >
                               Book Service{" "}
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -1724,12 +1724,12 @@ const Dashboard = () => {
                       ))}
                     </div>
                   ) : (
-                    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-14 px-6 text-center">
-                      <Wrench className="w-10 h-10 text-text-subtle mx-auto mb-3" />
-                      <h3 className="font-heading font-bold text-primary-dark text-lg">
+                    <div className="bg-tile rounded-[24px] py-14 px-6 text-center">
+                      <Wrench className="w-10 h-10 text-ink-3 mx-auto mb-3" />
+                      <h3 className="font-heading font-bold text-ink text-lg">
                         No vendors found
                       </h3>
-                      <p className="text-text-secondary text-sm mt-1">
+                      <p className="text-ink-2 text-sm mt-1">
                         Try another search term or change the category filter.
                       </p>
                       <button
@@ -1737,7 +1737,7 @@ const Dashboard = () => {
                           setVendorSearch("");
                           setVendorCategory("All Categories");
                         }}
-                        className="mt-4 h-9 px-5 rounded-full bg-white border border-border-light text-primary-dark text-xs font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
+                        className="mt-4 h-9 px-5 rounded-full bg-white border border-line text-ink text-xs font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
                       >
                         Reset Filters
                       </button>
@@ -1772,13 +1772,13 @@ const Dashboard = () => {
                         transition={{ duration: 0.4, ease }}
                       >
                         <div
-                          className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden"
+                          className="bg-tile rounded-[24px] overflow-hidden"
                           style={{ height: "calc(100vh - 140px)" }}
                         >
                           <div className="flex h-full">
                             <div className="hidden md:flex flex-col w-85 lg:w-90 shrink-0 border-r border-white/30 bg-white/30 backdrop-blur-sm">
                               <div className="px-4 pt-4 pb-3 border-b border-white/30">
-                                <div className="h-6 w-1/2 bg-border-light/60 rounded-full animate-pulse" />
+                                <div className="h-6 w-1/2 bg-line rounded-full animate-pulse" />
                               </div>
                               <div className="flex-1 overflow-y-auto">
                                 <ConversationsSkeleton count={6} />
@@ -1786,10 +1786,10 @@ const Dashboard = () => {
                             </div>
                             <div className="flex-1 min-w-0 bg-linear-to-b from-white/10 to-white/30 flex flex-col">
                               <div className="px-5 py-3.5 border-b border-white/30 flex items-center gap-3 animate-pulse">
-                                <div className="w-10 h-10 rounded-full bg-border-light/60" />
+                                <div className="w-10 h-10 rounded-full bg-line" />
                                 <div className="flex-1 space-y-2">
-                                  <div className="h-3 w-1/3 bg-border-light/60 rounded-full" />
-                                  <div className="h-2 w-1/4 bg-border-light/60 rounded-full" />
+                                  <div className="h-3 w-1/3 bg-line rounded-full" />
+                                  <div className="h-2 w-1/4 bg-line rounded-full" />
                                 </div>
                               </div>
                               <div className="flex-1 overflow-y-auto">
@@ -1809,27 +1809,27 @@ const Dashboard = () => {
                         initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.4, ease }}
-                        className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] flex items-center justify-center px-8 py-12"
+                        className="bg-tile rounded-[24px] flex items-center justify-center px-8 py-12"
                         style={{ height: "calc(100vh - 140px)" }}
                       >
                         <div className="max-w-md text-center">
                           <div className="relative inline-flex mb-6">
                             <div className="absolute inset-0 rounded-full bg-primary/20 blur-2xl scale-110" />
-                            <div className="relative w-20 h-20 rounded-full bg-linear-to-br from-primary to-primary-dark flex items-center justify-center shadow-[0_8px_24px_rgba(31,111,67,0.3)]">
+                            <div className="relative w-20 h-20 rounded-full bg-linear-to-br from-primary to-stage flex items-center justify-center shadow-[0_8px_24px_rgba(31,111,67,0.3)]">
                               <MessageCircle className="w-10 h-10 text-white" />
                             </div>
                           </div>
-                          <h3 className="font-heading font-bold text-primary-dark text-xl mb-3">
+                          <h3 className="font-heading font-bold text-ink text-xl mb-3">
                             No messages yet
                           </h3>
-                          <p className="text-text-secondary text-sm leading-relaxed mb-6">
+                          <p className="text-ink-2 text-sm leading-relaxed mb-6">
                             When you message an agent about a property, the
                             conversation will appear here.
                           </p>
                           <div className="flex flex-wrap gap-3 justify-center">
                             <Link
                               to="/buy"
-                              className="h-10 px-5 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors inline-flex items-center"
+                              className="h-10 px-5 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors inline-flex items-center"
                             >
                               Browse properties
                             </Link>
@@ -1855,7 +1855,7 @@ const Dashboard = () => {
                       transition={{ duration: 0.4, ease }}
                     >
                       <div
-                        className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden"
+                        className="bg-tile rounded-[24px] overflow-hidden"
                         style={{ height: "calc(100vh - 140px)" }}
                       >
                         <div className="flex h-full">
@@ -1875,7 +1875,7 @@ const Dashboard = () => {
                                     <button
                                       key={f}
                                       onClick={() => setMsgFilter(f)}
-                                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${msgFilter === f ? "bg-primary text-white shadow-sm" : "bg-white/50 backdrop-blur-sm border border-white/40 text-text-secondary hover:bg-white"}`}
+                                      className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${msgFilter === f ? "bg-primary text-white shadow-sm" : "bg-white border border-line text-ink-2 hover:bg-white"}`}
                                     >
                                       {f === "all"
                                         ? "All"
@@ -1905,7 +1905,7 @@ const Dashboard = () => {
                                       chat.openConversation(convo.id);
                                       setMobileChat(true);
                                     }}
-                                    className={`w-full flex items-start gap-3 px-4 py-3.5 text-left transition-all hover:bg-white/40 ${chat.activeConversationId === convo.id ? "bg-white/50 backdrop-blur-sm border-l-2 border-primary" : "border-l-2 border-transparent"}`}
+                                    className={`w-full flex items-start gap-3 px-4 py-3.5 text-left transition-all hover:bg-white/40 ${chat.activeConversationId === convo.id ? "bg-white border-l-2 border-primary" : "border-l-2 border-transparent"}`}
                                   >
                                     <div className="relative shrink-0">
                                       <img
@@ -1921,11 +1921,11 @@ const Dashboard = () => {
                                     <div className="flex-1 min-w-0">
                                       <div className="flex items-center justify-between gap-2">
                                         <div className="flex items-center gap-1.5 min-w-0">
-                                          <p className="text-sm truncate font-medium text-primary-dark">
+                                          <p className="text-sm truncate font-medium text-ink">
                                             {convo.name}
                                           </p>
                                           <span
-                                            className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${roleDisplay === "Agent" ? "bg-primary/10 text-primary" : "bg-[#FFF8ED] text-[#F5A623]"}`}
+                                            className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${roleDisplay === "Agent" ? "bg-primary/10 text-primary" : "bg-[#FFF8ED] text-accent"}`}
                                           >
                                             {roleDisplay}
                                           </span>
@@ -1937,7 +1937,7 @@ const Dashboard = () => {
                                             </span>
                                           )}
                                           {convo.lastMessageAt && (
-                                            <span className="text-text-subtle text-[10px] shrink-0">
+                                            <span className="text-ink-3 text-[10px] shrink-0">
                                               {new Date(
                                                 convo.lastMessageAt,
                                               ).toLocaleTimeString([], {
@@ -1949,7 +1949,7 @@ const Dashboard = () => {
                                         </div>
                                       </div>
                                       {lastMsg && (
-                                        <p className="text-xs mt-0.5 truncate text-text-secondary">
+                                        <p className="text-xs mt-0.5 truncate text-ink-2">
                                           {lastMsg}
                                         </p>
                                       )}
@@ -1963,8 +1963,8 @@ const Dashboard = () => {
                                 </div>
                               ) : filtered.length === 0 ? (
                                 <div className="text-center py-12">
-                                  <MessageCircle className="w-8 h-8 text-text-subtle mx-auto mb-2" />
-                                  <p className="text-text-secondary text-sm">
+                                  <MessageCircle className="w-8 h-8 text-ink-3 mx-auto mb-2" />
+                                  <p className="text-ink-2 text-sm">
                                     No conversations yet. Book a service to
                                     start messaging!
                                   </p>
@@ -1981,7 +1981,7 @@ const Dashboard = () => {
                             <div className="px-5 py-3.5 border-b border-white/30 bg-white/20 backdrop-blur-sm flex items-center gap-3">
                               <button
                                 onClick={() => setMobileChat(false)}
-                                className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-text-secondary hover:bg-white/80 transition-colors shrink-0"
+                                className="md:hidden w-8 h-8 rounded-lg flex items-center justify-center text-ink-2 hover:bg-white/80 transition-colors shrink-0"
                               >
                                 <ArrowLeft className="w-4 h-4" />
                               </button>
@@ -1996,11 +1996,11 @@ const Dashboard = () => {
                               />
                               <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-1.5">
-                                  <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                                  <p className="font-heading font-bold text-ink text-sm truncate">
                                     {activeConvo.name}
                                   </p>
                                   <span
-                                    className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${activeConvo.role === "AGENT" ? "bg-primary/10 text-primary" : "bg-[#FFF8ED] text-[#F5A623]"}`}
+                                    className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold shrink-0 ${activeConvo.role === "AGENT" ? "bg-primary/10 text-primary" : "bg-[#FFF8ED] text-accent"}`}
                                   >
                                     {activeConvo.role === "AGENT"
                                       ? "Agent"
@@ -2009,7 +2009,7 @@ const Dashboard = () => {
                                         : "Buyer"}
                                   </span>
                                 </div>
-                                <p className="text-text-subtle text-[11px]">
+                                <p className="text-ink-3 text-[11px]">
                                   Active now
                                 </p>
                               </div>
@@ -2022,7 +2022,7 @@ const Dashboard = () => {
                                 <MessagesSkeleton />
                               ) : activeMessages.length === 0 ? (
                                 <div className="flex items-center justify-center h-full p-5">
-                                  <p className="text-text-secondary text-sm">
+                                  <p className="text-ink-2 text-sm">
                                     No messages yet. Start the conversation!
                                   </p>
                                 </div>
@@ -2041,13 +2041,13 @@ const Dashboard = () => {
                                         className={`flex ${msg.isYou ? "justify-end" : "justify-start"}`}
                                       >
                                         <div
-                                          className={`max-w-[75%] px-4 py-2.5 rounded-2xl ${msg.isYou ? "bg-primary text-white rounded-br-md shadow-sm" : "bg-white/70 backdrop-blur-sm border border-white/40 text-primary-dark rounded-bl-md shadow-sm"}`}
+                                          className={`max-w-[75%] px-4 py-2.5 rounded-2xl ${msg.isYou ? "bg-primary text-white rounded-br-md shadow-sm" : "bg-white border border-line text-ink rounded-bl-md shadow-sm"}`}
                                         >
                                           <p className="text-sm leading-relaxed">
                                             {msg.text}
                                           </p>
                                           <p
-                                            className={`text-[10px] mt-1 ${msg.isYou ? "text-white/60" : "text-text-subtle"}`}
+                                            className={`text-[10px] mt-1 ${msg.isYou ? "text-white/60" : "text-ink-3"}`}
                                           >
                                             {msgTime}
                                           </p>
@@ -2070,12 +2070,12 @@ const Dashboard = () => {
                                     e.key === "Enter" && handleSend()
                                   }
                                   placeholder="Type a message..."
-                                  className="flex-1 h-10 px-4 rounded-full bg-white/60 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                                  className="flex-1 h-10 px-4 rounded-full bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                                 />
                                 <button
                                   onClick={handleSend}
                                   disabled={!chatInput.trim()}
-                                  className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-primary-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0 shadow-sm"
+                                  className="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-stage transition-colors disabled:opacity-40 disabled:cursor-not-allowed shrink-0 shadow-sm"
                                 >
                                   <Send className="w-4 h-4" />
                                 </button>
@@ -2103,19 +2103,19 @@ const Dashboard = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, ease }}
                   >
-                    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center py-20">
+                    <div className="bg-tile rounded-[24px] flex flex-col items-center justify-center py-20">
                       <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                         {navItems.find((n) => n.id === activeNav)?.icon}
                       </div>
-                      <h2 className="font-heading font-bold text-primary-dark text-xl">
+                      <h2 className="font-heading font-bold text-ink text-xl">
                         {navItems.find((n) => n.id === activeNav)?.label}
                       </h2>
-                      <p className="text-text-secondary text-sm mt-2">
+                      <p className="text-ink-2 text-sm mt-2">
                         This section is coming soon
                       </p>
                       <button
                         onClick={() => setActiveNav("overview")}
-                        className="mt-4 h-10 px-6 rounded-full border border-white/40 bg-white/60 backdrop-blur-sm text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
+                        className="mt-4 h-10 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
                       >
                         Back to Overview
                       </button>
@@ -2141,7 +2141,7 @@ const Dashboard = () => {
                       {purchases.filter((p) => p.status === "IN_PROGRESS").length >
                         0 && (
                         <div>
-                          <h2 className="font-heading font-bold text-primary-dark text-lg mb-3">
+                          <h2 className="font-heading font-bold text-ink text-lg mb-3">
                             Purchases in progress
                           </h2>
                           <div className="flex flex-col gap-4">
@@ -2150,7 +2150,7 @@ const Dashboard = () => {
                               .map((p) => (
                                 <div
                                   key={p.id}
-                                  className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6"
+                                  className="bg-tile rounded-[24px] p-6"
                                 >
                                   <div className="flex items-center gap-4">
                                     <img
@@ -2162,10 +2162,10 @@ const Dashboard = () => {
                                       className="w-16 h-16 rounded-xl object-cover border border-white shrink-0"
                                     />
                                     <div className="flex-1 min-w-0">
-                                      <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                                      <p className="font-heading font-bold text-ink text-sm truncate">
                                         {p.listing?.title}
                                       </p>
-                                      <p className="text-text-secondary text-xs mt-0.5">
+                                      <p className="text-ink-2 text-xs mt-0.5">
                                         {p.listing?.location}
                                       </p>
                                       <p className="text-primary font-heading font-bold text-sm mt-1">
@@ -2187,7 +2187,7 @@ const Dashboard = () => {
                                               ? "bg-primary text-white"
                                               : step.state === "ACTIVE"
                                                 ? "bg-primary/15 text-primary border-2 border-primary"
-                                                : "bg-gray-100 text-text-subtle"
+                                                : "bg-tile text-ink-3"
                                           }`}
                                         >
                                           {step.state === "DONE" ? (
@@ -2202,17 +2202,17 @@ const Dashboard = () => {
                                           <p
                                             className={`text-sm font-bold ${
                                               step.state === "TODO"
-                                                ? "text-text-subtle"
-                                                : "text-primary-dark"
+                                                ? "text-ink-3"
+                                                : "text-ink"
                                             }`}
                                           >
                                             {step.title}
                                           </p>
-                                          <p className="text-text-secondary text-xs mt-0.5">
+                                          <p className="text-ink-2 text-xs mt-0.5">
                                             {step.detail}
                                           </p>
                                           {step.eta && step.state !== "DONE" && (
-                                            <p className="text-text-subtle text-[11px] mt-0.5">
+                                            <p className="text-ink-3 text-[11px] mt-0.5">
                                               ETA: {step.eta}
                                             </p>
                                           )}
@@ -2228,22 +2228,22 @@ const Dashboard = () => {
 
                       {/* Offers list */}
                       <div>
-                        <h2 className="font-heading font-bold text-primary-dark text-lg mb-3">
+                        <h2 className="font-heading font-bold text-ink text-lg mb-3">
                           My offers
                         </h2>
                         {offers.length === 0 ? (
-                          <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] py-14 text-center">
-                            <FileSignature className="w-10 h-10 text-text-subtle mx-auto mb-3" />
-                            <h3 className="font-heading font-bold text-primary-dark text-lg">
+                          <div className="bg-tile rounded-[24px] py-14 text-center">
+                            <FileSignature className="w-10 h-10 text-ink-3 mx-auto mb-3" />
+                            <h3 className="font-heading font-bold text-ink text-lg">
                               No offers yet
                             </h3>
-                            <p className="text-text-secondary text-sm mt-1">
+                            <p className="text-ink-2 text-sm mt-1">
                               Find a home you love and make an offer - you'll
                               track it here.
                             </p>
                             <Link
                               to="/buy"
-                              className="mt-4 inline-flex h-9 px-5 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors items-center gap-1.5"
+                              className="mt-4 inline-flex h-9 px-5 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors items-center gap-1.5"
                             >
                               Browse homes <ArrowRight className="w-3.5 h-3.5" />
                             </Link>
@@ -2257,7 +2257,7 @@ const Dashboard = () => {
                               > = {
                                 PENDING: {
                                   label: "Awaiting agent",
-                                  cls: "bg-[#FFF8ED] text-[#F5A623]",
+                                  cls: "bg-[#FFF8ED] text-accent",
                                 },
                                 COUNTERED: {
                                   label:
@@ -2276,11 +2276,11 @@ const Dashboard = () => {
                                 },
                                 WITHDRAWN: {
                                   label: "Withdrawn",
-                                  cls: "bg-gray-100 text-gray-500",
+                                  cls: "bg-tile text-ink-2",
                                 },
                                 EXPIRED: {
                                   label: "Expired",
-                                  cls: "bg-gray-100 text-gray-500",
+                                  cls: "bg-tile text-ink-2",
                                 },
                               };
                               const s = STATUS[offer.status] ?? STATUS.PENDING;
@@ -2290,7 +2290,7 @@ const Dashboard = () => {
                               return (
                                 <div
                                   key={offer.id}
-                                  className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-4"
+                                  className="bg-tile rounded-[24px] p-4"
                                 >
                                   <div className="flex gap-4">
                                     <img
@@ -2303,7 +2303,7 @@ const Dashboard = () => {
                                     />
                                     <div className="flex-1 min-w-0">
                                       <div className="flex items-center justify-between gap-2">
-                                        <p className="font-heading font-bold text-primary-dark text-sm truncate">
+                                        <p className="font-heading font-bold text-ink text-sm truncate">
                                           {offer.listing?.title}
                                         </p>
                                         <span
@@ -2312,11 +2312,11 @@ const Dashboard = () => {
                                           {s.label}
                                         </span>
                                       </div>
-                                      <p className="text-text-secondary text-xs mt-0.5">
+                                      <p className="text-ink-2 text-xs mt-0.5">
                                         {offer.listing?.location}
                                       </p>
                                       <div className="flex items-center gap-3 mt-1.5 text-xs">
-                                        <span className="text-text-subtle">
+                                        <span className="text-ink-3">
                                           Asking{" "}
                                           {offer.listing?.priceLabel ??
                                             `₦${offer.listing?.priceNaira?.toLocaleString()}`}
@@ -2336,7 +2336,7 @@ const Dashboard = () => {
                                       {agentCountered && (
                                         <button
                                           onClick={() => handleAcceptCounter(offer)}
-                                          className="flex-1 h-9 rounded-full bg-primary text-white text-xs font-bold hover:bg-primary-dark transition-colors inline-flex items-center justify-center gap-1.5"
+                                          className="flex-1 h-9 rounded-full bg-primary text-white text-xs font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-1.5"
                                         >
                                           <CheckCircle className="w-3.5 h-3.5" />
                                           Accept {offer.currentAmountLabel}
@@ -2345,7 +2345,7 @@ const Dashboard = () => {
                                       <button
                                         onClick={() => handleWithdrawOffer(offer)}
                                         disabled={withdrawingOfferId === offer.id}
-                                        className="h-9 px-4 rounded-full border border-border-light bg-white text-text-secondary text-xs font-medium hover:bg-gray-50 transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
+                                        className="h-9 px-4 rounded-full border border-line bg-white text-ink-2 text-xs font-medium hover:bg-tile transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-60"
                                       >
                                         {withdrawingOfferId === offer.id ? (
                                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -2375,16 +2375,16 @@ const Dashboard = () => {
                   transition={{ duration: 0.4, ease }}
                   className="flex flex-col gap-6"
                 >
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
+                  <div className="bg-tile rounded-[24px] p-6 sm:p-8">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                         <CalendarDays className="w-5 h-5" />
                       </div>
                       <div>
-                        <h2 className="font-heading font-bold text-primary-dark text-lg">
+                        <h2 className="font-heading font-bold text-ink text-lg">
                           My Viewings
                         </h2>
-                        <p className="text-text-secondary text-xs">
+                        <p className="text-ink-2 text-xs">
                           Property inspections you've requested
                         </p>
                       </div>
@@ -2395,30 +2395,30 @@ const Dashboard = () => {
                   <MyApplications />
 
                   {viewingsLoading ? (
-                    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-14 px-6 text-center">
+                    <div className="bg-tile rounded-[24px] py-14 px-6 text-center">
                       <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
                     </div>
                   ) : myViewings.length === 0 ? (
-                    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-14 px-6 text-center">
-                      <div className="w-14 h-14 rounded-full bg-bg-accent border border-border-light flex items-center justify-center mx-auto mb-3">
-                        <CalendarDays className="w-6 h-6 text-text-subtle" />
+                    <div className="bg-tile rounded-[24px] py-14 px-6 text-center">
+                      <div className="w-14 h-14 rounded-full bg-primary-soft border border-line flex items-center justify-center mx-auto mb-3">
+                        <CalendarDays className="w-6 h-6 text-ink-3" />
                       </div>
-                      <p className="font-heading font-bold text-primary-dark text-sm">
+                      <p className="font-heading font-bold text-ink text-sm">
                         No viewings yet
                       </p>
-                      <p className="text-text-secondary text-xs mt-1 max-w-xs mx-auto">
+                      <p className="text-ink-2 text-xs mt-1 max-w-xs mx-auto">
                         Request a viewing from any property page and it will
                         appear here.
                       </p>
                       <Link
                         to="/buy"
-                        className="mt-4 inline-flex items-center gap-2 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors"
+                        className="mt-4 inline-flex items-center gap-2 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors"
                       >
                         Browse properties
                       </Link>
                     </div>
                   ) : (
-                    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden divide-y divide-border-light">
+                    <div className="bg-tile rounded-[24px] overflow-hidden divide-y divide-line">
                       {myViewings.map((v) => {
                         const statusColors: Record<string, string> = {
                           PENDING:
@@ -2427,7 +2427,7 @@ const Dashboard = () => {
                           COMPLETED:
                             "bg-green-50 text-green-700 border-green-200",
                           CANCELLED: "bg-red-50 text-red-500 border-red-200",
-                          NO_SHOW: "bg-gray-100 text-gray-500 border-gray-200",
+                          NO_SHOW: "bg-tile text-ink-2 border-line",
                         };
                         const scheduled = new Date(v.scheduledFor);
                         const canCancel =
@@ -2456,12 +2456,12 @@ const Dashboard = () => {
                                 {v.listing ? (
                                   <Link
                                     to={`/property/${v.listingId}`}
-                                    className="font-heading font-bold text-primary-dark text-sm hover:text-primary transition-colors"
+                                    className="font-heading font-bold text-ink text-sm hover:text-primary transition-colors"
                                   >
                                     {v.listing.title}
                                   </Link>
                                 ) : (
-                                  <p className="font-heading font-bold text-primary-dark text-sm">
+                                  <p className="font-heading font-bold text-ink text-sm">
                                     Property
                                   </p>
                                 )}
@@ -2473,12 +2473,12 @@ const Dashboard = () => {
                                 </span>
                               </div>
                               {v.listing?.location && (
-                                <p className="text-text-secondary text-xs mt-1 flex items-center gap-1">
+                                <p className="text-ink-2 text-xs mt-1 flex items-center gap-1">
                                   <MapPin className="w-3.5 h-3.5 shrink-0" />
                                   {v.listing.location}
                                 </p>
                               )}
-                              <p className="text-text-secondary text-xs mt-1 flex items-center gap-1">
+                              <p className="text-ink-2 text-xs mt-1 flex items-center gap-1">
                                 <CalendarDays className="w-3.5 h-3.5 shrink-0" />
                                 {scheduled.toLocaleDateString("en-GB", {
                                   weekday: "short",
@@ -2493,12 +2493,12 @@ const Dashboard = () => {
                                 })}
                               </p>
                               {v.agent?.name && (
-                                <p className="text-text-secondary text-xs mt-1">
+                                <p className="text-ink-2 text-xs mt-1">
                                   Agent: {v.agent.name}
                                 </p>
                               )}
                               {v.notes && (
-                                <p className="text-text-secondary text-xs mt-1 italic">
+                                <p className="text-ink-2 text-xs mt-1 italic">
                                   "{v.notes}"
                                 </p>
                               )}
@@ -2509,7 +2509,7 @@ const Dashboard = () => {
                                 <button
                                   disabled={!!viewingCancelling[v.id]}
                                   onClick={() => cancelMyViewing(v.id)}
-                                  className="h-8 px-3 rounded-full bg-white/80 border border-red-200 text-red-500 text-xs font-medium hover:bg-red-50 transition-colors disabled:opacity-50"
+                                  className="h-8 px-3 rounded-full bg-white border border-red-200 text-red-500 text-xs font-medium hover:bg-red-50 transition-colors disabled:opacity-50"
                                 >
                                   {viewingCancelling[v.id] ? "…" : "Cancel"}
                                 </button>
@@ -2532,16 +2532,16 @@ const Dashboard = () => {
                   className="flex flex-col gap-6"
                 >
                   {/* Intro */}
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
+                  <div className="bg-tile rounded-[24px] p-6 sm:p-8">
                     <div className="flex items-center gap-3 mb-2">
                       <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                         <ClipboardList className="w-5 h-5" />
                       </div>
                       <div>
-                        <h2 className="font-heading font-bold text-primary-dark text-lg">
+                        <h2 className="font-heading font-bold text-ink text-lg">
                           Property Logbook
                         </h2>
-                        <p className="text-text-secondary text-xs">
+                        <p className="text-ink-2 text-xs">
                           Every repair and service - permanently recorded
                         </p>
                       </div>
@@ -2550,13 +2550,13 @@ const Dashboard = () => {
 
                   {/* Timeline */}
                   {jobsLoading ? (
-                    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-14 px-6 text-center">
+                    <div className="bg-tile rounded-[24px] py-14 px-6 text-center">
                       <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
                     </div>
                   ) : jobs.length > 0 ? (
                     <div className="relative">
                       {/* Vertical line */}
-                      <div className="absolute left-5.5 top-6 bottom-6 w-px bg-border-light" />
+                      <div className="absolute left-5.5 top-6 bottom-6 w-px bg-line" />
 
                       <div className="flex flex-col gap-4">
                         {jobs.map((job) => {
@@ -2582,13 +2582,13 @@ const Dashboard = () => {
                             <div key={job.id} className="flex gap-4 relative">
                               {/* Timeline dot */}
                               <div className="shrink-0 relative z-10">
-                                <div className="w-11 h-11 rounded-full bg-white/80 backdrop-blur-sm border border-border-light shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex items-center justify-center text-primary">
+                                <div className="w-11 h-11 rounded-full bg-white border border-line shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex items-center justify-center text-primary">
                                   {icon}
                                 </div>
                               </div>
 
                               {/* Card */}
-                              <div className="flex-1 bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-5">
+                              <div className="flex-1 bg-tile rounded-[24px] p-5">
                                 <div className="flex items-center justify-between mb-2">
                                   <span className="text-xs font-medium text-primary bg-primary/10 px-2.5 py-0.5 rounded-full">
                                     {new Date(job.createdAt).toLocaleDateString(
@@ -2607,7 +2607,7 @@ const Dashboard = () => {
                                         : job.status === "ACCEPTED" ||
                                             job.status === "IN_PROGRESS"
                                           ? "text-blue-600"
-                                          : "text-[#F5A623]"
+                                          : "text-accent"
                                     }`}
                                   >
                                     <ShieldCheck className="w-3.5 h-3.5" />
@@ -2622,19 +2622,19 @@ const Dashboard = () => {
                                             : "Pending"}
                                   </span>
                                 </div>
-                                <h3 className="font-heading font-bold text-primary-dark text-[15px] mt-1">
+                                <h3 className="font-heading font-bold text-ink text-[15px] mt-1">
                                   {job.category}
                                 </h3>
-                                <p className="text-text-secondary text-xs mt-0.5">
+                                <p className="text-ink-2 text-xs mt-0.5">
                                   by {vendorName}
                                 </p>
                                 {job.description && (
-                                  <p className="text-text-secondary text-[13px] leading-relaxed mt-2">
+                                  <p className="text-ink-2 text-[13px] leading-relaxed mt-2">
                                     {job.description}
                                   </p>
                                 )}
                                 {scheduledDate && (
-                                  <p className="text-text-subtle text-xs mt-2 flex items-center gap-1">
+                                  <p className="text-ink-3 text-xs mt-2 flex items-center gap-1">
                                     <Calendar className="w-3 h-3" />
                                     {scheduledDate.toLocaleDateString("en-NG", {
                                       weekday: "short",
@@ -2643,12 +2643,12 @@ const Dashboard = () => {
                                     })}
                                   </p>
                                 )}
-                                <div className="h-px bg-border-light mt-3 mb-3" />
+                                <div className="h-px bg-line mt-3 mb-3" />
                                 <div className="flex items-center justify-between">
-                                  <span className="font-heading font-bold text-primary-dark text-sm">
+                                  <span className="font-heading font-bold text-ink text-sm">
                                     ₦{job.amount.toLocaleString()}
                                   </span>
-                                  <span className="text-text-secondary text-xs">
+                                  <span className="text-ink-2 text-xs">
                                     Verified vendor
                                   </span>
                                 </div>
@@ -2659,12 +2659,12 @@ const Dashboard = () => {
                       </div>
                     </div>
                   ) : (
-                    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-14 px-6 text-center">
-                      <ClipboardList className="w-10 h-10 text-text-subtle mx-auto mb-3" />
-                      <h3 className="font-heading font-bold text-primary-dark text-lg">
+                    <div className="bg-tile rounded-[24px] py-14 px-6 text-center">
+                      <ClipboardList className="w-10 h-10 text-ink-3 mx-auto mb-3" />
+                      <h3 className="font-heading font-bold text-ink text-lg">
                         No logbook entries yet
                       </h3>
-                      <p className="text-text-secondary text-sm mt-1 max-w-sm mx-auto">
+                      <p className="text-ink-2 text-sm mt-1 max-w-sm mx-auto">
                         When you book and complete vendor services, they'll
                         automatically appear here as a permanent record.
                       </p>
@@ -2682,16 +2682,16 @@ const Dashboard = () => {
                   transition={{ duration: 0.4, ease }}
                   className="flex flex-col gap-6"
                 >
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
+                  <div className="bg-tile rounded-[24px] p-6 sm:p-8">
                     <div className="flex items-center gap-3 mb-1">
                       <div className="w-10 h-10 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
                         <Building2 className="w-5 h-5" />
                       </div>
                       <div>
-                        <h2 className="font-heading font-bold text-primary-dark text-lg">
+                        <h2 className="font-heading font-bold text-ink text-lg">
                           My Listings
                         </h2>
-                        <p className="text-text-secondary text-xs">
+                        <p className="text-ink-2 text-xs">
                           Manage and update your property listings
                         </p>
                       </div>
@@ -2699,16 +2699,16 @@ const Dashboard = () => {
                   </div>
 
                   {myListingsLoading ? (
-                    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-14 px-6 text-center">
+                    <div className="bg-tile rounded-[24px] py-14 px-6 text-center">
                       <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
                     </div>
                   ) : myListings.length === 0 ? (
-                    <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] py-14 px-6 text-center">
-                      <Building2 className="w-10 h-10 text-text-subtle mx-auto mb-3" />
-                      <p className="text-text-secondary text-sm font-medium">
+                    <div className="bg-tile rounded-[24px] py-14 px-6 text-center">
+                      <Building2 className="w-10 h-10 text-ink-3 mx-auto mb-3" />
+                      <p className="text-ink-2 text-sm font-medium">
                         No listings yet
                       </p>
-                      <p className="text-text-subtle text-xs mt-1">
+                      <p className="text-ink-3 text-xs mt-1">
                         Listings you create will appear here
                       </p>
                     </div>
@@ -2717,9 +2717,9 @@ const Dashboard = () => {
                       {myListings.map((listing) => (
                         <div
                           key={listing.id}
-                          className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden flex flex-col"
+                          className="bg-tile rounded-[24px] overflow-hidden flex flex-col"
                         >
-                          <div className="relative h-40 bg-border-light shrink-0">
+                          <div className="relative h-40 bg-line shrink-0">
                             {listing.coverImage ? (
                               <img
                                 src={listing.coverImage}
@@ -2727,25 +2727,25 @@ const Dashboard = () => {
                                 className="w-full h-full object-cover"
                               />
                             ) : (
-                              <div className="w-full h-full flex items-center justify-center text-text-subtle">
+                              <div className="w-full h-full flex items-center justify-center text-ink-3">
                                 <Building2 className="w-8 h-8" />
                               </div>
                             )}
                             <span
-                              className={`absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-medium ${listing.status === "ACTIVE" ? "bg-green-100 text-green-700" : listing.status === "SOLD" ? "bg-blue-100 text-blue-700" : listing.status === "RENTED" ? "bg-purple-100 text-purple-700" : "bg-gray-100 text-gray-600"}`}
+                              className={`absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-medium ${listing.status === "ACTIVE" ? "bg-green-100 text-green-700" : listing.status === "SOLD" ? "bg-blue-100 text-blue-700" : listing.status === "RENTED" ? "bg-purple-100 text-purple-700" : "bg-tile text-ink-2"}`}
                             >
                               {listing.status}
                             </span>
                           </div>
                           <div className="p-4 flex flex-col gap-2 flex-1">
-                            <p className="font-heading font-bold text-primary-dark text-sm leading-snug line-clamp-2">
+                            <p className="font-heading font-bold text-ink text-sm leading-snug line-clamp-2">
                               {listing.title}
                             </p>
-                            <p className="text-text-subtle text-xs flex items-center gap-1">
+                            <p className="text-ink-3 text-xs flex items-center gap-1">
                               <MapPin className="w-3 h-3 shrink-0" />
                               {listing.location ?? listing.address}
                             </p>
-                            <div className="flex items-center gap-3 text-text-secondary text-xs">
+                            <div className="flex items-center gap-3 text-ink-2 text-xs">
                               <span className="flex items-center gap-1">
                                 <Bed className="w-3 h-3" />
                                 {listing.beds} bd
@@ -2790,8 +2790,8 @@ const Dashboard = () => {
                   className="flex flex-col gap-6"
                 >
                   {/* Profile */}
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
-                    <h3 className="font-heading font-bold text-primary-dark text-base mb-6">
+                  <div className="bg-tile rounded-[24px] p-6 sm:p-8">
+                    <h3 className="font-heading font-bold text-ink text-base mb-6">
                       Profile
                     </h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -2818,24 +2818,24 @@ const Dashboard = () => {
                         },
                       ].map((field) => (
                         <div key={field.label}>
-                          <label className="block text-sm font-medium text-primary-dark mb-1.5">
+                          <label className="block text-sm font-medium text-ink mb-1.5">
                             {field.label}
                           </label>
                           <input
                             type={field.type}
                             defaultValue={field.value}
-                            className="w-full h-11 px-4 rounded-xl bg-white/50 backdrop-blur-sm border border-white/40 text-sm text-primary-dark placeholder:text-text-subtle focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                            className="w-full h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink placeholder:text-ink-3 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                           />
                         </div>
                       ))}
                     </div>
                     <div className="flex items-center gap-3 mt-6">
-                      <button className="h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors shadow-lg shadow-glow/30">
+                      <button className="h-10 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors shadow-lg shadow-glow/30">
                         Save Changes
                       </button>
                       <button
                         onClick={() => setActiveNav("overview")}
-                        className="h-10 px-6 rounded-full border border-white/40 bg-white/60 backdrop-blur-sm text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
+                        className="h-10 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all"
                       >
                         Cancel
                       </button>
@@ -2843,8 +2843,8 @@ const Dashboard = () => {
                   </div>
 
                   {/* Preferences */}
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
-                    <h3 className="font-heading font-bold text-primary-dark text-base mb-6">
+                  <div className="bg-tile rounded-[24px] p-6 sm:p-8">
+                    <h3 className="font-heading font-bold text-ink text-base mb-6">
                       Preferences
                     </h3>
                     <div className="flex flex-col gap-4">
@@ -2864,20 +2864,20 @@ const Dashboard = () => {
                       ].map((pref, idx) => (
                         <label
                           key={pref.label}
-                          className="flex items-center justify-between py-3 border-b border-border-light last:border-0"
+                          className="flex items-center justify-between py-3 border-b border-line last:border-0"
                         >
                           <div>
-                            <p className="text-sm font-medium text-primary-dark">
+                            <p className="text-sm font-medium text-ink">
                               {pref.label}
                             </p>
-                            <p className="text-xs text-text-secondary mt-0.5">
+                            <p className="text-xs text-ink-2 mt-0.5">
                               {pref.desc}
                             </p>
                           </div>
                           <input
                             type="checkbox"
                             defaultChecked={idx === 0}
-                            className="w-5 h-5 rounded border-border-light text-primary focus:ring-primary/20 cursor-pointer"
+                            className="w-5 h-5 rounded border-line text-primary focus:ring-primary/20 cursor-pointer"
                           />
                         </label>
                       ))}
@@ -2885,17 +2885,17 @@ const Dashboard = () => {
                   </div>
 
                   {/* Refer & Earn */}
-                  <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
-                    <h3 className="font-heading font-bold text-primary-dark text-base mb-1 flex items-center gap-2">
+                  <div className="bg-tile rounded-[24px] p-6 sm:p-8">
+                    <h3 className="font-heading font-bold text-ink text-base mb-1 flex items-center gap-2">
                       <Gift className="w-4 h-4 text-primary" />
                       Refer &amp; Earn
                     </h3>
-                    <p className="text-text-secondary text-sm mb-4">
+                    <p className="text-ink-2 text-sm mb-4">
                       Share your personal link - every signup through it is
                       tracked to your account for rewards.
                     </p>
                     {!referralInfo ? (
-                      <p className="text-text-subtle text-sm">Loading…</p>
+                      <p className="text-ink-3 text-sm">Loading…</p>
                     ) : (
                       <>
                         <div className="flex flex-col sm:flex-row gap-2">
@@ -2903,11 +2903,11 @@ const Dashboard = () => {
                             readOnly
                             value={referralInfo.referralLink}
                             onFocus={(e) => e.currentTarget.select()}
-                            className="flex-1 h-11 px-4 rounded-xl bg-white/50 border border-white/40 text-sm text-primary-dark focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                            className="flex-1 h-11 px-4 rounded-xl bg-white border border-line text-sm text-ink focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
                           />
                           <button
                             onClick={copyReferralLink}
-                            className="h-11 px-5 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors shadow-lg shadow-glow/30 inline-flex items-center justify-center gap-2 shrink-0"
+                            className="h-11 px-5 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors shadow-lg shadow-glow/30 inline-flex items-center justify-center gap-2 shrink-0"
                           >
                             {referralCopied ? (
                               <>
@@ -2921,9 +2921,9 @@ const Dashboard = () => {
                           </button>
                         </div>
                         <div className="flex flex-wrap items-center gap-3 mt-3">
-                          <span className="text-xs text-text-secondary">
+                          <span className="text-xs text-ink-2">
                             Code:{" "}
-                            <span className="font-mono font-bold text-primary-dark tracking-widest">
+                            <span className="font-mono font-bold text-ink tracking-widest">
                               {referralInfo.referralCode}
                             </span>
                           </span>
@@ -2933,12 +2933,12 @@ const Dashboard = () => {
                             )}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="text-xs font-bold text-primary hover:text-primary-dark transition-colors"
+                            className="text-xs font-bold text-primary hover:text-ink transition-colors"
                           >
                             Share on WhatsApp →
                           </a>
-                          <span className="text-xs text-text-secondary">
-                            <b className="text-primary-dark">
+                          <span className="text-xs text-ink-2">
+                            <b className="text-ink">
                               {referralInfo.totalReferrals}
                             </b>{" "}
                             {referralInfo.totalReferrals === 1
@@ -2952,11 +2952,11 @@ const Dashboard = () => {
                   </div>
 
                   {/* Account / Danger zone */}
-                  <div className="bg-white/70 backdrop-blur-md border border-red-100 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8">
+                  <div className="bg-tile border-red-100 rounded-[24px] p-6 sm:p-8">
                     <h3 className="font-heading font-bold text-red-600 text-base mb-2">
                       Account
                     </h3>
-                    <p className="text-text-secondary text-sm mb-4">
+                    <p className="text-ink-2 text-sm mb-4">
                       Log out of your account.
                     </p>
                     <button
@@ -2990,16 +2990,16 @@ const Dashboard = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               transition={{ duration: 0.25, ease }}
-              className="bg-white rounded-3xl shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto"
+              className="bg-white rounded-[28px] shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between p-6 border-b border-border-light">
-                <h2 className="font-heading font-bold text-primary-dark text-lg">
+              <div className="flex items-center justify-between p-6 border-b border-line">
+                <h2 className="font-heading font-bold text-ink text-lg">
                   Edit Listing
                 </h2>
                 <button
                   onClick={() => setEditingListing(null)}
-                  className="w-8 h-8 rounded-full bg-border-light flex items-center justify-center text-text-secondary hover:text-primary transition-colors"
+                  className="w-8 h-8 rounded-full bg-line flex items-center justify-center text-ink-2 hover:text-primary transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -3007,7 +3007,7 @@ const Dashboard = () => {
               <div className="p-6 flex flex-col gap-4">
                 {/* Title */}
                 <div>
-                  <label className="block text-xs font-medium text-text-secondary mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Title
                   </label>
                   <input
@@ -3015,12 +3015,12 @@ const Dashboard = () => {
                     onChange={(e) =>
                       setEditForm((f) => ({ ...f, title: e.target.value }))
                     }
-                    className="w-full border border-border-light rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                    className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                   />
                 </div>
                 {/* Price */}
                 <div>
-                  <label className="block text-xs font-medium text-text-secondary mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Price (₦)
                   </label>
                   <input
@@ -3029,12 +3029,12 @@ const Dashboard = () => {
                     onChange={(e) =>
                       setEditForm((f) => ({ ...f, priceNaira: e.target.value }))
                     }
-                    className="w-full border border-border-light rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                    className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                   />
                 </div>
                 {/* Status */}
                 <div>
-                  <label className="block text-xs font-medium text-text-secondary mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Status
                   </label>
                   <select
@@ -3042,7 +3042,7 @@ const Dashboard = () => {
                     onChange={(e) =>
                       setEditForm((f) => ({ ...f, status: e.target.value }))
                     }
-                    className="w-full border border-border-light rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary bg-white"
+                    className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary bg-white"
                   >
                     <option value="ACTIVE">Active</option>
                     <option value="SOLD">Sold</option>
@@ -3053,7 +3053,7 @@ const Dashboard = () => {
                 {/* Beds / Baths */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-text-secondary mb-1">
+                    <label className="block text-xs font-medium text-ink-2 mb-1">
                       Bedrooms
                     </label>
                     <input
@@ -3062,11 +3062,11 @@ const Dashboard = () => {
                       onChange={(e) =>
                         setEditForm((f) => ({ ...f, beds: e.target.value }))
                       }
-                      className="w-full border border-border-light rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                      className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-text-secondary mb-1">
+                    <label className="block text-xs font-medium text-ink-2 mb-1">
                       Bathrooms
                     </label>
                     <input
@@ -3075,14 +3075,14 @@ const Dashboard = () => {
                       onChange={(e) =>
                         setEditForm((f) => ({ ...f, baths: e.target.value }))
                       }
-                      className="w-full border border-border-light rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                      className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                     />
                   </div>
                 </div>
                 {/* Sqft / Year */}
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-text-secondary mb-1">
+                    <label className="block text-xs font-medium text-ink-2 mb-1">
                       Sqft
                     </label>
                     <input
@@ -3090,11 +3090,11 @@ const Dashboard = () => {
                       onChange={(e) =>
                         setEditForm((f) => ({ ...f, sqft: e.target.value }))
                       }
-                      className="w-full border border-border-light rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                      className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-text-secondary mb-1">
+                    <label className="block text-xs font-medium text-ink-2 mb-1">
                       Year Built
                     </label>
                     <input
@@ -3105,13 +3105,13 @@ const Dashboard = () => {
                           yearBuilt: e.target.value,
                         }))
                       }
-                      className="w-full border border-border-light rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                      className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                     />
                   </div>
                 </div>
                 {/* Address / Location */}
                 <div>
-                  <label className="block text-xs font-medium text-text-secondary mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Address
                   </label>
                   <input
@@ -3119,11 +3119,11 @@ const Dashboard = () => {
                     onChange={(e) =>
                       setEditForm((f) => ({ ...f, address: e.target.value }))
                     }
-                    className="w-full border border-border-light rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                    className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-text-secondary mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Location / City
                   </label>
                   <input
@@ -3131,12 +3131,12 @@ const Dashboard = () => {
                     onChange={(e) =>
                       setEditForm((f) => ({ ...f, location: e.target.value }))
                     }
-                    className="w-full border border-border-light rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary"
+                    className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary"
                   />
                 </div>
                 {/* Description */}
                 <div>
-                  <label className="block text-xs font-medium text-text-secondary mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Description
                   </label>
                   <textarea
@@ -3148,21 +3148,21 @@ const Dashboard = () => {
                         description: e.target.value,
                       }))
                     }
-                    className="w-full border border-border-light rounded-xl px-3 py-2 text-sm text-primary-dark outline-none focus:border-primary resize-none"
+                    className="w-full border border-line rounded-xl px-3 py-2 text-sm text-ink outline-none focus:border-primary resize-none"
                   />
                 </div>
                 {/* Actions */}
                 <div className="flex gap-3 pt-1">
                   <button
                     onClick={() => setEditingListing(null)}
-                    className="flex-1 py-2.5 rounded-xl border border-border-light text-text-secondary text-sm font-medium hover:bg-border-light transition-colors"
+                    className="flex-1 py-2.5 rounded-xl border border-line text-ink-2 text-sm font-medium hover:bg-line transition-colors"
                   >
                     Cancel
                   </button>
                   <button
                     onClick={saveEdit}
                     disabled={editSaving}
-                    className="flex-1 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors disabled:opacity-60"
+                    className="flex-1 py-2.5 rounded-xl bg-primary text-white text-sm font-medium hover:bg-stage transition-colors disabled:opacity-60"
                   >
                     {editSaving ? "Saving…" : "Save Changes"}
                   </button>

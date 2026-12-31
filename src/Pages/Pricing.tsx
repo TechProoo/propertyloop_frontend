@@ -5,6 +5,7 @@ import Navbar from "../components/Home/Navbar";
 import Footer from "@/components/Home/Footer";
 import { useAuth } from "../context/AuthContext";
 import { COMMISSION_RATES } from "../lib/storeCategories";
+import { Stage } from "../components/ui/stage";
 
 const GREEN = "#1f6f43";
 
@@ -26,32 +27,16 @@ export default function Pricing() {
   const ctaHref = user?.role === "AGENT" ? "/agent-dashboard/subscription" : "/onboarding";
 
   return (
-    <div className="min-h-screen bg-[#f6f4ef]">
+    <div className="min-h-screen bg-white">
       <Navbar />
+<Stage center title="PropertyLoop for *agents*" body="One monthly subscription gives you agent access on the website and app." />
 
-      <main className="max-w-6xl mx-auto px-4 pt-28 pb-20">
-        {/* Hero */}
-        <div className="text-center max-w-2xl mx-auto">
-          <span
-            className="inline-block text-[11px] font-extrabold uppercase tracking-[0.18em] px-3 py-1 rounded-full"
-            style={{ background: "#e3efe7", color: GREEN }}
-          >
-            Agent plans
-          </span>
-          <h1
-            className="mt-4 font-heading font-extrabold tracking-tight text-[#1a2120]"
-            style={{ fontSize: 42, letterSpacing: "-0.03em", lineHeight: 1.08 }}
-          >
-            PropertyLoop for agents
-          </h1>
-          <p className="mt-3 text-[15px] text-[#4d524f]">
-            One monthly subscription gives you agent access on the website and app.
-          </p>
-        </div>
+      <main className="max-w-6xl mx-auto px-4 pt-8 lg:pt-12 pb-20">
+                
 
-        <div className="mt-12 max-w-md mx-auto">
+        <div className="mt-4 max-w-md mx-auto">
           <div
-            className="rounded-[22px] p-7 flex flex-col bg-white relative"
+            className="rounded-[28px] p-7 flex flex-col bg-white relative"
             style={{
               border: `2px solid ${GREEN}`,
               boxShadow: "0 18px 40px -22px rgba(31,111,67,0.45)",
@@ -63,24 +48,24 @@ export default function Pricing() {
             >
               Everything included
             </span>
-            <h3 className="text-[15px] font-extrabold text-[#1a2120]">Agent subscription</h3>
+            <h3 className="text-[15px] font-extrabold text-ink">Agent subscription</h3>
             <div className="mt-2 flex items-baseline gap-1">
               <span
-                className="font-heading font-extrabold text-[#1a2120]"
+                className="font-heading font-extrabold text-ink"
                 style={{ fontSize: 40, letterSpacing: "-0.02em" }}
               >
                 ₦5,000
               </span>
-              <s className="text-base text-[#4d524f]">₦50,000</s>
-              <span className="text-sm text-[#4d524f]">/ month</span>
+              <s className="text-base text-ink-2">₦50,000</s>
+              <span className="text-sm text-ink-2">/ month</span>
             </div>
-            <p className="mt-1.5 text-[13px] text-[#4d524f]">
+            <p className="mt-1.5 text-[13px] text-ink-2">
               Renews monthly. Turn off automatic renewal anytime in Billing.
             </p>
 
             <Link
               to={ctaHref}
-              className="mt-5 inline-flex items-center justify-center h-11 rounded-xl text-sm font-bold transition-colors"
+              className="mt-5 inline-flex items-center justify-center h-12 rounded-full text-sm font-bold transition-colors"
               style={{ background: GREEN, color: "#fff" }}
             >
               {user?.role === "AGENT" ? "Open billing" : "Get started"}
@@ -88,7 +73,7 @@ export default function Pricing() {
 
             <ul className="mt-6 flex flex-col gap-2.5 list-none pl-0">
               {AGENT_FEATURES.map((f) => (
-                <li key={f} className="flex items-start gap-2 text-[13px] text-[#4d524f]">
+                <li key={f} className="flex items-start gap-2 text-[13px] text-ink-2">
                   <Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color: GREEN }} />
                   {f}
                 </li>
@@ -101,25 +86,25 @@ export default function Pricing() {
           <div className="text-center max-w-2xl mx-auto">
             <h2
               id="marketplace-title"
-              className="font-heading font-extrabold tracking-tight text-[#1a2120]"
-              style={{ fontSize: 34, letterSpacing: "-0.03em", lineHeight: 1.1 }}
+              className="font-display text-ink"
+              style={{ fontSize: 38, letterSpacing: "-0.02em", lineHeight: 1.1 }}
             >
               Selling in the marketplace
             </h2>
-            <p className="mt-3 text-[15px] text-[#4d524f]">
+            <p className="mt-3 text-[15px] text-ink-2">
               Opening a store and listing products is free. We take a commission only when you sell, based on what your store sells.
             </p>
           </div>
           <div className="mt-10 grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
             {COMMISSION_RATES.map(({ percent, categories }) => (
-              <div key={percent} className="rounded-[22px] p-7 bg-white border border-[#dfe5dc]">
-                <p className="font-heading font-extrabold text-[#1a2120]" style={{ fontSize: 40, letterSpacing: "-0.02em" }}>
+              <div key={percent} className="rounded-[28px] bg-tile p-7">
+                <p className="font-heading font-extrabold text-ink" style={{ fontSize: 40, letterSpacing: "-0.02em" }}>
                   {percent}%
                 </p>
-                <p className="text-sm text-[#4d524f]">of each sale</p>
+                <p className="text-sm text-ink-2">of each sale</p>
                 <ul className="mt-5 flex flex-col gap-2.5 list-none pl-0">
                   {categories.map((c) => (
-                    <li key={c} className="flex items-start gap-2 text-[13px] text-[#4d524f]">
+                    <li key={c} className="flex items-start gap-2 text-[13px] text-ink-2">
                       <Check className="w-4 h-4 shrink-0 mt-0.5" style={{ color: GREEN }} />
                       {c === "Other" ? "Everything else" : c}
                     </li>
@@ -128,13 +113,13 @@ export default function Pricing() {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-center text-[13px] text-[#4d524f] max-w-xl mx-auto">
+          <p className="mt-6 text-center text-[13px] text-ink-2 max-w-xl mx-auto">
             You set your own delivery price and keep all of it. On a ₦100,000 sofa, you get ₦93,000 plus your delivery fee.
           </p>
           <div className="mt-6 text-center">
             <Link
               to={user?.role === "VENDOR" ? "/marketplace/vendor" : "/onboarding?role=vendor"}
-              className="inline-flex items-center justify-center h-11 px-7 rounded-xl text-sm font-bold"
+              className="inline-flex items-center justify-center h-12 px-7 rounded-full text-sm font-bold"
               style={{ background: GREEN, color: "#fff" }}
             >
               {user?.role === "VENDOR" ? "Open my store" : "Start selling"}

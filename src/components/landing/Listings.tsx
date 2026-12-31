@@ -4,11 +4,11 @@ import { ArrowUpRight } from "lucide-react";
 import listingsService from "../../api/services/listings";
 import { listingToTile } from "../Home/tileData";
 import { useLoad } from "./homeData";
-import ListingCard, { CardPlaceholders } from "./ListingCard";
+import HomeCard, { HomeCardSkeleton } from "../ui/HomeCard";
 
 const newest = (ownership: "HOUSE" | "AGENT_OWN") => () =>
   listingsService
-    .list({ ownership, limit: 8, sort: "newest" })
+    .list({ ownership, limit: 6, sort: "newest" })
     .then((page) => page.items);
 
 const SOURCES = [
@@ -24,7 +24,7 @@ export function NewlyListed() {
     <section className="wrap newest" aria-labelledby="newest-title">
       <div className="head">
         <h2 id="newest-title" className="display" data-lines>
-          Newly listed
+          Newly <em>listed</em>
         </h2>
         <div className="newest-tools">
           <div className="tabs" role="group" aria-label="Who listed the home">
@@ -53,12 +53,12 @@ export function NewlyListed() {
       ) : !loading && homes.length === 0 ? (
         <p className="notice">Nothing new here yet. Try the other list.</p>
       ) : (
-        <div className="grid-cards" aria-busy={loading}>
+        <div className="homes-grid" aria-busy={loading}>
           {loading ? (
-            <CardPlaceholders count={8} />
+            Array.from({ length: 6 }, (_, i) => <HomeCardSkeleton key={i} />)
           ) : (
             homes.map((home) => (
-              <ListingCard key={home.id} data={listingToTile(home)} />
+              <HomeCard key={home.id} data={listingToTile(home)} rating={home.rating} />
             ))
           )}
         </div>

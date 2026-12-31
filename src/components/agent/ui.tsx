@@ -13,15 +13,15 @@ export const C = {
   accent: "#b9842c",
   accentSoft: "#f5ead4",
   accentInk: "#7a5418",
-  surface: "#f6f4ef",
-  surface2: "#ece6df",
-  surface3: "#ddd5c9",
+  surface: "#ffffff",
+  surface2: "#f1f4ee",
+  surface3: "#cfd5ca",
   card: "#ffffff",
   ink: "#1a2120",
   ink2: "#4d524f",
-  ink3: "#7f857f",
-  line: "#e1dcd3",
-  line2: "#ece6df",
+  ink3: "#6b726b",
+  line: "#e3e7df",
+  line2: "#e3e7df",
   danger: "#b4632a",
 };
 
@@ -50,7 +50,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-[20px] border p-5 ${className}`}
+      className={`rounded-[24px] border p-5 ${className}`}
       style={{ background: C.card, borderColor: C.line, ...style }}
     >
       {children}
@@ -105,7 +105,7 @@ export function PrimaryButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl text-sm font-bold text-white transition-colors disabled:opacity-60 ${className}`}
+      className={`inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full text-sm font-bold text-white transition-colors disabled:opacity-60 ${className}`}
       style={{ background: C.primary }}
       onMouseEnter={(e) => !disabled && (e.currentTarget.style.background = C.primaryPress)}
       onMouseLeave={(e) => (e.currentTarget.style.background = C.primary)}

@@ -114,7 +114,7 @@ const OrderConfirmation = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb] flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -122,23 +122,23 @@ const OrderConfirmation = () => {
 
   if (!order) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb]">
+      <div className="min-h-screen bg-white">
         <Navbar />
-        <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-20">
+        <main className="w-full gutter pt-5 pb-20">
           <div className="max-w-3xl mx-auto text-center py-20">
-            <div className="w-16 h-16 rounded-full bg-bg-accent border border-border-light flex items-center justify-center mx-auto mb-4">
-              <ShoppingBag className="w-7 h-7 text-text-subtle" />
+            <div className="w-16 h-16 rounded-full bg-primary-soft border border-line flex items-center justify-center mx-auto mb-4">
+              <ShoppingBag className="w-7 h-7 text-ink-3" />
             </div>
-            <h1 className="font-heading font-bold text-primary-dark text-2xl">
+            <h1 className="font-display text-ink text-2xl">
               Order not found
             </h1>
-            <p className="text-text-secondary text-sm mt-2">
+            <p className="text-ink-2 text-sm mt-2">
               We couldn't find the order you're looking for. It may have expired
               or never existed.
             </p>
             <Link
               to="/marketplace"
-              className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors"
+              className="mt-6 inline-flex items-center gap-2 h-11 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors"
             >
               Browse Marketplace <ArrowRight className="w-4 h-4" />
             </Link>
@@ -159,12 +159,12 @@ const OrderConfirmation = () => {
     });
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+      <main className="w-full gutter pt-5 pb-0">
         <div className="max-w-4xl mx-auto">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-6">
+          <div className="flex items-center gap-2 text-ink-2 text-sm mb-6">
             <Link to="/" className="hover:text-primary transition-colors">
               Home
             </Link>
@@ -176,7 +176,7 @@ const OrderConfirmation = () => {
               Marketplace
             </Link>
             <span>/</span>
-            <span className="text-primary-dark font-medium">
+            <span className="text-ink font-medium">
               Order Confirmation
             </span>
           </div>
@@ -186,7 +186,7 @@ const OrderConfirmation = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease }}
-            className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] p-8 sm:p-12 mb-6 text-center relative overflow-hidden"
+            className="bg-tile rounded-[28px] p-8 sm:p-12 mb-6 text-center relative overflow-hidden"
           >
             <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full bg-primary/5" />
             <div className="absolute -bottom-20 -left-20 w-60 h-60 rounded-full bg-primary/5" />
@@ -200,35 +200,35 @@ const OrderConfirmation = () => {
               <CheckCircle className="w-10 h-10 text-white" />
             </motion.div>
 
-            <h1 className="relative font-heading text-[1.8rem] sm:text-[2.4rem] font-bold text-primary-dark leading-tight tracking-tight">
+            <h1 className="font-display relative text-[1.8rem] sm:text-[2.4rem] text-ink leading-tight tracking-tight">
               Order confirmed!
             </h1>
-            <p className="relative text-text-secondary text-sm sm:text-base mt-3 max-w-md mx-auto">
+            <p className="relative text-ink-2 text-sm sm:text-base mt-3 max-w-md mx-auto">
               Thanks {order.delivery.name.split(" ")[0]} - your payment was
               successful and your order is on its way.
             </p>
 
-            <div className="relative inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 mt-6 px-5 py-3 rounded-2xl bg-bg-accent border border-border-light">
+            <div className="relative inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-4 mt-6 px-5 py-3 rounded-2xl bg-primary-soft border border-line">
               <div className="flex items-center gap-2 text-sm">
                 <Package className="w-4 h-4 text-primary" />
-                <span className="font-heading font-bold text-primary-dark">
+                <span className="font-heading font-bold text-ink">
                   Order #{order.id}
                 </span>
               </div>
-              <div className="hidden sm:block w-px h-4 bg-border-light" />
-              <div className="flex items-center gap-2 text-sm text-text-secondary">
+              <div className="hidden sm:block w-px h-4 bg-line" />
+              <div className="flex items-center gap-2 text-sm text-ink-2">
                 <Calendar className="w-4 h-4" />
                 {formatDate(placedDate)}
               </div>
             </div>
 
             <div className="relative flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
-              <button className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-dark transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]">
+              <button className="h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(31,111,67,0.3)]">
                 <Download className="w-4 h-4" /> Download receipt
               </button>
               <Link
                 to="/dashboard"
-                className="h-11 px-6 rounded-full border border-border-light bg-white/80 text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center gap-2"
+                className="h-11 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all inline-flex items-center gap-2"
               >
                 Go to dashboard <ArrowRight className="w-4 h-4" />
               </Link>
@@ -241,16 +241,16 @@ const OrderConfirmation = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.1, ease }}
-              className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6"
+              className="bg-tile rounded-[28px] p-6"
             >
-              <h2 className="font-heading font-bold text-primary-dark text-sm mb-4 flex items-center gap-2">
+              <h2 className="font-heading font-bold text-ink text-sm mb-4 flex items-center gap-2">
                 <Truck className="w-4 h-4 text-primary" /> Delivery
               </h2>
               <div className="flex flex-col gap-2.5 text-sm">
-                <div className="flex items-start gap-2 text-text-secondary">
-                  <MapPin className="w-3.5 h-3.5 mt-0.5 shrink-0 text-text-subtle" />
+                <div className="flex items-start gap-2 text-ink-2">
+                  <MapPin className="w-3.5 h-3.5 mt-0.5 shrink-0 text-ink-3" />
                   <div>
-                    <p className="font-medium text-primary-dark">
+                    <p className="font-medium text-ink">
                       {order.delivery.name}
                     </p>
                     <p className="text-xs">
@@ -258,12 +258,12 @@ const OrderConfirmation = () => {
                     </p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 text-text-secondary text-xs">
-                  <Phone className="w-3.5 h-3.5 text-text-subtle" />
+                <div className="flex items-center gap-2 text-ink-2 text-xs">
+                  <Phone className="w-3.5 h-3.5 text-ink-3" />
                   {order.delivery.phone}
                 </div>
-                <div className="h-px bg-border-light my-1" />
-                <div className="flex items-center gap-2 text-primary-dark text-xs">
+                <div className="h-px bg-line my-1" />
+                <div className="flex items-center gap-2 text-ink text-xs">
                   <Clock className="w-3.5 h-3.5 text-primary" />
                   <span>
                     Estimated arrival:{" "}
@@ -277,39 +277,39 @@ const OrderConfirmation = () => {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.15, ease }}
-              className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6"
+              className="bg-tile rounded-[28px] p-6"
             >
-              <h2 className="font-heading font-bold text-primary-dark text-sm mb-4 flex items-center gap-2">
+              <h2 className="font-heading font-bold text-ink text-sm mb-4 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-primary" /> Payment
               </h2>
               <div className="flex flex-col gap-2.5 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-text-secondary">Method</span>
-                  <span className="font-medium text-primary-dark capitalize">
+                  <span className="text-ink-2">Method</span>
+                  <span className="font-medium text-ink capitalize">
                     {order.payMethod}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-text-secondary">Subtotal</span>
-                  <span className="font-medium text-primary-dark">
+                  <span className="text-ink-2">Subtotal</span>
+                  <span className="font-medium text-ink">
                     ₦{order.subtotal.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-text-secondary">Delivery</span>
-                  <span className="font-medium text-primary-dark">
+                  <span className="text-ink-2">Delivery</span>
+                  <span className="font-medium text-ink">
                     ₦{order.deliveryFee.toLocaleString()}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-text-secondary">Service fee</span>
-                  <span className="font-medium text-primary-dark">
+                  <span className="text-ink-2">Service fee</span>
+                  <span className="font-medium text-ink">
                     ₦{order.serviceFee.toLocaleString()}
                   </span>
                 </div>
-                <div className="h-px bg-border-light my-1" />
+                <div className="h-px bg-line my-1" />
                 <div className="flex justify-between">
-                  <span className="font-heading font-bold text-primary-dark">
+                  <span className="font-heading font-bold text-ink">
                     Total paid
                   </span>
                   <span className="font-heading font-bold text-primary text-lg">
@@ -325,16 +325,16 @@ const OrderConfirmation = () => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.2, ease }}
-            className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-6"
+            className="bg-tile rounded-[28px] p-6 sm:p-8 mb-6"
           >
-            <h2 className="font-heading font-bold text-primary-dark text-sm mb-5 flex items-center gap-2">
+            <h2 className="font-heading font-bold text-ink text-sm mb-5 flex items-center gap-2">
               <Package className="w-4 h-4 text-primary" /> Items in this order
-              <span className="ml-auto text-text-secondary font-normal text-xs">
+              <span className="ml-auto text-ink-2 font-normal text-xs">
                 {order.items.length} item
                 {order.items.length !== 1 ? "s" : ""}
               </span>
             </h2>
-            <div className="divide-y divide-border-light">
+            <div className="divide-y divide-line">
               {order.items.map((item) => (
                 <div
                   key={item.id}
@@ -350,18 +350,18 @@ const OrderConfirmation = () => {
                   <div className="flex-1 min-w-0">
                     <Link
                       to={`/product/${item.id}`}
-                      className="font-heading font-bold text-primary-dark text-sm hover:text-primary transition-colors line-clamp-1"
+                      className="font-heading font-bold text-ink text-sm hover:text-primary transition-colors line-clamp-1"
                     >
                       {item.name}
                     </Link>
-                    <p className="text-text-secondary text-xs mt-0.5">
+                    <p className="text-ink-2 text-xs mt-0.5">
                       {item.supplier}
                     </p>
-                    <p className="text-text-subtle text-xs mt-1">
+                    <p className="text-ink-3 text-xs mt-1">
                       {item.priceLabel} × {item.quantity}
                     </p>
                   </div>
-                  <p className="font-heading font-bold text-primary-dark text-sm shrink-0">
+                  <p className="font-heading font-bold text-ink text-sm shrink-0">
                     ₦{(item.price * item.quantity).toLocaleString()}
                   </p>
                 </div>
@@ -374,9 +374,9 @@ const OrderConfirmation = () => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.25, ease }}
-            className="bg-white/70 backdrop-blur-md border border-white/40 rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.06)] p-6 sm:p-8 mb-20"
+            className="bg-tile rounded-[28px] p-6 sm:p-8 mb-20"
           >
-            <h2 className="font-heading font-bold text-primary-dark text-sm mb-5">
+            <h2 className="font-heading font-bold text-ink text-sm mb-5">
               What happens next
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -399,16 +399,16 @@ const OrderConfirmation = () => {
               ].map((s, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-3 p-4 rounded-2xl bg-bg-accent border border-border-light"
+                  className="flex items-start gap-3 p-4 rounded-2xl bg-primary-soft border border-line"
                 >
                   <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0">
                     {s.icon}
                   </div>
                   <div className="min-w-0">
-                    <p className="font-heading font-bold text-primary-dark text-xs">
+                    <p className="font-heading font-bold text-ink text-xs">
                       {s.title}
                     </p>
-                    <p className="text-text-secondary text-xs mt-1 leading-relaxed">
+                    <p className="text-ink-2 text-xs mt-1 leading-relaxed">
                       {s.desc}
                     </p>
                   </div>

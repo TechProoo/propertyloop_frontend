@@ -60,13 +60,13 @@ function Label({
       <span className="text-sm font-medium text-primary-ink">
         {children}
         {optional && (
-          <span className="ml-1.5 text-xs font-normal text-text-subtle">
+          <span className="ml-1.5 text-xs font-normal text-ink-3">
             optional
           </span>
         )}
       </span>
       {hint && (
-        <span className="mt-0.5 block text-xs leading-relaxed text-text-secondary">
+        <span className="mt-0.5 block text-xs leading-relaxed text-ink-2">
           {hint}
         </span>
       )}
@@ -75,7 +75,7 @@ function Label({
 }
 
 const FIELD =
-  "w-full rounded-xl border bg-white/70 px-3.5 py-2.5 text-sm text-primary-ink outline-none transition-all placeholder:text-text-subtle focus:ring-2 focus:ring-primary/15";
+  "w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-primary-ink outline-none transition-all placeholder:text-ink-3 focus:ring-2 focus:ring-primary/15";
 
 function Input({
   value,
@@ -113,7 +113,7 @@ function Input({
         className={`${FIELD} ${
           error
             ? "border-red-400 focus:border-red-500 focus:ring-red-500/15"
-            : "border-border-light focus:border-primary"
+            : "border-line focus:border-primary"
         }`}
       />
       {error && <FieldError>{error}</FieldError>}
@@ -143,8 +143,8 @@ function SelectInput({
         className={`${FIELD} ${
           error
             ? "border-red-400 focus:border-red-500"
-            : "border-border-light focus:border-primary"
-        } ${value === "" ? "text-text-subtle" : ""}`}
+            : "border-line focus:border-primary"
+        } ${value === "" ? "text-ink-3" : ""}`}
       >
         {children}
       </select>
@@ -174,7 +174,7 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-t border-border-light pt-6">
+    <section className="border-t border-line pt-6">
       <header className="mb-5 flex items-start gap-3">
         <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
           <Icon className="h-4.5 w-4.5" strokeWidth={1.9} />
@@ -184,7 +184,7 @@ function Card({
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-0.5 text-xs leading-relaxed text-text-secondary">
+            <p className="mt-0.5 text-xs leading-relaxed text-ink-2">
               {subtitle}
             </p>
           )}
@@ -452,7 +452,7 @@ export default function RealtorPartners() {
       <main
         ref={formTop}
         id="main-content"
-        className="mx-auto max-w-2xl rounded-3xl border border-border-light bg-white px-5 py-7 shadow-sm sm:px-10 sm:py-10"
+        className="mx-auto max-w-2xl rounded-[28px] border border-line bg-white px-5 py-7 shadow-sm sm:px-10 sm:py-10"
       >
         <img
           src={logo}
@@ -462,7 +462,7 @@ export default function RealtorPartners() {
         <h1 className="font-display text-3xl leading-tight text-primary-ink sm:text-4xl">
           Partner registration
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-text-secondary">
+        <p className="mt-3 text-sm leading-relaxed text-ink-2">
           Join the PropertyLoop partner network. We’ll email you your partner
           number and personal referral link.
         </p>
@@ -484,7 +484,7 @@ export default function RealtorPartners() {
                 <label className="block">
                   <Label>WhatsApp number</Label>
                   <div className="flex items-stretch gap-2">
-                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-border-light bg-surface-2/60 px-3 text-sm text-text-secondary">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-line bg-surface-2/60 px-3 text-sm text-ink-2">
                       🇳🇬 +234
                     </span>
                     <div className="min-w-0 flex-1">
@@ -607,7 +607,7 @@ export default function RealtorPartners() {
           </Card>
 
           {/* ── Getting you paid ── */}
-          <section className="rounded-2xl border border-border-light bg-white/80 shadow-sm backdrop-blur-sm">
+          <section className="rounded-2xl border border-line bg-white shadow-sm">
             <button
               type="button"
               onClick={() => setShowPayout((v) => !v)}
@@ -628,25 +628,25 @@ export default function RealtorPartners() {
                       complete
                     </span>
                   ) : (
-                    <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-text-secondary">
+                    <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-ink-2">
                       optional now
                     </span>
                   )}
                 </span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-text-secondary">
+                <span className="mt-0.5 block text-xs leading-relaxed text-ink-2">
                   On file means your first commission pays without delay. You
                   can skip this and add it later.
                 </span>
               </span>
               <ChevronRight
-                className={`mt-1 h-4 w-4 shrink-0 text-text-subtle transition-transform ${
+                className={`mt-1 h-4 w-4 shrink-0 text-ink-3 transition-transform ${
                   showPayout ? "rotate-90" : ""
                 }`}
               />
             </button>
 
             {showPayout && (
-              <div className="grid gap-4 border-t border-border-light p-5 sm:p-6">
+              <div className="grid gap-4 border-t border-line p-5 sm:p-6">
                 {/* Passport photograph */}
                 <div>
                   <Label hint="A clear, recent photo of you. Required before your first payout.">
@@ -673,7 +673,7 @@ export default function RealtorPartners() {
                         type="button"
                         onClick={() => setPhoto(null)}
                         aria-label="Remove photo"
-                        className="rounded-lg p-1.5 text-text-secondary transition-colors hover:bg-white/70"
+                        className="rounded-lg p-1.5 text-ink-2 transition-colors hover:bg-white/70"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -683,7 +683,7 @@ export default function RealtorPartners() {
                       type="button"
                       disabled={photoBusy}
                       onClick={() => fileRef.current?.click()}
-                      className="inline-flex items-center gap-2 rounded-xl border border-dashed border-border px-4 py-2.5 text-sm font-medium text-text-body transition-colors hover:border-primary hover:text-primary disabled:opacity-60"
+                      className="inline-flex items-center gap-2 rounded-xl border border-dashed border-line px-4 py-2.5 text-sm font-medium text-ink-2 transition-colors hover:border-primary hover:text-primary disabled:opacity-60"
                     >
                       {photoBusy ? (
                         <Loader2 className="h-4 w-4 animate-spin" />
@@ -739,7 +739,7 @@ export default function RealtorPartners() {
                     className={`flex min-h-[42px] items-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm ${
                       accountName
                         ? "border-primary/30 bg-primary-soft/40 font-medium text-primary-ink"
-                        : "border-border-light bg-surface-2/40 text-text-subtle"
+                        : "border-line bg-surface-2/40 text-ink-3"
                     }`}
                   >
                     {resolving ? (
@@ -835,7 +835,7 @@ export default function RealtorPartners() {
                   </SelectInput>
                 </label>
 
-                <p className="flex items-start gap-2 rounded-xl bg-surface-2/50 px-3.5 py-3 text-xs leading-relaxed text-text-secondary">
+                <p className="flex items-start gap-2 rounded-xl bg-surface-2/50 px-3.5 py-3 text-xs leading-relaxed text-ink-2">
                   <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                   Never shared. Used only to pay you.
                 </p>
@@ -844,15 +844,15 @@ export default function RealtorPartners() {
           </section>
 
           {/* ── Consent & submit ── */}
-          <div className="border-t border-border-light pt-6">
+          <div className="border-t border-line pt-6">
             <label className="flex cursor-pointer items-start gap-3">
               <input
                 type="checkbox"
                 checked={consent}
                 onChange={(e) => setConsent(e.target.checked)}
-                className="mt-0.5 h-4 w-4 shrink-0 accent-[#1f6f43]"
+                className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
               />
-              <span className="text-xs leading-relaxed text-text-body">
+              <span className="text-xs leading-relaxed text-ink-2">
                 I confirm the details above are mine and correct, and I agree to
                 PropertyLoop&apos;s{" "}
                 <Link
@@ -899,7 +899,7 @@ export default function RealtorPartners() {
               )}
             </button>
 
-            <p className="mt-3 text-xs text-text-subtle">
+            <p className="mt-3 text-xs text-ink-3">
               Your details are used to run your partnership and pay your
               commission — nothing else.
             </p>
@@ -933,7 +933,7 @@ function Registered({ result }: { result: PartnerRegistrationResult }) {
         path="/realtors/partners"
       />
       <main id="main-content" className="mx-auto max-w-2xl">
-        <div className="rounded-3xl border border-border-light bg-white/80 p-6 text-center shadow-sm backdrop-blur-sm sm:p-10">
+        <div className="rounded-[28px] bg-tile p-6 text-center sm:p-10">
           <img
             src={logo}
             alt="PropertyLoop"
@@ -946,7 +946,7 @@ function Registered({ result }: { result: PartnerRegistrationResult }) {
           <h1 className="font-display text-2xl text-primary-ink sm:text-3xl">
             You are a PropertyLoop partner
           </h1>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-text-secondary">
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-2">
             We have sent your partner number and referral link to{" "}
             <strong className="font-semibold text-primary-ink">
               {result.email}
@@ -962,12 +962,12 @@ function Registered({ result }: { result: PartnerRegistrationResult }) {
           </div>
 
           <div className="mt-4 text-left">
-            <p className="mb-1.5 text-xs font-medium text-text-secondary">
+            <p className="mb-1.5 text-xs font-medium text-ink-2">
               Your referral link — anyone who registers through it is credited
               to you.
             </p>
             <div className="flex items-stretch gap-2">
-              <code className="min-w-0 flex-1 truncate rounded-xl border border-border-light bg-surface-2/50 px-3.5 py-2.5 text-xs text-primary-ink">
+              <code className="min-w-0 flex-1 truncate rounded-xl border border-line bg-surface-2/50 px-3.5 py-2.5 text-xs text-primary-ink">
                 {result.referralUrl}
               </code>
               <button
@@ -986,7 +986,7 @@ function Registered({ result }: { result: PartnerRegistrationResult }) {
           </div>
 
           {!result.payoutReady && (
-            <p className="mt-6 flex items-start gap-2 rounded-xl border border-accent/30 bg-accent-soft/50 px-4 py-3 text-left text-xs leading-relaxed text-text-body">
+            <p className="mt-6 flex items-start gap-2 rounded-xl border border-accent/30 bg-accent-soft/50 px-4 py-3 text-left text-xs leading-relaxed text-ink-2">
               <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
               <span>
                 Your payout details are not complete yet. You can still list and
@@ -999,7 +999,7 @@ function Registered({ result }: { result: PartnerRegistrationResult }) {
           {/* Without this, a new partner has a number and no idea where to
               use it. Their account is an agent account, so the dashboard is
               the same one every agent already signs in to. */}
-          <p className="mt-6 text-left text-xs leading-relaxed text-text-secondary">
+          <p className="mt-6 text-left text-xs leading-relaxed text-ink-2">
             {result.canSignIn
               ? "Sign in with the password you just chose — or your existing PropertyLoop password if you already had an account."
               : "Set a password from the email we sent, then sign in."}{" "}
@@ -1034,7 +1034,7 @@ function Registered({ result }: { result: PartnerRegistrationResult }) {
             </a>
             <Link
               to="/find-agent"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-border px-5 py-3 text-sm font-semibold text-text-body transition-colors hover:border-primary hover:text-primary"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-line px-5 py-3 text-sm font-semibold text-ink-2 transition-colors hover:border-primary hover:text-primary"
             >
               See the agent directory
             </Link>

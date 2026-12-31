@@ -131,7 +131,7 @@ const FeedProfile = () => {
 
   if (notFound) {
     return (
-      <div className="min-h-screen bg-[#f5f0eb] font-heading">
+      <div className="min-h-screen bg-white font-heading">
         <Navbar />
         <div className="max-w-md mx-auto text-center py-32 px-6">
           <p className="font-display text-2xl text-ink">User not found</p>
@@ -163,7 +163,7 @@ const FeedProfile = () => {
     : "";
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb] font-heading">
+    <div className="min-h-screen bg-white font-heading">
       <Seo
         title={profile ? `${profile.name} · Feed` : "Profile"}
         description={
@@ -196,7 +196,7 @@ const FeedProfile = () => {
       <div className="max-w-[1040px] mx-auto px-5 sm:px-8 pb-20">
         {/* header */}
         <div className="flex items-end gap-5 -mt-[58px] relative z-[3] flex-wrap">
-          <div className="w-[120px] h-[120px] sm:w-[138px] sm:h-[138px] rounded-full border-[5px] border-[#f5f0eb] bg-primary-soft overflow-hidden shrink-0 shadow-[0_10px_30px_rgba(0,0,0,0.12)] grid place-items-center text-2xl font-bold text-primary-ink">
+          <div className="w-[120px] h-[120px] sm:w-[138px] sm:h-[138px] rounded-full border-[5px] border-tile bg-primary-soft overflow-hidden shrink-0 shadow-[0_10px_30px_rgba(0,0,0,0.12)] grid place-items-center text-2xl font-bold text-primary-ink">
             {profileLoading ? (
               ""
             ) : profile?.avatarUrl ? (
@@ -254,7 +254,7 @@ const FeedProfile = () => {
                 className={`px-6 py-3 rounded-full font-bold text-[14.5px] inline-flex items-center gap-2 transition-colors ${
                   following
                     ? "bg-surface-2 text-ink border border-line"
-                    : "bg-primary text-white hover:bg-primary-light"
+                    : "bg-primary text-white hover:bg-primary-press"
                 }`}
               >
                 {following ? (
@@ -270,7 +270,7 @@ const FeedProfile = () => {
             <div className="flex gap-2.5 pb-1.5">
               <button
                 onClick={() => setComposerOpen(true)}
-                className="bg-primary text-white px-6 py-3 rounded-full font-bold text-[14.5px] inline-flex items-center gap-2 hover:bg-primary-light transition-colors"
+                className="bg-primary text-white px-6 py-3 rounded-full font-bold text-[14.5px] inline-flex items-center gap-2 hover:bg-primary-press transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 Create a post
@@ -444,7 +444,7 @@ const FeedProfile = () => {
                 {Array.from({ length: 2 }).map((_, i) => (
                   <div
                     key={i}
-                    className="bg-white rounded-[20px] p-5 animate-pulse"
+                    className="bg-white rounded-[24px] p-5 animate-pulse"
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-12 h-12 rounded-full bg-surface-2" />
@@ -459,7 +459,7 @@ const FeedProfile = () => {
                 ))}
               </div>
             ) : posts.length === 0 ? (
-              <div className="bg-white rounded-[20px] p-10 text-center">
+              <div className="bg-white rounded-[24px] p-10 text-center">
                 <p className="font-display text-xl text-ink">No posts yet</p>
                 <p className="text-sm text-ink-3 mt-2">
                   {isSelf
@@ -469,7 +469,7 @@ const FeedProfile = () => {
                 {isSelf && (
                   <button
                     onClick={() => setComposerOpen(true)}
-                    className="mt-5 bg-primary text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-primary-light transition-colors"
+                    className="mt-5 bg-primary text-white px-6 py-3 rounded-full font-bold text-sm hover:bg-primary-press transition-colors"
                   >
                     Create a post
                   </button>

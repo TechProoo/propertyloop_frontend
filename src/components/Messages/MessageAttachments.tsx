@@ -37,7 +37,7 @@ export default function MessageAttachments({
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${
               isYou
                 ? "bg-white/20 border-white/30 text-white hover:bg-white/30"
-                : "bg-black/[0.04] border-black/10 text-primary-dark hover:bg-black/[0.07]"
+                : "bg-black/[0.04] border-black/10 text-ink hover:bg-black/[0.07]"
             }`}
           >
             <FileText className="w-3.5 h-3.5 shrink-0" />

@@ -132,11 +132,11 @@ export default function StoreForm({ store, onSaved }: { store: Storefront | null
             initial={{ opacity: 0, y: -14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={SPRING}
-            className="rounded-[26px] bg-[#0b1d13] text-white p-6 flex items-center justify-between gap-4"
+            className="rounded-[26px] bg-stage text-white p-6 flex items-center justify-between gap-4"
           >
             <div>
               <h2 className="font-display text-[30px] leading-tight">
-                Open your <em className="text-[#a3e635]">store</em>
+                Open your <em className="text-lime">store</em>
               </h2>
               <p className="mt-1.5 text-[14.5px] text-white/70">Save this, then add your first product.</p>
             </div>
@@ -249,17 +249,17 @@ export default function StoreForm({ store, onSaved }: { store: Storefront | null
 
       <motion.aside initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ ...SPRING, delay: 0.15 }} className="order-first lg:order-none lg:sticky lg:top-28 min-w-0">
         <div className="rounded-[28px] bg-white p-2.5 shadow-[0_18px_44px_rgba(11,29,19,0.12)]" role="group" aria-label="Preview of your store">
-          <div className="relative h-32 rounded-[20px] overflow-hidden transition-colors duration-500" style={{ background: missing.accent ? "#e4ecdf" : form.accent }}>
+          <div className="relative h-32 rounded-[24px] overflow-hidden transition-colors duration-500" style={{ background: missing.accent ? "#e4ecdf" : form.accent }}>
             <AnimatePresence>
               {form.banner && <motion.img key={form.banner} src={form.banner} alt="" initial={{ scale: 1.25, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="absolute inset-0 w-full h-full object-cover" />}
             </AnimatePresence>
           </div>
           <div className="px-3 pb-3">
-            <motion.span key={form.logo || "none"} initial={{ scale: 0.4, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={SPRING} className="relative -mt-8 w-16 h-16 rounded-[20px] overflow-hidden ring-4 ring-white bg-[#e4ecdf] text-primary grid place-items-center">
+            <motion.span key={form.logo || "none"} initial={{ scale: 0.4, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={SPRING} className="relative -mt-8 w-16 h-16 rounded-[24px] overflow-hidden ring-4 ring-white bg-[#e4ecdf] text-primary grid place-items-center">
               {form.logo ? <img src={form.logo} alt="" className="w-full h-full object-cover" /> : <StoreIcon className="w-7 h-7" />}
             </motion.span>
-            <p className={`mt-2.5 font-display text-[23px] leading-tight break-words ${form.name ? "text-[#1a2120]" : "text-[#7f857f]"}`}>{form.name || "Your store"}</p>
-            <p className="mt-1 text-[14px] text-[#5d655e] break-words">{form.tagline || "Your tagline goes here"}</p>
+            <p className={`mt-2.5 font-display text-[23px] leading-tight break-words ${form.name ? "text-ink" : "text-[#7f857f]"}`}>{form.name || "Your store"}</p>
+            <p className="mt-1 text-[14px] text-ink-3 break-words">{form.tagline || "Your tagline goes here"}</p>
             <AnimatePresence mode="popLayout">
               {form.category && (
                 <motion.span key={form.category} initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} transition={SPRING} className="mt-3 inline-flex items-center h-8 px-3.5 rounded-full bg-[#e3f3d3] font-heading font-semibold text-[13px] text-primary">
@@ -270,7 +270,7 @@ export default function StoreForm({ store, onSaved }: { store: Storefront | null
           </div>
         </div>
         {store && (
-          <Link to={`/store/${store.slug}`} target="_blank" className="mt-4 h-[52px] rounded-full bg-[#0b1d13] text-white font-heading font-bold text-[15px] flex items-center justify-center gap-2 hover:bg-primary transition-colors">
+          <Link to={`/store/${store.slug}`} target="_blank" className="mt-4 h-[52px] rounded-full bg-stage text-white font-heading font-bold text-[15px] flex items-center justify-center gap-2 hover:bg-primary transition-colors">
             View my storefront <ExternalLink className="w-4 h-4" />
           </Link>
         )}

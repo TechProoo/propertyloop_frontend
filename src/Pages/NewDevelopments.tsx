@@ -5,7 +5,7 @@ import {
   ArrowUpRight,
   ArrowRight,
   Search,
-  SlidersHorizontal,
+  
   MapPin,
   ChevronDown,
   Phone,
@@ -27,6 +27,7 @@ import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
 import { handleBannerError } from "../lib/bannerFallback";
 import { formatTel } from "../lib/phone";
+import { Stage, StageSearch } from "../components/ui/stage";
 
 /* ─── Data ─── */
 
@@ -44,23 +45,17 @@ interface Development {
 }
 
 const categories = [
-  { icon: <Home className="w-5 h-5" />, label: "Estate", count: 124 },
+  { icon: <Home className="w-5 h-5" />, label: "Estate" },
   {
     icon: <Building2 className="w-5 h-5" />,
-    label: "Apartment Complex",
-    count: 98,
-  },
-  { icon: <Layers className="w-5 h-5" />, label: "Mixed-Use", count: 45 },
+    label: "Apartment Complex",  },
+  { icon: <Layers className="w-5 h-5" />, label: "Mixed-Use" },
   {
     icon: <Fence className="w-5 h-5" />,
-    label: "Gated Community",
-    count: 53,
-  },
+    label: "Gated Community",  },
   {
     icon: <LayoutGrid className="w-5 h-5" />,
-    label: "All Developments",
-    count: 320,
-  },
+    label: "All Developments",  },
 ];
 
 const developments: Development[] = [];
@@ -95,7 +90,7 @@ const steps = [
 const statusColors = {
   "Pre-Launch": { bg: "bg-blue-500/90", text: "text-white" },
   Selling: { bg: "bg-primary/90", text: "text-white" },
-  "Almost Sold Out": { bg: "bg-[#F5A623]/90", text: "text-white" },
+  "Almost Sold Out": { bg: "bg-accent/90", text: "text-white" },
 };
 
 /* ─── Component ─── */
@@ -124,89 +119,18 @@ const NewDevelopments = () => {
   const filtered = getFiltered();
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
+<Stage title="New *developments*" body="Off-plan homes and new estates. Message the listing agent about the units left."><StageSearch value={searchQuery} onChange={setSearchQuery} placeholder="Development, area or developer" /></Stage>
 
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+      <main className="w-full gutter pt-8 lg:pt-12 pb-0">
         <div className="max-w-7xl mx-auto">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
-            <Link to="/" className="hover:text-primary transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">
-              New Developments
-            </span>
-          </div>
+                    
 
-          {/* ─── Hero ─── */}
-          <div className="relative overflow-hidden rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] mb-10">
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage:
-                  "url(https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1400&h=600&fit=crop)",
-              }}
-            />
-            <div className="absolute inset-0 bg-linear-to-r from-primary-dark/90 via-primary-dark/75 to-primary-dark/40" />
-            <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/5" />
-            <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-white/5" />
-
-            <div className="relative z-10 p-8 sm:p-10 lg:p-14">
-              <h1 className="font-heading text-[2rem] sm:text-[2.5rem] lg:text-[3.5rem] leading-[1.1] font-bold text-white tracking-tight">
-                New <span className="text-white/70">Developments</span>
-              </h1>
-              <p className="text-white/60 text-sm leading-relaxed mt-3 max-w-xl">
-                Explore off-plan properties and new estates from verified
-                developers. Connect with the listing agent and secure your
-                unit early.
-              </p>
-
-              <div className="flex flex-wrap gap-3 mt-6">
-                {[
-                  { value: "320+", label: "Developments" },
-                  { value: "45+", label: "Developers" },
-                  { value: "100%", label: "Verified" },
-                ].map((s) => (
-                  <div
-                    key={s.label}
-                    className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-sm"
-                  >
-                    <span className="font-heading font-bold text-white">
-                      {s.value}
-                    </span>
-                    <span className="text-white/50">{s.label}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Search bar */}
-              <div className="mt-8 bg-white/10 backdrop-blur-md border border-white/15 rounded-[18px] p-3 flex flex-col sm:flex-row gap-3">
-                <div className="flex-1 relative">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search by development name, location, or developer..."
-                    className="w-full h-12 pl-11 pr-4 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-white text-sm placeholder:text-white/40 focus:outline-none focus:border-white/30 transition-colors"
-                  />
-                </div>
-                <button className="shrink-0 h-12 px-6 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-white text-sm font-medium hover:bg-white/20 transition-all duration-300 inline-flex items-center gap-2">
-                  <SlidersHorizontal className="w-4 h-4" />
-                  Filters
-                </button>
-                <button className="shrink-0 h-12 px-8 rounded-full bg-white text-primary-dark text-sm font-bold hover:bg-white/90 transition-colors duration-300 inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(0,0,0,0.15)]">
-                  <Search className="w-4 h-4" />
-                  Search
-                </button>
-              </div>
-            </div>
-          </div>
+                    
 
           {/* ─── Mobile Category Strip ─── */}
-          <div className="lg:hidden overflow-x-auto -mx-6 px-6 pb-4 mb-6">
+          <div className="lg:hidden overflow-x-auto -mx-5 px-5 pb-4 mb-6">
             <div className="flex gap-2">
               {categories.map((cat) => (
                 <button
@@ -215,7 +139,7 @@ const NewDevelopments = () => {
                   className={`shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border whitespace-nowrap transition-all ${
                     activeCategory === cat.label
                       ? "bg-primary text-white border-primary"
-                      : "bg-white/80 text-primary-dark border-border-light hover:border-primary"
+                      : "bg-white text-ink border-line hover:border-primary"
                   }`}
                 >
                   {cat.icon}
@@ -228,11 +152,11 @@ const NewDevelopments = () => {
           {/* ─── Sidebar + Grid ─── */}
           <div className="flex flex-col lg:flex-row gap-8 mb-10">
             {/* Left - sidebar */}
-            <div className="hidden lg:block lg:w-70 shrink-0 lg:sticky lg:top-[calc(2rem+var(--dl-bar-h))] lg:self-start">
+            {developments.length > 0 && (<div className="hidden lg:block lg:w-70 shrink-0 lg:sticky lg:top-[calc(2rem+var(--dl-bar-h))] lg:self-start">
               {/* Categories */}
-              <div className="bg-white/70 backdrop-blur-md border border-white/40 rounded-[20px] shadow-[0_4px_16px_rgba(0,0,0,0.06)] overflow-hidden">
-                <div className="px-5 py-4 border-b border-border-light">
-                  <h3 className="font-heading font-bold text-primary-dark text-sm">
+              <div className="bg-tile rounded-[24px] overflow-hidden">
+                <div className="px-5 py-4 border-b border-line">
+                  <h3 className="font-heading font-bold text-ink text-sm">
                     Categories
                   </h3>
                 </div>
@@ -244,14 +168,14 @@ const NewDevelopments = () => {
                       className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left transition-all duration-200 ${
                         activeCategory === cat.label
                           ? "bg-primary/10 text-primary"
-                          : "text-primary-dark hover:bg-bg-accent"
+                          : "text-ink hover:bg-primary-soft"
                       }`}
                     >
                       <div
                         className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 ${
                           activeCategory === cat.label
                             ? "bg-primary text-white"
-                            : "bg-white/80 border border-border-light text-text-secondary"
+                            : "bg-white border border-line text-ink-2"
                         }`}
                       >
                         {cat.icon}
@@ -260,15 +184,13 @@ const NewDevelopments = () => {
                         <p className="font-heading font-bold text-[14px] leading-tight">
                           {cat.label}
                         </p>
-                        <p className="text-text-secondary text-xs mt-0.5">
-                          {cat.count} projects
-                        </p>
+                        
                       </div>
                       <ChevronDown
                         className={`w-4 h-4 shrink-0 -rotate-90 ${
                           activeCategory === cat.label
                             ? "text-primary"
-                            : "text-text-subtle"
+                            : "text-ink-3"
                         }`}
                       />
                     </button>
@@ -277,34 +199,11 @@ const NewDevelopments = () => {
               </div>
 
               {/* Quick stats */}
-              <div className="mt-5 bg-white/60 backdrop-blur-sm border border-border-light rounded-[20px] p-5 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-                <h4 className="font-heading font-bold text-primary-dark text-sm mb-3">
-                  Development Snapshot
-                </h4>
-                <div className="flex flex-col gap-3">
-                  {[
-                    { label: "Avg. starting price", value: "₦45M" },
-                    { label: "Launching this month", value: "12" },
-                    { label: "Completing in 2026", value: "87" },
-                  ].map((stat) => (
-                    <div
-                      key={stat.label}
-                      className="flex items-center justify-between"
-                    >
-                      <span className="text-text-secondary text-xs">
-                        {stat.label}
-                      </span>
-                      <span className="font-heading font-bold text-primary-dark text-sm">
-                        {stat.value}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              
 
               {/* Status filter */}
-              <div className="mt-5 bg-white/60 backdrop-blur-sm border border-border-light rounded-[20px] p-5 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
-                <h4 className="font-heading font-bold text-primary-dark text-sm mb-3">
+              <div className="mt-5 bg-tile rounded-[24px] p-5">
+                <h4 className="font-heading font-bold text-ink text-sm mb-3">
                   Status
                 </h4>
                 <div className="flex flex-wrap gap-2">
@@ -316,7 +215,7 @@ const NewDevelopments = () => {
                         className={`px-3.5 py-2 rounded-full text-xs font-medium border transition-all duration-200 ${
                           activeStatus === s
                             ? "bg-primary text-white border-primary"
-                            : "bg-white/60 text-primary-dark border-border-light hover:border-primary hover:text-primary"
+                            : "bg-white text-ink border-line hover:border-primary hover:text-primary"
                         }`}
                       >
                         {s}
@@ -325,42 +224,40 @@ const NewDevelopments = () => {
                   )}
                 </div>
               </div>
-            </div>
+            </div>)}
 
             {/* Right - development cards */}
             <div className="flex-1">
               {/* Results header */}
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
-                <p className="text-text-secondary text-sm">
+              {developments.length > 0 && (<div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
+                <p className="text-ink-2 text-sm">
                   Showing{" "}
-                  <span className="font-bold text-primary-dark">
+                  <span className="font-bold text-ink">
                     {filtered.length}
                   </span>{" "}
                   developments
                 </p>
-                <select className="h-9 px-4 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-xs focus:outline-none focus:border-primary transition-colors appearance-none pr-8">
+                <select className="h-9 px-4 rounded-full bg-white border border-line text-ink text-xs focus:outline-none focus:border-primary transition-colors appearance-none pr-8">
                   <option>Newest first</option>
                   <option>Price: Low to High</option>
                   <option>Price: High to Low</option>
                   <option>Most sold</option>
                 </select>
-              </div>
+              </div>)}
 
               {/* Cards grid */}
               {filtered.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-24 text-center rounded-[28px] bg-white/30 border border-border-light">
+                <div className="flex flex-col items-center justify-center py-24 text-center rounded-[28px] bg-tile">
                   <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                     <Building2 className="w-8 h-8 text-primary/50" />
                   </div>
-                  <h3 className="font-heading font-bold text-primary-dark text-lg">
-                    New Developments Coming Soon
+                  <h3 className="font-heading font-bold text-ink text-lg">
+                    No new developments yet
                   </h3>
-                  <p className="text-text-secondary text-sm mt-2 max-w-sm">
-                    Verified off-plan properties and new estates from trusted developers will be featured here.
+                  <p className="text-ink-2 text-sm mt-2 max-w-sm">
+                    Off-plan homes and new estates will show here once an agent lists one.
                   </p>
-                  <button className="mt-6 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors">
-                    Register Interest
-                  </button>
+                  <Link to="/contact" className="mt-6 inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-primary-press">Tell us what you want</Link>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
@@ -368,10 +265,10 @@ const NewDevelopments = () => {
                   <div
                     key={i}
                     onClick={() => setContactCard(contactCard === i ? null : i)}
-                    className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+                    className="group relative overflow-hidden bg-tile rounded-[24px] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 cursor-pointer"
                   >
                     {/* Image */}
-                    <div className="h-48 overflow-hidden rounded-t-[20px] relative">
+                    <div className="h-48 overflow-hidden relative">
                       <img
                         src={dev.image}
                         alt={dev.title}
@@ -389,29 +286,29 @@ const NewDevelopments = () => {
                         <span className="px-2.5 py-1 rounded-full bg-primary/90 backdrop-blur-sm text-white text-xs font-medium">
                           {dev.totalUnits} Units
                         </span>
-                        <div className="w-10 h-10 bg-[#1a1a1a] rounded-full flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
+                        <div className="w-10 h-10 bg-stage rounded-full flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
                           <ArrowUpRight className="w-4 h-4 text-white" />
                         </div>
                       </div>
                     </div>
 
                     {/* Glass content */}
-                    <div className="mx-3 mb-3 -mt-6 relative z-10 bg-white/70 backdrop-blur-md border border-white/40 rounded-2xl px-5 pt-4 pb-5 shadow-[0_4px_16px_rgba(0,0,0,0.06)]">
-                      <p className="font-heading font-bold text-primary-dark text-[18px]">
+                    <div className="relative z-10 px-5 pb-5 pt-4">
+                      <p className="font-heading font-bold text-ink text-[18px]">
                         From {dev.priceFrom}
                       </p>
-                      <h3 className="font-heading font-bold text-primary-dark text-[15px] leading-snug mt-1 truncate">
+                      <h3 className="font-heading font-bold text-ink text-[15px] leading-snug mt-1 truncate">
                         {dev.title}
                       </h3>
-                      <p className="text-text-secondary text-xs mt-0.5 flex items-center gap-1">
+                      <p className="text-ink-2 text-xs mt-0.5 flex items-center gap-1">
                         <MapPin className="w-3 h-3" />
                         {dev.address}
                       </p>
 
-                      <div className="h-px bg-border-light mt-3 mb-3" />
+                      <div className="h-px bg-line mt-3 mb-3" />
 
                       {/* Stats row */}
-                      <div className="flex items-center gap-4 text-text-secondary text-xs pr-10">
+                      <div className="flex items-center gap-4 text-ink-2 text-xs pr-10">
                         <span className="flex items-center gap-1.5">
                           <Users className="w-3.5 h-3.5" />
                           {dev.totalUnits} units
@@ -425,17 +322,17 @@ const NewDevelopments = () => {
                       {/* Progress bar */}
                       <div className="mt-3">
                         <div className="flex items-center justify-between text-[11px] mb-1.5">
-                          <span className="text-text-secondary">
+                          <span className="text-ink-2">
                             {dev.soldPercentage}% sold
                           </span>
-                          <span className="text-text-subtle">
+                          <span className="text-ink-3">
                             {Math.round(
                               dev.totalUnits * (1 - dev.soldPercentage / 100),
                             )}{" "}
                             remaining
                           </span>
                         </div>
-                        <div className="w-full h-1.5 rounded-full bg-border-light overflow-hidden">
+                        <div className="w-full h-1.5 rounded-full bg-line overflow-hidden">
                           <div
                             className="h-full rounded-full bg-primary transition-all"
                             style={{ width: `${dev.soldPercentage}%` }}
@@ -452,7 +349,7 @@ const NewDevelopments = () => {
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.25 }}
-                          className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-primary-dark/80 backdrop-blur-md rounded-[20px]"
+                          className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-4 bg-stage/80 backdrop-blur-md rounded-[24px]"
                           onClick={(e) => e.stopPropagation()}
                         >
                           <motion.button
@@ -497,7 +394,7 @@ const NewDevelopments = () => {
                               href={formatTel("+2341234567890")}
                               className="flex flex-col items-center gap-2"
                             >
-                              <div className="w-14 h-14 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-primary-dark transition-all duration-300">
+                              <div className="w-14 h-14 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-ink transition-all duration-300">
                                 <Phone className="w-6 h-6" />
                               </div>
                               <span className="text-white/70 text-xs">
@@ -514,7 +411,7 @@ const NewDevelopments = () => {
                               duration: 0.35,
                               ease: [0.23, 1, 0.32, 1],
                             }}
-                            className="mt-1 h-10 px-6 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-sm font-medium hover:bg-white hover:text-primary-dark transition-all duration-300 inline-flex items-center gap-2"
+                            className="mt-1 h-10 px-6 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-sm font-medium hover:bg-white hover:text-ink transition-all duration-300 inline-flex items-center gap-2"
                           >
                             <ArrowUpRight className="w-4 h-4" />
                             View development
@@ -538,24 +435,17 @@ const NewDevelopments = () => {
               )}
 
               {/* Load more */}
-              <div className="mt-10 text-center">
-                <button className="h-11 px-8 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-sm font-medium hover:bg-primary hover:text-white hover:border-primary transition-all duration-300">
-                  Load more developments
-                </button>
-              </div>
+              
             </div>
           </div>
 
           {/* ─── How It Works ─── */}
           <section className="mb-20">
             <div className="text-center mb-10">
-              <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-                How It Works
-              </p>
-              <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
-                Buying <span className="text-primary">Off-Plan</span>
+              <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
+                Buying <em className="text-primary">Off-Plan</em>
               </h2>
-              <p className="text-text-secondary text-sm mt-3 max-w-md mx-auto">
+              <p className="text-ink-2 text-sm mt-3 max-w-md mx-auto">
                 A simple, secure process from browsing to key handover
               </p>
             </div>
@@ -564,7 +454,7 @@ const NewDevelopments = () => {
               {steps.map((step, i) => (
                 <div
                   key={i}
-                  className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
+                  className="group relative overflow-hidden bg-tile rounded-[24px] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 p-6"
                 >
                   <div className="w-16 h-16 bg-primary/10 rounded-full absolute -right-3 -top-3">
                     <span className="absolute bottom-4 left-5 font-heading font-bold text-primary text-lg">
@@ -576,16 +466,16 @@ const NewDevelopments = () => {
                     <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary mb-4">
                       {step.icon}
                     </div>
-                    <h3 className="font-heading font-bold text-primary-dark text-lg mb-2">
+                    <h3 className="font-heading font-bold text-ink text-lg mb-2">
                       {step.title}
                     </h3>
-                    <p className="text-text-secondary text-sm leading-relaxed">
+                    <p className="text-ink-2 text-sm leading-relaxed">
                       {step.description}
                     </p>
                   </div>
 
                   {i < 3 && (
-                    <ArrowRight className="hidden lg:block absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-5 h-5 text-border z-20" />
+                    <ArrowRight className="hidden lg:block absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 w-5 h-5 text-line z-20" />
                   )}
                 </div>
               ))}
@@ -593,22 +483,22 @@ const NewDevelopments = () => {
           </section>
 
           {/* ─── Trust banner ─── */}
-          <div className="mb-20 bg-white/60 backdrop-blur-sm border border-border-light rounded-[20px] px-8 py-6 flex flex-col sm:flex-row items-center gap-6">
+          <div className="mb-20 bg-tile rounded-[24px] px-8 py-6 flex flex-col sm:flex-row items-center gap-6">
             <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
               <ShieldCheck className="w-7 h-7 text-primary" />
             </div>
             <div className="flex-1 text-center sm:text-left">
-              <h3 className="font-heading font-bold text-primary-dark text-lg">
+              <h3 className="font-heading font-bold text-ink text-lg">
                 All developers are verified
               </h3>
-              <p className="text-text-secondary text-sm mt-1">
+              <p className="text-ink-2 text-sm mt-1">
                 Every developer on PropertyLoop is KYC-verified and their
                 projects are reviewed before listing. Connect with confidence.
               </p>
             </div>
             <Link
               to="/onboarding"
-              className="shrink-0 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-primary-dark transition-colors duration-300 inline-flex items-center gap-2"
+              className="shrink-0 h-10 px-6 rounded-full bg-primary text-white text-sm font-medium hover:bg-stage transition-colors duration-300 inline-flex items-center gap-2"
             >
               <Landmark className="w-4 h-4" />
               List a development

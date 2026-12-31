@@ -72,7 +72,7 @@ export default function FeaturedPropertyDetail() {
         : "Shortlet";
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
 
       {/* Lightbox */}
@@ -165,7 +165,7 @@ export default function FeaturedPropertyDetail() {
 
               {/* Bottom overlay - title + price */}
               <div className="absolute bottom-0 left-0 right-0 px-5 md:px-10 pb-6 pt-10">
-                <h1 className="font-heading font-bold text-white text-2xl md:text-3xl leading-tight drop-shadow-lg">
+                <h1 className="font-display text-white text-2xl md:text-3xl leading-tight drop-shadow-lg">
                   {property.title}
                 </h1>
                 <div className="flex items-center gap-3 mt-1.5 flex-wrap">
@@ -190,7 +190,7 @@ export default function FeaturedPropertyDetail() {
 
           {/* ── Thumbnail strip ─────────────────────────────────────── */}
           {allImages.length > 1 && (
-            <div className="bg-white/80 border-b border-border-light px-4 md:px-10 py-3">
+            <div className="bg-white border-b border-line px-4 md:px-10 py-3">
               <div className="flex gap-2 overflow-x-auto pb-1 max-w-7xl mx-auto">
                 {allImages.map((url, idx) => (
                   <button
@@ -219,12 +219,12 @@ export default function FeaturedPropertyDetail() {
             {/* Left column - details + video + description */}
             <div className="lg:col-span-2 space-y-6 min-w-0">
               {/* Quick stats */}
-              <div className="bg-white rounded-2xl border border-border-light p-5 flex flex-wrap gap-x-8 gap-y-3">
+              <div className="bg-tile rounded-[24px] p-5 flex flex-wrap gap-x-8 gap-y-3">
                 {property.beds > 0 && (
-                  <div className="flex items-center gap-2 text-text-secondary text-sm">
+                  <div className="flex items-center gap-2 text-ink-2 text-sm">
                     <Bed size={16} className="text-primary" />
                     <span>
-                      <strong className="text-primary-dark">
+                      <strong className="text-ink">
                         {property.beds}
                       </strong>{" "}
                       Bed{property.beds !== 1 ? "s" : ""}
@@ -232,10 +232,10 @@ export default function FeaturedPropertyDetail() {
                   </div>
                 )}
                 {property.baths > 0 && (
-                  <div className="flex items-center gap-2 text-text-secondary text-sm">
+                  <div className="flex items-center gap-2 text-ink-2 text-sm">
                     <Bath size={16} className="text-primary" />
                     <span>
-                      <strong className="text-primary-dark">
+                      <strong className="text-ink">
                         {property.baths}
                       </strong>{" "}
                       Bath{property.baths !== 1 ? "s" : ""}
@@ -243,19 +243,19 @@ export default function FeaturedPropertyDetail() {
                   </div>
                 )}
                 {property.sqft && (
-                  <div className="flex items-center gap-2 text-text-secondary text-sm">
+                  <div className="flex items-center gap-2 text-ink-2 text-sm">
                     <Maximize size={16} className="text-primary" />
                     <span>
-                      <strong className="text-primary-dark">
+                      <strong className="text-ink">
                         {property.sqft}
                       </strong>
                     </span>
                   </div>
                 )}
-                <div className="flex items-center gap-2 text-text-secondary text-sm">
+                <div className="flex items-center gap-2 text-ink-2 text-sm">
                   <Tag size={16} className="text-primary" />
                   <span>
-                    <strong className="text-primary-dark">
+                    <strong className="text-ink">
                       {property.propertyType}
                     </strong>
                   </span>
@@ -275,11 +275,11 @@ export default function FeaturedPropertyDetail() {
                     {vids.map((url, idx) => (
                       <div
                         key={url}
-                        className="bg-white rounded-2xl border border-border-light overflow-hidden"
+                        className="bg-tile rounded-[24px] overflow-hidden"
                       >
-                        <div className="flex items-center gap-2 px-5 py-3 border-b border-border-light">
+                        <div className="flex items-center gap-2 px-5 py-3 border-b border-line">
                           <Play size={14} className="text-primary" />
-                          <span className="text-sm font-semibold text-primary-dark">
+                          <span className="text-sm font-semibold text-ink">
                             {vids.length > 1
                               ? `Property Video ${idx + 1}`
                               : "Property Video"}
@@ -299,12 +299,12 @@ export default function FeaturedPropertyDetail() {
 
               {/* Description */}
               {property.description && (
-                <div className="bg-white rounded-2xl border border-border-light p-5 md:p-7">
-                  <h2 className="font-heading font-bold text-primary-dark text-lg mb-4">
+                <div className="bg-tile rounded-[24px] p-5 md:p-7">
+                  <h2 className="font-heading font-bold text-ink text-lg mb-4">
                     About this property
                   </h2>
                   <div
-                    className="prose prose-sm prose-green max-w-none text-text-secondary leading-relaxed overflow-hidden"
+                    className="prose prose-sm prose-green max-w-none text-ink-2 leading-relaxed overflow-hidden"
                     dangerouslySetInnerHTML={{
                       __html: DOMPurify.sanitize(property.description),
                     }}
@@ -316,11 +316,11 @@ export default function FeaturedPropertyDetail() {
             {/* Right column - contact + list CTA */}
             <div className="space-y-5 lg:sticky lg:top-[calc(6rem+var(--dl-bar-h))] self-start">
               {/* Contact card */}
-              <div className="bg-white rounded-2xl border border-border-light p-5 shadow-sm">
-                <h2 className="font-heading font-bold text-primary-dark text-base mb-1">
+              <div className="bg-tile rounded-[24px] p-5">
+                <h2 className="font-heading font-bold text-ink text-base mb-1">
                   Interested in this property?
                 </h2>
-                <p className="text-text-secondary text-xs mb-4">
+                <p className="text-ink-2 text-xs mb-4">
                   Reach out via any channel below - our team responds fast.
                 </p>
 
@@ -393,7 +393,7 @@ export default function FeaturedPropertyDetail() {
               </div>
 
               {/* List your property CTA */}
-              <div className="relative bg-linear-to-br from-primary to-primary-dark rounded-2xl p-5 overflow-hidden shadow-md">
+              <div className="relative bg-linear-to-br from-primary to-stage rounded-2xl p-5 overflow-hidden shadow-md">
                 {/* Background decoration */}
                 <div className="absolute -top-6 -right-6 w-28 h-28 rounded-full bg-white/10" />
                 <div className="absolute -bottom-4 -left-4 w-20 h-20 rounded-full bg-white/5" />
@@ -431,13 +431,13 @@ export default function FeaturedPropertyDetail() {
         </>
       ) : (
         <div className="flex flex-col items-center justify-center py-32 px-4 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-white border border-border-light flex items-center justify-center mb-4 shadow-sm">
-            <MapPin size={24} className="text-text-subtle" />
+          <div className="w-16 h-16 rounded-[24px] bg-tile flex items-center justify-center mb-4">
+            <MapPin size={24} className="text-ink-3" />
           </div>
-          <p className="text-primary-dark font-heading font-bold text-xl mb-2">
+          <p className="text-ink font-heading font-bold text-xl mb-2">
             Property not found
           </p>
-          <p className="text-text-secondary text-sm max-w-xs">
+          <p className="text-ink-2 text-sm max-w-xs">
             Please go back and select a property from the gallery.
           </p>
           <button

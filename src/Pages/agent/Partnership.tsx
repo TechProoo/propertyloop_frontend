@@ -179,7 +179,7 @@ export default function AgentPartnership() {
 
       <div className="grid gap-4 lg:grid-cols-5">
         {/* Where they stand */}
-        <div className="lg:col-span-3 rounded-[20px] p-6" style={{ background: C.primaryInk }}>
+        <div className="lg:col-span-3 rounded-[24px] p-6" style={{ background: C.primaryInk }}>
           <div className="flex items-start justify-between gap-4">
             <div>
               <p

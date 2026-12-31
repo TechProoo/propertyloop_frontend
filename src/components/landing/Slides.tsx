@@ -49,7 +49,7 @@ export default function Slides() {
     <section className="slides" aria-labelledby="slides-title">
       <div className="slides-head wrap">
         <h2 id="slides-title" className="display" data-lines>
-          Homes worth a closer look
+          Homes worth a <em>closer look</em>
         </h2>
       </div>
       {loading ? (

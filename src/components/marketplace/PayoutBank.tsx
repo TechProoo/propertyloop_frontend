@@ -35,28 +35,28 @@ export default function PayoutBank({ onSaved }: { onSaved?: () => void }) {
 
   return (
     <section className="rounded-[28px] bg-white p-5 sm:p-7" aria-labelledby="payout-title">
-      <h2 id="payout-title" className="font-heading font-bold text-[19px] text-[#1a2120]">
+      <h2 id="payout-title" className="font-heading font-bold text-[19px] text-ink">
         Your payout bank
       </h2>
-      <p className="mt-1 text-[14.5px] text-[#5d655e]">The account we send your sales money to.</p>
+      <p className="mt-1 text-[14.5px] text-ink-3">The account we send your sales money to.</p>
 
       <div className="mt-5">
         {state === "loading" && (
-          <p className="flex items-center gap-2 text-[14.5px] text-[#5d655e]">
+          <p className="flex items-center gap-2 text-[14.5px] text-ink-3">
             <Loader2 className="w-4 h-4 animate-spin" /> Loading your bank details
           </p>
         )}
 
         {state === "failed" && (
           <div role="alert">
-            <p className="text-[14.5px] text-[#1a2120]">We could not load your bank details. Check your connection.</p>
+            <p className="text-[14.5px] text-ink">We could not load your bank details. Check your connection.</p>
             <button
               type="button"
               onClick={() => {
                 setState("loading");
                 setAttempt((n) => n + 1);
               }}
-              className="mt-3 h-11 px-6 rounded-full bg-[#f1f4ee] font-heading font-semibold text-[14.5px] text-primary hover:bg-[#e4ecdf] transition-colors"
+              className="mt-3 h-11 px-6 rounded-full bg-tile font-heading font-semibold text-[14.5px] text-primary hover:bg-[#e4ecdf] transition-colors"
             >
               Try again
             </button>
@@ -65,13 +65,13 @@ export default function PayoutBank({ onSaved }: { onSaved?: () => void }) {
 
         {state === "ready" && account && !editing && (
           <>
-            <div className="flex flex-wrap items-center gap-4 rounded-[22px] bg-[#f1f4ee] p-4">
+            <div className="flex flex-wrap items-center gap-4 rounded-[22px] bg-tile p-4">
               <span className="w-11 h-11 shrink-0 rounded-full bg-primary text-white grid place-items-center">
                 <Check className="w-5 h-5" strokeWidth={3} aria-hidden />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="font-heading font-bold text-[16px] text-[#1a2120] break-words">{account.accountName}</p>
-                <p className="text-[14.5px] text-[#5d655e]">
+                <p className="font-heading font-bold text-[16px] text-ink break-words">{account.accountName}</p>
+                <p className="text-[14.5px] text-ink-3">
                   {account.bankName}, account ending {account.accountNumber.slice(-4)}
                 </p>
               </div>
@@ -83,7 +83,7 @@ export default function PayoutBank({ onSaved }: { onSaved?: () => void }) {
                 Change
               </button>
             </div>
-            <p className="mt-3 text-[13.5px] text-[#5d655e]">
+            <p className="mt-3 text-[13.5px] text-ink-3">
               {account.paystackSubaccountCode
                 ? "When a buyer pays, Paystack sends your share to this account."
                 : "When a buyer pays, the PropertyLoop team sends your share to this account."}
@@ -180,7 +180,7 @@ function BankForm({ onDone, onCancel }: { onDone: (a: VendorBankAccount) => void
     <form noValidate onSubmit={save} className="space-y-3 max-w-lg">
       <div>
         <label
-          className={`flex items-center h-[66px] rounded-[22px] pl-3 pr-4 bg-[#f1f4ee] ring-[1.5px] ring-inset focus-within:ring-primary focus-within:bg-white transition-colors ${
+          className={`flex items-center h-[66px] rounded-[22px] pl-3 pr-4 bg-tile ring-[1.5px] ring-inset focus-within:ring-primary focus-within:bg-white transition-colors ${
             tries && !bankCode ? "ring-red-400" : "ring-transparent"
           }`}
         >
@@ -195,7 +195,7 @@ function BankForm({ onDone, onCancel }: { onDone: (a: VendorBankAccount) => void
             value={bankCode}
             disabled={!banks.length}
             onChange={(e) => setBankCode(e.target.value)}
-            className="ml-3 flex-1 min-w-0 h-full bg-transparent outline-none font-heading font-medium text-base text-[#1a2120]"
+            className="ml-3 flex-1 min-w-0 h-full bg-transparent outline-none font-heading font-medium text-base text-ink"
           >
             <option value="">{banks.length || banksFailed ? "Choose your bank" : "Loading banks"}</option>
             {banks.map((b) => (
@@ -236,7 +236,7 @@ function BankForm({ onDone, onCancel }: { onDone: (a: VendorBankAccount) => void
 
       <div aria-live="polite">
         {complete && !answer && (
-          <p className="flex items-center gap-2 pl-4 text-[14px] text-[#5d655e]">
+          <p className="flex items-center gap-2 pl-4 text-[14px] text-ink-3">
             <Loader2 className="w-4 h-4 animate-spin" /> Checking the account name
           </p>
         )}
@@ -279,7 +279,7 @@ function BankForm({ onDone, onCancel }: { onDone: (a: VendorBankAccount) => void
             type="button"
             onClick={onCancel}
             disabled={saving}
-            className="mt-2 w-full h-11 rounded-full font-heading font-semibold text-[14.5px] text-[#5d655e] hover:text-primary transition-colors"
+            className="mt-2 w-full h-11 rounded-full font-heading font-semibold text-[14.5px] text-ink-3 hover:text-primary transition-colors"
           >
             Keep my current bank
           </button>

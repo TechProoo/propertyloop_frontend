@@ -1,4 +1,4 @@
-import { Bookmark } from "lucide-react";
+import { Heart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useBookmarks } from "../../context/BookmarkContext";
 import { useAuth } from "../../context/AuthContext";
@@ -23,8 +23,8 @@ const BookmarkButton = ({ id, type, className = "", size = "md" }: Props) => {
 
   const apiType = typeMap[type];
   const active = isLoggedIn && isBookmarked(id, apiType);
-  const sizeClass = size === "sm" ? "w-8 h-8" : "w-9 h-9";
-  const iconSize = size === "sm" ? "w-3.5 h-3.5" : "w-4 h-4";
+  const sizeClass = size === "sm" ? "w-9 h-9" : "w-10 h-10";
+  const iconSize = size === "sm" ? "w-4 h-4" : "w-[18px] h-[18px]";
 
   const label = !isLoggedIn
     ? "Log in to save"
@@ -46,13 +46,13 @@ const BookmarkButton = ({ id, type, className = "", size = "md" }: Props) => {
       }}
       className={`${sizeClass} rounded-full flex items-center justify-center transition-all duration-200 ${
         active
-          ? "bg-primary text-white shadow-lg"
-          : "bg-white/80 backdrop-blur-sm border border-white/50 text-text-subtle hover:text-primary hover:border-primary/20"
+          ? "bg-white text-[#ef5350]"
+          : "bg-white/95 text-ink hover:text-[#ef5350]"
       } ${className}`}
       aria-label={label}
       aria-pressed={active}
     >
-      <Bookmark className={`${iconSize} ${active ? "fill-white" : ""}`} />
+      <Heart className={`${iconSize} ${active ? "fill-current" : ""}`} aria-hidden="true" />
     </button>
   );
 };

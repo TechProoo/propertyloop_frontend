@@ -7,7 +7,7 @@ import {
   Maximize,
   Play,
   X,
-  Search,
+  
   Eye,
   MapPin,
 } from "lucide-react";
@@ -15,6 +15,7 @@ import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
 import listingsService from "../api/services/listings";
 import type { Listing } from "../api/types";
+import { Stage, StageSearch } from "../components/ui/stage";
 
 const VideoTours = () => {
   const [playingIdx, setPlayingIdx] = useState<number | null>(null);
@@ -48,95 +49,26 @@ const VideoTours = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#f5f0eb]">
+    <div className="min-h-screen bg-white">
       <Navbar />
+<Stage title="Walk through *before you visit*" body="Video tours filmed by the agents who list the homes."><StageSearch value={searchQuery} onChange={setSearchQuery} placeholder="Property or area" /></Stage>
 
-      <main className="w-full px-6 md:px-12 lg:px-20 pt-5 pb-0">
+      <main className="w-full gutter pt-8 lg:pt-12 pb-0">
         <div className="max-w-7xl mx-auto">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-text-secondary text-sm mb-8">
-            <Link to="/" className="hover:text-primary transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <span className="text-primary-dark font-medium">Video Tours</span>
-          </div>
+                    
 
-          {/* ─── Hero ─── */}
-          <div className="relative overflow-hidden rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.06)] mb-10">
-            <div
-              className="absolute inset-0 bg-cover bg-center"
-              style={{
-                backgroundImage:
-                  "url(https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=1400&h=600&fit=crop)",
-              }}
-            />
-            <div className="absolute inset-0 bg-linear-to-r from-primary-dark/90 via-primary-dark/75 to-primary-dark/40" />
-            <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-white/5" />
-            <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full bg-white/5" />
-
-            <div className="relative z-10 p-8 sm:p-10 lg:p-14">
-              <h1 className="font-heading text-[2rem] sm:text-[2.5rem] lg:text-[3.5rem] leading-[1.1] font-bold text-white tracking-tight">
-                Video <span className="text-white/70">Tours</span>
-              </h1>
-              <p className="text-white/60 text-sm leading-relaxed mt-3 max-w-xl">
-                Walk through properties from anywhere. Watch video tours filmed
-                by verified agents before you visit in person.
-              </p>
-
-              <div className="flex flex-wrap gap-3 mt-6">
-                {[
-                  { value: String(filtered.length), label: "Video Tours" },
-                  { value: "4K", label: "Quality" },
-                  { value: "Verified", label: "Agents" },
-                ].map((s) => (
-                  <div
-                    key={s.label}
-                    className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-sm"
-                  >
-                    <span className="font-heading font-bold text-white">
-                      {s.value}
-                    </span>
-                    <span className="text-white/50">{s.label}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Search */}
-              <div className="mt-8 bg-white/10 backdrop-blur-md border border-white/15 rounded-[18px] p-3 flex flex-col sm:flex-row gap-3">
-                <div className="flex-1 relative">
-                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search by property name or location..."
-                    className="w-full h-12 pl-11 pr-4 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-white text-sm placeholder:text-white/40 focus:outline-none focus:border-white/30 transition-colors"
-                  />
-                </div>
-                <button className="shrink-0 h-12 px-8 rounded-full bg-white text-primary-dark text-sm font-bold hover:bg-white/90 transition-colors duration-300 inline-flex items-center gap-2 shadow-[0_4px_16px_rgba(0,0,0,0.15)]">
-                  <Search className="w-4 h-4" />
-                  Search
-                </button>
-              </div>
-            </div>
-          </div>
+                    
 
           {/* Results */}
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-6">
-            <p className="text-text-secondary text-sm">
+            <p className="text-ink-2 text-sm">
               Showing{" "}
-              <span className="font-bold text-primary-dark">
+              <span className="font-bold text-ink">
                 {filtered.length}
               </span>{" "}
               video tours
             </p>
-            <select className="h-9 px-4 rounded-full bg-white/80 backdrop-blur-sm border border-border-light text-primary-dark text-xs focus:outline-none focus:border-primary transition-colors appearance-none pr-8">
-              <option>Most viewed</option>
-              <option>Newest first</option>
-              <option>Price: Low to High</option>
-              <option>Price: High to Low</option>
-            </select>
+            
           </div>
 
           {/* ─── Video Grid ─── */}
@@ -158,7 +90,7 @@ const VideoTours = () => {
               return (
                 <div
                   key={tour.id}
-                  className="group relative overflow-hidden bg-white/80 backdrop-blur-sm border border-border-light rounded-[20px] shadow-[0_4px_20px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300"
+                  className="group relative overflow-hidden bg-tile rounded-[24px] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300"
                 >
                   {/* Video / Thumbnail */}
                   <div className="relative h-56 sm:h-64 overflow-hidden rounded-t-[20px] bg-black">
@@ -208,8 +140,8 @@ const VideoTours = () => {
                           onClick={() => setPlayingIdx(i)}
                           className="absolute inset-0 flex items-center justify-center"
                         >
-                          <div className="w-16 h-16 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-[0_4px_16px_rgba(0,0,0,0.2)] hover:bg-white hover:scale-110 transition-all duration-300">
-                            <Play className="w-7 h-7 text-primary-dark fill-primary-dark ml-0.5" />
+                          <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center hover:bg-white hover:scale-110 transition-all duration-300">
+                            <Play className="w-7 h-7 text-ink fill-stage ml-0.5" />
                           </div>
                         </button>
 
@@ -223,7 +155,7 @@ const VideoTours = () => {
                           </span>
                           <Link
                             to={`/property/${tour.id}`}
-                            className="w-10 h-10 bg-[#1a1a1a] rounded-full flex items-center justify-center group-hover:bg-primary transition-colors duration-300"
+                            className="w-10 h-10 bg-stage rounded-full flex items-center justify-center group-hover:bg-primary transition-colors duration-300"
                           >
                             <ArrowUpRight className="w-4 h-4 text-white" />
                           </Link>
@@ -235,39 +167,39 @@ const VideoTours = () => {
                   {/* Glass content */}
                   <Link
                     to={`/property/${tour.id}`}
-                    className="mx-3 mb-3 -mt-6 relative z-10 bg-white/70 backdrop-blur-md border border-white/40 rounded-2xl px-5 pt-4 pb-5 shadow-[0_4px_16px_rgba(0,0,0,0.06)] block"
+                    className="relative z-10 px-5 pb-5 pt-4 block"
                   >
-                    <p className="font-heading font-bold text-primary-dark text-[18px]">
+                    <p className="font-heading font-bold text-ink text-[18px]">
                       {tour.priceLabel}
                       {period && (
-                        <span className="text-text-subtle text-[13px] font-normal ml-1">
+                        <span className="text-ink-3 text-[13px] font-normal ml-1">
                           /{period}
                         </span>
                       )}
                     </p>
-                    <h3 className="font-heading font-bold text-primary-dark text-[15px] leading-snug mt-1 truncate">
+                    <h3 className="font-heading font-bold text-ink text-[15px] leading-snug mt-1 truncate">
                       {tour.title}
                     </h3>
-                    <p className="text-text-secondary text-xs mt-0.5 flex items-center gap-1">
+                    <p className="text-ink-2 text-xs mt-0.5 flex items-center gap-1">
                       <MapPin className="w-3 h-3" />
                       {tour.address}
                     </p>
 
-                    <div className="h-px bg-border-light mt-3 mb-3" />
+                    <div className="h-px bg-line mt-3 mb-3" />
 
-                    <div className="flex items-center gap-4 text-text-secondary text-xs pr-10">
-                      <span className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-4 text-ink-2 text-xs pr-10">
+                      {tour.beds > 0 && (<span className="flex items-center gap-1.5">
                         <Bed className="w-3.5 h-3.5" />
                         {tour.beds} Beds
-                      </span>
-                      <span className="flex items-center gap-1.5">
+                      </span>)}
+                      {tour.baths > 0 && (<span className="flex items-center gap-1.5">
                         <Bath className="w-3.5 h-3.5" />
                         {tour.baths} Baths
-                      </span>
-                      <span className="flex items-center gap-1.5">
+                      </span>)}
+                      {tour.sqft && (<span className="flex items-center gap-1.5">
                         <Maximize className="w-3.5 h-3.5" />
-                        {tour.sqft}m²
-                      </span>
+                        {/[a-z²]/i.test(tour.sqft) ? tour.sqft : `${tour.sqft} m²`}
+                      </span>)}
                     </div>
                   </Link>
                 </div>

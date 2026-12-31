@@ -384,19 +384,16 @@ const FacilityGallery = () => {
     <section className="mb-20">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <p className="text-primary text-sm font-medium tracking-wide uppercase mb-2">
-            From the field
-          </p>
-          <h2 className="font-heading text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] font-bold text-primary-dark tracking-tight">
-            The work, <span className="text-primary">as it looks</span>
+          <h2 className="font-display text-[1.5rem] sm:text-[2rem] lg:text-[2.5rem] leading-[1.1] text-ink tracking-tight">
+            The work, <em className="text-primary">as it looks</em>
           </h2>
-          <p className="text-text-secondary text-sm mt-3 max-w-xl leading-relaxed">
+          <p className="text-ink-2 text-sm mt-3 max-w-xl leading-relaxed">
             Plant rooms, chiller yards, risers and panels photographed on live
             sites - the same systems a facility management contract keeps
             running once the building is handed over.
           </p>
         </div>
-        <p className="text-text-subtle text-xs shrink-0">
+        <p className="text-ink-3 text-xs shrink-0">
           {total} frames &middot; use &larr; &rarr; to move
         </p>
       </div>
@@ -413,7 +410,7 @@ const FacilityGallery = () => {
         onMouseLeave={() => setPaused(false)}
         onFocus={() => setPaused(true)}
         onBlur={() => setPaused(false)}
-        className="relative h-[68vh] min-h-[480px] max-h-[760px] rounded-[2rem] overflow-hidden bg-primary-dark shadow-[0_12px_44px_rgba(0,0,0,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-[#f5f0eb]"
+        className="relative h-[68vh] min-h-[480px] max-h-[760px] rounded-[2rem] overflow-hidden bg-stage shadow-[0_12px_44px_rgba(0,0,0,0.18)] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-tile"
       >
         {/* Frames */}
         <AnimatePresence initial={false} mode="popLayout">
@@ -446,8 +443,8 @@ const FacilityGallery = () => {
         </AnimatePresence>
 
         {/* Cinematic grade */}
-        <div className="absolute inset-0 bg-linear-to-r from-primary-dark/90 via-primary-dark/35 to-transparent" />
-        <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 via-transparent to-primary-dark/30" />
+        <div className="absolute inset-0 bg-linear-to-r from-stage/90 via-stage/35 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-stage/85 via-transparent to-stage/30" />
 
         {/* Caption */}
         <div className="absolute inset-x-0 top-0 p-6 sm:p-10 lg:p-12">
@@ -461,7 +458,7 @@ const FacilityGallery = () => {
               className="max-w-md"
             >
               <span className="inline-flex items-center gap-2 text-white/70 text-xs font-semibold tracking-wide uppercase">
-                <span className="w-6 h-px bg-white/50" />
+                <span className="w-6 h-px bg-white" />
                 {active.place}
               </span>
               <h3 className="font-heading text-white text-[2rem] sm:text-[2.75rem] lg:text-[3.25rem] leading-[1.02] font-bold tracking-tight mt-3">
@@ -482,7 +479,7 @@ const FacilityGallery = () => {
                 type="button"
                 onClick={prev}
                 aria-label="Previous frame"
-                className="w-11 h-11 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-white flex items-center justify-center hover:bg-white hover:text-primary-dark transition-colors"
+                className="w-11 h-11 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-white flex items-center justify-center hover:bg-white hover:text-ink transition-colors"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
@@ -490,7 +487,7 @@ const FacilityGallery = () => {
                 type="button"
                 onClick={next}
                 aria-label="Next frame"
-                className="w-11 h-11 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-white flex items-center justify-center hover:bg-white hover:text-primary-dark transition-colors"
+                className="w-11 h-11 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-white flex items-center justify-center hover:bg-white hover:text-ink transition-colors"
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
@@ -499,7 +496,7 @@ const FacilityGallery = () => {
                   type="button"
                   onClick={() => setPlaying((p) => !p)}
                   aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-                  className="w-11 h-11 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-white flex items-center justify-center hover:bg-white hover:text-primary-dark transition-colors"
+                  className="w-11 h-11 rounded-full border border-white/30 bg-white/10 backdrop-blur-sm text-white flex items-center justify-center hover:bg-white hover:text-ink transition-colors"
                 >
                   {playing ? (
                     <Pause className="w-4 h-4" />
@@ -551,7 +548,7 @@ const FacilityGallery = () => {
             aria-current={i === index}
             className={`relative shrink-0 w-40 sm:w-52 h-28 sm:h-36 rounded-2xl overflow-hidden transition-all duration-500 ${
               i === index
-                ? "ring-2 ring-primary ring-offset-2 ring-offset-[#f5f0eb] scale-100"
+                ? "ring-2 ring-primary ring-offset-2 ring-offset-tile scale-100"
                 : "opacity-55 hover:opacity-100 scale-[0.94]"
             }`}
           >
@@ -561,7 +558,7 @@ const FacilityGallery = () => {
               loading="lazy"
               className="absolute inset-0 w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-primary-dark/85 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-stage/85 to-transparent" />
             <span className="absolute bottom-2.5 left-3 right-3 text-white text-[11px] font-semibold leading-tight text-left">
               {s.title}
             </span>

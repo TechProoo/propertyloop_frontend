@@ -29,7 +29,7 @@ const STOCK_COUNT = 4;
 
 function PanelSkeleton() {
   return (
-    <div className="flex h-full flex-col rounded-2xl bg-white/80 p-4">
+    <div className="flex h-full flex-col rounded-2xl bg-white p-4">
       <div className="h-5 w-3/4 animate-pulse rounded-full bg-primary/10" />
       <div className="mt-2 h-3.5 w-1/2 animate-pulse rounded-full bg-primary/5" />
       <div className="mt-3 aspect-4/3 w-full animate-pulse rounded-xl bg-primary/5" />
@@ -127,14 +127,14 @@ export default function StockHero() {
             <div>
               <p className="chapter-label">Listed by PropertyLoop</p>
               <h2>The property collection</h2>
-              <p className="mt-3 text-sm text-text-secondary">Homes inspected and documented by the PropertyLoop team.</p>
+              <p className="mt-3 text-sm text-ink-2">Homes inspected and documented by the PropertyLoop team.</p>
             </div>
             <Link to="/buy">Browse properties <ArrowRight size={15} /></Link>
           </div>
           {stockFailed ? (
             <div className="mt-6 flex flex-col items-center gap-3 rounded-2xl bg-white px-6 py-12 text-center shadow-sm">
-              <WifiOff className="h-6 w-6 text-text-subtle" />
-              <p className="text-sm text-text-secondary">
+              <WifiOff className="h-6 w-6 text-ink-3" />
+              <p className="text-sm text-ink-2">
                 We could not load our stock just now.
               </p>
               <button
@@ -146,7 +146,7 @@ export default function StockHero() {
               </button>
             </div>
           ) : !stockLoading && stock.length === 0 ? (
-            <p className="mt-6 text-sm text-text-secondary">Our next collection is on its way. Explore agent listings below.</p>
+            <p className="mt-6 text-sm text-ink-2">Our next collection is on its way. Explore agent listings below.</p>
           ) : (
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {stockLoading
@@ -173,10 +173,10 @@ export default function StockHero() {
                     <Store className="h-3 w-3" />
                     Marketplace
                   </span>
-                  <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-primary-dark sm:text-[34px]">
+                  <h2 className="font-heading mt-3 text-[26px] font-bold leading-[1.1] tracking-tight text-ink sm:text-[34px]">
                     Everything for your home
                   </h2>
-                  <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-text-secondary">
+                  <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-ink-2">
                     Furniture, materials, lighting, smart home — each vendor runs
                     their own branded storefront on PropertyLoop. Checkout and
                     buyer protection are handled by us.
@@ -184,7 +184,7 @@ export default function StockHero() {
                 </div>
                 <Link
                   to="/marketplace"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 px-5 py-2.5 text-[13px] font-bold text-primary-dark transition-colors hover:bg-accent hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 px-5 py-2.5 text-[13px] font-bold text-ink transition-colors hover:bg-accent hover:text-white"
                 >
                   Visit marketplace
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -261,22 +261,22 @@ export default function StockHero() {
               </div>
 
               {/* Sell CTA */}
-              <div className="mt-6 flex flex-col items-center gap-4 rounded-2xl border border-border-light bg-white/80 px-6 py-5 sm:flex-row sm:items-center">
+              <div className="mt-6 flex flex-col items-center gap-4 rounded-[24px] bg-tile px-6 py-5 sm:flex-row sm:items-center">
                 <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
                   <Store className="h-5 w-5" />
                 </span>
                 <div className="min-w-0 flex-1 text-center sm:text-left">
-                  <p className="font-heading text-[15px] font-bold text-primary-dark">
+                  <p className="font-heading text-[15px] font-bold text-ink">
                     Have products to sell? Open your store in minutes.
                   </p>
-                  <p className="mt-0.5 text-[13px] text-text-secondary">
+                  <p className="mt-0.5 text-[13px] text-ink-2">
                     Your brand, your prices, your inventory. We handle checkout
                     and only earn when you earn.
                   </p>
                 </div>
                 <Link
                   to="/onboarding?role=vendor"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-dark px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-black"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-stage px-5 py-2.5 text-xs font-bold text-white transition-colors hover:bg-black"
                 >
                   Start selling
                   <ArrowRight className="h-3.5 w-3.5" />

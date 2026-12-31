@@ -109,7 +109,7 @@ export default function AgentSubscription() {
         subtitle="Manage access to your PropertyLoop agent account."
       />
       <Card className="mt-5 p-6">
-        <h2 className="m-0 text-2xl font-bold">
+        <h2 className="m-0 text-3xl font-bold tracking-tight">
           {naira((subscription?.amountKobo ?? 500_000) / 100)}{" "}
           <span className="text-base font-medium">/ month</span>
         </h2>
@@ -131,7 +131,7 @@ export default function AgentSubscription() {
           )}
           {active && (
             <Link
-              className="self-center text-sm font-semibold text-[#1f6f43]"
+              className="self-center text-sm font-semibold text-primary"
               to="/agent-dashboard"
             >
               Go to dashboard
@@ -146,7 +146,7 @@ export default function AgentSubscription() {
             Refresh billing
           </GhostButton>
           <Link
-            className="self-center text-sm font-semibold text-[#1f6f43]"
+            className="self-center text-sm font-semibold text-primary"
             to="/agent-dashboard/settings"
           >
             Account settings

@@ -35,7 +35,7 @@ const PlayMark = ({ className = "" }: { className?: string }) => (
 );
 
 const pillClass =
-  "inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold leading-none text-primary-dark transition-colors duration-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+  "inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold leading-none text-ink transition-colors duration-200 hover:bg-white/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 /**
  * Slim bar pinned to the top of every public page pointing at the App Store
@@ -71,8 +71,8 @@ const AppDownloadBar = () => {
         : null;
 
   return (
-    <div className="sticky top-0 z-60 w-full bg-primary-dark text-white shadow-[0_2px_10px_rgba(0,0,0,0.18)]">
-      <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-3 px-4 sm:h-11 sm:px-6 md:px-12 lg:px-20">
+    <div className="sticky top-0 z-60 w-full bg-stage text-white shadow-[0_2px_10px_rgba(0,0,0,0.18)]">
+      <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-3 px-4 sm:h-11 sm:gutter">
         <p className="flex min-w-0 items-center gap-2 text-[11px] font-medium sm:text-xs">
           <span className="relative flex h-1.5 w-1.5 shrink-0">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-70" />

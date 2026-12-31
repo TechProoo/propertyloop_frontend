@@ -124,7 +124,7 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, er
           className="rounded-[32px] bg-white shadow-[0_24px_70px_rgba(11,29,19,0.14)] overflow-hidden"
         >
           {/* Dark top: greeting and the house that lights up */}
-          <div className="bg-[#0b1d13] rounded-b-[28px] px-6 sm:px-8 pt-6 pb-7">
+          <div className="bg-stage rounded-b-[28px] px-6 sm:px-8 pt-6 pb-7">
             <button
               type="button"
               onClick={onBack}
@@ -132,7 +132,7 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, er
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               {roleLabels[data.role!]}
-              <span className="text-[#a3e635]">Change</span>
+              <span className="text-lime">Change</span>
             </button>
             <div className="flex items-center justify-between gap-4 mt-5 min-h-[96px]">
               <div className="min-w-0">
@@ -146,7 +146,7 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, er
                     className="font-display text-[2rem] sm:text-[2.3rem] leading-[1.12] text-white"
                   >
                     {greeting ? "Welcome, " : "Let’s get you "}
-                    <em className="text-[#a3e635]">{greeting ?? "started"}</em>
+                    <em className="text-lime">{greeting ?? "started"}</em>
                   </motion.h1>
                 </AnimatePresence>
               </div>
@@ -163,7 +163,7 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, er
             className="px-5 sm:px-8 pt-6 pb-8 flex flex-col gap-3"
           >
             {(fromWaitlist || data.role === "agent") && (
-              <motion.p variants={RISE} className="font-heading text-sm text-[#4d524f] leading-relaxed mb-1">
+              <motion.p variants={RISE} className="font-heading text-sm text-ink-2 leading-relaxed mb-1">
                 {fromWaitlist
                   ? "Welcome from the waitlist. Your details are filled in, so just set a password."
                   : "Agent access costs ₦5,000 per month. Subscribe after verifying your email."}
@@ -238,7 +238,7 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, er
               <Shake nudge={nudge(parts.terms)}>
                 <label
                   className={`flex gap-3 rounded-[22px] p-3.5 cursor-pointer transition-colors duration-300 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary ${
-                    agreed ? "bg-[#dcf5c4]" : "bg-[#f1f4ee] hover:bg-[#eaf0e6]"
+                    agreed ? "bg-[#dcf5c4]" : "bg-tile hover:bg-[#eaf0e6]"
                   }`}
                 >
                   <input
@@ -257,7 +257,7 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, er
                       <Check className="w-4 h-4 text-white" strokeWidth={3.5} />
                     </motion.span>
                   </motion.span>
-                  <span className="font-heading text-[13px] leading-[1.45] text-[#4d524f]">
+                  <span className="font-heading text-[13px] leading-[1.45] text-ink-2">
                     I agree to the{" "}
                     <a href="/legal/terms" target="_blank" rel="noopener" className="text-primary font-semibold hover:underline">
                       Terms of Service
@@ -287,7 +287,7 @@ const Signup = ({ data, updateData, onBack, onContinue, fromWaitlist = false, er
                 busy={isLoading}
               />
             </motion.div>
-            <p className="text-center font-heading text-sm text-[#4d524f] mt-3">
+            <p className="text-center font-heading text-sm text-ink-2 mt-3">
               Already have an account?{" "}
               <a href="/login" className="text-primary font-semibold hover:underline">
                 Sign in
