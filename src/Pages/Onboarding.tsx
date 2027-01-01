@@ -244,7 +244,7 @@ const Onboarding = ({ newYear = false }: { newYear?: boolean }) => {
   const party = newYear && currentStep === "signup";
 
   return (
-    <div className="min-h-screen bg-tile relative overflow-hidden">
+    <div className={`min-h-screen relative overflow-hidden ${party ? "bg-[#0a1711]" : "bg-tile"}`}>
       {newYear && (
         <Seo
           title="Happy New Year 2027"
@@ -324,7 +324,7 @@ const Onboarding = ({ newYear = false }: { newYear?: boolean }) => {
       </div>}
 
       {/* Step content */}
-      <div className={`relative z-10 gutter pb-12 ${party ? "-mt-14 lg:-mt-60" : ""}`}>
+      <div className={`relative z-10 gutter pb-12 ${party ? "-mt-14 lg:mt-4" : ""}`}>
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep}

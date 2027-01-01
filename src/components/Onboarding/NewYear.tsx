@@ -154,14 +154,16 @@ export function NewYearHero() {
           <s className="text-white/60">₦50,000</s>
         </p>
       </div>
+      {/* Between the words and the form on phones; on wide screens it stays along
+          the bottom of the window, behind the form. */}
       <img
         src={House}
         alt=""
         width={1600}
         height={617}
-        className="relative block -mx-5 -mt-1 lg:-mt-10 w-[calc(100%+2.5rem)] max-w-none h-64 lg:h-[25rem] object-cover object-[39%_100%] lg:object-[50%_60%] [mask-image:linear-gradient(transparent,#000_34%)]"
+        className="relative block -mx-5 -mt-1 w-[calc(100%+2.5rem)] max-w-none h-64 object-cover object-[39%_100%] lg:fixed lg:inset-x-0 lg:bottom-0 lg:m-0 lg:w-full lg:h-[min(56vh,39vw)] lg:object-bottom [mask-image:linear-gradient(transparent,#000_34%)]"
       />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-[#0a1711] to-transparent" />
+      <div aria-hidden="true" className="lg:hidden absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-[#0a1711] to-transparent" />
     </header>
   );
 }
