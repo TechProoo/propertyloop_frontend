@@ -125,7 +125,7 @@ export default function AgentSubscription() {
               ? "This plan doesn’t renew by itself. Pay again here when it ends."
               : active
                 ? "The plan renews monthly from your card. You can turn off renewal here."
-                : "Pay by card, bank transfer, USSD or any other option Paystack shows you. Cards renew monthly until you turn renewal off. With other methods, you pay again each month."}
+                : "Pay by bank transfer on Paystack’s secure page. Nothing is taken automatically: you pay again when your month ends."}
         </p>
         <div className="flex flex-wrap gap-3">
           {!active && subscription && (

@@ -152,7 +152,7 @@ const legalContent: Record<string, { title: string; icon: React.ReactNode; updat
         "PropertyLoop does not charge agents to list properties and takes no commission or service fee on their sales or rentals. Agents set their own agency fees separately.",
       ]},
       { id: "crm", title: "4. Agent CRM & Tools", content: [
-        "An active ₦5,000 monthly subscription is required for agent access on the website and app. If you pay by card, the subscription renews monthly through Paystack until you turn off automatic renewal. If you pay by another method, it does not renew automatically and you pay again for each month. You retain access until the end of the period you have paid for.",
+        "An active ₦5,000 monthly subscription is required for agent access on the website and app. You pay by bank transfer through Paystack, one month at a time, and it does not renew automatically. If you subscribed by card, your subscription renews monthly until you turn off automatic renewal. You retain access until the end of the period you have paid for.",
       ]},
       { id: "conduct", title: "5. Professional Conduct", content: [
         "Agents must respond to enquiries within 24 hours, maintain accurate availability, conduct viewings professionally, and comply with all Nigerian real estate regulations.",

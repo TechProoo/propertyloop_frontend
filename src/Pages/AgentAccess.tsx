@@ -28,7 +28,7 @@ const STEPS = [
   },
   {
     title: "Pay ₦5,000",
-    body: "Use a card, bank transfer, USSD or any other option on Paystack’s secure page, then come straight back here.",
+    body: "Paystack’s secure page shows an account number. Transfer exactly ₦5,000 to it, then come straight back here.",
   },
   {
     title: "Open your dashboard",
@@ -39,11 +39,11 @@ const STEPS = [
 const QUESTIONS = [
   {
     q: "Will I be charged every month?",
-    a: "If you pay by card, yes: ₦5,000 each month until you turn renewal off. If you pay by bank transfer, USSD or another method, nothing is taken automatically. You pay again when your month ends.",
+    a: "No. You pay by bank transfer, so nothing is taken automatically. When your month ends, pay ₦5,000 again to keep your access.",
   },
   {
-    q: "How do I stop it?",
-    a: "If you paid by card, open Billing in your agent dashboard and turn off automatic renewal. You keep your access until the end of the month you paid for.",
+    q: "What if I paid by card before?",
+    a: "Your plan still renews from that card each month. To stop it, open Billing in your agent dashboard and turn off automatic renewal. You keep your access until the end of the month you paid for.",
   },
   {
     q: "I paid but the app says my account isn’t active",
@@ -196,7 +196,7 @@ export default function AgentAccess() {
               <p className="mt-2 font-heading text-5xl font-extrabold tracking-tight">
                 ₦5,000 <span className="text-base font-medium tracking-normal text-white/70">a month</span>
               </p>
-              <p className="mt-3 text-sm leading-6 text-white/75">Cards renew monthly. Turn it off any time in Billing.</p>
+              <p className="mt-3 text-sm leading-6 text-white/75">Pay by bank transfer, one month at a time.</p>
             </div>
             <div className="p-7">
               {next()}
@@ -213,7 +213,7 @@ export default function AgentAccess() {
                 ))}
               </ul>
               <p className="mt-6 flex items-center gap-2 text-xs text-[#5d6560]">
-                <Lock className="h-3.5 w-3.5" /> Paystack handles your payment. We don’t see your card number.
+                <Lock className="h-3.5 w-3.5" /> Paystack handles your payment.
               </p>
             </div>
           </section>
