@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Mail, CheckCircle, AlertCircle, LogOut, RefreshCw } from "lucide-react";
@@ -9,17 +9,38 @@ import { useAuth } from "../context/AuthContext";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
+// Safari can drop the session on reload, so the address is kept for this tab.
+const EMAIL_KEY = "pl_verify_email";
+
+function savedEmail(): string {
+  try {
+    return sessionStorage.getItem(EMAIL_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
 const VerifyEmailRequired = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [email] = useState(() => user?.email ?? savedEmail());
   const [sending, setSending] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  useEffect(() => {
+    if (!email) return;
+    try {
+      sessionStorage.setItem(EMAIL_KEY, email);
+    } catch {
+      /* private mode - only a reload loses the address */
+    }
+  }, [email]);
 
   const handleResend = async () => {
     setSending(true);
     setMessage(null);
     try {
-      await authService.resendVerification();
+      await authService.resendVerificationPublic(email);
       setMessage({
         type: "success",
         text: "Verification email sent! Check your inbox.",
@@ -71,7 +92,7 @@ const VerifyEmailRequired = () => {
               We sent a verification link to
             </p>
             <p className="font-heading font-bold text-ink text-base mb-6 break-all">
-              {user?.email}
+              {email || "your email address"}
             </p>
             <p className="text-ink-2 text-sm mb-8">
               Please check your inbox and click the verification link to activate your account.
@@ -97,7 +118,7 @@ const VerifyEmailRequired = () => {
             <div className="space-y-3">
               <button
                 onClick={handleResend}
-                disabled={sending}
+                disabled={sending || !email}
                 className="w-full h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <Mail className="w-4 h-4" />
@@ -125,6 +146,7 @@ const VerifyEmailRequired = () => {
               Didn't receive the email? Check your spam folder or{" "}
               <button
                 onClick={handleResend}
+                disabled={sending || !email}
                 className="text-primary hover:underline font-medium"
               >
                 resend

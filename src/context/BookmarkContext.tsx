@@ -32,11 +32,14 @@ function entityId(bm: Bookmark): string {
 }
 
 export const BookmarkProvider = ({ children }: { children: ReactNode }) => {
-  const { isLoggedIn } = useAuth();
+  const { isLoggedIn, loading: checkingSession } = useAuth();
   const [bookmarks, setBookmarks] = useState<Bookmark[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    // Until the session is confirmed, the user is only a cached guess. Asking too
+    // early gets a 401, which sends the whole page to /login.
+    if (checkingSession) return;
     if (!isLoggedIn) { setBookmarks([]); return; }
     let cancelled = false;
     const load = async () => {
@@ -49,7 +52,7 @@ export const BookmarkProvider = ({ children }: { children: ReactNode }) => {
     };
     load();
     return () => { cancelled = true; };
-  }, [isLoggedIn]);
+  }, [isLoggedIn, checkingSession]);
 
   const isBookmarked = useCallback(
     (eid: string, type: BookmarkType) =>

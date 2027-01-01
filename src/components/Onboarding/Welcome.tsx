@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import type { OnboardingData } from "../../Pages/Onboarding";
 import {
   CheckCircle2,
@@ -88,6 +89,9 @@ const roleConfig = {
     ],
   },
 };
+
+// A plain link would reload the page, and Safari drops the new session on reload.
+const MotionLink = motion.create(Link);
 
 const Welcome = ({ data }: Props) => {
   const config = roleConfig[data.role!];
@@ -181,15 +185,15 @@ const Welcome = ({ data }: Props) => {
         transition={{ delay: 0.8 }}
         className="flex justify-center mt-8"
       >
-        <motion.a
-          href={config.ctaHref}
+        <MotionLink
+          to={config.ctaHref}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.98 }}
           className="flex items-center gap-2 px-10 py-3 rounded-full bg-primary text-white font-heading font-semibold text-sm shadow-lg shadow-glow/40 hover:bg-stage transition-colors"
         >
           {config.cta}
           <ArrowRight className="w-4 h-4" />
-        </motion.a>
+        </MotionLink>
       </motion.div>
     </div>
   );
