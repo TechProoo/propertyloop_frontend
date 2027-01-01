@@ -119,18 +119,24 @@ export default function AgentSubscription() {
             : "An active subscription is required to use your agent account on the website and app."}
         </p>
         <p className="mb-5 text-sm">
-          {subscription?.status === "CANCELLED" && active
-            ? "Automatic renewal is off."
-            : active && !subscription?.paystackSubscriptionCode
-              ? "This plan doesn’t renew by itself. Pay again here when it ends."
-              : active
-                ? "The plan renews monthly from your card. You can turn off renewal here."
-                : "Pay by bank transfer on Paystack’s secure page. Nothing is taken automatically: you pay again when your month ends."}
+          {active && subscription?.canPayAhead
+            ? "This plan won’t renew by itself. Pay now and your new month starts when this one ends."
+            : subscription?.status === "CANCELLED" && active
+              ? "Automatic renewal is off."
+              : active && !subscription?.paystackSubscriptionCode
+                ? "This plan doesn’t renew by itself. Pay again here when it ends."
+                : active
+                  ? "The plan renews monthly from your card. You can turn off renewal here."
+                  : "Pay by bank transfer on Paystack’s secure page. Nothing is taken automatically: you pay again when your month ends."}
         </p>
         <div className="flex flex-wrap gap-3">
-          {!active && subscription && (
+          {subscription && (!active || subscription.canPayAhead) && (
             <PrimaryButton onClick={checkout} disabled={busy}>
-              {pendingReference ? "Resume checkout" : "Subscribe with Paystack"}
+              {pendingReference
+                ? "Resume checkout"
+                : active
+                  ? "Pay for next month"
+                  : "Subscribe with Paystack"}
             </PrimaryButton>
           )}
           {active && (
@@ -176,7 +182,8 @@ export default function AgentSubscription() {
                 className="flex justify-between gap-3 border-t border-black/10 py-3 text-sm"
               >
                 <span>
-                  {formatDate(payment.billingPeriodStart)} – {formatDate(payment.billingPeriodEnd)}
+                  {formatDate(payment.billingPeriodStart)} –{" "}
+                  {formatDate(payment.billingPeriodEnd)}
                   {payment.status !== "success" && (
                     <span className="ml-2 capitalize">{payment.status}</span>
                   )}

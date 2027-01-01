@@ -4,6 +4,8 @@ export interface SubscriptionInfo {
   status: "ACTIVE" | "LAPSED" | "CANCELLED" | null;
   accessUntil: string | null;
   amountKobo: number;
+  /** The paid month ends within days and won't renew, so it can be paid now. */
+  canPayAhead?: boolean;
   paystackSubscriptionCode: string | null;
   pendingReference: string | null;
 }
