@@ -28,7 +28,7 @@ const STEPS = [
   },
   {
     title: "Pay ₦5,000",
-    body: "You pay on Paystack’s secure page, then come straight back here.",
+    body: "Use a card, bank transfer, USSD or any other option on Paystack’s secure page, then come straight back here.",
   },
   {
     title: "Open your dashboard",
@@ -39,11 +39,11 @@ const STEPS = [
 const QUESTIONS = [
   {
     q: "Will I be charged every month?",
-    a: "Yes. The plan renews by itself each month, ₦5,000 at a time, until you turn renewal off.",
+    a: "If you pay by card, yes: ₦5,000 each month until you turn renewal off. If you pay by bank transfer, USSD or another method, nothing is taken automatically. You pay again when your month ends.",
   },
   {
     q: "How do I stop it?",
-    a: "Open Billing in your agent dashboard and turn off automatic renewal. You keep your access until the end of the month you paid for.",
+    a: "If you paid by card, open Billing in your agent dashboard and turn off automatic renewal. You keep your access until the end of the month you paid for.",
   },
   {
     q: "I paid but the app says my account isn’t active",
@@ -196,7 +196,7 @@ export default function AgentAccess() {
               <p className="mt-2 font-heading text-5xl font-extrabold tracking-tight">
                 ₦5,000 <span className="text-base font-medium tracking-normal text-white/70">a month</span>
               </p>
-              <p className="mt-3 text-sm leading-6 text-white/75">Renews monthly. Turn it off any time in Billing.</p>
+              <p className="mt-3 text-sm leading-6 text-white/75">Cards renew monthly. Turn it off any time in Billing.</p>
             </div>
             <div className="p-7">
               {next()}

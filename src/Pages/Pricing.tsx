@@ -60,7 +60,7 @@ export default function Pricing() {
               <span className="text-sm text-ink-2">/ month</span>
             </div>
             <p className="mt-1.5 text-[13px] text-ink-2">
-              Renews monthly. Turn off automatic renewal anytime in Billing.
+              Cards renew monthly. Turn off automatic renewal anytime in Billing.
             </p>
 
             <Link

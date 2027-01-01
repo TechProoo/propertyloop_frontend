@@ -121,7 +121,11 @@ export default function AgentSubscription() {
         <p className="mb-5 text-sm">
           {subscription?.status === "CANCELLED" && active
             ? "Automatic renewal is off."
-            : "The plan renews monthly through Paystack. You can turn off renewal in Billing."}
+            : active && !subscription?.paystackSubscriptionCode
+              ? "This plan doesn’t renew by itself. Pay again here when it ends."
+              : active
+                ? "The plan renews monthly from your card. You can turn off renewal here."
+                : "Pay by card, bank transfer, USSD or any other option Paystack shows you. Cards renew monthly until you turn renewal off. With other methods, you pay again each month."}
         </p>
         <div className="flex flex-wrap gap-3">
           {!active && subscription && (
