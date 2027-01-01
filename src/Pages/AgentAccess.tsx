@@ -24,15 +24,15 @@ const INCLUDED = [
 const STEPS = [
   {
     title: "Sign in",
-    body: "Use the same email and password as in the PropertyLoop app.",
+    body: "Use the email and password you signed up with.",
   },
   {
     title: "Pay ₦5,000",
     body: "You pay on Paystack’s secure page, then come straight back here.",
   },
   {
-    title: "Open the app",
-    body: "Tap “Check again” if it still says your account isn’t active. Your dashboard opens.",
+    title: "Open your dashboard",
+    body: "Use it here or in the app. If the app still says your account isn’t active, tap “Check again”.",
   },
 ];
 

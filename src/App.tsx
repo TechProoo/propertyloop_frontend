@@ -96,19 +96,7 @@ import AppDownloadBar from "./components/AppDownloadBar";
 import { Toaster } from "./lib/toast";
 import { useOnlineStatus } from "./hooks/useOnlineStatus";
 import { isOnboardingRouteHeld } from "./lib/onboardingFlag";
-
-const roleDashboard: Record<string, string> = {
-  BUYER: "/dashboard",
-  AGENT: "/agent-dashboard",
-  // Marketplace vendors manage their storefront here. Artisan Corner's vendor
-  // dashboard stays reachable only while that feature is switched back on;
-  // otherwise a vendor with no marketplace lands on the ordinary dashboard.
-  VENDOR: PRODUCT_MARKETPLACE
-    ? "/marketplace/vendor"
-    : ARTISAN_CORNER
-      ? "/vendor-dashboard"
-      : "/dashboard",
-};
+import { roleDashboard } from "./lib/afterSignIn";
 
 function ProtectedRoute({
   children,

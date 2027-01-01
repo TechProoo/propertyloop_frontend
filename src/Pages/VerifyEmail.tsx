@@ -6,6 +6,7 @@ import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
 import authService from "../api/services/auth";
 import { useAuth } from "../context/AuthContext";
+import { homeFor } from "../lib/afterSignIn";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 type VerificationStatus = "verifying" | "success" | "error" | "invalid";
@@ -13,9 +14,12 @@ type VerificationStatus = "verifying" | "success" | "error" | "invalid";
 const VerifyEmail = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { refreshUser } = useAuth();
+  const { user, refreshUser } = useAuth();
   const [status, setStatus] = useState<VerificationStatus>("verifying");
   const [errorMessage, setErrorMessage] = useState("");
+  // An agent without a plan pays next. The server says so, because the link is
+  // often opened in a browser that isn't signed in.
+  const [needsPlan, setNeedsPlan] = useState(false);
   const token = searchParams.get("token");
   // Tagged on the link by the backend when the account signed up in the
   // mobile app (see AuthService.sendEmailVerification). This page is what
@@ -60,7 +64,8 @@ const VerifyEmail = () => {
 
     const verifyToken = async () => {
       try {
-        await authService.verifyEmail(token);
+        const result = await authService.verifyEmail(token);
+        setNeedsPlan(!!result.needsPlan);
         // Pull the now-verified user into auth state + cache. The SPA route
         // guards read emailVerifiedAt from in-memory state, so without this a
         // still-signed-in user keeps getting bounced back to "verify your
@@ -75,8 +80,6 @@ const VerifyEmail = () => {
         // URL scheme).
         if (isMobileSignup) {
           window.location.href = APP_LOGIN_DEEP_LINK;
-        } else {
-          setTimeout(() => { navigate("/login"); }, 3000);
         }
       } catch (error: any) {
         setStatus("error");
@@ -88,7 +91,16 @@ const VerifyEmail = () => {
     };
 
     verifyToken();
-  }, [token, navigate, refreshUser]);
+  }, [token, isMobileSignup, refreshUser]);
+
+  const next = needsPlan ? "/agent-access" : user?.emailVerifiedAt ? homeFor(user) : "/login";
+  const toPayment = next === "/agent-access";
+
+  useEffect(() => {
+    if (status !== "success" || isMobileSignup) return;
+    const timer = setTimeout(() => navigate(next), 3000);
+    return () => clearTimeout(timer);
+  }, [status, isMobileSignup, next, navigate]);
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
@@ -129,25 +141,39 @@ const VerifyEmail = () => {
                 <p className="text-ink-2 text-sm mb-8">
                   {isMobileSignup
                     ? "Your email has been successfully verified. Return to the PropertyLoop app to log in."
-                    : "Your email has been successfully verified. You can now log in to your account."}
+                    : toPayment
+                      ? "One step left: pay for your agent plan, ₦5,000 a month, and your dashboard opens."
+                      : next === "/login"
+                        ? "Your email has been successfully verified. You can now log in to your account."
+                        : "Your email has been successfully verified. Your account is ready."}
                 </p>
                 <div className="p-4 rounded-2xl bg-green-50 border border-green-200 mb-8">
                   <p className="text-green-700 text-xs font-medium">
                     {isMobileSignup
                       ? "Opening the PropertyLoop app..."
-                      : "Redirecting to login in 3 seconds..."}
+                      : toPayment
+                        ? "Taking you to payment..."
+                        : next === "/login"
+                          ? "Taking you to login..."
+                          : "Opening your account..."}
                   </p>
                 </div>
                 <button
                   onClick={() =>
                     isMobileSignup
                       ? (window.location.href = APP_LOGIN_DEEP_LINK)
-                      : navigate("/login")
+                      : navigate(next)
                   }
                   className="w-full h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-stage transition-colors inline-flex items-center justify-center gap-2"
                 >
                   <ArrowRight className="w-4 h-4" />
-                  {isMobileSignup ? "Open PropertyLoop app" : "Go to Login"}
+                  {isMobileSignup
+                    ? "Open PropertyLoop app"
+                    : toPayment
+                      ? "Continue to payment"
+                      : next === "/login"
+                        ? "Go to Login"
+                        : "Continue"}
                 </button>
               </>
             )}

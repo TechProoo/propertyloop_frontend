@@ -1,1 +1,7 @@
+# Sign-up, sign-in, token refresh and sign-out are forwarded to the API through
+# this site, so the sign-in cookie belongs to propertyloop.ng and Safari keeps
+# it (see AUTH_BASE in src/api/endpoint.ts). Must stay above the fallback below,
+# which would otherwise answer with index.html.
+/api/auth/*   https://propertyloopbackend-production.up.railway.app/api/auth/:splat   200
+
 /*    /index.html   200

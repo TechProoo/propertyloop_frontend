@@ -7,7 +7,7 @@ import {
   reportNetworkError,
   reportNetworkRecover,
 } from "../hooks/useOnlineStatus";
-import { API_BASE } from "./endpoint";
+import { API_BASE, AUTH_BASE } from "./endpoint";
 
 // ─── Base config ────────────────────────────────────────────────────────────
 
@@ -64,9 +64,52 @@ export const tokens = {
   },
 };
 
+// ─── Sign-in cookie: first-party, with the old one still honoured ───────────
+//
+// People who signed in before AUTH_BASE existed have their cookie on the API's
+// own domain. They keep using it until they next sign in, so nobody is signed
+// out by the change. Once this browser has a cookie on our own domain the old
+// one is never read again, or signing out could bring back an older account.
+
+const COOKIE_CALL = /^\/auth\/(signup|login|logout|logout-all)$/;
+const OWN_COOKIE_KEY = "pl_own_cookie";
+let usingOldCookie = false;
+
+function markOwnCookie() {
+  usingOldCookie = false;
+  localStorage.setItem(OWN_COOKIE_KEY, "1");
+}
+
+const postRefresh = (base: string) =>
+  axios.post(`${base}/auth/refresh`, {}, { withCredentials: true });
+
+async function requestRefresh() {
+  try {
+    const res = await postRefresh(AUTH_BASE);
+    markOwnCookie();
+    return res;
+  } catch (error) {
+    const mayHaveOldCookie =
+      AUTH_BASE !== API_BASE &&
+      axios.isAxiosError(error) &&
+      error.response?.status === 401 &&
+      !!tokens.getUser() &&
+      !localStorage.getItem(OWN_COOKIE_KEY);
+    if (!mayHaveOldCookie) throw error;
+    const res = await postRefresh(API_BASE);
+    usingOldCookie = true;
+    return res;
+  }
+}
+
 // ─── Request interceptor: attach Bearer token ───────────────────────────────
 
 api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+  const url = config.url ?? "";
+  if (COOKIE_CALL.test(url)) {
+    const signingOut = url.startsWith("/auth/logout");
+    config.baseURL = signingOut && usingOldCookie ? API_BASE : AUTH_BASE;
+  }
   const token = tokens.getAccess();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -104,11 +147,7 @@ export function refreshSession(): Promise<string> {
     const p = (async () => {
       // Refresh token travels automatically as an HttpOnly cookie
       // (withCredentials: true). No body needed.
-      const { data } = await axios.post(
-        `${API_BASE}/auth/refresh`,
-        {},
-        { withCredentials: true },
-      );
+      const { data } = await requestRefresh();
       tokens.setAccess(data.accessToken);
       if (data.user) tokens.setUser(data.user);
       authChannel?.postMessage({ type: "access", token: data.accessToken });
@@ -132,6 +171,7 @@ export function refreshSession(): Promise<string> {
 api.interceptors.response.use(
   (res) => {
     reportNetworkRecover();
+    if (/^\/auth\/(signup|login)$/.test(res.config.url ?? "")) markOwnCookie();
     return res;
   },
   async (error: AxiosError) => {
@@ -186,7 +226,10 @@ api.interceptors.response.use(
       return api(original);
     } catch {
       tokens.clear();
-      window.location.href = "/login";
+      // That page works signed out, and has its own way to sign in.
+      if (window.location.pathname !== "/verify-email-required") {
+        window.location.href = "/login";
+      }
       return Promise.reject(error);
     }
   },

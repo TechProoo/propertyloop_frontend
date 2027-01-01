@@ -6,6 +6,7 @@ import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
 import authService from "../api/services/auth";
 import { useAuth } from "../context/AuthContext";
+import { homeFor } from "../lib/afterSignIn";
 
 const ease = [0.23, 1, 0.32, 1] as const;
 
@@ -21,7 +22,7 @@ function savedEmail(): string {
 }
 
 const VerifyEmailRequired = () => {
-  const { user, logout } = useAuth();
+  const { user, logout, refreshUser } = useAuth();
   const navigate = useNavigate();
   const [email] = useState(() => user?.email ?? savedEmail());
   const [sending, setSending] = useState(false);
@@ -35,6 +36,19 @@ const VerifyEmailRequired = () => {
       /* private mode - only a reload loses the address */
     }
   }, [email]);
+
+  // The link usually opens in another tab. Once it has, this one moves on too.
+  useEffect(() => {
+    if (user?.emailVerifiedAt) navigate(homeFor(user), { replace: true });
+  }, [user, navigate]);
+
+  useEffect(() => {
+    const onReturn = () => {
+      if (document.visibilityState === "visible") refreshUser();
+    };
+    document.addEventListener("visibilitychange", onReturn);
+    return () => document.removeEventListener("visibilitychange", onReturn);
+  }, [refreshUser]);
 
   const handleResend = async () => {
     setSending(true);
@@ -56,14 +70,27 @@ const VerifyEmailRequired = () => {
   };
 
   const handleCheckVerification = async () => {
-    setSending(true);
-    try {
-      await logout();
-    } catch {
-      /* ignore */
+    if (!user) {
+      navigate("/login");
+      return;
     }
-    setSending(false);
-    navigate("/login");
+    setSending(true);
+    setMessage(null);
+    try {
+      const fresh = await authService.me();
+      if (fresh.emailVerifiedAt) {
+        await refreshUser();
+        return;
+      }
+      setMessage({
+        type: "error",
+        text: "Your email isn't confirmed yet. Tap the link in the email, then try again.",
+      });
+    } catch {
+      navigate("/login");
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleLogout = async () => {
@@ -130,7 +157,7 @@ const VerifyEmailRequired = () => {
                 className="w-full h-11 px-6 rounded-full border border-line bg-white text-ink text-sm font-medium hover:border-primary hover:text-primary transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-60"
               >
                 <RefreshCw className="w-4 h-4" />
-                I've Verified - Login
+                I've Verified - Continue
               </button>
               <button
                 onClick={handleLogout}

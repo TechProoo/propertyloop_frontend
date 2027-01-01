@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { ARTISAN_CORNER, PRODUCT_MARKETPLACE } from "../config/features";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "../context/AuthContext";
+import { homeFor } from "../lib/afterSignIn";
 import {
   ArrowRight,
   Eye,
@@ -17,17 +17,6 @@ import Logo from "../assets/logo.png";
 import { StageLight } from "../components/ui/stage";
 
 const ease = [0.23, 1, 0.32, 1] as const;
-
-const roleDashboard: Record<string, string> = {
-  BUYER: "/dashboard",
-  AGENT: "/agent-dashboard",
-  // Marketplace vendors sign in to their storefront dashboard.
-  VENDOR: PRODUCT_MARKETPLACE
-    ? "/marketplace/vendor"
-    : ARTISAN_CORNER
-      ? "/vendor-dashboard"
-      : "/dashboard",
-};
 
 const Login = () => {
   const { login, user, isLoggedIn, logout } = useAuth();
@@ -62,7 +51,7 @@ const Login = () => {
           navigate("/verify-email-required");
           return;
         }
-        const dest = redirectTo || roleDashboard[loggedInUser.role] || "/dashboard";
+        const dest = redirectTo || homeFor(loggedInUser);
         navigate(dest);
       }, 1500);
     } catch (err: any) {
@@ -147,12 +136,12 @@ const Login = () => {
                       navigate("/verify-email-required");
                       return;
                     }
-                    navigate(redirectTo || roleDashboard[user.role] || "/dashboard");
+                    navigate(redirectTo || homeFor(user));
                   }}
                   className="w-full h-11 px-6 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-press transition-colors inline-flex items-center justify-center gap-2"
                 >
                   <ArrowRight className="w-4 h-4" />
-                  {user.emailVerifiedAt ? (redirectTo ? "Continue" : "Go to dashboard") : "Continue setup"}
+                  {user.emailVerifiedAt ? "Continue" : "Continue setup"}
                 </button>
                 <button
                   onClick={async () => {
@@ -176,13 +165,13 @@ const Login = () => {
                 Welcome back!
               </h2>
               <p className="text-ink-2 text-sm mt-2">
-                You've signed in successfully. Redirecting{redirectTo ? "" : " to your dashboard"}...
+                You've signed in successfully. Taking you to your account...
               </p>
               <Link
-                to={redirectTo || roleDashboard[user?.role || "BUYER"] || "/dashboard"}
+                to={redirectTo || (user ? homeFor(user) : "/dashboard")}
                 className="mt-6 inline-flex items-center gap-2 h-11 px-8 rounded-full bg-primary text-white text-sm font-bold hover:bg-primary-press transition-colors shadow-lg shadow-glow/40"
               >
-                {redirectTo ? "Continue" : "Go to Dashboard"}
+                Continue
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
