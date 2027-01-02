@@ -100,7 +100,7 @@ const RoleSelection = ({ selectedRole, onSelectRole, onContinue }: Props) => {
         </h1>
         <p className="text-ink-2 font-body text-base mt-3 max-w-md mx-auto">
           How would you like to use the platform? Choose the option that best
-          describes you.
+          describes you. Every account costs ₦5,000 a month.
         </p>
       </div>
 

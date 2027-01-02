@@ -92,7 +92,7 @@ export default function Pricing() {
               Selling in the marketplace
             </h2>
             <p className="mt-3 text-[15px] text-ink-2">
-              Opening a store and listing products is free. We take a commission only when you sell, based on what your store sells.
+              A seller account costs ₦5,000 a month, paid by bank transfer, and you can list as many products as you like. We also take a commission only when you sell, based on what your store sells.
             </p>
           </div>
           <div className="mt-10 grid sm:grid-cols-2 gap-5 max-w-3xl mx-auto">

@@ -224,7 +224,7 @@ const Navbar = () => {
                 Sign in
               </Link>
               <Link to="/onboarding" className="site-wide site-join">
-                Join free
+                Join
               </Link>
             </>
           )}
@@ -311,7 +311,7 @@ const Navbar = () => {
               ) : (
                 <>
                   <Link to="/onboarding" onClick={closeMenu}>
-                    Join free
+                    Join
                   </Link>
                   <Link to="/login" onClick={closeMenu}>
                     Sign in

@@ -189,6 +189,16 @@ api.interceptors.response.use(
     ) {
       window.location.assign("/agent-dashboard/subscription");
     }
+    // Visitors can look around for free, so only an attempt to do something
+    // brings up the payment page, never a page loading in the background.
+    if (
+      error.response?.status === 402 &&
+      (error.response.data as { code?: string })?.code === "MEMBERSHIP_REQUIRED" &&
+      (error.config?.method ?? "get").toLowerCase() !== "get" &&
+      !window.location.pathname.startsWith("/membership")
+    ) {
+      window.location.assign("/membership");
+    }
     // No response means the request never reached the server - offline,
     // DNS failure, CORS preflight blocked, server down, etc. Notify the
     // global offline boundary so it can surface the network-error page.

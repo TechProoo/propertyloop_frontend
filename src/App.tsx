@@ -89,6 +89,8 @@ import FeaturedPropertyDetail from "./Pages/FeaturedPropertyDetail";
 import FeaturedProperties from "./Pages/FeaturedProperties";
 import Advertise from "./Pages/Advertise";
 import AgentAccess from "./Pages/AgentAccess";
+import Membership from "./Pages/Membership";
+import MembershipCallback from "./Pages/MembershipCallback";
 import NotFound from "./Pages/NotFound";
 import NetworkError from "./Pages/NetworkError";
 import ScrollToTop from "./components/ScrollToTop";
@@ -96,16 +98,18 @@ import AppDownloadBar from "./components/AppDownloadBar";
 import { Toaster } from "./lib/toast";
 import { useOnlineStatus } from "./hooks/useOnlineStatus";
 import { isOnboardingRouteHeld } from "./lib/onboardingFlag";
-import { roleDashboard } from "./lib/afterSignIn";
+import { owesMembership, roleDashboard } from "./lib/afterSignIn";
 
 function ProtectedRoute({
   children,
   allowedRoles,
   allowUnsubscribedAgent = false,
+  allowUnpaidMember = false,
 }: {
   children: React.ReactNode;
   allowedRoles?: string[];
   allowUnsubscribedAgent?: boolean;
+  allowUnpaidMember?: boolean;
 }) {
   const { user, isLoggedIn, loading } = useAuth();
   if (loading) return null;
@@ -122,6 +126,9 @@ function ProtectedRoute({
     !(Date.parse(user.agentAccessUntil ?? "") > Date.now())
   ) {
     return <Navigate to="/agent-dashboard/subscription" replace />;
+  }
+  if (!allowUnpaidMember && owesMembership(user)) {
+    return <Navigate to="/membership" replace />;
   }
   return <>{children}</>;
 }
@@ -236,6 +243,8 @@ function AppContent() {
           <Route path="/advertise" element={<Advertise />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/agent-access" element={<AgentAccess />} />
+          <Route path="/membership" element={<Membership />} />
+          <Route path="/membership/callback" element={<MembershipCallback />} />
           <Route path="/villa-nova" element={<VillaNova />} />
           {ARTISAN_CORNER && (
             <Route path="/services" element={<Services />} />
@@ -311,7 +320,7 @@ function AppContent() {
           <Route
             path="/settings"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowUnpaidMember>
                 <Settings />
               </ProtectedRoute>
             }
@@ -353,7 +362,7 @@ function AppContent() {
             <Route
               path="/marketplace/vendor"
               element={
-                <ProtectedRoute allowedRoles={["VENDOR"]}>
+                <ProtectedRoute allowedRoles={["VENDOR"]} allowUnpaidMember>
                   <MarketplaceVendorDashboard />
                 </ProtectedRoute>
               }
@@ -377,7 +386,7 @@ function AppContent() {
           <Route
             path="/disputes"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute allowUnpaidMember>
                 <DisputeCenter />
               </ProtectedRoute>
             }

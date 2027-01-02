@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import {  useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   User,
@@ -24,6 +24,7 @@ import {
   Gift,
   Copy,
   Users,
+  Wallet,
 } from "lucide-react";
 import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
@@ -363,6 +364,14 @@ const Settings = () => {
                       />
                     </button>
                   ))}
+                  {user?.needsMembership && (
+                    <Link
+                      to="/membership"
+                      className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium text-ink-2 hover:bg-primary-soft hover:text-ink transition-all"
+                    >
+                      <Wallet className="w-4 h-4" /> Monthly plan
+                    </Link>
+                  )}
                   <div className="h-px bg-line my-2" />
                   <button
                     onClick={handleLogout}

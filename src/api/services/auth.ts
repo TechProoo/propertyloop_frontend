@@ -84,8 +84,8 @@ const authService = {
     return data;
   },
 
-  async verifyEmail(token: string): Promise<SuccessResponse & { needsPlan?: boolean }> {
-    const { data } = await api.post<SuccessResponse & { needsPlan?: boolean }>("/auth/verify-email", { token });
+  async verifyEmail(token: string): Promise<SuccessResponse & { needsPlan?: boolean; needsMembership?: boolean }> {
+    const { data } = await api.post<SuccessResponse & { needsPlan?: boolean; needsMembership?: boolean }>("/auth/verify-email", { token });
     return data;
   },
 

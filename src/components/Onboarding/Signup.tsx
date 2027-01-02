@@ -174,15 +174,15 @@ const Signup = ({ data, updateData, onBack, onContinue, onPickRole, fromWaitlist
             variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.18 } } }}
             className="px-5 sm:px-8 pt-6 pb-8 flex flex-col gap-3"
           >
-            {(fromWaitlist || data.role === "agent") && (
-              <motion.p variants={RISE} className="font-heading text-sm text-ink-2 leading-relaxed mb-1">
-                {fromWaitlist
-                  ? "Welcome from the waitlist. Your details are filled in, so just set a password."
-                  : onPickRole
-                    ? "New Year promo: agent access is ₦5,000 a month instead of ₦50,000. You pay after verifying your email."
-                    : "Agent access costs ₦5,000 per month. Subscribe after verifying your email."}
-              </motion.p>
-            )}
+            <motion.p variants={RISE} className="font-heading text-sm text-ink-2 leading-relaxed mb-1">
+              {fromWaitlist
+                ? "Welcome from the waitlist. Your details are filled in, so just set a password. An account costs ₦5,000 per month, paid after verifying your email."
+                : data.role !== "agent"
+                  ? "An account costs ₦5,000 per month. You pay by bank transfer after verifying your email."
+                : onPickRole
+                  ? "New Year promo: agent access is ₦5,000 a month instead of ₦50,000. You pay after verifying your email."
+                  : "Agent access costs ₦5,000 per month. Subscribe after verifying your email."}
+            </motion.p>
             <motion.div variants={RISE}>
               <LiveField
                 label="Full name"

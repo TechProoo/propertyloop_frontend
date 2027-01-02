@@ -44,7 +44,7 @@ const legalContent: Record<string, { title: string; icon: React.ReactNode; updat
   terms: {
     title: "Terms of Service",
     icon: <FileText className="w-6 h-6" />,
-    updated: "December 26, 2026",
+    updated: "January 2, 2027",
     download: { href: "/terms-of-service.pdf", label: "Download PDF" },
     sections: [
       { id: "acceptance", title: "1. Acceptance of Terms", content: [
@@ -54,14 +54,18 @@ const legalContent: Record<string, { title: string; icon: React.ReactNode; updat
         "You must provide accurate information when creating an account. You are responsible for maintaining the security of your account credentials. PropertyLoop reserves the right to suspend accounts that violate these terms.",
         "Agent accounts require KYC verification through Smile Identity before they can list properties. Providing false verification information will result in permanent account suspension.",
       ]},
-      { id: "listings", title: "3. Property Listings", content: [
+      { id: "plan", title: "3. Monthly Plan", content: [
+        "Browsing PropertyLoop without an account is free. Using an account costs ₦5,000 per month for buyers, renters, marketplace sellers and agents. You pay by bank transfer through Paystack, one month at a time, and it does not renew automatically.",
+        "When your paid month ends, your account stays but you need to pay again to use it. You can still see orders and stays you already paid for, and sellers can still deliver and be paid for orders they already have.",
+      ]},
+      { id: "listings", title: "4. Property Listings", content: [
         "All property listings must be submitted by KYC-verified agents. Individual landlord listings are not permitted. Agents are responsible for the accuracy of listing information, pricing, and property images.",
         "PropertyLoop reserves the right to remove listings that contain misleading information, inflated pricing, or violate Nigerian property law.",
       ]},
-      { id: "liability", title: "4. Limitation of Liability", content: [
+      { id: "liability", title: "5. Limitation of Liability", content: [
         "PropertyLoop provides a marketplace platform. We do not own, manage, or inspect properties. While we verify agent identities, we are not liable for the condition of properties, the quality of products bought from marketplace sellers, or disputes between users.",
       ]},
-      { id: "termination", title: "5. Termination", content: [
+      { id: "termination", title: "6. Termination", content: [
         "Either party may terminate the relationship at any time. Upon termination, your data will be handled according to our Privacy Policy.",
       ]},
     ],

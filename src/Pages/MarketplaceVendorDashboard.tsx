@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { AnimatePresence, motion, MotionConfig } from "framer-motion";
 import {
   Store as StoreIcon,
@@ -20,6 +20,7 @@ import Navbar from "../components/Home/Navbar";
 import Footer from "../components/Home/Footer";
 import Seo from "../components/Seo";
 import { useAuth } from "../context/AuthContext";
+import { owesMembership } from "../lib/afterSignIn";
 import { toast } from "../lib/toast";
 import ProductForm from "../components/marketplace/ProductForm";
 import StoreForm from "../components/marketplace/StoreForm";
@@ -56,7 +57,9 @@ type Tab = "storefront" | "products" | "orders" | "earnings";
 
 const MarketplaceVendorDashboard = () => {
   const { user } = useAuth();
-  const [tab, setTab] = useState<Tab>("storefront");
+  // Without a paid month a seller can only finish the sales they already have.
+  const unpaid = owesMembership(user);
+  const [tab, setTab] = useState<Tab>(unpaid ? "orders" : "storefront");
   const [store, setStore] = useState<Storefront | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -114,15 +117,19 @@ const MarketplaceVendorDashboard = () => {
 
   const tabs: { id: Tab; label: string; icon: React.ReactNode }[] = useMemo(
     () => [
-      { id: "storefront", label: "Storefront", icon: <StoreIcon className="h-4 w-4" /> },
-      { id: "products", label: "Products", icon: <Package className="h-4 w-4" /> },
+      ...(unpaid ? [] : [
+      { id: "storefront" as const, label: "Storefront", icon: <StoreIcon className="h-4 w-4" /> },
+      { id: "products" as const, label: "Products", icon: <Package className="h-4 w-4" /> },
+      ]),
       { id: "orders", label: "Orders", icon: <ShoppingBag className="h-4 w-4" /> },
       { id: "earnings", label: "Earnings", icon: <Wallet className="h-4 w-4" /> },
     ],
-    [],
+    [unpaid],
   );
 
-  if (loading) {
+  if (unpaid && ordersLoaded && !orders.length) return <Navigate to="/membership" replace />;
+
+  if (loading || (unpaid && !ordersLoaded)) {
     return (
       <div className="min-h-screen bg-white">
         <Navbar />
@@ -170,10 +177,25 @@ const MarketplaceVendorDashboard = () => {
               {store?.name || `${user?.name ?? "Your"}'s store`}
             </h1>
             <p className="text-ink-2 text-sm">
-              {store ? store.category : "Set up your storefront to start selling"}
+              {unpaid ? "Your orders and earnings" : store ? store.category : "Set up your storefront to start selling"}
             </p>
           </div>
         </header>
+
+        {unpaid && (
+          <div className="mb-6 rounded-[24px] bg-stage text-white p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+            <p className="flex-1 text-[15px]">
+              <b className="font-heading">Your monthly plan isn’t paid.</b> You can still deliver these orders and get your money. Pay to manage your store.
+            </p>
+            <Link
+              to="/membership"
+              className="inline-flex h-11 items-center justify-center px-6 rounded-full bg-lime text-[15px] font-heading font-bold hover:brightness-110 transition"
+              style={{ color: "#12301c" }}
+            >
+              Pay ₦5,000
+            </Link>
+          </div>
+        )}
 
         {store && needsBank && tab !== "earnings" && (
           <div className="mb-6 rounded-[24px] bg-stage text-white p-5 flex flex-col sm:flex-row sm:items-center gap-4">

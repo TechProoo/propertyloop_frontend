@@ -112,6 +112,9 @@ export interface User {
   buyerProfile?: BuyerProfile | null;
   agentProfile?: AgentProfile | null;
   agentAccessUntil?: string | null;
+  /** Buyers and sellers pay monthly; our own team doesn't. */
+  needsMembership?: boolean;
+  membershipUntil?: string | null;
   vendorProfile?: VendorProfile | null;
   settings?: UserSettings | null;
 }

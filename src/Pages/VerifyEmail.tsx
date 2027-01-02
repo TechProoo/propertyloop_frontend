@@ -20,6 +20,7 @@ const VerifyEmail = () => {
   // An agent without a plan pays next. The server says so, because the link is
   // often opened in a browser that isn't signed in.
   const [needsPlan, setNeedsPlan] = useState(false);
+  const [needsMembership, setNeedsMembership] = useState(false);
   const token = searchParams.get("token");
   // Tagged on the link by the backend when the account signed up in the
   // mobile app (see AuthService.sendEmailVerification). This page is what
@@ -66,6 +67,7 @@ const VerifyEmail = () => {
       try {
         const result = await authService.verifyEmail(token);
         setNeedsPlan(!!result.needsPlan);
+        setNeedsMembership(!!result.needsMembership);
         // Pull the now-verified user into auth state + cache. The SPA route
         // guards read emailVerifiedAt from in-memory state, so without this a
         // still-signed-in user keeps getting bounced back to "verify your
@@ -93,8 +95,8 @@ const VerifyEmail = () => {
     verifyToken();
   }, [token, isMobileSignup, refreshUser]);
 
-  const next = needsPlan ? "/agent-access" : user?.emailVerifiedAt ? homeFor(user) : "/login";
-  const toPayment = next === "/agent-access";
+  const next = needsPlan ? "/agent-access" : needsMembership ? "/membership" : user?.emailVerifiedAt ? homeFor(user) : "/login";
+  const toPayment = next === "/agent-access" || next === "/membership";
 
   useEffect(() => {
     if (status !== "success" || isMobileSignup) return;
@@ -142,7 +144,7 @@ const VerifyEmail = () => {
                   {isMobileSignup
                     ? "Your email has been successfully verified. Return to the PropertyLoop app to log in."
                     : toPayment
-                      ? "One step left: pay for your agent plan, ₦5,000 a month, and your dashboard opens."
+                      ? "One step left: pay ₦5,000 for your first month, and your account opens."
                       : next === "/login"
                         ? "Your email has been successfully verified. You can now log in to your account."
                         : "Your email has been successfully verified. Your account is ready."}

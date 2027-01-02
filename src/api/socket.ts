@@ -16,7 +16,8 @@ export function getSocket(): Socket {
   const token = tokens.getAccess();
   socket = io(`${SOCKET_URL}/chat`, {
     auth: { token },
-    query: { token: token || "" },
+    // `membership` tells the server this client can take the monthly payment.
+    query: { token: token || "", membership: "1" },
     transports: ["websocket", "polling"],
     autoConnect: true,
     reconnection: true,

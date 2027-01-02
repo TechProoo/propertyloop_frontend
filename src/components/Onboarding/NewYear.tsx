@@ -151,7 +151,7 @@ export function NewYearHero() {
         </p>
         <p className="mt-4 text-sm sm:text-base text-white/80">
           Agents pay <b className="font-bold text-[#f7dca4]">₦5,000 a month</b>, not{" "}
-          <s className="text-white/60">₦50,000</s>
+          <s className="text-white/60">₦50,000</s>. Buyers and sellers pay ₦5,000 a month too.
         </p>
       </div>
       {/* Between the words and the form on phones; on wide screens it stays along
