@@ -50,7 +50,7 @@ const QUESTIONS = [
   },
   {
     q: "I paid but my account isn’t open",
-    a: "Bank transfers can take a few minutes. Tap “Check my payment” on this page. If it still doesn’t change, contact us before paying again.",
+    a: "Bank transfers can take a few minutes. Tap “Check my payment” on this page, or “Check again” in the iPhone app. If it still doesn’t change, contact us before paying again.",
   },
 ];
 
